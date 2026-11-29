@@ -15,12 +15,21 @@ public:
 	virtual void Tick();
 	virtual void Render(HDC hdc);
 
-	void		AddHeader(TopPanel* header) { _header = header; }
-	void		AddChild(UI* ui);
-	bool		RemoveChild(UI* ui);
+public:
+	virtual void SetPos(Vec2 pos) override;
+
+public:
+	//void AddHeader(TopPanel* header) { _header = header; }
+	void CreateHeader();
+	void AddChild(UI* ui);
+	bool RemoveChild(UI* ui);
 
 private:
 	TopPanel*		_header		= nullptr;
 	vector<UI*>		_children;
+
+	bool _isClick = false;
+	POINT _clickPoint = {};
+	POINT _movePoint = {};
 };
 

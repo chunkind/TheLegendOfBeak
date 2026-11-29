@@ -350,7 +350,12 @@ void GameScene::LoadUI()
 	_shopUI->SetUIName("ShopUI");
 	_shopUI->SetPos(Vec2(GWinSizeX / 2, GWinSizeY / 2 - 20));
 
+	Sprite* sprite = GET(ResMgr)->GetSprite(L"Inven");
 	Inven* inven = new Inven();
+	inven->SetSprite(sprite);
+	inven->SetSize({ 300, 360 });
+	inven->SetPos({ 0, 0 });
+	inven->SetVisible(true);
 
 
 	AddUI(hpBar);

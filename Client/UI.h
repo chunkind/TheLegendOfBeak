@@ -1,5 +1,6 @@
 ﻿#pragma once
 
+class Sprite;
 
 class UI
 {
@@ -11,10 +12,10 @@ public:
 	virtual void Tick();
 	virtual void Render(HDC hdc);
 
-	void SetPos(Vec2 pos) { _pos = pos; }
-	Vec2 GetPos() { return _pos; }
+	virtual void SetPos(Vec2 pos) { _pos = pos; }
+	virtual Vec2 GetPos() { return _pos; }
 
-	void SetSize(Vec2Int size) { _size = size; }
+	virtual void SetSize(Vec2Int size) { _size = size; }
 	Vec2Int GetSize() { return _size; }
 
 	void SetUIName(string uiName) { _uiName = uiName; }
@@ -26,11 +27,15 @@ public:
 	RECT GetRect();
 	bool IsMouseInRect();
 
+	void SetSprite(Sprite* sprite) { _sprite = sprite; }
+
 protected:
 	bool	_visible = true;
 	string	_uiName = "";
-	Vec2	_pos = { 400, 300 };
-	Vec2Int _size = { 150, 150 };
+	Vec2	_pos = { 0, 0 };
+	Vec2Int _size = { 10, 10 };
 
+	Sprite* _sprite = nullptr;
+	bool _isCenterPos = true;
 };
 

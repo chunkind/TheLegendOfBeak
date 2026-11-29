@@ -59,6 +59,9 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"RectBar", L"Sprite\\UI\\ui_hp_mp_bar_a.bmp");
 		GET(ResMgr)->LoadTexture(L"MiniMap", L"Sprite\\UI\\ui_minimap_a.bmp");
 		GET(ResMgr)->LoadTexture(L"MsgBox", L"Sprite\\UI\\ui_massage_box_a.bmp");
+		GET(ResMgr)->LoadTexture(L"Inven", L"Sprite\\UI\\ui_inven_a.bmp");
+		GET(ResMgr)->LoadTexture(L"InvenHeader", L"Sprite\\UI\\ui_inven_header_a.bmp");
+		GET(ResMgr)->LoadTexture(L"Items", L"Sprite\\UI\\ui_items_a.bmp");
 		//Building
 		GET(ResMgr)->LoadTexture(L"PosionShop", L"Sprite\\Building\\posion_shop_a.bmp");
 		GET(ResMgr)->LoadTexture(L"Tree", L"Sprite\\Map\\tree.bmp", RGB(255, 0, 255));
@@ -80,7 +83,15 @@ namespace GameResources
 		GET(ResMgr)->CreateSprite(L"MpBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 1, 32 * 4, 32);
 		GET(ResMgr)->CreateSprite(L"MoneyBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 2, 32 * 4, 32);
 		GET(ResMgr)->CreateSprite(L"MiniMap", GET(ResMgr)->GetTexture(L"MiniMap"), 0, 0, 32 * 8, 32 * 8);
-		GET(ResMgr)->CreateSprite(L"MsgBox", GET(ResMgr)->GetTexture(L"MsgBox"));
+		GET(ResMgr)->CreateSprite(L"Inven", GET(ResMgr)->GetTexture(L"Inven"));
+		GET(ResMgr)->CreateSprite(L"InvenHeader", GET(ResMgr)->GetTexture(L"InvenHeader"));
+
+		// Items
+		GET(ResMgr)->CreateSprite(L"Ui_X", GET(ResMgr)->GetTexture(L"Items"), 0, 0, 32 * 1, 32 * 1);
+		GET(ResMgr)->CreateSprite(L"UI_X_Press", GET(ResMgr)->GetTexture(L"Items"), 0, 0, 32 * 2, 32 * 2);
+		GET(ResMgr)->CreateSprite(L"UI_Slot", GET(ResMgr)->GetTexture(L"Items"), 0, 0, 32 * 3, 32 * 3);
+		GET(ResMgr)->CreateSprite(L"Items_Posion", GET(ResMgr)->GetTexture(L"Items"), 0, 32 * 1, 32 * 1, 32 * 1);
+
 		// Building
 		GET(ResMgr)->CreateSprite(L"PosionShopTop", GET(ResMgr)->GetTexture(L"PosionShop"), 0, 0, 32 * 6, 32 * 4);
 		GET(ResMgr)->CreateSprite(L"PosionShopDown", GET(ResMgr)->GetTexture(L"PosionShop"), 32 * 0, 32 * 4, 32 * 6, 32 * 2);

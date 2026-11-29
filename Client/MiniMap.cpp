@@ -17,8 +17,8 @@ MiniMap::~MiniMap()
 	if (_terrainDC != nullptr)
 	{
 		::SelectObject(_terrainDC, _prevBitmap);        // 원래 비트맵 되돌리고
-		::DeleteObject(_terrainBitmap);                         // 내가 만든 비트맵 삭제
-		::DeleteDC(_terrainDC);                                         // 메모리 DC 삭제
+		::DeleteObject(_terrainBitmap);                 // 내가 만든 비트맵 삭제
+		::DeleteDC(_terrainDC);                         // 메모리 DC 삭제
 	}
 }
 
@@ -139,6 +139,12 @@ void MiniMap::Render(HDC hdc)
 			PrintDot(hdc, px, py, 6, RGB(255, 220, 0));
 		}
 	}
+}
+
+void MiniMap::SetSize(Vec2Int pos)
+{
+	Super::SetSize(pos);
+	_scrinSize = { _size.x - 30, _size.y - 30 };
 }
 
 void MiniMap::PrintDot(HDC hdc, int32 x, int32 y, int32 size, COLORREF color)
