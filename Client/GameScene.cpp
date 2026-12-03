@@ -339,11 +339,11 @@ void GameScene::LoadUI()
 
 	//minimap
 	MiniMap* miniMap = new MiniMap();
-	miniMap->BeginPlay();
 	miniMap->SetUIName("MiniMap");
 	miniMap->SetSize({ 150, 150 });
 	miniMap->SetSprite(miniMapSprite);
 	miniMap->SetPos(Vec2(screenWidth - 100, 100));
+	miniMap->BeginPlay();
 
 	// 상점 (처음엔 숨김, EventTrigger가 연다)
 	_shopUI = new ShopUI();
@@ -352,12 +352,11 @@ void GameScene::LoadUI()
 
 	Sprite* sprite = GET(ResMgr)->GetSprite(L"Inven");
 	Inven* inven = new Inven();
+	inven->SetPos({ 300, 300 });
 	inven->SetSprite(sprite);
-	inven->SetSize({ 300, 360 });
-	inven->SetPos({ 0, 0 });
-	inven->SetVisible(true);
-
-
+	inven->SetSize(sprite->GetSize());
+	inven->SetUIName("Inven");
+	
 	AddUI(hpBar);
 	AddUI(mpBar);
 	AddUI(mnBar);

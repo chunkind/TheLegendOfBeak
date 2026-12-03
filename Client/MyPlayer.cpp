@@ -88,6 +88,23 @@ void MyPlayer::TickInput()
 		scene->ToggleDebugger();
 	}
 
+	if (GET(InputMgr)->GetButtonDown(KeyType::I))
+	{
+		Scene* scene = GET(SceneMgr)->GetCurrentScene();
+		vector<UI*> uis = scene->GetAllUI();
+		for (UI* ui : uis)
+		{
+			string name = ui->GetUIName();
+			if (name == "Inven") {
+				bool isVisible = ui->IsVisible();
+				if (isVisible)
+					ui->SetVisible(false);
+				else
+					ui->SetVisible(true);
+			}
+		}
+	}
+
 	if (GET(InputMgr)->GetButtonDown(KeyType::SpaceBar))
 	{
 		// 이벤트인지 확인

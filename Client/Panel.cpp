@@ -3,11 +3,10 @@
 #include "TopPanel.h"
 #include "InputMgr.h"
 #include "ResMgr.h"
+#include "Button.h"
 
 Panel::Panel()
 {
-	_isClick = false;
-	CreateHeader();
 }
 
 Panel::~Panel()
@@ -29,7 +28,16 @@ void Panel::BeginPlay()
 		child->BeginPlay();
 
 	if (_header != nullptr)
+	{
+		_header->SetPos(_pos + _header->GetPos());
 		_header->BeginPlay();
+	}
+
+	for (Button* button : _buttons)
+	{
+		button->SetPos(_pos + button->GetPos());
+		button->BeginPlay();
+	}
 }
 
 void Panel::Tick()
@@ -61,6 +69,10 @@ void Panel::Tick()
 		{
 			_header->SetPos({ _header->GetPos().x + _movePoint.x , _header->GetPos().y + _movePoint.y });
 		}
+		for (Button* button : _buttons)
+		{
+			button->SetPos({ button->GetPos().x + _movePoint.x, button->GetPos().y + _movePoint.y });
+		}
 
 		_clickPoint = mousePos;
 	}
@@ -70,6 +82,9 @@ void Panel::Tick()
 
 	if (_header != nullptr)
 		_header->Tick();
+
+	for (Button* button : _buttons)
+		button->Tick();
 }
 
 void Panel::Render(HDC hdc)
@@ -81,6 +96,9 @@ void Panel::Render(HDC hdc)
 
 	if (_header != nullptr)
 		_header->Render(hdc);
+
+	for (Button* button : _buttons)
+		button->Render(hdc);
 }
 
 void Panel::SetPos(Vec2 pos)
@@ -92,22 +110,6 @@ void Panel::SetPos(Vec2 pos)
 		_header->SetSize({ _size.x, 20 });
 		_header->SetPos({ pos.x, pos.y - _size.y/2 + _header->GetSize().y/2 });
 	}
-}
-
-void Panel::CreateHeader()
-{
-	if (_header != nullptr)
-		return;
-
-	TopPanel* header = new TopPanel();
-	Sprite* sprite = GET(ResMgr)->GetSprite(L"InvenHeader");
-
-	header->SetPos({ _pos.x, _pos.y + _size.y/2});
-	header->SetSize({_size.x, 20});
-	header->SetSprite(sprite);
-	header->SetVisible(true);
-
-	_header = header;
 }
 
 void Panel::AddChild(UI* ui)
@@ -126,5 +128,23 @@ bool Panel::RemoveChild(UI* ui)
 
 	// TODO: 삭제?
 	_children.erase(findIt);
+	return true;
+}
+
+void Panel::AddButton(Button* button)
+{
+	if (button == nullptr)
+		return;
+
+	_buttons.push_back(button);
+}
+
+bool Panel::RemoveButton(Button * button)
+{
+	auto findIt = std::find(_buttons.begin(), _buttons.end(), button);
+	if (findIt == _buttons.end())
+		return false;
+
+	_buttons.erase(findIt);
 	return true;
 }

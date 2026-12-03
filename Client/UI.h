@@ -30,7 +30,7 @@ public:
 	void SetSprite(Sprite* sprite) { _sprite = sprite; }
 
 protected:
-	bool	_visible = true;
+	bool	_visible = false;
 	string	_uiName = "";
 	Vec2	_pos = { 0, 0 };
 	Vec2Int _size = { 10, 10 };

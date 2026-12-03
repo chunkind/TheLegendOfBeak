@@ -46,6 +46,10 @@ public:
 				(owner->*func)();
 			};
 	}
+	void AddOnClickDelegate(std::function<void(void)> func)
+	{
+		_onClick = std::move(func);
+	}
 
 	std::function<void(void)> _onClick = nullptr;
 };

@@ -19,6 +19,7 @@ public:
 	virtual void RemoveActor(Actor* actor);
 
 	virtual void AddUI(UI* ui);
+	virtual vector<UI*> GetAllUI() { return _uis; }
 	virtual void RemoveUI(UI* ui);
 
 	Creature* GetCreatureAt(Vec2Int cellPos);

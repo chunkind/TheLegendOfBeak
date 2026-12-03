@@ -3,6 +3,7 @@
 
 class Sprite;
 class TopPanel;
+class Button;
 
 class Panel : public UI
 {
@@ -20,13 +21,15 @@ public:
 
 public:
 	//void AddHeader(TopPanel* header) { _header = header; }
-	void CreateHeader();
 	void AddChild(UI* ui);
 	bool RemoveChild(UI* ui);
+	void AddButton(Button* button);
+	bool RemoveButton(Button* button);
 
-private:
+protected:
 	TopPanel*		_header		= nullptr;
 	vector<UI*>		_children;
+	vector<Button*> _buttons;
 
 	bool _isClick = false;
 	POINT _clickPoint = {};
