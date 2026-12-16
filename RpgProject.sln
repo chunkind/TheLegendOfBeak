@@ -9,12 +9,23 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ServerCore", "ServerCore\Se
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Server", "Server\Server.vcxproj", "{CDF19C4C-D762-48E7-9F4C-74D45B16AD8F}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Base", "Base", "{2A3A057F-5D22-31FD-628C-DF5EF75AEF1E}"
-	ProjectSection(SolutionItems) = preProject
-		readme.md = readme.md
-	EndProjectSection
-EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Client", "Client\Client.vcxproj", "{B1054441-5AC5-4876-815E-E5FBFB92031C}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "솔루션 항목", "솔루션 항목", "{9850F2E9-4763-4C99-8C9F-F3FEB5780BFF}"
+	ProjectSection(SolutionItems) = preProject
+		doc\기획\01_게임개요.md = doc\기획\01_게임개요.md
+		doc\기획\02_시스템구조.md = doc\기획\02_시스템구조.md
+		doc\기획\03_게임플레이.md = doc\기획\03_게임플레이.md
+		doc\기획\04_네트워크프로토콜.md = doc\기획\04_네트워크프로토콜.md
+		doc\기획\05_UI.md = doc\기획\05_UI.md
+		doc\기획\06_리소스.md = doc\기획\06_리소스.md
+		doc\기획\07_미구현_다음단계.md = doc\기획\07_미구현_다음단계.md
+		AGENTS.md = AGENTS.md
+		CLAUDE.md = CLAUDE.md
+		doc\MenuScene_수정사항.md = doc\MenuScene_수정사항.md
+		readme.md = readme.md
+		doc\기획\README.md = doc\기획\README.md
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
