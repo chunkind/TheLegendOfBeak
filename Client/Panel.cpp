@@ -108,7 +108,8 @@ void Panel::SetPos(Vec2 pos)
 	if (_header != nullptr)
 	{
 		_header->SetSize({ _size.x, 20 });
-		_header->SetPos({ pos.x, pos.y - _size.y/2 + _header->GetSize().y/2 });
+		_header->SetPos({ 50, 50 });
+		//_header->SetPos({ pos.x, pos.y - _size.y/2 + _header->GetSize().y/2 });
 	}
 }
 

@@ -17,10 +17,10 @@ public:
 	virtual void Render(HDC hdc);
 
 public:
-	virtual void SetPos(Vec2 pos) override;
+	virtual void SetPos(Vec2 pos);
 
 public:
-	//void AddHeader(TopPanel* header) { _header = header; }
+	void SetHeader(TopPanel* header) { _header = header; }
 	void AddChild(UI* ui);
 	bool RemoveChild(UI* ui);
 	void AddButton(Button* button);

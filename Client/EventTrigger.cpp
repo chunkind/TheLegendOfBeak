@@ -38,7 +38,7 @@ void EventTrigger::Tick()
 	if (_isShopOpen)
 	{
 		GameScene* scene = dynamic_cast<GameScene*>(GET(SceneMgr)->GetCurrentScene());
-		ShopUI* shopUI = scene ? scene->GetShopUI() : nullptr;
+		ShopUI* shopUI = scene ? dynamic_cast<ShopUI*>(scene->GetUIByName("ShopUI")) : nullptr;
 
 		if (shopUI == nullptr || shopUI->IsOpen() == false)
 		{
@@ -57,7 +57,7 @@ bool EventTrigger::OpenShop()
 	if (scene == nullptr)
 		return false;
 
-	ShopUI* shopUI = scene->GetShopUI();
+	ShopUI* shopUI = dynamic_cast<ShopUI*>(scene->GetUIByName("ShopUI"));
 	if (shopUI == nullptr)
 		return false;
 

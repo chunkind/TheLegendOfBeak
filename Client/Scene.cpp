@@ -134,3 +134,15 @@ EventTrigger* Scene::GetEventAt(Vec2Int cellPos)
 
 	return nullptr;
 }
+
+UI* Scene::GetUIByName(string name)
+{
+	for (UI* ui : _uis)
+	{
+		string itemName = ui->GetUIName();
+		if (itemName == name) {
+			return ui;
+		}
+	}
+	return nullptr;
+}

@@ -91,18 +91,15 @@ void MyPlayer::TickInput()
 	if (GET(InputMgr)->GetButtonDown(KeyType::I))
 	{
 		Scene* scene = GET(SceneMgr)->GetCurrentScene();
-		vector<UI*> uis = scene->GetAllUI();
-		for (UI* ui : uis)
-		{
-			string name = ui->GetUIName();
-			if (name == "Inven") {
-				bool isVisible = ui->IsVisible();
-				if (isVisible)
-					ui->SetVisible(false);
-				else
-					ui->SetVisible(true);
-			}
+		UI* ui = scene->GetUIByName("Inven");
+		if (ui != nullptr) {
+			bool isVisible = ui->IsVisible();
+			if (isVisible)
+				ui->SetVisible(false);
+			else
+				ui->SetVisible(true);
 		}
+		
 	}
 
 	if (GET(InputMgr)->GetButtonDown(KeyType::SpaceBar))

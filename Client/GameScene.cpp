@@ -23,6 +23,8 @@
 #include "EventTrigger.h"
 #include "ShopUI.h"
 #include "Inven.h"
+#include "TopPanel.h"
+#include "Button.h"
 
 GameScene::GameScene()
 {
@@ -138,7 +140,8 @@ void GameScene::Init()
 		
 		AddActor(event);
 	}*/
-	
+
+	// BeginPlay 실행
 	Super::Init();
 }
 
@@ -346,22 +349,24 @@ void GameScene::LoadUI()
 	miniMap->BeginPlay();
 
 	// 상점 (처음엔 숨김, EventTrigger가 연다)
-	_shopUI = new ShopUI();
-	_shopUI->SetUIName("ShopUI");
-	_shopUI->SetPos(Vec2(GWinSizeX / 2, GWinSizeY / 2 - 20));
+	ShopUI* shopUI = new ShopUI();
+	shopUI->SetUIName("ShopUI");
+	shopUI->SetPos(Vec2(GWinSizeX / 2, GWinSizeY / 2 - 20));
 
-	Sprite* sprite = GET(ResMgr)->GetSprite(L"Inven");
+	// Inven 생성
+	Sprite* invenSprite = GET(ResMgr)->GetSprite(L"Inven");
 	Inven* inven = new Inven();
 	inven->SetPos({ 300, 300 });
-	inven->SetSprite(sprite);
-	inven->SetSize(sprite->GetSize());
+	inven->SetSprite(invenSprite);
+	inven->SetSize(invenSprite->GetSize());
 	inven->SetUIName("Inven");
+	inven->DefaultSetting();
 	
 	AddUI(hpBar);
 	AddUI(mpBar);
 	AddUI(mnBar);
 	AddUI(miniMap);
-	AddUI(_shopUI);
+	AddUI(shopUI);
 	AddUI(inven);
 }
 

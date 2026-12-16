@@ -25,6 +25,8 @@ public:
 	Creature* GetCreatureAt(Vec2Int cellPos);
 	EventTrigger* GetEventAt(Vec2Int cellPos);
 
+	UI* GetUIByName(string name);
+
 public:
 	vector<Actor*> _actors[LAYER_MAXCOUNT];
 	vector<UI*> _uis;

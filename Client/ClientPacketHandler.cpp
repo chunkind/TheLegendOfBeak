@@ -268,8 +268,11 @@ void ClientPacketHandler::Handle_S_Buy(ServerSessionRef session, BYTE* buffer, i
 		myPlayer->info.set_money(pkt.money());
 
 	GameScene* scene = GET(SceneMgr)->GetGameScene();
-	if (scene && scene->GetShopUI())
-		scene->GetShopUI()->OnBuyResult(pkt.success(), pkt.itemtype());
+	if (scene) {
+		ShopUI* shopUi = dynamic_cast<ShopUI*>(scene->GetUIByName("ShopUI"));
+		if (shopUi)
+			shopUi->OnBuyResult(pkt.success(), pkt.itemtype());
+	}
 }
 
 

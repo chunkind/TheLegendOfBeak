@@ -28,6 +28,7 @@ public:
 	bool IsMouseInRect();
 
 	void SetSprite(Sprite* sprite) { _sprite = sprite; }
+	Sprite* GetSprite() { return _sprite; }
 
 protected:
 	bool	_visible = false;

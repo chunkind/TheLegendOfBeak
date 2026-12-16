@@ -13,6 +13,12 @@ public:
 	virtual void Tick() override;
 	virtual void Render(HDC hdc) override;
 
+public:
+	void DefaultSetting();
+
+public:
+	virtual void SetPos(Vec2 pos) override;
+
 protected:
 	
 };
