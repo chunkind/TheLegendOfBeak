@@ -61,6 +61,7 @@ enum class KeyState
 	Press,
 	Down,
 	Up,
+	Blocked, // Mouse press started outside the viewport.
 
 	End
 };
@@ -77,7 +78,7 @@ class InputMgr
 
 public:
 	void Init(HWND hwnd);
-	void Update();
+	void Update(const RECT& viewport);
 
 	// 누르고 있을 때
 	bool GetButton(KeyType key) { return GetState(key) == KeyState::Press; }
@@ -88,7 +89,8 @@ public:
 	// 맨 처음 눌렀다가 땔 때
 	bool GetButtonUp(KeyType key) { return GetState(key) == KeyState::Up; }
 
-	POINT GetMousePos() { return _mousePos; }
+	bool IsMouseInViewport() const { return _mouseInViewport; }
+	POINT GetMousePos() const { return _mousePos; }
 
 private:
 	KeyState GetState(KeyType key) { return _states[static_cast<uint8>(key)]; }
@@ -96,6 +98,7 @@ private:
 private:
 	HWND _hwnd = 0;
 	vector<KeyState> _states;
-	POINT _mousePos;
+	POINT _mousePos = {};
+	bool _mouseInViewport = false;
 };
 

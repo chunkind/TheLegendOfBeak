@@ -17,38 +17,39 @@ void InputMgr::Init(HWND hwnd)
 	_states.resize(KEY_TYPE_COUNT, KeyState::None);
 }
 
-void InputMgr::Update()
+void InputMgr::Update(const RECT& viewport)
 {
+	POINT cursor = {};
+	_mouseInViewport = ::GetCursorPos(&cursor) && ::ScreenToClient(_hwnd, &cursor)
+		&& ::PtInRect(&viewport, cursor);
+	if (_mouseInViewport)
+	{
+		// Keep the last valid point outside the game so panel drags don't jump.
+		_mousePos.x = (cursor.x - viewport.left) * GWinSizeX / (viewport.right - viewport.left);
+		_mousePos.y = (cursor.y - viewport.top) * GWinSizeY / (viewport.bottom - viewport.top);
+	}
+
 	BYTE asciiKeys[KEY_TYPE_COUNT] = {};
 	if (::GetKeyboardState(asciiKeys) == false)
 		return;
 
 	for (uint32 key = 0; key < KEY_TYPE_COUNT; key++)
 	{
-		// 키가 눌려 있으면 true
-		if (asciiKeys[key] & 0x80)
+		KeyState& state = _states[key];
+		const bool wasDown = state == KeyState::Press || state == KeyState::Down;
+		if (!(asciiKeys[key] & 0x80))
 		{
-			KeyState& state = _states[key];
-
-			// 이전 프레임에 키를 누른 상태라면 PRESS
-			if (state == KeyState::Press || state == KeyState::Down)
-				state = KeyState::Press;
-			else
-				state = KeyState::Down;
+			state = wasDown ? KeyState::Up : KeyState::None;
+			continue;
 		}
+
+		// Ignore presses that began in a margin until their physical release.
+		if (state == KeyState::Blocked)
+			continue;
+
+		if ((key == VK_LBUTTON || key == VK_RBUTTON) && !wasDown && !_mouseInViewport)
+			state = KeyState::Blocked;
 		else
-		{
-			KeyState& state = _states[key];
-
-			// 이전 프레임에 키를 누른 상태라면 UP
-			if (state == KeyState::Press || state == KeyState::Down)
-				state = KeyState::Up;
-			else
-				state = KeyState::None;
-		}
+			state = wasDown ? KeyState::Press : KeyState::Down;
 	}
-
-	// Mouse
-	::GetCursorPos(&_mousePos); // 커서의 좌표를 알아온다
-	::ScreenToClient(_hwnd, &_mousePos);
 }
