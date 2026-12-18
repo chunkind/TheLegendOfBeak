@@ -28,7 +28,7 @@ public:
 
 public:
 	// PacketHandler
-	void Handle_C_Move(Protocol::C_Move& pkt);
+	void Handle_C_Move(GameSessionRef session, const Protocol::C_Move& pkt);
 	void Handle_C_Attack(Protocol::C_Attack& pkt);
 	void Handle_C_RemoveObject(Protocol::C_RemoveObject& pkt);
 	void Handle_C_Attack_Arrow(Protocol::C_Attack_Arrow& pkt);
@@ -38,7 +38,7 @@ public:
 public:
 	void AddObject(GameObjectRef gameObject);
 	void RemoveObject(uint64 id);
-	void Broadcast(SendBufferRef& sendBuffer);
+	void Broadcast(SendBufferRef& sendBuffer, GameSessionRef except = nullptr);
 
 public:
 	PlayerRef FindClosestPlayer(Vec2Int pos);

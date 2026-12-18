@@ -51,7 +51,7 @@ void ServerPacketHandler::Handle_C_Move(GameSessionRef session, BYTE* buffer, in
 	//
 	GameRoomRef room = session->gameRoom.lock();
 	if (room)
-		room->Handle_C_Move(pkt);
+		room->Handle_C_Move(session, pkt);
 
 	// 로그 찍기
 }

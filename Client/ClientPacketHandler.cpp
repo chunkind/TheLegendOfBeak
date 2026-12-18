@@ -163,7 +163,15 @@ void ClientPacketHandler::Handle_S_Move(ServerSessionRef session, BYTE* buffer, 
 	{
 		uint64 myPlayerId = GET(SceneMgr)->GetMyPlayerId();
 		if (myPlayerId == info.objectid())
+		{
+			// Accepted local moves are predicted; the server sends back only corrections.
+			if (auto* player = GET(SceneMgr)->GetMyPlayer())
+			{
+				player->SetCellPos({ info.posx(), info.posy() }, true);
+				player->SetState(IDLE);
+			}
 			return;
+		}
 
 		GameObject* gameObject = scene->GetObject(info.objectid());
 		if (gameObject)

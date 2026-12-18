@@ -139,22 +139,29 @@ GameObjectRef GameRoom::FindObject(uint64 id)
 	return nullptr;
 }
 
-void GameRoom::Handle_C_Move(Protocol::C_Move& pkt)
+void GameRoom::Handle_C_Move(GameSessionRef session, const Protocol::C_Move& pkt)
 {
-	uint64 id = pkt.info().objectid();
-	GameObjectRef gameObject = FindObject(id);
-	if (gameObject == nullptr)
+	PlayerRef player = session->player.lock();
+	if (!player || player->info.objectid() != pkt.info().objectid())
 		return;
 
-	gameObject->info.set_state(pkt.info().state());
-	gameObject->info.set_dir(pkt.info().dir());
-	gameObject->info.set_posx(pkt.info().posx());
-	gameObject->info.set_posy(pkt.info().posy());
-
+	const Vec2Int from = player->GetCellPos();
+	const Vec2Int to{ pkt.info().posx(), pkt.info().posy() };
+	const Tile* tile = _tilemap.GetTileAt(to);
+	if (!tile || tile->value == 1 ||
+		(to.x == VillageMap::MerchantX && to.y == VillageMap::MerchantY) ||
+		abs(to.x - from.x) + abs(to.y - from.y) > 1)
 	{
-		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_Move(pkt.info());
-		Broadcast(sendBuffer);
+		// Only rejected predictions need a position update on the sending client.
+		session->Send(ServerPacketHandler::Make_S_Move(player->info));
+		return;
 	}
+
+	player->info.set_state(pkt.info().state());
+	player->info.set_dir(pkt.info().dir());
+	player->SetCellPos(to);
+	auto move = ServerPacketHandler::Make_S_Move(player->info);
+	Broadcast(move, session);
 }
 
 void GameRoom::Handle_C_Attack(Protocol::C_Attack& pkt)
@@ -346,14 +353,15 @@ void GameRoom::RemoveObject(uint64 id)
 	}
 }
 
-void GameRoom::Broadcast(SendBufferRef& sendBuffer)
+void GameRoom::Broadcast(SendBufferRef& sendBuffer, GameSessionRef except)
 {
 	// Send can synchronously disconnect a player and remove it from _players.
 	vector<GameSessionRef> recipients;
 	recipients.reserve(_players.size());
 	for (const auto& item : _players)
 	{
-		recipients.push_back(item.second->session);
+		if (item.second->session != except)
+			recipients.push_back(item.second->session);
 	}
 
 	for (const auto& session : recipients)
