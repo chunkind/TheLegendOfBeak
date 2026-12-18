@@ -99,7 +99,7 @@ void GameScene::Init()
 		StoreNcp* ncp = new StoreNcp();
 		ncp->BeginPlay();
 		ncp->SetDir(Dir::DIR_TYPE_DOWN);
-		ncp->SetCellPos(Vec2Int{ 17, 18 }, true);
+		ncp->SetCellPos(Vec2Int{ VillageMap::MerchantX, VillageMap::MerchantY }, true);
 		ncp->SetState(IDLE);
 		AddActor(ncp);
 	}

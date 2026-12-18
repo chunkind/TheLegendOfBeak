@@ -37,8 +37,7 @@ void GameRoom::Init()
 
 	// 이벤트
 	EventTriggerRef event = GameObject::CreateEventTrigger();
-	event->info.set_posx(17);
-	event->info.set_posy(21);
+	event->SetCellPos({ VillageMap::MerchantX, VillageMap::MerchantY + 1 });
 	AddObject(event);
 }
 
@@ -69,9 +68,8 @@ void GameRoom::EnterRoom(GameSessionRef session)
 	session->player = player;
 	player->session = session;
 
-	// TEMP
-	player->info.set_posx(7);
-	player->info.set_posy(7);
+	// Market crossroads, outside the monster zone.
+	player->SetCellPos({ 23, 26 });
 
 	// 플레이어 클라에게 본인을 알려주기
 	{
@@ -504,6 +502,10 @@ bool GameRoom::FindPath(Vec2Int src, Vec2Int dest, vector<Vec2Int>& path, int32 
 
 bool GameRoom::CanGo(Vec2Int cellPos)
 {
+	// Monster navigation and spawning avoid the market. Player terrain does not.
+	if (cellPos.x <= 48 && cellPos.y <= 32)
+		return false;
+
 	Tile* tile = _tilemap.GetTileAt(cellPos);
 	if (tile == nullptr)
 		return false;
@@ -527,6 +529,18 @@ Vec2Int GameRoom::GetRandomEmptyCellPos()
 		int32 x = rand() % size.x;
 		int32 y = rand() % size.y;
 		Vec2Int cellPos{ x, y };
+
+		// Keep bridge decks, entrances and enclosed yards clear at spawn.
+		// These cells remain walkable during play.
+		auto inside = [x, y](int left, int top, int right, int bottom)
+		{
+			return x >= left && x <= right && y >= top && y <= bottom;
+		};
+		if (inside(21, 30, 26, 39) || inside(46, 24, 53, 29) || inside(46, 74, 53, 79) ||
+			inside(53, 29, 80, 51) || inside(63, 8, 88, 24) || // tavern, magistrate
+			inside(8, 43, 21, 55) || inside(34, 38, 43, 50) || // west house, mill
+			inside(56, 58, 69, 70) || inside(80, 56, 91, 66))  // south and east houses
+			continue;
 
 		if (CanGo(cellPos))
 			return cellPos;
