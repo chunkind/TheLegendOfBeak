@@ -325,7 +325,8 @@ void GameScene::LoadUI()
 	miniMap->SetUIName("MiniMap");
 	miniMap->SetSize({ 150, 150 });
 	miniMap->SetSprite(miniMapSprite);
-	miniMap->SetPos(Vec2(screenWidth - 100, 100));
+	miniMap->SetVisible(GET(ResMgr)->GetTilemap(L"Tilemap_01") != nullptr);
+	miniMap->SetPos({ screenWidth - 32.f - miniMap->GetSize().x * 0.5f, 100.f });
 	miniMap->BeginPlay();
 
 	// 상점 (처음엔 숨김, EventTrigger가 연다)
