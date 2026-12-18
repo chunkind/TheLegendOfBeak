@@ -18,9 +18,16 @@ message S_EnterGame
 	uint64 accountId = 2;
 }
 
+message InventoryItem
+{
+	ITEM_TYPE item_type = 1;
+	uint32 count = 2;
+}
+
 message S_MyPlayer
 {
 	ObjectInfo info = 1;
+	repeated InventoryItem inventory = 2;
 }
 
 message S_AddObject
@@ -84,4 +91,5 @@ message S_Buy
 	bool success = 1;
 	ITEM_TYPE itemType = 2;
 	int32 money = 3;
+	repeated InventoryItem inventory = 4;
 }

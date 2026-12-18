@@ -73,7 +73,7 @@ void GameRoom::EnterRoom(GameSessionRef session)
 
 	// 플레이어 클라에게 본인을 알려주기
 	{
-		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_MyPlayer(player->info);
+		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_MyPlayer(*player);
 		session->Send(sendBuffer);
 	}
 	// 모든 오브젝트 정보 전송
@@ -248,20 +248,6 @@ void GameRoom::Handle_C_ObjectWeaponChange(Protocol::A_ObjectWeaponChange& pkt)
 	Broadcast(sendBuffer);
 }
 
-namespace
-{
-	// 상점 판매 가격 (서버가 기준). 0 이하면 판매하지 않는 아이템
-	int32 GetItemPrice(Protocol::ITEM_TYPE itemType)
-	{
-		switch (itemType)
-		{
-		case Protocol::ITEM_TYPE_HP_POTION:	return 50;
-		case Protocol::ITEM_TYPE_MP_POTION:	return 50;
-		default:							return 0;
-		}
-	}
-}
-
 void GameRoom::Handle_C_Buy(GameSessionRef session, Protocol::C_Buy& pkt)
 {
 	PlayerRef player = session->player.lock();
@@ -269,19 +255,9 @@ void GameRoom::Handle_C_Buy(GameSessionRef session, Protocol::C_Buy& pkt)
 		return;
 
 	const Protocol::ITEM_TYPE itemType = pkt.itemtype();
-	const int32 price = GetItemPrice(itemType);
-	const int32 money = player->info.money();
+	const bool success = player->TryBuy(itemType);
 
-	bool success = false;
-	if (price > 0 && money >= price)
-	{
-		player->info.set_money(money - price);
-		success = true;
-		// TODO: 인벤토리에 아이템 지급
-	}
-
-	// 구매 결과는 요청한 플레이어에게만
-	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_Buy(success, itemType, player->info.money());
+	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_Buy(success, itemType, *player);
 	session->Send(sendBuffer);
 }
 

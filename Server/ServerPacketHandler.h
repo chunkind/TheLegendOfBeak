@@ -1,5 +1,7 @@
 #pragma once
 
+class Player;
+
 struct BuffData
 {
 	uint64 buffId;
@@ -22,14 +24,14 @@ public:
 	// 보내기
 	static SendBufferRef Make_S_TEST(uint64 id, uint32 hp, uint16 attack, vector<BuffData> buffs);
 	static SendBufferRef Make_S_EnterGame();
-	static SendBufferRef Make_S_MyPlayer(const Protocol::ObjectInfo& info);
+	static SendBufferRef Make_S_MyPlayer(const Player& player);
 	static SendBufferRef Make_S_AddObject(const Protocol::S_AddObject& pkt);
 	static SendBufferRef Make_S_RemoveObject(const Protocol::S_RemoveObject& pkt);
 	static SendBufferRef Make_S_Move(const Protocol::ObjectInfo& info);
 	static SendBufferRef Make_S_Attack(const Protocol::ObjectInfo& info);
 	static SendBufferRef Make_S_Attack_Arrow(const Protocol::S_Attack_Arrow& info);
 	static SendBufferRef Make_S_ObjectWeaponChange(int32 objectId, Protocol::OBJECT_WEAPON_TYPE state);
-	static SendBufferRef Make_S_Buy(bool success, Protocol::ITEM_TYPE itemType, int32 money);
+	static SendBufferRef Make_S_Buy(bool success, Protocol::ITEM_TYPE itemType, const Player& player);
 
 	template<typename T>
 	static SendBufferRef MakeSendBuffer(T& pkt, uint16 pktId)

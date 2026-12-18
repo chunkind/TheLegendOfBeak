@@ -4,6 +4,7 @@
 #include "BufferWriter.h"
 #include "GameSession.h"
 #include "GameRoom.h"
+#include "Player.h"
 
 void ServerPacketHandler::HandlePacket(GameSessionRef session, BYTE* buffer, int32 len)
 {
@@ -118,7 +119,8 @@ void ServerPacketHandler::Handle_C_Buy(GameSessionRef session, BYTE* buffer, int
 	uint16 size = header->size;
 
 	Protocol::C_Buy pkt;
-	pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader));
+	if (!pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader)))
+		return;
 
 	GameRoomRef room = session->gameRoom.lock();
 	if (room)
@@ -168,12 +170,11 @@ SendBufferRef ServerPacketHandler::Make_S_EnterGame()
 	return MakeSendBuffer(pkt, S_EnterGame);
 }
 
-SendBufferRef ServerPacketHandler::Make_S_MyPlayer(const Protocol::ObjectInfo& info)
+SendBufferRef ServerPacketHandler::Make_S_MyPlayer(const Player& player)
 {
 	Protocol::S_MyPlayer pkt;
-
-	Protocol::ObjectInfo* objectInfo = pkt.mutable_info();
-	*objectInfo = info;
+	*pkt.mutable_info() = player.info;
+	*pkt.mutable_inventory() = player.GetInventory();
 
 	return MakeSendBuffer(pkt, S_MyPlayer);
 }
@@ -222,12 +223,13 @@ SendBufferRef ServerPacketHandler::Make_S_ObjectWeaponChange(int32 objectId, Pro
 	return MakeSendBuffer(pkt, S_ObjectWeaponChange);
 }
 
-SendBufferRef ServerPacketHandler::Make_S_Buy(bool success, Protocol::ITEM_TYPE itemType, int32 money)
+SendBufferRef ServerPacketHandler::Make_S_Buy(bool success, Protocol::ITEM_TYPE itemType, const Player& player)
 {
 	Protocol::S_Buy pkt;
 	pkt.set_success(success);
 	pkt.set_itemtype(itemType);
-	pkt.set_money(money);
+	pkt.set_money(player.info.money());
+	*pkt.mutable_inventory() = player.GetInventory();
 
 	return MakeSendBuffer(pkt, S_Buy);
 }

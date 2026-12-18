@@ -65,6 +65,9 @@ extern C_MoveDefaultTypeInternal _C_Move_default_instance_;
 class C_RemoveObject;
 struct C_RemoveObjectDefaultTypeInternal;
 extern C_RemoveObjectDefaultTypeInternal _C_RemoveObject_default_instance_;
+class InventoryItem;
+struct InventoryItemDefaultTypeInternal;
+extern InventoryItemDefaultTypeInternal _InventoryItem_default_instance_;
 class S_AddObject;
 struct S_AddObjectDefaultTypeInternal;
 extern S_AddObjectDefaultTypeInternal _S_AddObject_default_instance_;
@@ -100,6 +103,7 @@ template<> ::Protocol::C_Attack_Arrow* Arena::CreateMaybeMessage<::Protocol::C_A
 template<> ::Protocol::C_Buy* Arena::CreateMaybeMessage<::Protocol::C_Buy>(Arena*);
 template<> ::Protocol::C_Move* Arena::CreateMaybeMessage<::Protocol::C_Move>(Arena*);
 template<> ::Protocol::C_RemoveObject* Arena::CreateMaybeMessage<::Protocol::C_RemoveObject>(Arena*);
+template<> ::Protocol::InventoryItem* Arena::CreateMaybeMessage<::Protocol::InventoryItem>(Arena*);
 template<> ::Protocol::S_AddObject* Arena::CreateMaybeMessage<::Protocol::S_AddObject>(Arena*);
 template<> ::Protocol::S_Attack* Arena::CreateMaybeMessage<::Protocol::S_Attack>(Arena*);
 template<> ::Protocol::S_Attack_Arrow* Arena::CreateMaybeMessage<::Protocol::S_Attack_Arrow>(Arena*);
@@ -463,6 +467,165 @@ class S_EnterGame final :
 };
 // -------------------------------------------------------------------
 
+class InventoryItem final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.InventoryItem) */ {
+ public:
+  inline InventoryItem() : InventoryItem(nullptr) {}
+  ~InventoryItem() override;
+  explicit PROTOBUF_CONSTEXPR InventoryItem(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  InventoryItem(const InventoryItem& from);
+  InventoryItem(InventoryItem&& from) noexcept
+    : InventoryItem() {
+    *this = ::std::move(from);
+  }
+
+  inline InventoryItem& operator=(const InventoryItem& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline InventoryItem& operator=(InventoryItem&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const InventoryItem& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const InventoryItem* internal_default_instance() {
+    return reinterpret_cast<const InventoryItem*>(
+               &_InventoryItem_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    2;
+
+  friend void swap(InventoryItem& a, InventoryItem& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(InventoryItem* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(InventoryItem* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  InventoryItem* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<InventoryItem>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const InventoryItem& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const InventoryItem& from) {
+    InventoryItem::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(InventoryItem* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.InventoryItem";
+  }
+  protected:
+  explicit InventoryItem(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kItemTypeFieldNumber = 1,
+    kCountFieldNumber = 2,
+  };
+  // .Protocol.ITEM_TYPE item_type = 1;
+  void clear_item_type();
+  ::Protocol::ITEM_TYPE item_type() const;
+  void set_item_type(::Protocol::ITEM_TYPE value);
+  private:
+  ::Protocol::ITEM_TYPE _internal_item_type() const;
+  void _internal_set_item_type(::Protocol::ITEM_TYPE value);
+  public:
+
+  // uint32 count = 2;
+  void clear_count();
+  uint32_t count() const;
+  void set_count(uint32_t value);
+  private:
+  uint32_t _internal_count() const;
+  void _internal_set_count(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.InventoryItem)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    int item_type_;
+    uint32_t count_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
 class S_MyPlayer final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_MyPlayer) */ {
  public:
@@ -511,7 +674,7 @@ class S_MyPlayer final :
                &_S_MyPlayer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    2;
+    3;
 
   friend void swap(S_MyPlayer& a, S_MyPlayer& b) {
     a.Swap(&b);
@@ -584,8 +747,27 @@ class S_MyPlayer final :
   // accessors -------------------------------------------------------
 
   enum : int {
+    kInventoryFieldNumber = 2,
     kInfoFieldNumber = 1,
   };
+  // repeated .Protocol.InventoryItem inventory = 2;
+  int inventory_size() const;
+  private:
+  int _internal_inventory_size() const;
+  public:
+  void clear_inventory();
+  ::Protocol::InventoryItem* mutable_inventory(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >*
+      mutable_inventory();
+  private:
+  const ::Protocol::InventoryItem& _internal_inventory(int index) const;
+  ::Protocol::InventoryItem* _internal_add_inventory();
+  public:
+  const ::Protocol::InventoryItem& inventory(int index) const;
+  ::Protocol::InventoryItem* add_inventory();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >&
+      inventory() const;
+
   // .Protocol.ObjectInfo info = 1;
   bool has_info() const;
   private:
@@ -612,6 +794,7 @@ class S_MyPlayer final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem > inventory_;
     ::Protocol::ObjectInfo* info_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
@@ -668,7 +851,7 @@ class S_AddObject final :
                &_S_AddObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    3;
+    4;
 
   friend void swap(S_AddObject& a, S_AddObject& b) {
     a.Swap(&b);
@@ -825,7 +1008,7 @@ class S_RemoveObject final :
                &_S_RemoveObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    5;
 
   friend void swap(S_RemoveObject& a, S_RemoveObject& b) {
     a.Swap(&b);
@@ -987,7 +1170,7 @@ class C_RemoveObject final :
                &_C_RemoveObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    6;
 
   friend void swap(C_RemoveObject& a, C_RemoveObject& b) {
     a.Swap(&b);
@@ -1149,7 +1332,7 @@ class C_Move final :
                &_C_Move_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    7;
 
   friend void swap(C_Move& a, C_Move& b) {
     a.Swap(&b);
@@ -1306,7 +1489,7 @@ class S_Move final :
                &_S_Move_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    8;
 
   friend void swap(S_Move& a, S_Move& b) {
     a.Swap(&b);
@@ -1463,7 +1646,7 @@ class C_Attack final :
                &_C_Attack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    9;
 
   friend void swap(C_Attack& a, C_Attack& b) {
     a.Swap(&b);
@@ -1620,7 +1803,7 @@ class S_Attack final :
                &_S_Attack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    10;
 
   friend void swap(S_Attack& a, S_Attack& b) {
     a.Swap(&b);
@@ -1777,7 +1960,7 @@ class C_Attack_Arrow final :
                &_C_Attack_Arrow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    11;
 
   friend void swap(C_Attack_Arrow& a, C_Attack_Arrow& b) {
     a.Swap(&b);
@@ -1934,7 +2117,7 @@ class S_Attack_Arrow final :
                &_S_Attack_Arrow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    12;
 
   friend void swap(S_Attack_Arrow& a, S_Attack_Arrow& b) {
     a.Swap(&b);
@@ -2091,7 +2274,7 @@ class A_ObjectWeaponChange final :
                &_A_ObjectWeaponChange_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    13;
 
   friend void swap(A_ObjectWeaponChange& a, A_ObjectWeaponChange& b) {
     a.Swap(&b);
@@ -2250,7 +2433,7 @@ class C_Buy final :
                &_C_Buy_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    14;
 
   friend void swap(C_Buy& a, C_Buy& b) {
     a.Swap(&b);
@@ -2398,7 +2581,7 @@ class S_Buy final :
                &_S_Buy_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    15;
 
   friend void swap(S_Buy& a, S_Buy& b) {
     a.Swap(&b);
@@ -2471,10 +2654,29 @@ class S_Buy final :
   // accessors -------------------------------------------------------
 
   enum : int {
+    kInventoryFieldNumber = 4,
     kSuccessFieldNumber = 1,
     kItemTypeFieldNumber = 2,
     kMoneyFieldNumber = 3,
   };
+  // repeated .Protocol.InventoryItem inventory = 4;
+  int inventory_size() const;
+  private:
+  int _internal_inventory_size() const;
+  public:
+  void clear_inventory();
+  ::Protocol::InventoryItem* mutable_inventory(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >*
+      mutable_inventory();
+  private:
+  const ::Protocol::InventoryItem& _internal_inventory(int index) const;
+  ::Protocol::InventoryItem* _internal_add_inventory();
+  public:
+  const ::Protocol::InventoryItem& inventory(int index) const;
+  ::Protocol::InventoryItem* add_inventory();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >&
+      inventory() const;
+
   // bool success = 1;
   void clear_success();
   bool success() const;
@@ -2510,6 +2712,7 @@ class S_Buy final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem > inventory_;
     bool success_;
     int itemtype_;
     int32_t money_;
@@ -2672,6 +2875,50 @@ inline void S_EnterGame::set_accountid(uint64_t value) {
 
 // -------------------------------------------------------------------
 
+// InventoryItem
+
+// .Protocol.ITEM_TYPE item_type = 1;
+inline void InventoryItem::clear_item_type() {
+  _impl_.item_type_ = 0;
+}
+inline ::Protocol::ITEM_TYPE InventoryItem::_internal_item_type() const {
+  return static_cast< ::Protocol::ITEM_TYPE >(_impl_.item_type_);
+}
+inline ::Protocol::ITEM_TYPE InventoryItem::item_type() const {
+  // @@protoc_insertion_point(field_get:Protocol.InventoryItem.item_type)
+  return _internal_item_type();
+}
+inline void InventoryItem::_internal_set_item_type(::Protocol::ITEM_TYPE value) {
+
+  _impl_.item_type_ = value;
+}
+inline void InventoryItem::set_item_type(::Protocol::ITEM_TYPE value) {
+  _internal_set_item_type(value);
+  // @@protoc_insertion_point(field_set:Protocol.InventoryItem.item_type)
+}
+
+// uint32 count = 2;
+inline void InventoryItem::clear_count() {
+  _impl_.count_ = 0u;
+}
+inline uint32_t InventoryItem::_internal_count() const {
+  return _impl_.count_;
+}
+inline uint32_t InventoryItem::count() const {
+  // @@protoc_insertion_point(field_get:Protocol.InventoryItem.count)
+  return _internal_count();
+}
+inline void InventoryItem::_internal_set_count(uint32_t value) {
+
+  _impl_.count_ = value;
+}
+inline void InventoryItem::set_count(uint32_t value) {
+  _internal_set_count(value);
+  // @@protoc_insertion_point(field_set:Protocol.InventoryItem.count)
+}
+
+// -------------------------------------------------------------------
+
 // S_MyPlayer
 
 // .Protocol.ObjectInfo info = 1;
@@ -2757,6 +3004,46 @@ inline void S_MyPlayer::set_allocated_info(::Protocol::ObjectInfo* info) {
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_MyPlayer.info)
+}
+
+// repeated .Protocol.InventoryItem inventory = 2;
+inline int S_MyPlayer::_internal_inventory_size() const {
+  return _impl_.inventory_.size();
+}
+inline int S_MyPlayer::inventory_size() const {
+  return _internal_inventory_size();
+}
+inline void S_MyPlayer::clear_inventory() {
+  _impl_.inventory_.Clear();
+}
+inline ::Protocol::InventoryItem* S_MyPlayer::mutable_inventory(int index) {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_MyPlayer.inventory)
+  return _impl_.inventory_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >*
+S_MyPlayer::mutable_inventory() {
+  // @@protoc_insertion_point(field_mutable_list:Protocol.S_MyPlayer.inventory)
+  return &_impl_.inventory_;
+}
+inline const ::Protocol::InventoryItem& S_MyPlayer::_internal_inventory(int index) const {
+  return _impl_.inventory_.Get(index);
+}
+inline const ::Protocol::InventoryItem& S_MyPlayer::inventory(int index) const {
+  // @@protoc_insertion_point(field_get:Protocol.S_MyPlayer.inventory)
+  return _internal_inventory(index);
+}
+inline ::Protocol::InventoryItem* S_MyPlayer::_internal_add_inventory() {
+  return _impl_.inventory_.Add();
+}
+inline ::Protocol::InventoryItem* S_MyPlayer::add_inventory() {
+  ::Protocol::InventoryItem* _add = _internal_add_inventory();
+  // @@protoc_insertion_point(field_add:Protocol.S_MyPlayer.inventory)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >&
+S_MyPlayer::inventory() const {
+  // @@protoc_insertion_point(field_list:Protocol.S_MyPlayer.inventory)
+  return _impl_.inventory_;
 }
 
 // -------------------------------------------------------------------
@@ -3568,9 +3855,51 @@ inline void S_Buy::set_money(int32_t value) {
   // @@protoc_insertion_point(field_set:Protocol.S_Buy.money)
 }
 
+// repeated .Protocol.InventoryItem inventory = 4;
+inline int S_Buy::_internal_inventory_size() const {
+  return _impl_.inventory_.size();
+}
+inline int S_Buy::inventory_size() const {
+  return _internal_inventory_size();
+}
+inline void S_Buy::clear_inventory() {
+  _impl_.inventory_.Clear();
+}
+inline ::Protocol::InventoryItem* S_Buy::mutable_inventory(int index) {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_Buy.inventory)
+  return _impl_.inventory_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >*
+S_Buy::mutable_inventory() {
+  // @@protoc_insertion_point(field_mutable_list:Protocol.S_Buy.inventory)
+  return &_impl_.inventory_;
+}
+inline const ::Protocol::InventoryItem& S_Buy::_internal_inventory(int index) const {
+  return _impl_.inventory_.Get(index);
+}
+inline const ::Protocol::InventoryItem& S_Buy::inventory(int index) const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Buy.inventory)
+  return _internal_inventory(index);
+}
+inline ::Protocol::InventoryItem* S_Buy::_internal_add_inventory() {
+  return _impl_.inventory_.Add();
+}
+inline ::Protocol::InventoryItem* S_Buy::add_inventory() {
+  ::Protocol::InventoryItem* _add = _internal_add_inventory();
+  // @@protoc_insertion_point(field_add:Protocol.S_Buy.inventory)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >&
+S_Buy::inventory() const {
+  // @@protoc_insertion_point(field_list:Protocol.S_Buy.inventory)
+  return _impl_.inventory_;
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

@@ -99,7 +99,8 @@ void ClientPacketHandler::Handle_S_MyPlayer(ServerSessionRef session, BYTE* buff
 	uint16 size = header->size;
 
 	Protocol::S_MyPlayer pkt;
-	pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader));
+	if (!pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader)))
+		return;
 
 	//
 	const Protocol::ObjectInfo& info = pkt.info();
@@ -109,6 +110,7 @@ void ClientPacketHandler::Handle_S_MyPlayer(ServerSessionRef session, BYTE* buff
 	{
 		MyPlayer* myPlayer = scene->SpawnObject<MyPlayer>(Vec2Int{ info.posx(), info.posy() });
 		myPlayer->info = info;
+		myPlayer->SetInventory(pkt.inventory());
 		myPlayer->SetName(info.name());
 
 		Stat& pStat = myPlayer->GetStat();
@@ -274,12 +276,15 @@ void ClientPacketHandler::Handle_S_Buy(ServerSessionRef session, BYTE* buffer, i
 	uint16 size = header->size;
 
 	Protocol::S_Buy pkt;
-	pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader));
+	if (!pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader)))
+		return;
 
-	// 서버가 확정한 골드로 갱신
-	MyPlayer* myPlayer = GET(SceneMgr)->GetMyPlayer();
-	if (myPlayer)
+	// Apply the server's full inventory even if the shop has already closed.
+	if (MyPlayer* myPlayer = GET(SceneMgr)->GetMyPlayer())
+	{
 		myPlayer->info.set_money(pkt.money());
+		myPlayer->SetInventory(pkt.inventory());
+	}
 
 	GameScene* scene = GET(SceneMgr)->GetGameScene();
 	if (scene) {
