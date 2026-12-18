@@ -33,6 +33,10 @@ void MyPlayer::Tick()
 {
 	Super::Tick();
 
+	// The punch was interrupted (event, death...) before it landed.
+	if (info.state() != SKILL)
+		_punchPending = false;
+
 	if (info.state() == Protocol::OBJECT_STATE_TYPE_DEAD || info.hp() <= 0) {
 		SendBufferRef send = ClientPacketHandler::Make_C_RemoveObject();
 		GET(NetMgr)->RegisterPacket(send);
@@ -157,18 +161,9 @@ void MyPlayer::TickInput()
 
 		if (_weaponType == WeaponType::OBJECT_WEAPON_TYPE_SWORD)
 		{
-			Creature* creature = scene->GetCreatureAt(GetFrontCellPos());
+			// The hit is sent from TickSkill when the punch animation reaches its impact frame.
 			SetState(SKILL);
-
-			if (creature)
-			{
-				Vec2Int frontPos = GetFrontCellPos();
-				GameObject* target = scene->GetGameObjectAt(frontPos);
-				if (target != nullptr)
-				{
-					GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Attack(target));
-				}
-			}
+			_punchPending = true;
 		}
 		else if (_weaponType == WeaponType::OBJECT_WEAPON_TYPE_BOW)
 		{
@@ -219,6 +214,25 @@ void MyPlayer::TickIdle()
 
 void MyPlayer::TickSkill()
 {
+	// Frame 3 of the punch sheet is where the fist lands (hit flash).
+	constexpr int32 PUNCH_IMPACT_FRAME = 3;
+
+	if (_punchPending && _idx >= PUNCH_IMPACT_FRAME)
+	{
+		_punchPending = false;
+
+		// Look at the front cell now, so the target is whoever stands there when the fist lands.
+		if (GameScene* scene = GET(SceneMgr)->GetGameScene())
+		{
+			const Vec2Int frontPos = GetFrontCellPos();
+			if (scene->GetCreatureAt(frontPos))
+			{
+				if (GameObject* target = scene->GetGameObjectAt(frontPos))
+					GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Attack(target));
+			}
+		}
+	}
+
 	Super::TickSkill();
 }
 

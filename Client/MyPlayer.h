@@ -28,4 +28,7 @@ private:
 private:
 	Inventory _inventory;
 	bool _keyPressed = false;
+
+	// A punch was started and the hit has not been sent yet. It is sent on the impact frame.
+	bool _punchPending = false;
 };
