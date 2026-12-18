@@ -110,6 +110,35 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
     return TRUE;
 }
 
+static void ToggleFullscreen(HWND hWnd)
+{
+    static WINDOWPLACEMENT windowedPlacement = { sizeof(WINDOWPLACEMENT) };
+    constexpr UINT frameFlags = SWP_FRAMECHANGED | SWP_NOZORDER | SWP_NOOWNERZORDER | SWP_NOACTIVATE;
+    const LONG_PTR style = ::GetWindowLongPtr(hWnd, GWL_STYLE);
+
+    if (style & WS_POPUP)
+    {
+        ::SetWindowLongPtr(hWnd, GWL_STYLE, (style & ~WS_POPUP) | WS_OVERLAPPEDWINDOW);
+        ::SetWindowPlacement(hWnd, &windowedPlacement);
+        ::SetWindowPos(hWnd, nullptr, 0, 0, 0, 0, frameFlags | SWP_NOMOVE | SWP_NOSIZE);
+        return;
+    }
+
+    MONITORINFO monitor = { sizeof(MONITORINFO) };
+    if (!::GetMonitorInfo(::MonitorFromWindow(hWnd, MONITOR_DEFAULTTONEAREST), &monitor) ||
+        !::GetWindowPlacement(hWnd, &windowedPlacement))
+        return;
+
+    // Save the maximized state before switching to a normal, borderless window.
+    if (windowedPlacement.showCmd == SW_SHOWMAXIMIZED)
+        ::ShowWindow(hWnd, SW_RESTORE);
+
+    const RECT& bounds = monitor.rcMonitor;
+    ::SetWindowLongPtr(hWnd, GWL_STYLE, (style & ~(WS_OVERLAPPEDWINDOW | WS_MAXIMIZE)) | WS_POPUP);
+    ::SetWindowPos(hWnd, nullptr, bounds.left, bounds.top,
+        bounds.right - bounds.left, bounds.bottom - bounds.top, frameFlags);
+}
+
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
     switch (message)
@@ -134,6 +163,13 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         ::EndPaint(hWnd, &ps);
     }
     break;
+    case WM_KEYDOWN:
+        if (wParam != VK_F11)
+            return ::DefWindowProc(hWnd, message, wParam, lParam);
+
+        if ((lParam & (1L << 30)) == 0) // Ignore keyboard auto-repeat.
+            ToggleFullscreen(hWnd);
+        return 0;
     case WM_DESTROY:
         ::PostQuitMessage(0);
         break;
