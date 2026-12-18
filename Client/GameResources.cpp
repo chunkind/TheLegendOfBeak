@@ -63,6 +63,11 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"PlayerLowenPunch", L"Sprite\\Player\\lowen_punch_a.bmp");
 		GET(ResMgr)->LoadTexture(L"PlayerLowenBow", L"Sprite\\Player\\lowen_bow_a.bmp");
 
+		GET(ResMgr)->LoadTexture(L"PlayerHariIdle", L"Sprite\\Player\\hari_idle_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerHariWalk", L"Sprite\\Player\\hari_walk_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerHariPunch", L"Sprite\\Player\\hari_punch_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerHariBow", L"Sprite\\Player\\hari_bow_a.bmp");
+
 
 		GET(ResMgr)->LoadTexture(L"StoreNcpIdle", L"Sprite\\Player\\lady001_idle.bmp");
 		GET(ResMgr)->LoadTexture(L"StoreNcpMove", L"Sprite\\Player\\lady001_move.bmp");
@@ -121,25 +126,25 @@ namespace GameResources
 		const Vec2Int size = { 32 * 2, 32 * 2 };
 
 		// IDLE
-		CreateFlipbook(L"FB_IdleUp",      L"PlayerLowenIdle",  size, 0, 4, 0, 0.8f);
-		CreateFlipbook(L"FB_IdleDown",    L"PlayerLowenIdle",  size, 0, 4, 1, 0.8f);
-		CreateFlipbook(L"FB_IdleLeft",    L"PlayerLowenIdle",  size, 0, 4, 2, 0.8f);
-		CreateFlipbook(L"FB_IdleRight",   L"PlayerLowenIdle",  size, 0, 4, 3, 0.8f);
+		CreateFlipbook(L"FB_IdleUp",      L"PlayerHariIdle",  size, 0, 4, 0, 0.8f);
+		CreateFlipbook(L"FB_IdleDown",    L"PlayerHariIdle",  size, 0, 4, 1, 0.8f);
+		CreateFlipbook(L"FB_IdleLeft",    L"PlayerHariIdle",  size, 0, 4, 2, 0.8f);
+		CreateFlipbook(L"FB_IdleRight",   L"PlayerHariIdle",  size, 0, 4, 3, 0.8f);
 		// MOVE
-		CreateFlipbook(L"FB_MoveUp",      L"PlayerLowenWalk",  size, 0, 7, 0, 0.8f);
-		CreateFlipbook(L"FB_MoveDown",    L"PlayerLowenWalk",  size, 0, 7, 1, 0.8f);
-		CreateFlipbook(L"FB_MoveLeft",    L"PlayerLowenWalk",  size, 0, 7, 2, 0.8f);
-		CreateFlipbook(L"FB_MoveRight",   L"PlayerLowenWalk",  size, 0, 7, 3, 0.8f);
+		CreateFlipbook(L"FB_MoveUp",      L"PlayerHariWalk",  size, 0, 7, 0, 0.8f);
+		CreateFlipbook(L"FB_MoveDown",    L"PlayerHariWalk",  size, 0, 7, 1, 0.8f);
+		CreateFlipbook(L"FB_MoveLeft",    L"PlayerHariWalk",  size, 0, 7, 2, 0.8f);
+		CreateFlipbook(L"FB_MoveRight",   L"PlayerHariWalk",  size, 0, 7, 3, 0.8f);
 		// SKILL
-		CreateFlipbook(L"FB_AttackUp",    L"PlayerLowenPunch", size, 0, 6, 0, 0.8f, false);
-		CreateFlipbook(L"FB_AttackDown",  L"PlayerLowenPunch", size, 0, 6, 1, 0.8f, false);
-		CreateFlipbook(L"FB_AttackLeft",  L"PlayerLowenPunch", size, 0, 6, 2, 0.8f, false);
-		CreateFlipbook(L"FB_AttackRight", L"PlayerLowenPunch", size, 0, 6, 3, 0.8f, false);
+		CreateFlipbook(L"FB_AttackUp",    L"PlayerHariPunch", size, 0, 6, 0, 0.8f, false);
+		CreateFlipbook(L"FB_AttackDown",  L"PlayerHariPunch", size, 0, 6, 1, 0.8f, false);
+		CreateFlipbook(L"FB_AttackLeft",  L"PlayerHariPunch", size, 0, 6, 2, 0.8f, false);
+		CreateFlipbook(L"FB_AttackRight", L"PlayerHariPunch", size, 0, 6, 3, 0.8f, false);
 		// BOW
-		CreateFlipbook(L"FB_BowUp",       L"PlayerLowenBow",   size, 0, 6, 0, 0.8f, false);
-		CreateFlipbook(L"FB_BowDown",     L"PlayerLowenBow",   size, 0, 6, 1, 0.8f, false);
-		CreateFlipbook(L"FB_BowLeft",     L"PlayerLowenBow",   size, 0, 6, 2, 0.8f, false);
-		CreateFlipbook(L"FB_BowRight",    L"PlayerLowenBow",   size, 0, 6, 3, 0.8f, false);
+		CreateFlipbook(L"FB_BowUp",       L"PlayerHariBow",   size, 0, 6, 0, 0.8f, false);
+		CreateFlipbook(L"FB_BowDown",     L"PlayerHariBow",   size, 0, 6, 1, 0.8f, false);
+		CreateFlipbook(L"FB_BowLeft",     L"PlayerHariBow",   size, 0, 6, 2, 0.8f, false);
+		CreateFlipbook(L"FB_BowRight",    L"PlayerHariBow",   size, 0, 6, 3, 0.8f, false);
 	}
 
 	void LoadNpc()
