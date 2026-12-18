@@ -110,11 +110,10 @@ void ClientPacketHandler::Handle_S_MyPlayer(ServerSessionRef session, BYTE* buff
 		myPlayer->info = info;
 		myPlayer->SetName(info.name());
 
-		Stat pStat = {};
+		Stat& pStat = myPlayer->GetStat();
 		pStat.hp = info.hp();
 		pStat.maxHp = info.maxhp();
 		pStat.attack = info.attack();
-		myPlayer->SetStat(pStat);
 
 		GET(SceneMgr)->SetMyPlayer(myPlayer);
 	}

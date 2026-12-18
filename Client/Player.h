@@ -24,6 +24,8 @@ protected:
 	virtual void TickSkill() override;
 
 	virtual void UpdateAnimation() override;
+	virtual void TickAnimation() override;
+	virtual bool TryMove();
 
 public:
 	void SetWeaponType(WeaponType weaponType) { _weaponType = weaponType; }
@@ -36,7 +38,7 @@ protected:
 	Flipbook* _flipbookBow[4] = {};
 	Flipbook* _flipbookStaff[4] = {};
 
-	bool _keyPressed = false;
+	float _walkDistance = 0.f;
 	WeaponType _weaponType = WeaponType::OBJECT_WEAPON_TYPE_SWORD;
 };
 

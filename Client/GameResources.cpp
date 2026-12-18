@@ -48,6 +48,11 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"Arrow", L"Sprite\\Item\\Arrow.bmp", RGB(255, 0, 255));
 		GET(ResMgr)->LoadTexture(L"Potion", L"Sprite\\UI\\Mp.bmp");
 		GET(ResMgr)->LoadTexture(L"Player", L"Sprite\\Player\\player.bmp", RGB(255, 0, 255));
+
+		GET(ResMgr)->LoadTexture(L"PlayerLowenIdle", L"Sprite\\Player\\lowen_idle_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerLowenWalk", L"Sprite\\Player\\lowen_walk_a.bmp");
+
+
 		GET(ResMgr)->LoadTexture(L"StoreNcpIdle", L"Sprite\\Player\\lady001_idle.bmp");
 		GET(ResMgr)->LoadTexture(L"StoreNcpMove", L"Sprite\\Player\\lady001_move.bmp");
 		GET(ResMgr)->LoadTexture(L"Dack", L"Sprite\\Monster\\dack.bmp", RGB(255, 0, 255));
@@ -111,15 +116,15 @@ namespace GameResources
 		const Vec2Int size = { 32 * 2, 32 * 2 };
 
 		// IDLE
-		CreateFlipbook(L"FB_IdleUp",    L"Player", size, 0, 6, 0, 0.5f);
-		CreateFlipbook(L"FB_IdleDown",  L"Player", size, 0, 6, 1, 0.5f);
-		CreateFlipbook(L"FB_IdleLeft",  L"Player", size, 0, 6, 2, 0.5f);
-		CreateFlipbook(L"FB_IdleRight", L"Player", size, 0, 6, 3, 0.5f);
+		CreateFlipbook(L"FB_IdleUp",    L"PlayerLowenIdle", size, 0, 4, 0, 0.8f);
+		CreateFlipbook(L"FB_IdleDown",  L"PlayerLowenIdle", size, 0, 4, 1, 0.8f);
+		CreateFlipbook(L"FB_IdleLeft",  L"PlayerLowenIdle", size, 0, 4, 2, 0.8f);
+		CreateFlipbook(L"FB_IdleRight", L"PlayerLowenIdle", size, 0, 4, 3, 0.8f);
 		// MOVE
-		CreateFlipbook(L"FB_MoveUp",    L"Player", size, 0, 6, 4, 0.5f);
-		CreateFlipbook(L"FB_MoveDown",  L"Player", size, 0, 6, 5, 0.5f);
-		CreateFlipbook(L"FB_MoveLeft",  L"Player", size, 0, 6, 6, 0.5f);
-		CreateFlipbook(L"FB_MoveRight", L"Player", size, 0, 6, 7, 0.5f);
+		CreateFlipbook(L"FB_MoveUp",    L"PlayerLowenWalk", size, 0, 7, 0, 0.8f);
+		CreateFlipbook(L"FB_MoveDown",  L"PlayerLowenWalk", size, 0, 7, 1, 0.8f);
+		CreateFlipbook(L"FB_MoveLeft",  L"PlayerLowenWalk", size, 0, 7, 2, 0.8f);
+		CreateFlipbook(L"FB_MoveRight", L"PlayerLowenWalk", size, 0, 7, 3, 0.8f);
 		// SKILL
 		CreateFlipbook(L"FB_AttackUp",    L"Player", size, 0, 6, 8,  0.5f, false);
 		CreateFlipbook(L"FB_AttackDown",  L"Player", size, 0, 6, 9,  0.5f, false);

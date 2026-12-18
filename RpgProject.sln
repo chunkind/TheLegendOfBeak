@@ -23,8 +23,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "솔루션 항목", "솔루�
 		AGENTS.md = AGENTS.md
 		CLAUDE.md = CLAUDE.md
 		doc\MenuScene_수정사항.md = doc\MenuScene_수정사항.md
-		readme.md = readme.md
 		doc\기획\README.md = doc\기획\README.md
+		이미지변환.md = 이미지변환.md
 	EndProjectSection
 EndProject
 Global

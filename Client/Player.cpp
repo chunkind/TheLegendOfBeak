@@ -12,6 +12,8 @@
 
 Player::Player()
 {
+	_stat.speed = 200.f;
+
 	_flipbookIdle[DIR_UP] = GET(ResMgr)->GetFlipbook(L"FB_IdleUp");
 	_flipbookIdle[DIR_DOWN] = GET(ResMgr)->GetFlipbook(L"FB_IdleDown");
 	_flipbookIdle[DIR_LEFT] = GET(ResMgr)->GetFlipbook(L"FB_IdleLeft");
@@ -69,30 +71,57 @@ void Player::TickIdle()
 
 void Player::TickMove()
 {
-	Vec2 dir = (_destPos - _pos);
-	if (dir.Length() < 4.f || dir.Length() > 32.f)
+	// 한 틱에 최대 한 칸만 이동하고, 경계에서 남은 거리는 다음 칸에 사용한다.
+	float travel = (std::min)(_stat.speed * DT, static_cast<float>(GPixcelWidth));
+	while (travel > 0.f)
 	{
-		SetState(IDLE);
-		_pos = _destPos;
-	}
-	else
-	{
-		switch (info.dir())
+		Vec2 delta = _destPos - _pos;
+		const float remaining = delta.Length();
+		if (remaining == 0.f || remaining > GPixcelWidth)
 		{
-		case DIR_UP:
-			_pos.y -= 200 * DT;
-			break;
-		case DIR_DOWN:
-			_pos.y += 200 * DT;
-			break;
-		case DIR_LEFT:
-			_pos.x -= 200 * DT;
-			break;
-		case DIR_RIGHT:
-			_pos.x += 200 * DT;
-			break;
+			// 새 목적지가 없거나 위치 보정이 필요한 경우 걷기를 종료한다.
+			_pos = _destPos;
+			SetState(IDLE);
+			return;
 		}
+
+		const Vec2 previous = _pos;
+		if (travel < remaining)
+			_pos += delta * (travel / remaining);
+		else
+			_pos = _destPos;
+
+		_walkDistance += (_pos - previous).Length();
+		if ((_destPos - _pos).LengthSquared() > 0.f)
+			return;
+
+		travel -= remaining;
+		if (!TryMove())
+			return;
 	}
+}
+
+bool Player::TryMove()
+{
+	// 다른 플레이어는 다음 틱까지 서버에서 새 목적지를 받으면 걷기를 이어간다.
+	return false;
+}
+
+void Player::TickAnimation()
+{
+	if (info.state() != MOVE)
+	{
+		_walkDistance = 0.f;
+		Super::TickAnimation();
+		return;
+	}
+
+	// 세 칸을 걸으면 양발이 한 주기를 완성한다.
+	constexpr float cycleDistance = 3.f * GPixcelWidth;
+	_walkDistance = std::fmod(_walkDistance, cycleDistance);
+	const FlipbookInfo& walk = _flipbook->GetInfo();
+	const int32 frameCount = walk.end - walk.start + 1;
+	_idx = static_cast<int32>(_walkDistance * frameCount / cycleDistance);
 }
 
 void Player::TickSkill()

@@ -43,11 +43,17 @@ void Inven::SetPos(Vec2 pos)
 
 void Inven::DefaultSetting()
 {
+	float invenHalfWidth = (float)(this->GetSprite()->GetSize().x / 2);
+	float invenHalfHeight = (float)(this->GetSprite()->GetSize().y / 2);
+
 	// header 생성
 	{
 		TopPanel* header = new TopPanel();
 		Sprite* sprite = GET(ResMgr)->GetSprite(L"InvenHeader");
-		header->SetPos({ 0, -(float)(this->GetSprite()->GetSize().y / 2) });
+
+		float headerHalfHeight = (float)(sprite->GetSize().y / 2);
+
+		header->SetPos({ 0, -invenHalfHeight + headerHalfHeight});
 		header->SetSize({ sprite->GetSize().x, 20 });
 		header->SetSprite(sprite);
 		header->SetVisible(true);
@@ -57,7 +63,11 @@ void Inven::DefaultSetting()
 	{
 		Button* button = new Button();
 		Sprite* sprite = GET(ResMgr)->GetSprite(L"Ui_X");
-		button->SetPos({ (float)(this->GetSprite()->GetSize().x / 2) - (float)(sprite->GetSize().x / 2), -(float)(this->GetSprite()->GetSize().y / 2) });
+
+		float buttonHalfWidth = (float)(sprite->GetSize().x / 2);
+		float buttonHalfHeight = (float)(sprite->GetSize().y / 2);
+
+		button->SetPos({ invenHalfWidth - buttonHalfWidth, -invenHalfHeight + buttonHalfHeight});
 		button->SetSize({ 32, 32 });
 		button->SetSprite(sprite, BS_Default);
 		button->AddOnClickDelegate([this]() {

@@ -14,10 +14,9 @@ public:
 
 private:
 	void TickInput();
-	void TryMove();
+	virtual bool TryMove() override;
 
 	virtual void TickIdle() override;
-	virtual void TickMove() override;
 	virtual void TickSkill() override;
 	virtual void TickEvent() override;
 	virtual void TickDead() override;

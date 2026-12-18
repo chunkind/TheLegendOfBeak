@@ -25,10 +25,12 @@ void FlipbookActor::BeginPlay()
 void FlipbookActor::Tick()
 {
 	Super::Tick();
+	if (_flipbook)
+		TickAnimation();
+}
 
-	if (_flipbook == nullptr)
-		return;
-
+void FlipbookActor::TickAnimation()
+{
 	const FlipbookInfo& info = _flipbook->GetInfo();
 	if (info.loop == false && _idx == info.end)
 		return;

@@ -10,6 +10,7 @@
 #include "Arrow.h"
 #include "HitEffect.h"
 #include "EventTrigger.h"
+#include "Texture.h"
 
 MyPlayer::MyPlayer()
 {
@@ -40,14 +41,43 @@ void MyPlayer::Tick()
 
 void MyPlayer::Render(HDC hdc)
 {
-	Super::Render(hdc);
+	//Super::Render(hdc);
+
+	if (_flipbook == nullptr)
+		return;
+
+	const FlipbookInfo& info = _flipbook->GetInfo();
+	Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
+
+	BLENDFUNCTION bf = {};                    // 전부 0으로 초기화
+	bf.BlendOp = AC_SRC_OVER;                 // 합성 방식: 원본을 대상 위에 올린다 (이 값만 허용됨)
+	bf.BlendFlags = 0;                        // 예약된 값, 항상 0
+	bf.SourceConstantAlpha = 255;          // 이미지 전체에 곱하는 투명도 (0~255)
+	bf.AlphaFormat = AC_SRC_ALPHA;            // 이미지 자체의 픽셀별 알파 채널을 사용한다
+
+	::SetStretchBltMode(hdc, COLORONCOLOR);	  // 이미지를 축소하거나 확대해서 그릴 때 픽셀을 어떻게 처리할지 정하는 설정입니다. COLORONCOLOR는 그 방식 중 하나입니다.
+
+	::AlphaBlend(hdc,
+		(int32)_pos.x - info.size.x / 2 - ((int32)cameraPos.x - GWinSizeX / 2),
+		(int32)_pos.y - info.size.y + GPixcelHeight / 2 - ((int32)cameraPos.y - GWinSizeY / 2),
+		info.size.x,
+		info.size.y,
+		info.texture->GetDC(),
+		(info.start + _idx) * info.size.x,
+		info.line * info.size.y,
+		info.size.x,
+		info.size.y,
+		bf);
 }
 
 void MyPlayer::TickInput()
 {
 	GameScene* scene = dynamic_cast<GameScene*>(GET(SceneMgr)->GetCurrentScene());
 	if (scene == nullptr)
+	{
+		_keyPressed = false;
 		return;
+	}
 
 	_keyPressed = true;
 
@@ -150,48 +180,27 @@ void MyPlayer::TickInput()
 	}
 }
 
-void MyPlayer::TryMove()
+bool MyPlayer::TryMove()
 {
-	if (_keyPressed == false)
-		return;
+	TickInput();
+	if (info.state() != IDLE && info.state() != MOVE)
+		return false;
 
-	Vec2Int deltaXY[4] = {{0, -1}, {0, 1}, {-1, 0}, {1, 0}};
+	if (!_keyPressed || _stat.speed <= 0.f)
+	{
+		SetState(IDLE);
+		return false;
+	}
 
-	if (info.dir() == DIR_UP)
+	const Vec2Int nextPos = GetFrontCellPos();
+	if (CanGo(nextPos))
 	{
-		Vec2Int nextPos = GetCellPos() + deltaXY[info.dir()];
-		if (CanGo(nextPos))
-		{
-			SetCellPos(nextPos);
-			SetState(MOVE);
-		}
+		SetCellPos(nextPos);
+		SetState(MOVE);
 	}
-	else  if (info.dir() == DIR_DOWN)
+	else
 	{
-		Vec2Int nextPos = GetCellPos() + deltaXY[info.dir()];
-		if (CanGo(nextPos))
-		{
-			SetCellPos(nextPos);
-			SetState(MOVE);
-		}
-	}
-	else if (info.dir() == DIR_LEFT)
-	{
-		Vec2Int nextPos = GetCellPos() + deltaXY[info.dir()];
-		if (CanGo(nextPos))
-		{
-			SetCellPos(nextPos);
-			SetState(MOVE);
-		}
-	}
-	else if (info.dir() == DIR_RIGHT)
-	{
-		Vec2Int nextPos = GetCellPos() + deltaXY[info.dir()];
-		if (CanGo(nextPos))
-		{
-			SetCellPos(nextPos);
-			SetState(MOVE);
-		}
+		SetState(IDLE);
 	}
 
 	if (_dirtyFlag)
@@ -199,17 +208,13 @@ void MyPlayer::TryMove()
 		GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move());
 		_dirtyFlag = false;
 	}
+
+	return info.state() == MOVE;
 }
 
 void MyPlayer::TickIdle()
 {
-	TickInput();
 	TryMove();
-}
-
-void MyPlayer::TickMove()
-{
-	Super::TickMove();
 }
 
 void MyPlayer::TickSkill()
