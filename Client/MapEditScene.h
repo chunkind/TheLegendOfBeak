@@ -1,8 +1,6 @@
 #pragma once
 #include "Scene.h"
 
-class SpriteActor;
-
 class MapEditScene : public Scene
 {
 	using Super = Scene;
@@ -21,6 +19,5 @@ public:
 
 private:
 	Vec2 _pos = { 0, 0 };
-	SpriteActor* background = nullptr;
 };
 
