@@ -15,29 +15,28 @@ Core::Core()
 
 Core::~Core()
 {
-	// 메모리 누수 체크
-	//GET(SceneMgr)->Clear();
-	//GET(ResMgr)->Clear();
-
-	_CrtDumpMemoryLeaks();
-
-	// 프로그램 끝날 때
+	::DeleteDC(hdcBack);
+	::DeleteObject(_bmpBack);
 	::CoUninitialize();
 }
 
 void Core::Init(HWND hwnd)
 {
+#ifdef _DEBUG
+	// Report after static managers have also been destroyed.
+	_CrtSetDbgFlag(_CrtSetDbgFlag(_CRTDBG_REPORT_FLAG) | _CRTDBG_LEAK_CHECK_DF);
+#endif
 	::CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);   // 시작 시 1회
 
 	_hwnd = hwnd;
-	hdc = ::GetDC(hwnd);
+	HDC hdc = ::GetDC(hwnd);
 
 	::GetClientRect(hwnd, &_rect);
 
 	hdcBack = ::CreateCompatibleDC(hdc); // hdc와 호환되는 DC를 생성
 	_bmpBack = ::CreateCompatibleBitmap(hdc, _rect.right, _rect.bottom); // hdc와 호환되는 비트맵 생성
-	HBITMAP prev = (HBITMAP)::SelectObject(hdcBack, _bmpBack); // DC에 BMP를 연결
-	::DeleteObject(prev);
+	::SelectObject(hdcBack, _bmpBack);
+	::ReleaseDC(hwnd, hdc);
 
 	GET(TimeMgr)->Init();
 	GET(InputMgr)->Init(hwnd);
@@ -50,6 +49,13 @@ void Core::Init(HWND hwnd)
 	GET(SceneMgr)->ChangeScene(SceneType::GameScene);
 
 	//GET(NetMgr)->Init();
+}
+
+void Core::Shutdown()
+{
+	GET(NetMgr)->Clear();
+	GET(SceneMgr)->Clear();
+	GET(ResMgr)->Clear();
 }
 
 void Core::Update()
@@ -85,8 +91,10 @@ void Core::Render()
 		// 더블 버퍼링: 백버퍼(800x600)를 실제 윈도우 크기에 맞춰 확대/축소하여 표시
 		RECT clientRect;
 		::GetClientRect(_hwnd, &clientRect); // 현재 윈도우 클라이언트 영역 크기
+		HDC hdc = ::GetDC(_hwnd);
 		::SetStretchBltMode(hdc, HALFTONE); // 확대 시 화질 보정 (픽셀 깨짐 방지)
 		::StretchBlt(hdc, 0, 0, clientRect.right, clientRect.bottom, hdcBack, 0, 0, _rect.right, _rect.bottom, SRCCOPY);
+		::ReleaseDC(_hwnd, hdc);
 		::PatBlt(hdcBack, 0, 0, _rect.right, _rect.bottom, WHITENESS); // 백버퍼 초기화 (흰색)
 	}
 }

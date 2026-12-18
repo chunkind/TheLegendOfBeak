@@ -23,6 +23,9 @@ void Session::Send(SendBufferRef sendBuffer)
 
 	{
 		WRITE_LOCK;
+		if (!IsConnected())
+			return;
+
 		_sendQueue.push(sendBuffer);
 		registerSend = _sendRegistered.exchange(true) == false;
 	}
@@ -47,13 +50,29 @@ void Session::Disconnect(const WCHAR* cause)
 	if (_connected.exchange(false) == false)
 		return;
 
-	// TEMP
+	// Only pending sends can be discarded. WSASend still owns the in-flight buffers.
+	{
+		WRITE_LOCK;
+		while (!_sendQueue.empty())
+			_sendQueue.pop();
+		_sendRegistered.store(false);
+	}
+
 	wcout << "Disconnect : " << cause << endl;
 
-	OnDisconnected(); // 컨텐츠 코드에서 재정의
-	GetService()->ReleaseSession(GetSessionRef());
+	SessionRef self = GetSessionRef();
+	OnDisconnected();
+	if (auto service = GetService())
+		service->ReleaseSession(self);
 
-	RegisterDisconnect();
+	if (_socket != INVALID_SOCKET && !RegisterDisconnect())
+		SocketUtils::Close(_socket);
+}
+
+void Session::CloseSocket()
+{
+	SocketUtils::Close(_socket);
+	Disconnect(L"Service shutdown");
 }
 
 HANDLE Session::GetHandle()
@@ -63,13 +82,22 @@ HANDLE Session::GetHandle()
 
 void Session::Dispatch(IocpEvent* iocpEvent, int32 numOfBytes)
 {
+	// A canceled connect must not register a new receive during client shutdown.
+	if (_socket == INVALID_SOCKET || numOfBytes == SOCKET_ERROR)
+	{
+		iocpEvent->sendBuffers.clear();
+		if (IsConnected())
+			Disconnect(L"IOCP error");
+		return;
+	}
+
 	switch (iocpEvent->type)
 	{
 	case EventType::Connect:
 		ProcessConnect();
 		break;
 	case EventType::Disconnect:
-		ProcessDisconnect();
+		// The IOCP dispatcher released the disconnect event.
 		break;
 	case EventType::Recv:
 		ProcessRecv(numOfBytes);
@@ -96,8 +124,7 @@ bool Session::RegisterConnect()
 	if (SocketUtils::BindAnyAddress(_socket, 0/*남는거*/) == false)
 		return false;
 
-	_connectEvent.Init();
-	_connectEvent.owner = shared_from_this(); // ADD_REF
+	GetService()->GetIocpCore()->BeginIo(_connectEvent, shared_from_this());
 
 	DWORD numOfBytes = 0;
 	SOCKADDR_IN sockAddr = GetService()->GetNetAddress().GetSockAddr();
@@ -106,7 +133,7 @@ bool Session::RegisterConnect()
 		int32 errorCode = ::WSAGetLastError();
 		if (errorCode != WSA_IO_PENDING)
 		{
-			_connectEvent.owner = nullptr; // RELEASE_REF
+			GetService()->GetIocpCore()->CancelIo(_connectEvent);
 			return false;
 		}
 	}
@@ -116,15 +143,14 @@ bool Session::RegisterConnect()
 
 bool Session::RegisterDisconnect()
 {
-	_disconnectEvent.Init();
-	_disconnectEvent.owner = shared_from_this(); // ADD_REF
+	GetService()->GetIocpCore()->BeginIo(_disconnectEvent, shared_from_this());
 
 	if (false == SocketUtils::DisconnectEx(_socket, &_disconnectEvent, TF_REUSE_SOCKET, 0))
 	{
 		int32 errorCode = ::WSAGetLastError();
 		if (errorCode != WSA_IO_PENDING)
 		{
-			_disconnectEvent.owner = nullptr; // RELEASE_REF
+			GetService()->GetIocpCore()->CancelIo(_disconnectEvent);
 			return false;
 		}
 	}
@@ -137,8 +163,7 @@ void Session::RegisterRecv()
 	if (IsConnected() == false)
 		return;
 
-	_recvEvent.Init();
-	_recvEvent.owner = shared_from_this(); // ADD_REF
+	GetService()->GetIocpCore()->BeginIo(_recvEvent, shared_from_this());
 
 	WSABUF wsaBuf;
 	wsaBuf.buf = reinterpret_cast<char*>(_recvBuffer.WritePos());
@@ -151,23 +176,20 @@ void Session::RegisterRecv()
 		int32 errorCode = ::WSAGetLastError();
 		if (errorCode != WSA_IO_PENDING)
 		{
+			GetService()->GetIocpCore()->CancelIo(_recvEvent);
 			HandleError(errorCode);
-			_recvEvent.owner = nullptr; // RELEASE_REF
 		}
 	}
 }
 
 void Session::RegisterSend()
 {
-	if (IsConnected() == false)
-		return;
-
-	_sendEvent.Init();
-	_sendEvent.owner = shared_from_this(); // ADD_REF
-
-	// 보낼 데이터를 sendEvent에 등록
 	{
 		WRITE_LOCK;
+		if (!IsConnected())
+			return;
+
+		GetService()->GetIocpCore()->BeginIo(_sendEvent, shared_from_this());
 
 		int32 writeSize = 0;
 		while (_sendQueue.empty() == false)
@@ -199,18 +221,15 @@ void Session::RegisterSend()
 		int32 errorCode = ::WSAGetLastError();
 		if (errorCode != WSA_IO_PENDING)
 		{
+			GetService()->GetIocpCore()->CancelIo(_sendEvent);
+			_sendEvent.sendBuffers.clear();
 			HandleError(errorCode);
-			_sendEvent.owner = nullptr; // RELEASE_REF
-			_sendEvent.sendBuffers.clear(); // RELEASE_REF
-			_sendRegistered.store(false);
 		}
 	}
 }
 
 void Session::ProcessConnect()
 {
-	_connectEvent.owner = nullptr; // RELEASE_REF
-
 	_connected.store(true);
 
 	// 세션 등록
@@ -223,14 +242,10 @@ void Session::ProcessConnect()
 	RegisterRecv();
 }
 
-void Session::ProcessDisconnect()
-{
-	_disconnectEvent.owner = nullptr; // RELEASE_REF
-}
-
 void Session::ProcessRecv(int32 numOfBytes)
 {
-	_recvEvent.owner = nullptr; // RELEASE_REF
+	if (!IsConnected())
+		return;
 
 	if (numOfBytes == 0)
 	{
@@ -261,8 +276,9 @@ void Session::ProcessRecv(int32 numOfBytes)
 
 void Session::ProcessSend(int32 numOfBytes)
 {
-	_sendEvent.owner = nullptr; // RELEASE_REF
 	_sendEvent.sendBuffers.clear(); // RELEASE_REF
+	if (!IsConnected())
+		return;
 
 	if (numOfBytes == 0)
 	{
@@ -295,17 +311,9 @@ void Session::ProcessSend(int32 numOfBytes)
 
 void Session::HandleError(int32 errorCode)
 {
-	switch (errorCode)
-	{
-	case WSAECONNRESET:
-	case WSAECONNABORTED:
-		Disconnect(L"HandleError");
-		break;
-	default:
-		// TODO : Log
-		cout << "Handle Error : " << errorCode << endl;
-		break;
-	}
+	// No completion will arrive after a synchronous WSARecv/WSASend failure.
+	cout << "Handle Error : " << errorCode << endl;
+	Disconnect(L"Socket I/O failed");
 }
 
 

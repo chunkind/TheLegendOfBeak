@@ -12,11 +12,26 @@ NetMgr::NetMgr()
 
 NetMgr::~NetMgr()
 {
+	Clear();
+}
 
+void NetMgr::Clear()
+{
+	if (_service)
+		_service->CloseService();
+	_session.reset();
+	_sendQueue = {};
+
+	if (_service)
+	{
+		_service.reset();
+		SocketUtils::Clear();
+	}
 }
 
 void NetMgr::Init()
 {
+	Clear();
 	SocketUtils::Init();
 
 	_service = make_shared<ClientService>(
@@ -26,23 +41,15 @@ void NetMgr::Init()
 		[=]() { return CreateSession(); },
 		1);
 
-	bool startResult = _service->Start();
-	assert(startResult);
-
-	/*for (int32 i = 0; i < 5; i++)
-	{
-		GThreadManager->Launch([=]()
-			{
-				while (true)
-				{
-					service->GetIocpCore()->Dispatch();
-				}
-			});
-	}*/
+	if (!_service->Start())
+		Clear();
 }
 
 void NetMgr::Update()
 {
+	if (!_service)
+		return;
+
 	_service->GetIocpCore()->Dispatch(0);
 
 	SyncToServer();
@@ -72,6 +79,6 @@ ServerSessionRef NetMgr::CreateSession()
 
 void NetMgr::RegisterPacket(SendBufferRef sendBuffer)
 {
-	if (sendBuffer != nullptr)
+	if (_session && _session->IsConnected() && sendBuffer)
 		_sendQueue.push(sendBuffer);
 }

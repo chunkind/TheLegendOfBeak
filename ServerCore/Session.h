@@ -30,6 +30,7 @@ public:
 	void				Send(SendBufferRef sendBuffer);
 	bool				Connect();
 	void				Disconnect(const WCHAR* cause);
+	void				CloseSocket();
 
 	shared_ptr<Service>	GetService() { return _service.lock(); }
 	void				SetService(shared_ptr<Service> service) { _service = service; }
@@ -55,7 +56,6 @@ private:
 	void				RegisterSend();
 
 	void				ProcessConnect();
-	void				ProcessDisconnect();
 	void				ProcessRecv(int32 numOfBytes);
 	void				ProcessSend(int32 numOfBytes);
 

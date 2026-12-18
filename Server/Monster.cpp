@@ -37,12 +37,13 @@ void Monster::Update()
 
 void Monster::UpdateIdle()
 {
-	if (room == nullptr)
+	auto currentRoom = room.lock();
+	if (!currentRoom)
 		return;
 
 	// Find Player
 	if (_target.lock() == nullptr)
-		_target = room->FindClosestPlayer(GetCellPos());
+		_target = currentRoom->FindClosestPlayer(GetCellPos());
 
 	PlayerRef target = _target.lock();
 	if (target)
@@ -62,12 +63,12 @@ void Monster::UpdateIdle()
 		else
 		{
 			vector<Vec2Int> path;
-			if (room->FindPath(GetCellPos(), target->GetCellPos(), OUT path))
+			if (currentRoom->FindPath(GetCellPos(), target->GetCellPos(), OUT path))
 			{
 				if (path.size() > 1)
 				{
 					Vec2Int nextPos = path[1];
-					if (room->CanGo(nextPos))
+					if (currentRoom->CanGo(nextPos))
 					{
 						SetDir(GetLookAtDir(nextPos));
 						SetCellPos(nextPos);

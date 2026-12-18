@@ -16,6 +16,6 @@ public:
 	Actor* GetOwner() { return _owner; }
 
 protected:
-	Actor* _owner;
+	Actor* _owner = nullptr;
 };
 

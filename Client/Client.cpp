@@ -63,6 +63,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
         }
     }
 
+    GET(Core)->Shutdown();
+    google::protobuf::ShutdownProtobufLibrary();
     return (int)msg.wParam;
 }
 

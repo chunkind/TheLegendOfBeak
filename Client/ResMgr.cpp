@@ -53,6 +53,11 @@ void ResMgr::Clear()
 		DEL(item.second);
 
 	_sounds.clear();
+
+	for (auto& item : _videos)
+		DEL(item.second);
+
+	_videos.clear();
 }
 
 Texture* ResMgr::LoadTexture(const wstring& key, const wstring& path, uint32 transparent /*= RGB(255, 0, 255)*/)
@@ -134,32 +139,27 @@ Tilemap* ResMgr::LoadTilemap(const wstring& key, const wstring& path)
 
 Sound* ResMgr::LoadSound(const wstring& key, const wstring& path)
 {
-	if (_sounds.find(key) != _sounds.end())
-		return _sounds[key];
+	if (Sound* cached = GetSound(key))
+		return cached;
 
-	fs::path fullPath = _resourcePath / path;
+	auto sound = make_unique<Sound>();
+	if (!sound->LoadWave(_resourcePath / path))
+		return nullptr;
 
-	Sound* sound = new Sound();
-	sound->LoadWave(fullPath);
-	_sounds[key] = sound;
-
-	return sound;
+	_sounds[key] = sound.get();
+	return sound.release();
 }
 
 Video* ResMgr::LoadVideo(const wstring& key, const wstring& path)
 {
-	Video* video = new Video();
+	const wstring alias = key.empty() ? Utils::GetFileName(path) : key;
+	Video*& video = _videos[alias];
+	if (!video)
+		video = new Video();
+	else if (!video->IsEnd())
+		return video;
+
+	// Reuse the object so a scene never holds a pointer to a replaced video.
 	video->Load(path);
-
-	wstring alias = L"";
-	wstring pullPath = video->getFullPath();
-
-	if (key.empty())
-		alias = video->GetAlias();
-	else
-		alias = key;
-
-	_videos[alias] = video;
-
 	return video;
 }

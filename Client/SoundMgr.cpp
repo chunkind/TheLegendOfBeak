@@ -19,6 +19,9 @@ SoundMgr::~SoundMgr()
 
 void SoundMgr::Init(HWND hwnd)
 {
+	if (_soundDevice)
+		return;
+
 	// 사운드 디바이스 생성
 	if (FAILED(::DirectSoundCreate(NULL, &_soundDevice, NULL)))
 	{
@@ -29,6 +32,8 @@ void SoundMgr::Init(HWND hwnd)
 	// 사운드 디바이스 협조레벨 설정
 	if (FAILED(_soundDevice->SetCooperativeLevel(hwnd, DSSCL_PRIORITY)))
 	{
+		_soundDevice->Release();
+		_soundDevice = nullptr;
 		::MessageBox(NULL, L"사운드디바이스 협조레벨 설정", L"SYSTEM ERROR", MB_OK);
 		return;
 	}

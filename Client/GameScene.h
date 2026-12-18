@@ -31,8 +31,8 @@ public:
 	virtual void Update() override;
 	virtual void Render(HDC hdc) override;
 
-	virtual void AddActor(Actor* actor) override;
-	virtual void RemoveActor(Actor* actor) override;
+	virtual bool AddActor(Actor* actor) override;
+	virtual bool RemoveActor(Actor* actor) override;
 
 	void LoadMap();
 	void LoadTilemap();

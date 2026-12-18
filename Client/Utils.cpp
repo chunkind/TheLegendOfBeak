@@ -173,22 +173,10 @@ void Utils::DrawRectBorder(HDC hdc, Pos pos, int32 w, int32 h, COLORREF color, i
 
 void Utils::ReadBmp(const wstring& path)
 {
-	FILE* fp = nullptr;
-
-	if (::_wfopen_s(&fp, path.c_str(), L"rb") != 0)
-		return;
-
-	BITMAPFILEHEADER fileHeader = {};
-	::fread_s(&fileHeader, sizeof(fileHeader), sizeof(fileHeader), 1, fp);
-
-	BITMAPINFOHEADER infoHeader = {};
-	::fread_s(&infoHeader, sizeof(infoHeader), sizeof(infoHeader), 1, fp);
-
-	int32 imgSize = infoHeader.biWidth * infoHeader.biHeight * 4;
-	char* buffer = (char*)::malloc(imgSize);
-	fread_s(buffer, imgSize, imgSize, 1, fp);
-
-	//::free(buffer);
+	HBITMAP bitmap = (HBITMAP)::LoadImage(nullptr, path.c_str(), IMAGE_BITMAP, 0, 0,
+		LR_LOADFROMFILE | LR_CREATEDIBSECTION);
+	if (bitmap)
+		::DeleteObject(bitmap);
 }
 
 wstring Utils::GetFileName(const fs::path& fullPath)

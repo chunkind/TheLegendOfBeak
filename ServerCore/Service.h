@@ -25,6 +25,7 @@ public:
 	virtual bool		Start() abstract;
 	bool				CanStart() { return _sessionFactory != nullptr; }
 
+	// Call on the dispatch thread after stopping all other users of this IOCP.
 	virtual void		CloseService();
 	void				SetSessionFactory(SessionFactory func) { _sessionFactory = func; }
 
@@ -62,6 +63,10 @@ public:
 	virtual ~ClientService() {}
 
 	virtual bool	Start() override;
+	virtual void	CloseService() override;
+
+private:
+	vector<weak_ptr<Session>> _clients;
 };
 
 

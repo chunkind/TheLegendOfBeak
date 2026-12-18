@@ -26,6 +26,12 @@ public:
 	bool		Register(IocpObjectRef iocpObject);
 	bool		Dispatch(uint32 timeoutMs = INFINITE);
 
+	// Every submitted OVERLAPPED has one owner until completion or synchronous failure.
+	void		BeginIo(IocpEvent& event, IocpObjectRef owner);
+	void		CancelIo(IocpEvent& event);
+	void		Drain();
+
 private:
 	HANDLE		_iocpHandle;
+	atomic<int32> _pending = 0;
 };

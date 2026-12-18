@@ -11,26 +11,20 @@
 
 Listener::~Listener()
 {
-	SocketUtils::Close(_socket);
-
-	for (IocpEvent* acceptEvent : _acceptEvents)
-	{
-		// TODO
-		delete acceptEvent;
-	}
+	CloseSocket();
 }
 
 bool Listener::StartAccept(ServerServiceRef service)
 {
-	_service = service;
-	if (_service == nullptr)
+	if (!service)
 		return false;
+	_service = service;
 
 	_socket = SocketUtils::CreateSocket();
 	if (_socket == INVALID_SOCKET)
 		return false;
 
-	if (_service->GetIocpCore()->Register(shared_from_this()) == false)
+	if (service->GetIocpCore()->Register(shared_from_this()) == false)
 		return false;
 
 	if (SocketUtils::SetReuseAddress(_socket, true) == false)
@@ -39,19 +33,18 @@ bool Listener::StartAccept(ServerServiceRef service)
 	if (SocketUtils::SetLinger(_socket, 0, 0) == false)
 		return false;
 
-	if (SocketUtils::Bind(_socket, _service->GetNetAddress()) == false)
+	if (SocketUtils::Bind(_socket, service->GetNetAddress()) == false)
 		return false;
 
 	if (SocketUtils::Listen(_socket) == false)
 		return false;
 
-	const int32 acceptCount = _service->GetMaxSessionCount();
+	const int32 acceptCount = service->GetMaxSessionCount();
 	for (int32 i = 0; i < acceptCount; i++)
 	{
-		IocpEvent* acceptEvent = new IocpEvent(EventType::Accept);
-		acceptEvent->owner = shared_from_this();
-		_acceptEvents.push_back(acceptEvent);
-		RegisterAccept(acceptEvent);
+		_acceptEvents.push_back(make_unique<IocpEvent>(EventType::Accept));
+		if (!RegisterAccept(_acceptEvents.back().get()))
+			return false;
 	}
 
 	return true;
@@ -70,15 +63,34 @@ HANDLE Listener::GetHandle()
 void Listener::Dispatch(IocpEvent* acceptEvent, int32 numOfBytes)
 {
 	assert(acceptEvent->type == EventType::Accept);
-	ProcessAccept(acceptEvent);
+	if (_socket == INVALID_SOCKET)
+	{
+		acceptEvent->session.reset();
+		return;
+	}
+
+	if (numOfBytes != SOCKET_ERROR)
+		ProcessAccept(acceptEvent);
+	else
+		acceptEvent->session.reset();
+
+	// Retry only on a completion. Never recurse on a synchronous AcceptEx error.
+	if (!RegisterAccept(acceptEvent))
+		cerr << "Could not register accept" << endl;
 }
 
-void Listener::RegisterAccept(IocpEvent* acceptEvent)
+bool Listener::RegisterAccept(IocpEvent* acceptEvent)
 {
-	SessionRef session = _service->CreateSession(); // Register IOCP
+	auto service = _service.lock();
+	if (!service || _socket == INVALID_SOCKET)
+		return false;
 
-	acceptEvent->Init();
+	auto session = service->CreateSession();
+	if (!session)
+		return false;
+
 	acceptEvent->session = session;
+	service->GetIocpCore()->BeginIo(*acceptEvent, shared_from_this());
 
 	DWORD bytesReceived = 0;
 	if (false == SocketUtils::AcceptEx(_socket, session->GetSocket(), session->_recvBuffer.WritePos(), 0, sizeof(SOCKADDR_IN) + 16, sizeof(SOCKADDR_IN) + 16, OUT & bytesReceived, static_cast<LPOVERLAPPED>(acceptEvent)))
@@ -86,19 +98,20 @@ void Listener::RegisterAccept(IocpEvent* acceptEvent)
 		const int32 errorCode = ::WSAGetLastError();
 		if (errorCode != WSA_IO_PENDING)
 		{
-			// 일단 다시 Accept 걸어둔다
-			RegisterAccept(acceptEvent);
+			service->GetIocpCore()->CancelIo(*acceptEvent);
+			acceptEvent->session.reset();
+			return false;
 		}
 	}
+	return true;
 }
 
 void Listener::ProcessAccept(IocpEvent* acceptEvent)
 {
-	SessionRef session = acceptEvent->session;
+	SessionRef session = std::move(acceptEvent->session);
 
 	if (false == SocketUtils::SetUpdateAcceptSocket(session->GetSocket(), _socket))
 	{
-		RegisterAccept(acceptEvent);
 		return;
 	}
 
@@ -106,7 +119,6 @@ void Listener::ProcessAccept(IocpEvent* acceptEvent)
 	int32 sizeOfSockAddr = sizeof(sockAddress);
 	if (SOCKET_ERROR == ::getpeername(session->GetSocket(), OUT reinterpret_cast<SOCKADDR*>(&sockAddress), &sizeOfSockAddr))
 	{
-		RegisterAccept(acceptEvent);
 		return;
 	}
 
@@ -114,5 +126,4 @@ void Listener::ProcessAccept(IocpEvent* acceptEvent)
 
 	session->SetNetAddress(NetAddress(sockAddress));
 	session->ProcessConnect();
-	RegisterAccept(acceptEvent);
 }

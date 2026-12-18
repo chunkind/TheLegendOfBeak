@@ -18,9 +18,13 @@ void GameSessionManager::Remove(GameSessionRef session)
 
 void GameSessionManager::Broadcast(SendBufferRef sendBuffer)
 {
-	WRITE_LOCK;
-	for (GameSessionRef session : _sessions)
+	vector<GameSessionRef> recipients;
 	{
-		session->Send(sendBuffer);
+		WRITE_LOCK;
+		recipients.assign(_sessions.begin(), _sessions.end());
 	}
+
+	// A synchronous send error may call Remove, which also takes this lock.
+	for (const auto& session : recipients)
+		session->Send(sendBuffer);
 }

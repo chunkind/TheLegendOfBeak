@@ -293,9 +293,7 @@ SendBufferRef ClientPacketHandler::Make_C_Attack(GameObject* target)
 	Protocol::C_Attack pkt;
 
 	MyPlayer* myPlayer = GET(SceneMgr)->GetMyPlayer();
-
-	GameScene* scene = dynamic_cast<GameScene*>(GET(SceneMgr)->GetCurrentScene());
-	if (scene == nullptr)
+	if (!myPlayer || !target)
 		return nullptr;
 
 	pkt.mutable_info()->set_objectid(myPlayer->GetObjectID());

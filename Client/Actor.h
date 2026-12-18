@@ -34,6 +34,6 @@ protected:
 	Vec2 _pos = { 0, 0 };
 	Vec2 _destPos = { 0, 0 };
 	LAYER_TYPE _layer = LAYER_OBJECT;
-	vector<Component*> _components;
+	vector<unique_ptr<Component>> _components;
 };
 

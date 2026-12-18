@@ -1,5 +1,6 @@
 ﻿#pragma once
 #include "UI.h"
+#include <memory>
 
 class Sprite;
 class TopPanel;
@@ -20,17 +21,21 @@ public:
 	virtual void SetPos(Vec2 pos);
 
 public:
-	void SetHeader(TopPanel* header) { _header = header; }
+	// The panel owns each attached control until removal, replacement or destruction.
+	void SetHeader(TopPanel* header);
 	void AddChild(UI* ui);
 	bool RemoveChild(UI* ui);
 	void AddButton(Button* button);
 	bool RemoveButton(Button* button);
 
-protected:
-	TopPanel*		_header		= nullptr;
-	vector<UI*>		_children;
-	vector<Button*> _buttons;
+private:
+	bool Owns(const UI* ui) const;
 
+	std::unique_ptr<TopPanel> _header;
+	vector<std::unique_ptr<UI>> _children;
+	vector<std::unique_ptr<Button>> _buttons;
+
+protected:
 	bool _isClick = false;
 	POINT _clickPoint = {};
 	POINT _movePoint = {};

@@ -8,6 +8,7 @@ class NetMgr
 
 public:
 	void Init();
+	void Clear();
 	void Update();
 	void SyncToServer();
 

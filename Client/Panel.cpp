@@ -2,29 +2,20 @@
 #include "Panel.h"
 #include "TopPanel.h"
 #include "InputMgr.h"
-#include "ResMgr.h"
 #include "Button.h"
+#include <algorithm>
 
 Panel::Panel()
 {
 }
 
-Panel::~Panel()
-{
-	for (UI* child : _children)
-		DEL(child);
-
-	if (_header != nullptr)
-		DEL(_header);
-
-	_children.clear();
-}
+Panel::~Panel() = default;
 
 void Panel::BeginPlay()
 {
 	Super::BeginPlay();
 
-	for (UI* child : _children)
+	for (const auto& child : _children)
 		child->BeginPlay();
 
 	if (_header != nullptr)
@@ -33,7 +24,7 @@ void Panel::BeginPlay()
 		_header->BeginPlay();
 	}
 
-	for (Button* button : _buttons)
+	for (const auto& button : _buttons)
 	{
 		button->SetPos(_pos + button->GetPos());
 		button->BeginPlay();
@@ -69,7 +60,7 @@ void Panel::Tick()
 		{
 			_header->SetPos({ _header->GetPos().x + _movePoint.x , _header->GetPos().y + _movePoint.y });
 		}
-		for (Button* button : _buttons)
+		for (const auto& button : _buttons)
 		{
 			button->SetPos({ button->GetPos().x + _movePoint.x, button->GetPos().y + _movePoint.y });
 		}
@@ -77,13 +68,13 @@ void Panel::Tick()
 		_clickPoint = mousePos;
 	}
 
-	for (UI* child : _children)
+	for (const auto& child : _children)
 		child->Tick();
 
 	if (_header != nullptr)
 		_header->Tick();
 
-	for (Button* button : _buttons)
+	for (const auto& button : _buttons)
 		button->Tick();
 }
 
@@ -91,13 +82,13 @@ void Panel::Render(HDC hdc)
 {
 	Super::Render(hdc);
 
-	for (UI* child : _children)
+	for (const auto& child : _children)
 		child->Render(hdc);
 
 	if (_header != nullptr)
 		_header->Render(hdc);
 
-	for (Button* button : _buttons)
+	for (const auto& button : _buttons)
 		button->Render(hdc);
 }
 
@@ -113,39 +104,44 @@ void Panel::SetPos(Vec2 pos)
 	}
 }
 
-void Panel::AddChild(UI* ui)
+bool Panel::Owns(const UI* ui) const
 {
-	if (ui == nullptr)
+	const auto matches = [ui](const auto& control) { return control.get() == ui; };
+	return _header.get() == ui
+		|| std::any_of(_children.begin(), _children.end(), matches)
+		|| std::any_of(_buttons.begin(), _buttons.end(), matches);
+}
+
+void Panel::SetHeader(TopPanel* header)
+{
+	if (header && Owns(header))
 		return;
 
-	_children.push_back(ui);
+	_header.reset(header);
+}
+
+void Panel::AddChild(UI* ui)
+{
+	if (ui == nullptr || ui == this || Owns(ui))
+		return;
+
+	_children.push_back(std::unique_ptr<UI>(ui));
 }
 
 bool Panel::RemoveChild(UI* ui)
 {
-	auto findIt = std::find(_children.begin(), _children.end(), ui);
-	if (findIt == _children.end())
-		return false;
-
-	// TODO: 삭제?
-	_children.erase(findIt);
-	return true;
+	return std::erase_if(_children, [ui](const auto& child) { return child.get() == ui; }) != 0;
 }
 
 void Panel::AddButton(Button* button)
 {
-	if (button == nullptr)
+	if (button == nullptr || Owns(button))
 		return;
 
-	_buttons.push_back(button);
+	_buttons.push_back(std::unique_ptr<Button>(button));
 }
 
-bool Panel::RemoveButton(Button * button)
+bool Panel::RemoveButton(Button* button)
 {
-	auto findIt = std::find(_buttons.begin(), _buttons.end(), button);
-	if (findIt == _buttons.end())
-		return false;
-
-	_buttons.erase(findIt);
-	return true;
+	return std::erase_if(_buttons, [button](const auto& item) { return item.get() == button; }) != 0;
 }

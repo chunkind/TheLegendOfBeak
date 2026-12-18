@@ -67,10 +67,11 @@ void GameObject::SetDir(Dir dir, bool broadcast)
 
 bool GameObject::CanGo(Vec2Int cellPos)
 {
-	if (room == nullptr)
+	auto currentRoom = room.lock();
+	if (!currentRoom)
 		return false;
 
-	return room->CanGo(cellPos);
+	return currentRoom->CanGo(cellPos);
 }
 
 Dir GameObject::GetLookAtDir(Vec2Int cellPos)
@@ -118,9 +119,9 @@ Vec2Int GameObject::GetFrontCellPos()
 
 void GameObject::BroadcastMove()
 {
-	if (room)
+	if (auto currentRoom = room.lock())
 	{
 		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_Move(info);
-		room->Broadcast(sendBuffer);
+		currentRoom->Broadcast(sendBuffer);
 	}
 }

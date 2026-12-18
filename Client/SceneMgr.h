@@ -27,7 +27,7 @@ public:
 	SceneType GetSceneType() { return _sceneType; }
 
 private:
-	Scene* _scene;
+	Scene* _scene = nullptr;
 	SceneType _sceneType = SceneType::None;
 	MyPlayer* _myPlayer = nullptr;
 

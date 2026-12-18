@@ -38,10 +38,25 @@ void MiniMap::BeginPlay()
 	// 1. 화면 DC와 호환되는 메모리 DC + 비트맵 생성 (1셀 = 1px)
 	HWND hwnd = GET(Core)->GetHwnd();
 	HDC hdc = ::GetDC(hwnd);
+	if (!hdc)
+		return;
 	_terrainDC = ::CreateCompatibleDC(hdc);
-	_terrainBitmap = ::CreateCompatibleBitmap(hdc, mapSize.x, mapSize.y);
-	_prevBitmap = (HBITMAP)::SelectObject(_terrainDC, _terrainBitmap);
+	if (_terrainDC)
+		_terrainBitmap = ::CreateCompatibleBitmap(hdc, mapSize.x, mapSize.y);
 	::ReleaseDC(hwnd, hdc);
+
+	if (_terrainBitmap)
+		_prevBitmap = (HBITMAP)::SelectObject(_terrainDC, _terrainBitmap);
+	if (!_prevBitmap)
+	{
+		if (_terrainBitmap)
+			::DeleteObject(_terrainBitmap);
+		if (_terrainDC)
+			::DeleteDC(_terrainDC);
+		_terrainBitmap = nullptr;
+		_terrainDC = nullptr;
+		return;
+	}
 
 	// 2. 메모리 DC에 타일 색칠
 	for (int32 y = 0; y < mapSize.y; y++)

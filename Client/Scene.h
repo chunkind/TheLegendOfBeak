@@ -15,8 +15,8 @@ public:
 	virtual void Update() abstract;
 	virtual void Render(HDC hdc) abstract;
 
-	virtual void AddActor(Actor* actor);
-	virtual void RemoveActor(Actor* actor);
+	virtual bool AddActor(Actor* actor);
+	virtual bool RemoveActor(Actor* actor);
 
 	virtual void AddUI(UI* ui);
 	virtual vector<UI*> GetAllUI() { return _uis; }
@@ -30,5 +30,11 @@ public:
 public:
 	vector<Actor*> _actors[LAYER_MAXCOUNT];
 	vector<UI*> _uis;
+
+private:
+	// Removed objects stay alive until the current tick has unwound.
+	void FlushRemovals();
+	unordered_set<Actor*> _removedActors;
+	unordered_set<UI*> _removedUI;
 };
 

@@ -1,6 +1,6 @@
 #pragma once
 
-class GameObject;
+#include "GameObject.h"
 
 class ObjMgr
 {
@@ -10,27 +10,22 @@ public:
 	template<typename T>
 	T* AddObject()
 	{
-		T* object = new T();
-
-		int64 id = _idGenerator++;
+		// Objects created here belong to this registry, unlike Scene::SpawnObject.
+		auto object = make_unique<T>();
+		const int64 id = _idGenerator++;
 		object->SetObjectID(id);
-		_objects[id] = object;
-
-		return object;
+		T* result = object.get();
+		_objects.emplace(id, std::move(object));
+		return result;
 	}
 
 	void RemoveObject(int64 id)
 	{
-		auto findIt = _objects.find(id);
-		if (findIt == _objects.end())
-			return;
-
 		_objects.erase(id);
-		// TODO : Delete?
 	}
 
 private:
 	int64 _idGenerator = 1;
-	unordered_map<int64, GameObject*> _objects;
+	unordered_map<int64, unique_ptr<GameObject>> _objects;
 };
 

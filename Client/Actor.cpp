@@ -7,15 +7,11 @@ Actor::Actor()
 
 }
 
-Actor::~Actor()
-{
-	for (Component* component : _components)
-		DEL(component);
-}
+Actor::~Actor() = default;
 
 void Actor::BeginPlay()
 {
-	for (Component* component : _components)
+	for (const auto& component : _components)
 	{
 		component->BeginPlay();
 	}
@@ -23,7 +19,7 @@ void Actor::BeginPlay()
 
 void Actor::Tick()
 {
-	for (Component* component : _components)
+	for (const auto& component : _components)
 	{
 		component->TickComponent();
 	}
@@ -31,7 +27,7 @@ void Actor::Tick()
 
 void Actor::Render(HDC hdc)
 {
-	for (Component* component : _components)
+	for (const auto& component : _components)
 	{
 		component->Render(hdc);
 	}
@@ -39,20 +35,16 @@ void Actor::Render(HDC hdc)
 
 void Actor::AddComponent(Component* component)
 {
-	if (component == nullptr)
+	if (!component || component->GetOwner())
 		return;
 
 	component->SetOwner(this);
-	_components.push_back(component);
+	_components.emplace_back(component);
 }
 
 void Actor::RemoveComponent(Component* component)
 {
-	auto findIt = std::find(_components.begin(), _components.end(), component);
-	if (findIt == _components.end())
-		return;
-
-	_components.erase(findIt);
+	std::erase_if(_components, [component](const auto& entry) { return entry.get() == component; });
 }
 
 void Actor::OnComponentBeginOverlap(Collider* collider, Collider* other)

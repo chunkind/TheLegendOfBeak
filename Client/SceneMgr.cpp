@@ -14,7 +14,7 @@ SceneMgr::SceneMgr()
 
 SceneMgr::~SceneMgr()
 {
-
+	Clear();
 }
 
 void SceneMgr::Init()
@@ -36,6 +36,8 @@ void SceneMgr::Render(HDC hdc)
 
 void SceneMgr::Clear()
 {
+	_myPlayer = nullptr;
+	_sceneType = SceneType::None;
 	DEL(_scene);
 }
 
@@ -65,12 +67,14 @@ void SceneMgr::ChangeScene(SceneType sceneType)
 		break;
 	}
 
-	DEL(_scene);
-
+	if (_sceneType == SceneType::GameScene)
+		GET(NetMgr)->Clear();
+	Clear();
 	_scene = newScene;
 	_sceneType = sceneType;
 
-	newScene->Init();
+	if (_scene)
+		_scene->Init();
 }
 
 class GameScene* SceneMgr::GetGameScene()

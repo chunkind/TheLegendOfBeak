@@ -1,24 +1,17 @@
 ﻿#include "pch.h"
 #include "Sound.h"
 #include "SoundMgr.h"
+#include <mmreg.h>
 
 Sound::Sound()
 {
 
 }
 
-Sound::~Sound()
-{
-	/*if (_soundBuffer) {
-		_soundBuffer->Release();
-		_soundBuffer = nullptr;
-	}*/
-
-}
-
 bool Sound::LoadWave(fs::path fullPath)
 {
-	if (fullPath.extension() != L".wav")
+	auto device = GET(SoundMgr)->GetSoundDevice();
+	if (!device || fullPath.extension() != L".wav")
 		return false;
 
 	HMMIO file = ::mmioOpen((WCHAR*)fullPath.c_str(), NULL, MMIO_READ);
@@ -28,57 +21,65 @@ bool Sound::LoadWave(fs::path fullPath)
 		return false;
 	}
 
-	MMCKINFO parent;
-	::memset(&parent, 0, sizeof(parent));
+	auto closeFile = [](HMMIO handle) { ::mmioClose(handle, 0); };
+	unique_ptr<remove_pointer_t<HMMIO>, decltype(closeFile)> fileGuard(file, closeFile);
+
+	MMCKINFO parent = {};
 	parent.fccType = mmioFOURCC('W', 'A', 'V', 'E');
-	::mmioDescend(file, &parent, NULL, MMIO_FINDRIFF);
+	if (::mmioDescend(file, &parent, nullptr, MMIO_FINDRIFF) != MMSYSERR_NOERROR)
+		return false;
 
-	MMCKINFO child;
-	::memset(&child, 0, sizeof(child));
+	MMCKINFO child = {};
 	child.ckid = mmioFOURCC('f', 'm', 't', ' ');
-	::mmioDescend(file, &child, &parent, MMIO_FINDCHUNK);
+	WAVEFORMATEXTENSIBLE format = {};
+	if (::mmioDescend(file, &child, &parent, MMIO_FINDCHUNK) != MMSYSERR_NOERROR ||
+		child.cksize < sizeof(PCMWAVEFORMAT) || child.cksize > sizeof(format))
+		return false;
 
-	WAVEFORMATEX wft;
-	::memset(&wft, 0, sizeof(wft));
-	::mmioRead(file, (char*)&wft, sizeof(wft));
+	const LONG formatSize = static_cast<LONG>(child.cksize);
+	if (::mmioRead(file, reinterpret_cast<char*>(&format), formatSize) != formatSize ||
+		::mmioAscend(file, &child, 0) != MMSYSERR_NOERROR ||
+		(format.Format.cbSize && sizeof(WAVEFORMATEX) + format.Format.cbSize > child.cksize))
+		return false;
 
-	::mmioAscend(file, &child, 0);
 	child.ckid = mmioFOURCC('d', 'a', 't', 'a');
-	::mmioDescend(file, &child, &parent, MMIO_FINDCHUNK);
+	if (::mmioDescend(file, &child, &parent, MMIO_FINDCHUNK) != MMSYSERR_NOERROR)
+		return false;
 
-	::memset(&_bufferDesc, 0, sizeof(DSBUFFERDESC));
-	_bufferDesc.dwBufferBytes = child.cksize;
-	_bufferDesc.dwSize = sizeof(DSBUFFERDESC);
-	_bufferDesc.dwFlags = DSBCAPS_STATIC;
-	_bufferDesc.lpwfxFormat = &wft;
+	DSBUFFERDESC desc = {};
+	desc.dwBufferBytes = child.cksize;
+	desc.dwSize = sizeof(desc);
+	desc.dwFlags = DSBCAPS_STATIC;
+	desc.lpwfxFormat = &format.Format;
 
-	if (FAILED(GET(SoundMgr)->GetSoundDevice()->CreateSoundBuffer(&_bufferDesc, &_soundBuffer, NULL)))
+	Microsoft::WRL::ComPtr<IDirectSoundBuffer> buffer;
+	if (FAILED(device->CreateSoundBuffer(&desc, buffer.GetAddressOf(), nullptr)))
 	{
 		::MessageBox(NULL, L"사운드 버퍼 생성 실패", L"", MB_OK);
 		return false;
 	}
 
-	void* write1 = NULL;
-	void* write2 = NULL;
-	DWORD len1;
-	DWORD len2;
+	void* write1 = nullptr;
+	void* write2 = nullptr;
+	DWORD len1 = 0;
+	DWORD len2 = 0;
+	if (FAILED(buffer->Lock(0, child.cksize, &write1, &len1, &write2, &len2, 0)))
+		return false;
 
-	_soundBuffer->Lock(0, child.cksize, &write1, &len1, &write2, &len2, 0);
+	const bool loaded = ::mmioRead(file, static_cast<char*>(write1), len1) == static_cast<LONG>(len1)
+		&& (!len2 || ::mmioRead(file, static_cast<char*>(write2), len2) == static_cast<LONG>(len2));
+	if (FAILED(buffer->Unlock(write1, len1, write2, len2)) || !loaded)
+		return false;
 
-	if (write1)
-		::mmioRead(file, (char*)write1, len1);
-
-	if (write2)
-		::mmioRead(file, (char*)write2, len2);
-
-	_soundBuffer->Unlock(write1, len1, write2, len2);
-
-	::mmioClose(file, 0);
+	_soundBuffer = std::move(buffer);
 	return true;
 }
 
 void Sound::Play(bool loop)
 {
+	if (!_soundBuffer)
+		return;
+
 	_soundBuffer->SetCurrentPosition(0);
 
 	if (loop)
@@ -89,6 +90,9 @@ void Sound::Play(bool loop)
 
 void Sound::Stop(bool reset)
 {
+	if (!_soundBuffer)
+		return;
+
 	_soundBuffer->Stop();
 
 	if (reset)

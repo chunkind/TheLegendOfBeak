@@ -1,5 +1,6 @@
 #pragma once
 #include "Res.h"
+#include <wrl/client.h>
 
 enum class SoundType
 {
@@ -11,7 +12,7 @@ class Sound : public Res
 {
 public:
 	Sound();
-	virtual ~Sound();
+	~Sound() override = default;
 
 	bool LoadWave(fs::path fullPath);
 	void Play(bool loop = false);
@@ -22,6 +23,5 @@ private:
 	virtual void SaveFile(const wstring& path) {}
 
 private:
-	LPDIRECTSOUNDBUFFER _soundBuffer = nullptr;
-	DSBUFFERDESC _bufferDesc = {};
+	Microsoft::WRL::ComPtr<IDirectSoundBuffer> _soundBuffer;
 };

@@ -1,8 +1,7 @@
 #pragma once
 #include "IocpCore.h"
+#include "IocpEvent.h"
 #include "NetAddress.h"
-
-class AcceptEvent;
 
 /*--------------
 	Listener
@@ -26,12 +25,12 @@ public:
 
 private:
 	/* 수신 관련 */
-	void RegisterAccept(IocpEvent* acceptEvent);
+	bool RegisterAccept(IocpEvent* acceptEvent);
 	void ProcessAccept(IocpEvent* acceptEvent);
 
 protected:
 	SOCKET _socket = INVALID_SOCKET;
-	vector<IocpEvent*> _acceptEvents;
-	ServerServiceRef _service;
+	vector<unique_ptr<IocpEvent>> _acceptEvents;
+	weak_ptr<ServerService> _service;
 };
 

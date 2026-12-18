@@ -254,26 +254,35 @@ void GameScene::RenderDebugger(HDC hdc) {
 	}
 }
 
-void GameScene::AddActor(Actor* actor)
+bool GameScene::AddActor(Actor* actor)
 {
-	Super::AddActor(actor);
+	if (!Super::AddActor(actor))
+		return false;
 
-	Monster* creature = dynamic_cast<Monster*>(actor);
-	if (creature)
-	{
-		_monsterCount++;
-	}
+	if (dynamic_cast<Monster*>(actor))
+		++_monsterCount;
+	return true;
 }
 
-void GameScene::RemoveActor(Actor* actor)
+bool GameScene::RemoveActor(Actor* actor)
 {
-	Super::RemoveActor(actor);
+	if (!Super::RemoveActor(actor))
+		return false;
 
-	Monster* creature = dynamic_cast<Monster*>(actor);
-	if (creature)
+	if (dynamic_cast<Monster*>(actor))
+		--_monsterCount;
+	if (actor == _tilemapActor)
+		_tilemapActor = nullptr;
+	if (actor == GET(SceneMgr)->GetMyPlayer())
+		GET(SceneMgr)->SetMyPlayer(nullptr);
+
+	for (Actor* entry : _actors[LAYER_EVENT])
 	{
-		_monsterCount--;
+		auto* event = dynamic_cast<EventTrigger*>(entry);
+		if (event && event->GetOpener() == actor)
+			event->SetOpener(nullptr);
 	}
+	return true;
 }
 
 void GameScene::LoadMap()
@@ -422,7 +431,7 @@ void GameScene::Handle_S_RemoveObject(Protocol::S_RemoveObject& pkt)
 	const int32 size = pkt.ids_size();
 	for (int32 i = 0; i < size; i++)
 	{
-		int32 id = pkt.ids(i);
+		const uint64 id = pkt.ids(i);
 
 		GameObject* object = GetObject(id);
 		if (object)
@@ -437,13 +446,15 @@ void GameScene::Handle_S_Attack(Protocol::S_Attack& pkt)
 
 GameObject* GameScene::GetObject(uint64 id)
 {
-	for (Actor* actor : _actors[LAYER_OBJECT])
+	for (auto layer : { LAYER_OBJECT, LAYER_EVENT })
 	{
-		GameObject* gameObject = dynamic_cast<GameObject*>(actor);
-		if (gameObject && gameObject->info.objectid() == id)
-			return gameObject;
+		for (Actor* actor : _actors[layer])
+		{
+			auto* object = dynamic_cast<GameObject*>(actor);
+			if (object && object->info.objectid() == id)
+				return object;
+		}
 	}
-
 	return nullptr;
 }
 

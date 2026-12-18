@@ -33,7 +33,7 @@ public:
 
 public:
 	Protocol::ObjectInfo info;
-	GameRoomRef room;
+	weak_ptr<GameRoom> room;
 
 private:
 	static atomic<uint64> s_idGenerator;

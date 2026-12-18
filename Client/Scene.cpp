@@ -4,8 +4,6 @@
 #include "Creature.h"
 #include "UI.h"
 #include "SpriteActor.h"
-#include "TimeMgr.h"
-#include "SceneMgr.h"
 #include "EventTrigger.h"
 
 Scene::Scene()
@@ -15,16 +13,24 @@ Scene::Scene()
 
 Scene::~Scene()
 {
-	for (const vector<Actor*>& actors : _actors)
-		for (Actor* actor : actors)
-			DEL(actor);
-
-	_actors->clear();
+	FlushRemovals();
+	for (const auto& layer : _actors)
+		for (Actor* actor : layer)
+			delete actor;
 
 	for (UI* ui : _uis)
-		DEL(ui);
+		delete ui;
+}
 
-	_uis.clear();
+void Scene::FlushRemovals()
+{
+	for (Actor* actor : _removedActors)
+		delete actor;
+	_removedActors.clear();
+
+	for (UI* ui : _removedUI)
+		delete ui;
+	_removedUI.clear();
 }
 
 void Scene::Init()
@@ -39,17 +45,20 @@ void Scene::Init()
 
 void Scene::Update()
 {
-	float deltaTime = DT;
-
-	for (const vector<Actor*> actors : _actors)
+	// A tick can spawn objects or remove itself or a later entry in this snapshot.
+	for (const auto actors : _actors)
 		for (Actor* actor : actors)
-			actor->Tick();
+			if (!_removedActors.contains(actor))
+				actor->Tick();
 
-	for (UI* ui : _uis)
+	const auto views = _uis;
+	for (UI* ui : views)
 	{
-		if (ui->IsVisible())
+		if (!_removedUI.contains(ui) && ui->IsVisible())
 			ui->Tick();
 	}
+
+	FlushRemovals();
 }
 
 void Scene::Render(HDC hdc)
@@ -71,37 +80,38 @@ void Scene::Render(HDC hdc)
 	}
 }
 
-void Scene::AddActor(Actor* actor)
+bool Scene::AddActor(Actor* actor)
 {
-	if (actor == nullptr)
-		return;
+	if (!actor || _removedActors.contains(actor))
+		return false;
 
-	_actors[actor->GetLayer()].push_back(actor);
+	auto& layer = _actors[actor->GetLayer()];
+	if (std::find(layer.begin(), layer.end(), actor) != layer.end())
+		return false;
+
+	layer.push_back(actor);
+	return true;
 }
 
-void Scene::RemoveActor(Actor* actor)
+bool Scene::RemoveActor(Actor* actor)
 {
-	if (actor == nullptr)
-		return;
+	if (!actor || !std::erase(_actors[actor->GetLayer()], actor))
+		return false;
 
-	vector<Actor*>& v = _actors[actor->GetLayer()];
-	v.erase(std::remove(v.begin(), v.end(), actor), v.end());
+	_removedActors.insert(actor);
+	return true;
 }
 
 void Scene::AddUI(UI* ui)
 {
-	if (ui == nullptr)
-		return;
-
-	_uis.push_back(ui);
+	if (ui && !_removedUI.contains(ui) && std::find(_uis.begin(), _uis.end(), ui) == _uis.end())
+		_uis.push_back(ui);
 }
 
 void Scene::RemoveUI(UI* ui)
 {
-	if (ui == nullptr)
-		return;
-
-	_uis.erase(std::remove(_uis.begin(), _uis.end(), ui), _uis.end());
+	if (ui && std::erase(_uis, ui))
+		_removedUI.insert(ui);
 }
 
 Creature* Scene::GetCreatureAt(Vec2Int cellPos)

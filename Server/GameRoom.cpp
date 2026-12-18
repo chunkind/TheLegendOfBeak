@@ -102,7 +102,9 @@ void GameRoom::EnterRoom(GameSessionRef session)
 		session->Send(sendBuffer);
 	}
 
-	AddObject(player);
+	// An immediate send error may have disconnected this player during entry.
+	if (session->IsConnected())
+		AddObject(player);
 }
 
 void GameRoom::LeaveRoom(GameSessionRef session)
@@ -332,7 +334,7 @@ void GameRoom::RemoveObject(uint64 id)
 		return;
 	}
 
-	gameObject->room = nullptr;
+	gameObject->room.reset();
 
 	// 오브젝트 제거 전송
 	{
@@ -346,10 +348,16 @@ void GameRoom::RemoveObject(uint64 id)
 
 void GameRoom::Broadcast(SendBufferRef& sendBuffer)
 {
-	for (auto& item : _players)
+	// Send can synchronously disconnect a player and remove it from _players.
+	vector<GameSessionRef> recipients;
+	recipients.reserve(_players.size());
+	for (const auto& item : _players)
 	{
-		item.second->session->Send(sendBuffer);
+		recipients.push_back(item.second->session);
 	}
+
+	for (const auto& session : recipients)
+		session->Send(sendBuffer);
 }
 
 PlayerRef GameRoom::FindClosestPlayer(Vec2Int pos)
