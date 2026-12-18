@@ -73,6 +73,10 @@ void Scene::Render(HDC hdc)
 		for (Actor* actor : actors)
 			actor->Render(hdc);
 
+	// Draw world labels above the canopy and below the HUD.
+	for (Actor* actor : _actors[LAYER_OBJECT])
+		actor->RenderOverlay(hdc);
+
 	for (UI* ui : _uis)
 	{
 		if (ui->IsVisible())

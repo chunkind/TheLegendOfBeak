@@ -12,6 +12,7 @@ public:
 	virtual void BeginPlay();
 	virtual void Tick();
 	virtual void Render(HDC hdc);
+	virtual void RenderOverlay(HDC) {}
 
 	void SetPos(Vec2 pos) { _pos = pos; }
 	Vec2 GetPos() { return _pos; }

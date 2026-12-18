@@ -38,10 +38,8 @@ void Monster::Tick()
 
 }
 
-void Monster::Render(HDC hdc)
+void Monster::RenderOverlay(HDC hdc)
 {
-	Super::Render(hdc);
-
 	Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
 	string name = info.name();
 	float hp = info.hp();

@@ -80,32 +80,6 @@ void GameScene::Init()
 	}*/
 	
 
-	// Store
-	{
-		Sprite* sprite = GET(ResMgr)->GetSprite(L"PosionShopTop");
-
-		SpriteActor* posionShop = new SpriteActor();
-		posionShop->SetSprite(sprite);
-		posionShop->SetLayer(LAYER_BUILDING);
-		posionShop->SetPos(Vec2(32 * 15, 32 * 15));
-		posionShop->SetCenterPos(false);
-		posionShop->SetAlpha(true);
-
-		AddActor(posionShop);
-	}
-	{
-		Sprite* sprite = GET(ResMgr)->GetSprite(L"PosionShopDown");
-
-		SpriteActor* posionShop = new SpriteActor();
-		posionShop->SetSprite(sprite);
-		posionShop->SetLayer(LAYER_OBJECT_BLOCK);
-		posionShop->SetPos(Vec2(32 * 15, 32 * 19));
-		posionShop->SetCenterPos(false);
-		posionShop->SetAlpha(true);
-
-		AddActor(posionShop);
-	}
-
 	// 돌아다니는 NCP
 	//{
 	//	StoreNcp* ncp = new StoreNcp();
@@ -283,15 +257,17 @@ bool GameScene::RemoveActor(Actor* actor)
 
 void GameScene::LoadMap()
 {
-	Sprite* sprite = GET(ResMgr)->GetSprite(L"Stage01");
+	auto addLayer = [this](const wchar_t* key, LAYER_TYPE layer)
+	{
+		auto* actor = new SpriteActor();
+		actor->SetSprite(GET(ResMgr)->GetSprite(key));
+		actor->SetCenterPos(false);
+		actor->SetLayer(layer);
+		AddActor(actor);
+	};
 
-	SpriteActor* background = new SpriteActor();
-	background->SetSprite(sprite);
-	background->SetLayer(LAYER_BACKGROUND);
-	const Vec2Int size = sprite->GetSize();
-	background->SetPos(Vec2(size.x / 2, size.y / 2));
-
-	AddActor(background);
+	addLayer(L"Stage01", LAYER_BACKGROUND);
+	addLayer(L"Stage01Trees", LAYER_FOREGROUND);
 }
 
 void GameScene::LoadTilemap()

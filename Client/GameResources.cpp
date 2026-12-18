@@ -21,6 +21,7 @@ namespace GameResources
 	// so calling this more than once is safe.
 	void LoadAll()
 	{
+		LoadVillage();
 		LoadTextures();
 		LoadSprites();
 
@@ -40,9 +41,17 @@ namespace GameResources
 		GET(ResMgr)->LoadSound(L"Attack", L"Sound\\Sword.wav");
 	}
 
+	void LoadVillage()
+	{
+		auto* resources = GET(ResMgr);
+		auto* ground = resources->LoadTexture(L"Stage01", L"Sprite\\Map\\main01.bmp");
+		auto* trees = resources->LoadTexture(L"Stage01Trees", L"Sprite\\Map\\main01_trees.bmp");
+		resources->CreateSprite(L"Stage01", ground);
+		resources->CreateSprite(L"Stage01Trees", trees);
+	}
+
 	void LoadTextures()
 	{
-		GET(ResMgr)->LoadTexture(L"Stage01", L"Sprite\\Map\\main01.bmp");
 		GET(ResMgr)->LoadTexture(L"Tile", L"Sprite\\Map\\tile.bmp", RGB(255, 0, 255));
 		GET(ResMgr)->LoadTexture(L"Sword", L"Sprite\\Item\\Sword.bmp");
 		GET(ResMgr)->LoadTexture(L"Arrow", L"Sprite\\Item\\Arrow.bmp", RGB(255, 0, 255));
@@ -70,14 +79,12 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"InvenHeader", L"Sprite\\UI\\ui_inven_header_a.bmp");
 		GET(ResMgr)->LoadTexture(L"Items", L"Sprite\\UI\\ui_items_a.bmp");
 		//Building
-		GET(ResMgr)->LoadTexture(L"PosionShop", L"Sprite\\Building\\posion_shop_a.bmp");
 		GET(ResMgr)->LoadTexture(L"Tree", L"Sprite\\Map\\tree.bmp", RGB(255, 0, 255));
 		GET(ResMgr)->LoadTexture(L"Tree01", L"Sprite\\Map\\tree_01.bmp", RGB(255, 0, 255));
 	}
 
 	void LoadSprites()
 	{
-		GET(ResMgr)->CreateSprite(L"Stage01", GET(ResMgr)->GetTexture(L"Stage01"));
 		GET(ResMgr)->CreateSprite(L"TileO", GET(ResMgr)->GetTexture(L"Tile"), 0, 0, 32, 32);
 		GET(ResMgr)->CreateSprite(L"TileX", GET(ResMgr)->GetTexture(L"Tile"), 32, 0, 32, 32);
 		GET(ResMgr)->CreateSprite(L"Start_Off", GET(ResMgr)->GetTexture(L"Start"), 0, 0, 150, 150);
@@ -98,10 +105,6 @@ namespace GameResources
 		GET(ResMgr)->CreateSprite(L"UI_X_Press", GET(ResMgr)->GetTexture(L"Items"), 0, 0, 32 * 2, 32 * 2);
 		GET(ResMgr)->CreateSprite(L"UI_Slot", GET(ResMgr)->GetTexture(L"Items"), 0, 0, 32 * 3, 32 * 3);
 		GET(ResMgr)->CreateSprite(L"Items_Posion", GET(ResMgr)->GetTexture(L"Items"), 0, 32 * 1, 32 * 1, 32 * 1);
-
-		// Building
-		GET(ResMgr)->CreateSprite(L"PosionShopTop", GET(ResMgr)->GetTexture(L"PosionShop"), 0, 0, 32 * 6, 32 * 4);
-		GET(ResMgr)->CreateSprite(L"PosionShopDown", GET(ResMgr)->GetTexture(L"PosionShop"), 32 * 0, 32 * 4, 32 * 6, 32 * 2);
 
 		// 지형지물
 		GET(ResMgr)->CreateSprite(L"TreeDead01", GET(ResMgr)->GetTexture(L"Tree"), 0, 0, 64, 64);

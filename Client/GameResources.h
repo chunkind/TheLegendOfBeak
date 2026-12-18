@@ -5,6 +5,7 @@
 namespace GameResources
 {
 	void LoadAll();
+	void LoadVillage();
 
 	// Textures
 	void LoadTextures();

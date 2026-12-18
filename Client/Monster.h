@@ -17,7 +17,7 @@ public:
 
 	virtual void BeginPlay() override;
 	virtual void Tick() override;
-	virtual void Render(HDC hdc) override;
+	virtual void RenderOverlay(HDC hdc) override;
 
 private:
 	virtual void TickIdle() override;
