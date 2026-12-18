@@ -219,18 +219,16 @@ void ClientPacketHandler::Handle_S_Attack_Arrow(ServerSessionRef session, BYTE* 
 
 	const Protocol::AttackArrowInfo& info = pkt.info();
 
-	GameScene* scene = (GameScene*)GET(SceneMgr)->GetCurrentScene();
-	GameObject* creature = scene->GetObject(info.targetid());
-	GameObject* player = scene->GetObject(info.objectid());
+	GameScene* scene = GET(SceneMgr)->GetGameScene();
+	GameObject* player = scene ? scene->GetObject(info.objectid()) : nullptr;
+	if (!player)
+		return;
 
 	Arrow* clientArrow = scene->SpawnObject<Arrow>(player->GetCellPos());
 	clientArrow->SetHit(info.hitflag());
 	clientArrow->SetDir(player->info.dir());
 
 	player->SetState(SKILL);
-
-	/*scene->SpawnObject<HitEffect>(creature->GetCellPos());
-	((Creature*)creature)->OnDamaged(player);*/
 }
 
 void ClientPacketHandler::Handle_S_ObjectWeaponChange(ServerSessionRef session, BYTE* buffer, int32 len)

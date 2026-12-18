@@ -90,30 +90,18 @@ void Arrow::TickIdle()
 
 void Arrow::TickMove()
 {
-	Vec2 dir = (_destPos - _pos);
-	if (dir.Length() < 5.f)
+	// Never overshoot a cell, even when a frame takes longer than a step.
+	Vec2 delta = _destPos - _pos;
+	const float distance = delta.Length();
+	const float travel = 600.f * DT;
+	if (distance <= travel || distance < 5.f)
 	{
-		SetState(IDLE);
 		_pos = _destPos;
+		SetState(IDLE);
+		return;
 	}
-	else
-	{
-		switch (info.dir())
-		{
-		case DIR_UP:
-			_pos.y -= 600 * DT;
-			break;
-		case DIR_DOWN:
-			_pos.y += 600 * DT;
-			break;
-		case DIR_LEFT:
-			_pos.x -= 600 * DT;
-			break;
-		case DIR_RIGHT:
-			_pos.x += 600 * DT;
-			break;
-		}
-	}
+
+	_pos += delta * (travel / distance);
 }
 
 void Arrow::UpdateAnimation()
