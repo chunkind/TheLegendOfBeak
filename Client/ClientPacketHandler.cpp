@@ -316,13 +316,27 @@ void ClientPacketHandler::Handle_S_UseItem(ServerSessionRef session, BYTE* buffe
 	if (!pkt.success())
 		return;
 
-	// HP is simulated on the client, so apply the heal here once the server approved it.
-	if (pkt.itemtype() == Protocol::ITEM_TYPE_HP_POTION)
+	// HP/MP are simulated on the client, so apply the effect here once the server approved it.
+	if (myPlayer->info.hp() <= 0)
+		return;
+
+	switch (pkt.itemtype())
+	{
+	case Protocol::ITEM_TYPE_HP_POTION:
 	{
 		constexpr int32 HP_POTION_HEAL = 30;
-		const int32 hp = myPlayer->info.hp();
-		if (hp > 0)
-			myPlayer->info.set_hp(min(myPlayer->info.maxhp(), hp + HP_POTION_HEAL));
+		myPlayer->info.set_hp(min(myPlayer->info.maxhp(), myPlayer->info.hp() + HP_POTION_HEAL));
+		break;
+	}
+	case Protocol::ITEM_TYPE_MP_POTION:
+	{
+		constexpr int32 MP_POTION_HEAL = 30;
+		Stat& stat = myPlayer->GetStat();
+		stat.mp = min(stat.maxMp, stat.mp + MP_POTION_HEAL);
+		break;
+	}
+	default:
+		break;
 	}
 }
 

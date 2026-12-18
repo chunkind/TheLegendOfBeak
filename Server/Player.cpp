@@ -24,10 +24,11 @@ namespace
 		}
 	}
 
-	// Items that can be used with right click. MP has no system yet, so only HP potions.
+	// Items that can be used with right click.
 	bool IsUsableItem(Protocol::ITEM_TYPE itemType)
 	{
-		return itemType == Protocol::ITEM_TYPE_HP_POTION;
+		return itemType == Protocol::ITEM_TYPE_HP_POTION
+			|| itemType == Protocol::ITEM_TYPE_MP_POTION;
 	}
 }
 
