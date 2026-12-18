@@ -9,6 +9,7 @@ public:
 
 public:
 	bool TryBuy(Protocol::ITEM_TYPE itemType);
+	bool TryUseItem(uint32 slotIndex, Protocol::ITEM_TYPE& outItemType);
 	const auto& GetInventory() const { return _inventory; }
 
 	GameSessionRef session;

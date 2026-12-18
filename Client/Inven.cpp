@@ -8,6 +8,44 @@
 #include "MyPlayer.h"
 #include "Scene.h"
 #include "Sprite.h"
+#include "GameScene.h"
+#include "ClientPacketHandler.h"
+#include "NetMgr.h"
+
+namespace
+{
+	// The inventory sprite has 8 x 8 slots, 32px each with a 4px gap.
+	constexpr int COLUMNS = 8;
+	constexpr int ROWS = 8;
+	constexpr int SLOT_SIZE = 32;
+	constexpr int STRIDE = 36;
+	constexpr int ORIGIN_X = 18;
+	constexpr int ORIGIN_Y = 43;
+
+	POINT GetSlotPos(const RECT& panel, int index)
+	{
+		return { panel.left + ORIGIN_X + (index % COLUMNS) * STRIDE,
+				 panel.top + ORIGIN_Y + (index / COLUMNS) * STRIDE };
+	}
+
+	// Returns -1 if the point is not on a slot.
+	int HitTestSlot(const RECT& panel, POINT mouse)
+	{
+		const int dx = mouse.x - (panel.left + ORIGIN_X);
+		const int dy = mouse.y - (panel.top + ORIGIN_Y);
+		if (dx < 0 || dy < 0)
+			return -1;
+
+		const int col = dx / STRIDE;
+		const int row = dy / STRIDE;
+		if (col >= COLUMNS || row >= ROWS)
+			return -1;
+		if (dx % STRIDE >= SLOT_SIZE || dy % STRIDE >= SLOT_SIZE)
+			return -1;
+
+		return row * COLUMNS + col;
+	}
+}
 
 Inven::Inven()
 {
@@ -28,6 +66,30 @@ void Inven::BeginPlay()
 void Inven::Tick()
 {
 	Super::Tick();
+
+	if (!IsVisible() || !GET(InputMgr)->GetButtonDown(KeyType::RightMouse))
+		return;
+	if (!IsMouseInRect())
+		return;
+
+	// Do not use items while the shop is open.
+	if (GameScene* scene = GET(SceneMgr)->GetGameScene())
+	{
+		UI* shop = scene->GetUIByName("ShopUI");
+		if (shop && shop->IsVisible())
+			return;
+	}
+
+	MyPlayer* player = GET(SceneMgr)->GetMyPlayer();
+	if (player == nullptr || player->info.hp() <= 0)
+		return;
+
+	const int slot = HitTestSlot(GetRect(), GET(InputMgr)->GetMousePos());
+	if (slot < 0 || slot >= player->GetInventory().size())
+		return;
+
+	// The server validates and consumes the item, then replies with S_UseItem.
+	GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_UseItem(static_cast<uint32>(slot)));
 }
 
 void Inven::Render(HDC hdc)
@@ -36,16 +98,14 @@ void Inven::Render(HDC hdc)
 
 	if (MyPlayer* player = GET(SceneMgr)->GetMyPlayer())
 	{
-		// The inventory sprite has 8 x 8 slots, 32px each with a 4px gap.
-		constexpr int columns = 8;
-		constexpr int stride = 36;
 		const RECT panel = GetRect();
 		const auto& items = player->GetInventory();
-		for (int i = 0; i < items.size() && i < columns * 8; ++i)
+		for (int i = 0; i < items.size() && i < COLUMNS * ROWS; ++i)
 		{
 			const auto& item = items[i];
-			const int x = panel.left + 18 + (i % columns) * stride;
-			const int y = panel.top + 43 + (i / columns) * stride;
+			const POINT slotPos = GetSlotPos(panel, i);
+			const int x = slotPos.x;
+			const int y = slotPos.y;
 			DrawItemIcon(hdc, item.item_type(), x, y);
 
 			const wstring count = std::to_wstring(item.count());

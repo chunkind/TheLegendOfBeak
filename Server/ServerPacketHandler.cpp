@@ -33,6 +33,9 @@ void ServerPacketHandler::HandlePacket(GameSessionRef session, BYTE* buffer, int
 	case C_Buy:
 		Handle_C_Buy(session, buffer, len);
 		break;
+	case C_UseItem:
+		Handle_C_UseItem(session, buffer, len);
+		break;
 	default:
 		break;
 	}
@@ -125,6 +128,20 @@ void ServerPacketHandler::Handle_C_Buy(GameSessionRef session, BYTE* buffer, int
 	GameRoomRef room = session->gameRoom.lock();
 	if (room)
 		room->Handle_C_Buy(session, pkt);
+}
+
+void ServerPacketHandler::Handle_C_UseItem(GameSessionRef session, BYTE* buffer, int32 len)
+{
+	PacketHeader* header = (PacketHeader*)buffer;
+	uint16 size = header->size;
+
+	Protocol::C_UseItem pkt;
+	if (!pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader)))
+		return;
+
+	GameRoomRef room = session->gameRoom.lock();
+	if (room)
+		room->Handle_C_UseItem(session, pkt);
 }
 
 
@@ -232,4 +249,14 @@ SendBufferRef ServerPacketHandler::Make_S_Buy(bool success, Protocol::ITEM_TYPE 
 	*pkt.mutable_inventory() = player.GetInventory();
 
 	return MakeSendBuffer(pkt, S_Buy);
+}
+
+SendBufferRef ServerPacketHandler::Make_S_UseItem(bool success, Protocol::ITEM_TYPE itemType, const Player& player)
+{
+	Protocol::S_UseItem pkt;
+	pkt.set_success(success);
+	pkt.set_itemtype(itemType);
+	*pkt.mutable_inventory() = player.GetInventory();
+
+	return MakeSendBuffer(pkt, S_UseItem);
 }

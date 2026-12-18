@@ -57,5 +57,8 @@ enum
 	S_ObjectWeaponChange = 17,
 
 	C_Buy = 18,
-	S_Buy = 19
+	S_Buy = 19,
+
+	C_UseItem = 20,
+	S_UseItem = 21
 };

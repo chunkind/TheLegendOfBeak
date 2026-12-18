@@ -261,6 +261,19 @@ void GameRoom::Handle_C_Buy(GameSessionRef session, Protocol::C_Buy& pkt)
 	session->Send(sendBuffer);
 }
 
+void GameRoom::Handle_C_UseItem(GameSessionRef session, Protocol::C_UseItem& pkt)
+{
+	PlayerRef player = session->player.lock();
+	if (player == nullptr)
+		return;
+
+	Protocol::ITEM_TYPE itemType = Protocol::ITEM_TYPE_NONE;
+	const bool success = player->TryUseItem(pkt.slotindex(), itemType);
+
+	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_UseItem(success, itemType, *player);
+	session->Send(sendBuffer);
+}
+
 void GameRoom::AddObject(GameObjectRef gameObject)
 {
 	uint64 id = gameObject->info.objectid();

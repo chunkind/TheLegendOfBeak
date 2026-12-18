@@ -23,6 +23,12 @@ namespace
 		default:							return 0;
 		}
 	}
+
+	// Items that can be used with right click. MP has no system yet, so only HP potions.
+	bool IsUsableItem(Protocol::ITEM_TYPE itemType)
+	{
+		return itemType == Protocol::ITEM_TYPE_HP_POTION;
+	}
 }
 
 bool Player::TryBuy(Protocol::ITEM_TYPE itemType)
@@ -53,5 +59,22 @@ bool Player::TryBuy(Protocol::ITEM_TYPE itemType)
 
 	stack->set_count(stack->count() + 1);
 	info.set_money(info.money() - price);
+	return true;
+}
+
+bool Player::TryUseItem(uint32 slotIndex, Protocol::ITEM_TYPE& outItemType)
+{
+	if (slotIndex >= static_cast<uint32>(_inventory.size()))
+		return false;
+
+	Protocol::InventoryItem& slot = *_inventory.Mutable(static_cast<int>(slotIndex));
+	if (slot.count() == 0 || !IsUsableItem(slot.item_type()))
+		return false;
+
+	outItemType = slot.item_type();
+	slot.set_count(slot.count() - 1);
+	if (slot.count() == 0)
+		_inventory.DeleteSubrange(static_cast<int>(slotIndex), 1);
+
 	return true;
 }

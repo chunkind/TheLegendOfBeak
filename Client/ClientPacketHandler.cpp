@@ -51,6 +51,9 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 	case S_Buy:
 		Handle_S_Buy(session, buffer, len);
 		break;
+	case S_UseItem:
+		Handle_S_UseItem(session, buffer, len);
+		break;
 	default:
 		break;
 	}
@@ -294,6 +297,35 @@ void ClientPacketHandler::Handle_S_Buy(ServerSessionRef session, BYTE* buffer, i
 	}
 }
 
+void ClientPacketHandler::Handle_S_UseItem(ServerSessionRef session, BYTE* buffer, int32 len)
+{
+	PacketHeader* header = (PacketHeader*)buffer;
+	uint16 size = header->size;
+
+	Protocol::S_UseItem pkt;
+	if (!pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader)))
+		return;
+
+	MyPlayer* myPlayer = GET(SceneMgr)->GetMyPlayer();
+	if (myPlayer == nullptr)
+		return;
+
+	// The server is the source of truth for the inventory (also on failure).
+	myPlayer->SetInventory(pkt.inventory());
+
+	if (!pkt.success())
+		return;
+
+	// HP is simulated on the client, so apply the heal here once the server approved it.
+	if (pkt.itemtype() == Protocol::ITEM_TYPE_HP_POTION)
+	{
+		constexpr int32 HP_POTION_HEAL = 30;
+		const int32 hp = myPlayer->info.hp();
+		if (hp > 0)
+			myPlayer->info.set_hp(min(myPlayer->info.maxhp(), hp + HP_POTION_HEAL));
+	}
+}
+
 
 /******* Client -> Server *******/
 
@@ -366,4 +398,12 @@ SendBufferRef ClientPacketHandler::Make_C_Buy(Protocol::ITEM_TYPE itemType)
 	pkt.set_itemtype(itemType);
 
 	return MakeSendBuffer(pkt, C_Buy);
+}
+
+SendBufferRef ClientPacketHandler::Make_C_UseItem(uint32 slotIndex)
+{
+	Protocol::C_UseItem pkt;
+	pkt.set_slotindex(slotIndex);
+
+	return MakeSendBuffer(pkt, C_UseItem);
 }

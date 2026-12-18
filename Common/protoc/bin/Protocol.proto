@@ -86,6 +86,18 @@ message C_Buy
 	ITEM_TYPE itemType = 1;
 }
 
+message C_UseItem
+{
+	uint32 slotIndex = 1;
+}
+
+message S_UseItem
+{
+	bool success = 1;
+	ITEM_TYPE itemType = 2;
+	repeated InventoryItem inventory = 3;
+}
+
 message S_Buy
 {
 	bool success = 1;
