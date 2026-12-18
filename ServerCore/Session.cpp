@@ -30,12 +30,6 @@ void Session::Send(SendBufferRef sendBuffer)
 		registerSend = _sendRegistered.exchange(true) == false;
 	}
 
-	/*if (_sendRegistered == false)
-	{
-		_sendRegistered = true;
-		RegisterSend();
-	}*/
-
 	if (registerSend)
 		RegisterSend();
 }
@@ -288,12 +282,6 @@ void Session::ProcessSend(int32 numOfBytes)
 
 	// 컨텐츠 코드에서 재정의
 	OnSend(numOfBytes);
-
-	/*WRITE_LOCK;
-	if (_sendQueue.empty())
-		_sendRegistered.store(false);
-	else
-		RegisterSend();*/
 
 	bool registerSend = false;
 

@@ -10,7 +10,7 @@
 IocpCore::IocpCore()
 {
 	_iocpHandle = ::CreateIoCompletionPort(INVALID_HANDLE_VALUE, 0, 0, 0);
-	assert(_iocpHandle != INVALID_HANDLE_VALUE);
+	assert(_iocpHandle != nullptr);
 }
 
 IocpCore::~IocpCore()
