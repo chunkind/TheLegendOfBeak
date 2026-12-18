@@ -157,7 +157,8 @@ namespace GameResources
 			const wstring key = wstring(L"chicken_") + motion;
 			GET(ResMgr)->LoadTexture(key, L"Sprite\\Monster\\" + key + L"_a.bmp");
 		}
-		GET(ResMgr)->LoadTexture(L"Hit", L"Sprite\\Effect\\Hit.bmp", RGB(0, 0, 0));
+		GET(ResMgr)->LoadTexture(L"MonsterHit", L"Sprite\\Effect\\MonsterHit.bmp", RGB(0, 0, 0));
+		GET(ResMgr)->LoadTexture(L"PunchHit", L"Sprite\\Effect\\PunchHit.bmp", RGB(0, 0, 0));
 		// UI
 		GET(ResMgr)->LoadTexture(L"Start", L"Sprite\\UI\\Start.bmp");
 		GET(ResMgr)->LoadTexture(L"Edit", L"Sprite\\UI\\Edit.bmp");
@@ -324,6 +325,7 @@ namespace GameResources
 
 	void LoadEffect()
 	{
-		CreateFlipbook(L"FB_Hit", L"Hit", { 50, 47 }, 0, 5, 0, 0.5f, false);
+		CreateFlipbook(L"FB_Hit", L"MonsterHit", { 50, 47 }, 0, 5, 0, 0.42f, false);
+		CreateFlipbook(L"FB_PunchHit", L"PunchHit", { 50, 47 }, 0, 5, 0, 0.42f, false);
 	}
 }

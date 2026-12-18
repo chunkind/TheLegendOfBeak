@@ -80,7 +80,9 @@ void Arrow::TickIdle()
 		Creature* creature = scene->GetCreatureAt(nextPos);
 		if (creature && creature->info.objecttype() != Protocol::OBJECT_TYPE_PLAYER)
 		{
-			scene->SpawnObject<HitEffect>(nextPos);
+			// Arrows are the player's attack, so they use the golden effect.
+			if (HitEffect* effect = scene->SpawnObject<HitEffect>(nextPos))
+				effect->SetPunchStyle();
 			GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Attack(creature));
 		}
 

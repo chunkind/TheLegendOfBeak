@@ -41,3 +41,8 @@ void HitEffect::UpdateAnimation()
 {
 	SetFlipbook(GET(ResMgr)->GetFlipbook(L"FB_Hit"));
 }
+
+void HitEffect::SetPunchStyle()
+{
+	SetFlipbook(GET(ResMgr)->GetFlipbook(L"FB_PunchHit"));
+}

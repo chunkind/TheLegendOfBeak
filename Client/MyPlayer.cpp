@@ -227,6 +227,10 @@ void MyPlayer::TickSkill()
 			const Vec2Int frontPos = GetFrontCellPos();
 			if (scene->GetCreatureAt(frontPos))
 			{
+				// Golden punch effect at the hit cell (the monster's own hit effect stays red).
+				if (HitEffect* effect = scene->SpawnObject<HitEffect>(frontPos))
+					effect->SetPunchStyle();
+
 				if (GameObject* target = scene->GetGameObjectAt(frontPos))
 					GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Attack(target));
 			}

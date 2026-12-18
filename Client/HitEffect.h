@@ -15,6 +15,9 @@ public:
 
 	virtual void UpdateAnimation() override;
 
+	// Use the golden punch effect (the player's hit) instead of the default red one.
+	void SetPunchStyle();
+
 protected:
 };
 
