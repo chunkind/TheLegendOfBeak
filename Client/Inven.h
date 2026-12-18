@@ -19,6 +19,7 @@ public:
 public:
 	virtual void SetPos(Vec2 pos) override;
 
-protected:
-	
+private:
+	// Next time (ms, GetTickCount64) each item type can be used again.
+	unordered_map<int32, ULONGLONG> _useReadyTick;
 };

@@ -16,5 +16,8 @@ public:
 
 private:
 	google::protobuf::RepeatedPtrField<Protocol::InventoryItem> _inventory;
+
+	// Next time (ms, GetTickCount64) each item type can be used again.
+	unordered_map<int32, uint64> _useItemReadyTick;
 };
 

@@ -30,6 +30,9 @@ namespace
 		return itemType == Protocol::ITEM_TYPE_HP_POTION
 			|| itemType == Protocol::ITEM_TYPE_MP_POTION;
 	}
+
+	// Cooldown per item type in ms. Keep in sync with Inven.cpp on the client.
+	constexpr uint64 USE_ITEM_COOLDOWN_MS = 1000;
 }
 
 bool Player::TryBuy(Protocol::ITEM_TYPE itemType)
@@ -71,6 +74,12 @@ bool Player::TryUseItem(uint32 slotIndex, Protocol::ITEM_TYPE& outItemType)
 	Protocol::InventoryItem& slot = *_inventory.Mutable(static_cast<int>(slotIndex));
 	if (slot.count() == 0 || !IsUsableItem(slot.item_type()))
 		return false;
+
+	const uint64 now = ::GetTickCount64();
+	uint64& readyTick = _useItemReadyTick[slot.item_type()];
+	if (now < readyTick)
+		return false;
+	readyTick = now + USE_ITEM_COOLDOWN_MS;
 
 	outItemType = slot.item_type();
 	slot.set_count(slot.count() - 1);
