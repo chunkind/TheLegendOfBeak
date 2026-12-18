@@ -41,7 +41,6 @@ void GameScene::PreLoad(HWND hwnd)
 	GET(TimeMgr)->Init();
 	GET(InputMgr)->Init(hwnd);
 	GET(SceneMgr)->Init();
-	GET(ResMgr)->Init(hwnd, fs::path(L"C:\\git\\" + GAME_TITLE + L"\\Resources"));
 
 	GET(SoundMgr)->Init(hwnd);
 
@@ -203,11 +202,8 @@ void GameScene::RenderDebugger(HDC hdc) {
 	for (float y = - startY; y < screenHeight; y += GPixcelHeight) {
 		for (float x = - startX; x < screenWidth; x += GPixcelWidth) {
 			// 화면 픽셀 좌표 -> 월드 타일 인덱스 변환
-			// (x + startX)로 - startX 오프셋을 되돌림 -> 
-			// 원래 화면 x + offsetX로 월드 좌표로 변환
-			// / GPixcelWidth로 타일 인덱스로 변환
-			int32 tileX = (int32)(x + startX + offsetX) / (int32)GPixcelWidth;
-			int32 tileY = (int32)(y + startY + offsetY) / (int32)GPixcelHeight;
+			int32 tileX = static_cast<int32>(x + offsetX) / GPixcelWidth;
+			int32 tileY = static_cast<int32>(y + offsetY) / GPixcelHeight;
 
 			// 해당 타일이 이동 가능한지 체크 (tile->value != 1이면 이동 가능)
 			bool canGo = CanGo(Vec2Int{ tileX, tileY });
@@ -306,11 +302,8 @@ void GameScene::LoadTilemap()
 
 	_tilemapActor = actor;
 	{
-		auto* tm = GET(ResMgr)->CreateTilemap(L"Tilemap_01");
-		tm->SetMapSize({ 100, 100 });
-		tm->SetTileSize(TILE_SIZE::TILE_SIZEX);
-
-		GET(ResMgr)->LoadTilemap(L"Tilemap_01", L"Tilemap\\Tilemap_01.txt");
+		auto* tm = GET(ResMgr)->LoadTilemap(L"Tilemap_01", VillageMap::CollisionFile);
+		tm->SetTileSize(VillageMap::CellSize);
 
 		_tilemapActor->SetTilemap(tm);
 		_tilemapActor->SetShowDebug(false);

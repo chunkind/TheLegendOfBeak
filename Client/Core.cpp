@@ -38,7 +38,7 @@ void Core::Init(HWND hwnd)
 	GET(TimeMgr)->Init();
 	GET(InputMgr)->Init(hwnd);
 	GET(SceneMgr)->Init();
-	GET(ResMgr)->Init(hwnd, fs::path(L"C:\\git\\"+ GAME_TITLE + L"\\Resources"));
+	GET(ResMgr)->Init(hwnd, VillageMap::ResourceRoot());
 
 	//GET(SoundMgr)->Init(hwnd);
 

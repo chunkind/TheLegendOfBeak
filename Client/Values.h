@@ -1,14 +1,15 @@
 ﻿#pragma once
+#include "../Common/VillageMap.h"
 // 게임이름
 const wstring GAME_TITLE = L"TheLegendOfBeak";
 
 // 게임 좌표당 크기
-const int32 GPixcelWidth = 32;
-const int32 GPixcelHeight = 32;
+const int32 GPixcelWidth = VillageMap::CellSize;
+const int32 GPixcelHeight = VillageMap::CellSize;
 
 // 맵 크기
-const int32 GMapWidth = 100;
-const int32 GMapHeight = 100;
+const int32 GMapWidth = VillageMap::Width;
+const int32 GMapHeight = VillageMap::Height;
 
 // 게임 가로, 세로 크기값
 const int32 GWinSizeX = 800;

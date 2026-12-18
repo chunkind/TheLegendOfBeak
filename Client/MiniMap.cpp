@@ -123,9 +123,9 @@ void MiniMap::Render(HDC hdc)
 	GameScene* curScene = (GameScene*)GET(SceneMgr)->GetCurrentScene();
 	if (curScene != nullptr)
 	{
-		const float tileSize = 32.f;    // TILE_SIZEX
-		const float mapCellX = 100.f;   // Tilemap_01 가로 셀 수
-		const float mapCellY = 100.f;   // Tilemap_01 세로 셀 수
+		const float tileSize = static_cast<float>(_tm->GetTileSize());
+		const float mapCellX = static_cast<float>(_tm->GetMapSize().x);
+		const float mapCellY = static_cast<float>(_tm->GetMapSize().y);
 
 		// 셀 1칸이 미니맵에서 몇 px인지
 		float ratioX = _scrinSize.x / mapCellX;

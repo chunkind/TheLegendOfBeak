@@ -5,6 +5,7 @@
 #include "GameSession.h"
 #include "CoreUtil.h"
 #include "EventTrigger.h"
+#include "../Common/VillageMap.h"
 
 GameRoomRef GRoom = make_shared<GameRoom>();
 
@@ -19,7 +20,8 @@ GameRoom::~GameRoom()
 
 void GameRoom::Init()
 {
-	_tilemap.LoadFile(L"C:\\git\\TheLegendOfBeak\\Resources\\Tilemap\\Tilemap_01.txt");
+	_tilemap.LoadFile(VillageMap::ResourceRoot() + VillageMap::CollisionFile);
+	_tilemap.SetTileSize(VillageMap::CellSize);
 
 	for (int32 i = 0; i < 100; ++i)
 	{
