@@ -170,6 +170,7 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"Items", L"Sprite\\UI\\ui_items_a.bmp");
 		GET(ResMgr)->LoadTexture(L"Shop", L"Sprite\\UI\\ui_shop_a.bmp");
 		GET(ResMgr)->LoadTexture(L"ShopParts", L"Sprite\\UI\\ui_shop_parts_a.bmp");
+		GET(ResMgr)->LoadTexture(L"MonsterUI", L"Sprite\\UI\\ui_monster_a.bmp");
 		//Building
 		GET(ResMgr)->LoadTexture(L"Tree", L"Sprite\\Map\\tree.bmp", RGB(255, 0, 255));
 		GET(ResMgr)->LoadTexture(L"Tree01", L"Sprite\\Map\\tree_01.bmp", RGB(255, 0, 255));
@@ -209,6 +210,12 @@ namespace GameResources
 		GET(ResMgr)->CreateSprite(L"ShopBuyPressed", shopParts, 144, 72, 144, 44);
 		GET(ResMgr)->CreateSprite(L"ShopBuyDisabled", shopParts, 288, 72, 144, 44);
 		GET(ResMgr)->CreateSprite(L"ShopCoin", shopParts, 0, 118, 24, 24);
+
+		auto* monsterUI = GET(ResMgr)->GetTexture(L"MonsterUI");
+		GET(ResMgr)->CreateSprite(L"MonsterHpTrack", monsterUI, 4, 2, 40, 5);
+		GET(ResMgr)->CreateSprite(L"MonsterHpFill", monsterUI, 5, 10, 38, 3);
+		GET(ResMgr)->CreateSprite(L"MonsterBossLeft", monsterUI, 4, 18, 11, 8);
+		GET(ResMgr)->CreateSprite(L"MonsterBossRight", monsterUI, 33, 18, 11, 8);
 
 		// 지형지물
 		GET(ResMgr)->CreateSprite(L"TreeDead01", GET(ResMgr)->GetTexture(L"Tree"), 0, 0, 64, 64);

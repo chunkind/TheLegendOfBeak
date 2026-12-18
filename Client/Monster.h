@@ -9,6 +9,9 @@ class Monster : public Creature
 public:
 	Monster();
 
+	enum class NameplateStyle { Normal, Aggressive, Boss };
+	void SetNameplateStyle(NameplateStyle style) { _nameplateStyle = style; }
+
 	void Tick() override;
 	void RenderOverlay(HDC hdc) override;
 
@@ -26,6 +29,9 @@ private:
 	Flipbook* _hurt[4] = {};
 	Flipbook* _death[4] = {};
 
+	// The current chicken pursues nearby players even before it takes a hit.
+	NameplateStyle _nameplateStyle = NameplateStyle::Aggressive;
+	float _hpBarHold = 0.f;
 	bool _hurting = false;
 	float _peckTime = 0.f;
 };
