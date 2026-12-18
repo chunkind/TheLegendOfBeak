@@ -37,7 +37,7 @@ void Button::Tick()
 
 	if (IsMouseInRect())
 	{
-		if (GET(InputMgr)->GetButton(KeyType::LeftMouse))
+		if (GET(InputMgr)->GetButtonDown(KeyType::LeftMouse) || GET(InputMgr)->GetButton(KeyType::LeftMouse))
 		{
 			SetButtonState(BS_Pressed);
 			// OnPressed

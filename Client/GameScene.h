@@ -77,6 +77,7 @@ public:
 	Vec2Int GetRandomEmptyCellPos();
 	GameObject* GetGameObjectAt(Vec2Int cellPos);
 	void ToggleDebugger();
+	bool IsDebuggerVisible() const { return isDebugger; }
 
 	//class ShopUI* GetShopUI() { return _shopUI; }
 

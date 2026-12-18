@@ -54,7 +54,7 @@ void Inven::DefaultSetting()
 		float headerHalfHeight = (float)(sprite->GetSize().y / 2);
 
 		header->SetPos({ 0, -invenHalfHeight + headerHalfHeight});
-		header->SetSize({ sprite->GetSize().x, 20 });
+		header->SetSize(sprite->GetSize());
 		header->SetSprite(sprite);
 		header->SetVisible(true);
 		this->SetHeader(header);
@@ -67,9 +67,11 @@ void Inven::DefaultSetting()
 		float buttonHalfWidth = (float)(sprite->GetSize().x / 2);
 		float buttonHalfHeight = (float)(sprite->GetSize().y / 2);
 
-		button->SetPos({ invenHalfWidth - buttonHalfWidth, -invenHalfHeight + buttonHalfHeight});
-		button->SetSize({ 32, 32 });
+		button->SetPos({ invenHalfWidth - buttonHalfWidth - 8.f, -invenHalfHeight + buttonHalfHeight + 4.f });
+		button->SetSize(sprite->GetSize());
 		button->SetSprite(sprite, BS_Default);
+		button->SetSprite(GET(ResMgr)->GetSprite(L"UI_X_Press"), BS_Pressed);
+		button->SetSprite(sprite, BS_Clicked);
 		button->AddOnClickDelegate([this]() {
 			this->SetVisible(false);
 		});

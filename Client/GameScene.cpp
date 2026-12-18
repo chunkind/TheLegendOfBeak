@@ -143,7 +143,7 @@ void GameScene::RenderDebugger(HDC hdc) {
 	// --- UI ---
 	int32 objCnt = 0;
 	wstring str = std::format(L"ObjectCount: {0}", objCnt);
-	::TextOut(hdc, 30, 30, str.c_str(), static_cast<int32>(str.size()));
+	::TextOut(hdc, 180, 50, str.c_str(), static_cast<int32>(str.size()));
 
 	// --- 카메라 오프셋 계산 ---
 	// cameraPos = 플레이어 위치 (화면 중심)
@@ -303,19 +303,21 @@ void GameScene::LoadUI()
 	RectBar* hpBar = new RectBar();
 	hpBar->SetUIName("HpBar");
 	hpBar->SetSprite(hpSprite);
-	hpBar->SetColor(RGB(255, 0, 0));
+	hpBar->SetColor(RGB(233, 75, 69));
+	hpBar->SetVisible(true);
 	hpBar->SetPos(Vec2(32 * 3, 32 * 1));
 
 	RectBar* mpBar = new RectBar();
 	mpBar->SetUIName("MpBar");
 	mpBar->SetSprite(mpSprite);
-	mpBar->SetColor(RGB(0, 0, 255));
+	mpBar->SetColor(RGB(67, 139, 232));
+	mpBar->SetVisible(true);
 	mpBar->SetPos(Vec2(32 * 3, 32 * 2));
 
 	RectBar* mnBar = new RectBar();
 	mnBar->SetUIName("MnBar");
 	mnBar->SetSprite(mnSprite);
-	mnBar->SetColor(RGB(0, 0, 255));
+	mnBar->SetVisible(true);
 	mnBar->SetPos(Vec2(32 * 3, 32 * 3));
 
 	//minimap
@@ -334,9 +336,10 @@ void GameScene::LoadUI()
 	// Inven 생성
 	Sprite* invenSprite = GET(ResMgr)->GetSprite(L"Inven");
 	Inven* inven = new Inven();
-	inven->SetPos({ 300, 300 });
+	const Vec2Int panelSize = invenSprite->GetSize();
+	inven->SetPos({ GWinSizeX - 32.f - panelSize.x * 0.5f, 12.f + panelSize.y * 0.5f });
 	inven->SetSprite(invenSprite);
-	inven->SetSize(invenSprite->GetSize());
+	inven->SetSize(panelSize);
 	inven->SetUIName("Inven");
 	inven->DefaultSetting();
 	

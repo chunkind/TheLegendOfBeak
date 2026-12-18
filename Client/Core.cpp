@@ -3,6 +3,7 @@
 #include "TimeMgr.h"
 #include "InputMgr.h"
 #include "SceneMgr.h"
+#include "GameScene.h"
 #include "ResMgr.h"
 #include "SoundMgr.h"
 #include "NetMgr.h"
@@ -96,17 +97,14 @@ void Core::Render()
 	// VideoScene에서만 그려주지말자
 	if (currScene != SceneType::VideoScene)
 	{
-		uint32 fps = GET(TimeMgr)->GetFps();
-
+		GameScene* game = GET(SceneMgr)->GetGameScene();
+		if (!game || game->IsDebuggerVisible())
 		{
-			POINT mousePos = GET(InputMgr)->GetMousePos();
-			wstring str = std::format(L"Mouse({0}, {1})", mousePos.x, mousePos.y);
-			::TextOut(hdcBack, 20, 10, str.c_str(), static_cast<int32>(str.size()));
-		}
-
-		{
-			wstring str = std::format(L"FPS({0}), DT({1})", fps, DT);
-			::TextOut(hdcBack, 550, 10, str.c_str(), static_cast<int32>(str.size()));
+			const POINT mouse = GET(InputMgr)->GetMousePos();
+			const wstring position = std::format(L"Mouse({0}, {1})", mouse.x, mouse.y);
+			const wstring timing = std::format(L"FPS({0}), DT({1})", GET(TimeMgr)->GetFps(), DT);
+			::TextOut(hdcBack, game ? 180 : 20, 10, position.c_str(), static_cast<int32>(position.size()));
+			::TextOut(hdcBack, game ? 180 : 550, game ? 30 : 10, timing.c_str(), static_cast<int32>(timing.size()));
 		}
 
 		// The black window background fills the margins when the window is resized.

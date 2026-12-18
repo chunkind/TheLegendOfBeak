@@ -106,14 +106,18 @@ namespace GameResources
 		GET(ResMgr)->CreateSprite(L"MpBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 1, 32 * 4, 32);
 		GET(ResMgr)->CreateSprite(L"MoneyBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 2, 32 * 4, 32);
 		GET(ResMgr)->CreateSprite(L"MiniMap", GET(ResMgr)->GetTexture(L"MiniMap"), 0, 0, 32 * 8, 32 * 8);
+		GET(ResMgr)->CreateSprite(L"MsgBox", GET(ResMgr)->GetTexture(L"MsgBox"));
 		GET(ResMgr)->CreateSprite(L"Inven", GET(ResMgr)->GetTexture(L"Inven"));
 		GET(ResMgr)->CreateSprite(L"InvenHeader", GET(ResMgr)->GetTexture(L"InvenHeader"));
 
 		// Items
-		GET(ResMgr)->CreateSprite(L"Ui_X", GET(ResMgr)->GetTexture(L"Items"), 0, 0, 32 * 1, 32 * 1);
-		GET(ResMgr)->CreateSprite(L"UI_X_Press", GET(ResMgr)->GetTexture(L"Items"), 0, 0, 32 * 2, 32 * 2);
-		GET(ResMgr)->CreateSprite(L"UI_Slot", GET(ResMgr)->GetTexture(L"Items"), 0, 0, 32 * 3, 32 * 3);
-		GET(ResMgr)->CreateSprite(L"Items_Posion", GET(ResMgr)->GetTexture(L"Items"), 0, 32 * 1, 32 * 1, 32 * 1);
+		Texture* items = GET(ResMgr)->GetTexture(L"Items");
+		GET(ResMgr)->CreateSprite(L"Ui_X", items, 0, 0, 32, 32);
+		GET(ResMgr)->CreateSprite(L"UI_X_Press", items, 32, 0, 32, 32);
+		GET(ResMgr)->CreateSprite(L"UI_Slot", items, 64, 0, 32, 32);
+		GET(ResMgr)->CreateSprite(L"Items_Posion", items, 0, 32, 32, 32);
+		GET(ResMgr)->CreateSprite(L"Items_MpPotion", items, 32, 32, 32, 32);
+		GET(ResMgr)->CreateSprite(L"UI_Slot_Selected", items, 64, 32, 32, 32);
 
 		// 지형지물
 		GET(ResMgr)->CreateSprite(L"TreeDead01", GET(ResMgr)->GetTexture(L"Tree"), 0, 0, 64, 64);

@@ -92,9 +92,10 @@ void EventTrigger::Render(HDC hdc)
 
 		::SetStretchBltMode(hdc, COLORONCOLOR);
 
+		constexpr int boxHeight = 192;
+		constexpr int boxTop = GWinSizeY - boxHeight;
 		::AlphaBlend(hdc,
-			32 * 0, 32 * 13,
-			32 * 25, 32 * 6,
+			0, boxTop, GWinSizeX, boxHeight,
 			_sprite->GetDC(),
 			_sprite->GetPos().x,
 			_sprite->GetPos().y,
@@ -102,7 +103,14 @@ void EventTrigger::Render(HDC hdc)
 			_sprite->GetSize().y,
 			bf);
 
-		Utils::DrawTextW(hdc, {32 * 1, 32 * 14}, L"안녕하세요. 상점입니다.", true, 20);
+		if (!_shopTitle.empty())
+		{
+			const UINT previousAlign = ::SetTextAlign(hdc, TA_CENTER | TA_TOP);
+			Utils::DrawText(hdc, { 145, boxTop + 3 }, _shopTitle, true, 16, RGB(78, 42, 27));
+			::SetTextAlign(hdc, previousAlign);
+		}
+
+		Utils::DrawText(hdc, { 40, boxTop + 42 }, L"안녕하세요. 상점입니다.", true, 20, RGB(55, 30, 21));
 
 	}
 	else

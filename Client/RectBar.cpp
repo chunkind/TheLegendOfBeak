@@ -1,5 +1,7 @@
 ﻿#include "pch.h"
 #include "RectBar.h"
+#include <algorithm>
+#include <cmath>
 #include "MyPlayer.h"
 #include "SceneMgr.h"
 
@@ -30,25 +32,47 @@ void RectBar::Render(HDC hdc)
 		_sprite->GetSize().y,
 		bf);
 
-	if (!_uiName.empty() && GET(SceneMgr)->GetMyPlayer() != nullptr) {
-		if (_uiName == "HpBar") {
-			//Player 에너지바 그리기
-			Protocol::ObjectInfo info = GET(SceneMgr)->GetMyPlayer()->info;
-			float hpRt = ((float)info.hp() / (float)info.maxhp()) * 100;
-			SetWidth(hpRt);
-			Utils::DrawRectColored(hdc, Vec2(static_cast<float>(_pos.x + 8), static_cast<float>(_pos.y)), _width, 13, _color, false);
-		}
-		else if (_uiName == "MpBar") {
-			//Player 에너지바 그리기
-			Protocol::ObjectInfo info = GET(SceneMgr)->GetMyPlayer()->info;
-			float mpRt = ((float)info.hp() / (float)info.maxhp()) * 100;
-			SetWidth(mpRt);
-			Utils::DrawRectColored(hdc, Vec2(static_cast<float>(_pos.x + 8), static_cast<float>(_pos.y)), _width, 13, _color, false);
-		}
-		else if (_uiName == "MnBar") {
-			Protocol::ObjectInfo info = GET(SceneMgr)->GetMyPlayer()->info;
-			int32 money = info.money();
-			Utils::DrawTextW(hdc, { 32*5 - 5, 32*2 + 22 }, std::format(L"{}", money), true, 15, RGB(255, 255, 255), true);
-		}
-	}	
+	MyPlayer* player = GET(SceneMgr)->GetMyPlayer();
+	if (!player)
+		return;
+
+	const auto& info = player->info;
+	if (_uiName == "MnBar")
+	{
+		Utils::DrawText(hdc, { _pos.x + 54.f, _pos.y - 10.f }, std::format(L"{}", info.money()), true, 14, RGB(56, 30, 22), true);
+		return;
+	}
+
+	if (_uiName != "HpBar" && _uiName != "MpBar")
+		return;
+
+	// MP is stored locally until ObjectInfo carries it.
+	const bool hp = _uiName == "HpBar";
+	const auto& stat = player->GetStat();
+	const int current = hp ? info.hp() : stat.mp;
+	const int maximum = hp ? info.maxhp() : stat.maxMp;
+	if (maximum <= 0)
+		return;
+
+	constexpr int trackWidth = 100;
+	SetWidth(std::clamp(static_cast<float>(current) / maximum, 0.f, 1.f) * trackWidth);
+	const int width = std::lround(_width);
+	if (width == 0)
+		return;
+
+	// The 128x32 frame reserves x=22..121 and y=10..21 for the fill.
+	const int left = static_cast<int>(_pos.x) - size.x / 2 + 22;
+	const int top = static_cast<int>(_pos.y) - size.y / 2 + 10;
+	const auto brush = static_cast<HBRUSH>(GetStockObject(DC_BRUSH));
+	const COLORREF previousColor = GetDCBrushColor(hdc);
+	auto band = [&](int y, int height, COLORREF color)
+	{
+		RECT rect{ left, top + y, left + width, top + y + height };
+		SetDCBrushColor(hdc, color);
+		FillRect(hdc, &rect, brush);
+	};
+	band(0, 2, hp ? RGB(255, 152, 117) : RGB(113, 206, 249));
+	band(2, 8, _color);
+	band(10, 2, hp ? RGB(159, 29, 48) : RGB(33, 68, 162));
+	SetDCBrushColor(hdc, previousColor);
 }
