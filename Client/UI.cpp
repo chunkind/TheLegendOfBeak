@@ -81,6 +81,9 @@ RECT UI::GetRect()
 
 bool UI::IsMouseInRect()
 {
+	if (!GET(InputMgr)->IsMouseInViewport())
+		return false;
+
 	RECT rect = GetRect();
 
 	POINT mousePos = GET(InputMgr)->GetMousePos();

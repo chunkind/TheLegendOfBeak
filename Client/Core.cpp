@@ -30,11 +30,8 @@ void Core::Init(HWND hwnd)
 
 	_hwnd = hwnd;
 	HDC hdc = ::GetDC(hwnd);
-
-	::GetClientRect(hwnd, &_rect);
-
-	hdcBack = ::CreateCompatibleDC(hdc); // hdc와 호환되는 DC를 생성
-	_bmpBack = ::CreateCompatibleBitmap(hdc, _rect.right, _rect.bottom); // hdc와 호환되는 비트맵 생성
+	hdcBack = ::CreateCompatibleDC(hdc);
+	_bmpBack = ::CreateCompatibleBitmap(hdc, GWinSizeX, GWinSizeY);
 	::SelectObject(hdcBack, _bmpBack);
 	::ReleaseDC(hwnd, hdc);
 
@@ -58,16 +55,40 @@ void Core::Shutdown()
 	GET(ResMgr)->Clear();
 }
 
+static RECT GetGameViewport(HWND hwnd)
+{
+	RECT client = {};
+	if (::IsIconic(hwnd) || !::GetClientRect(hwnd, &client) || ::IsRectEmpty(&client))
+		return {};
+
+	// Fit the game inside the client area, rounding only the scaled dimension.
+	int width = client.right;
+	int height = client.bottom;
+	if (width * GWinSizeY > height * GWinSizeX)
+		width = ::MulDiv(height, GWinSizeX, GWinSizeY);
+	else
+		height = ::MulDiv(width, GWinSizeY, GWinSizeX);
+
+	const int left = (client.right - width) / 2;
+	const int top = (client.bottom - height) / 2;
+	return { left, top, left + width, top + height };
+}
+
 void Core::Update()
 {
 	GET(TimeMgr)->Update();
-	GET(InputMgr)->Update();
+	_viewport = GetGameViewport(_hwnd);
+	GET(InputMgr)->Update(_viewport);
 	GET(SceneMgr)->Update();
 	//GET(NetMgr)->Update();
 }
 
 void Core::Render()
 {
+	if (::IsRectEmpty(&_viewport))
+		return;
+
+	::PatBlt(hdcBack, 0, 0, GWinSizeX, GWinSizeY, WHITENESS);
 	GET(SceneMgr)->Render(hdcBack);
 
 	SceneType currScene = GET(SceneMgr)->GetSceneType();
@@ -88,13 +109,12 @@ void Core::Render()
 			::TextOut(hdcBack, 550, 10, str.c_str(), static_cast<int32>(str.size()));
 		}
 
-		// 더블 버퍼링: 백버퍼(800x600)를 실제 윈도우 크기에 맞춰 확대/축소하여 표시
-		RECT clientRect;
-		::GetClientRect(_hwnd, &clientRect); // 현재 윈도우 클라이언트 영역 크기
+		// The black window background fills the margins when the window is resized.
 		HDC hdc = ::GetDC(_hwnd);
-		::SetStretchBltMode(hdc, HALFTONE); // 확대 시 화질 보정 (픽셀 깨짐 방지)
-		::StretchBlt(hdc, 0, 0, clientRect.right, clientRect.bottom, hdcBack, 0, 0, _rect.right, _rect.bottom, SRCCOPY);
+		::SetStretchBltMode(hdc, COLORONCOLOR);
+		::StretchBlt(hdc, _viewport.left, _viewport.top,
+			_viewport.right - _viewport.left, _viewport.bottom - _viewport.top,
+			hdcBack, 0, 0, GWinSizeX, GWinSizeY, SRCCOPY);
 		::ReleaseDC(_hwnd, hdc);
-		::PatBlt(hdcBack, 0, 0, _rect.right, _rect.bottom, WHITENESS); // 백버퍼 초기화 (흰색)
 	}
 }

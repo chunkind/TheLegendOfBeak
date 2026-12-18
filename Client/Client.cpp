@@ -81,7 +81,7 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
     wcex.hInstance = hInstance;
     wcex.hIcon = ::LoadIcon(hInstance, MAKEINTRESOURCE(IDI_Client));
     wcex.hCursor = ::LoadCursor(nullptr, IDC_ARROW);
-    wcex.hbrBackground = (HBRUSH)(COLOR_WINDOW + 1);
+    wcex.hbrBackground = reinterpret_cast<HBRUSH>(::GetStockObject(BLACK_BRUSH));
     wcex.lpszMenuName = nullptr;
     wcex.lpszClassName = L"key";
     wcex.hIconSm = ::LoadIcon(wcex.hInstance, MAKEINTRESOURCE(IDI_SMALL));
@@ -134,49 +134,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         ::EndPaint(hWnd, &ps);
     }
     break;
-    case WM_SIZING:
-    {
-        // 창 크기 조절 시 4:3 비율 유지 + 최대 크기 제한
-        RECT* r = (RECT*)lParam;
-        int32 w = r->right - r->left;
-        int32 h = r->bottom - r->top;
-
-        switch (wParam)
-        {
-        // 가로 또는 대각선 방향 드래그 -> 가로 기준으로 세로 맞춤
-        case WMSZ_LEFT: case WMSZ_RIGHT:
-        case WMSZ_TOPLEFT: case WMSZ_BOTTOMLEFT:
-        case WMSZ_TOPRIGHT: case WMSZ_BOTTOMRIGHT:
-            if (w > MAX_WIN_WIDTH) w = MAX_WIN_WIDTH;
-            h = w * 3 / 4;
-            r->right = r->left + w;
-            r->bottom = r->top + h;
-            break;
-        // 세로 방향 드래그 -> 세로 기준으로 가로 맞춤
-        case WMSZ_TOP: case WMSZ_BOTTOM:
-            if (h > MAX_WIN_HEIGHT) h = MAX_WIN_HEIGHT;
-            w = h * 4 / 3;
-            r->right = r->left + w;
-            r->bottom = r->top + h;
-            break;
-        }
-        return TRUE;
-    }
-    case WM_GETMINMAXINFO:
-    {
-        // 최대화 버튼 클릭 시 최대 크기 제한 + 화면 가운데 정렬
-        MINMAXINFO* mmi = (MINMAXINFO*)lParam;
-        int32 screenW = ::GetSystemMetrics(SM_CXSCREEN);
-        int32 screenH = ::GetSystemMetrics(SM_CYSCREEN);
-
-        // 최대화 시 창 크기
-        mmi->ptMaxSize.x = MAX_WIN_WIDTH;
-        mmi->ptMaxSize.y = MAX_WIN_HEIGHT;
-        // 최대화 시 창 위치 (모니터 가운데)
-        mmi->ptMaxPosition.x = (screenW - MAX_WIN_WIDTH) / 2;
-        mmi->ptMaxPosition.y = (screenH - MAX_WIN_HEIGHT) / 2;
-        return 0;
-    }
     case WM_DESTROY:
         ::PostQuitMessage(0);
         break;
