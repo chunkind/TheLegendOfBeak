@@ -2,34 +2,30 @@
 
 #include "Creature.h"
 
-class Flipbook;
-class Collider;
-class BoxCollider;
-class Player;
-
 class Monster : public Creature
 {
 	using Super = Creature;
 
 public:
 	Monster();
-	virtual ~Monster() override;
 
-	virtual void BeginPlay() override;
-	virtual void Tick() override;
-	virtual void RenderOverlay(HDC hdc) override;
+	void Tick() override;
+	void RenderOverlay(HDC hdc) override;
 
-private:
-	virtual void TickIdle() override;
-	virtual void TickMove() override;
-	virtual void TickSkill() override;
-
-	virtual void UpdateAnimation() override;
+	void StartPeck();
+	void PlayHurt();
 
 private:
-	Flipbook* _flipbookMove[4] = {};
-	float _waitSeconds = 0.f;
+	void TickMove() override;
+	void TickSkill() override;
+	void UpdateAnimation() override;
 
-	Player* _target = nullptr; // TEMP
+	Flipbook* _idle[4] = {};
+	Flipbook* _move[4] = {};
+	Flipbook* _peck[4] = {};
+	Flipbook* _hurt[4] = {};
+	Flipbook* _death[4] = {};
+
+	bool _hurting = false;
+	float _peckTime = 0.f;
 };
-

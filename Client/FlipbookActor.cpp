@@ -32,6 +32,11 @@ void FlipbookActor::Tick()
 void FlipbookActor::TickAnimation()
 {
 	const FlipbookInfo& info = _flipbook->GetInfo();
+	if (!info.frameEnds.empty())
+	{
+		SetClipTime(_sumTime + DT);
+		return;
+	}
 	if (info.loop == false && _idx == info.end)
 		return;
 
@@ -47,6 +52,15 @@ void FlipbookActor::TickAnimation()
 	}
 }
 
+void FlipbookActor::SetClipTime(float elapsed)
+{
+	const FlipbookInfo& clip = _flipbook->GetInfo();
+	_sumTime = clip.loop ? std::fmod(elapsed, clip.duration) : (std::min)(elapsed, clip.duration);
+	_idx = 0;
+	while (_idx < clip.end - clip.start && _sumTime >= clip.frameEnds[_idx])
+		++_idx;
+}
+
 void FlipbookActor::Render(HDC hdc)
 {
 	Super::Render(hdc);
@@ -57,17 +71,19 @@ void FlipbookActor::Render(HDC hdc)
 	const FlipbookInfo& info = _flipbook->GetInfo();
 	Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
 
-	::TransparentBlt(hdc,
-		(int32)_pos.x - info.size.x / 2 - ((int32)cameraPos.x - GWinSizeX / 2),
-		(int32)_pos.y - info.size.y + GPixcelHeight / 2 - ((int32)cameraPos.y - GWinSizeY / 2),
-		info.size.x,
-		info.size.y,
-		info.texture->GetDC(),
-		(info.start + _idx) * info.size.x,
-		info.line * info.size.y,
-		info.size.x,
-		info.size.y,
-		info.texture->GetTransparent());
+	const int32 w = info.size.x, h = info.size.y;
+	const int32 x = (int32)_pos.x - w / 2 - ((int32)cameraPos.x - GWinSizeX / 2);
+	const int32 y = (int32)_pos.y - h + GPixcelHeight / 2 - ((int32)cameraPos.y - GWinSizeY / 2);
+	const int32 sx = (info.start + _idx) * w, sy = info.line * h;
+	HDC source = info.texture->GetDC();
+
+	if (info.useAlpha)
+	{
+		const BLENDFUNCTION blend = { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+		::AlphaBlend(hdc, x, y, w, h, source, sx, sy, w, h, blend);
+	}
+	else
+		::TransparentBlt(hdc, x, y, w, h, source, sx, sy, w, h, info.texture->GetTransparent());
 }
 
 void FlipbookActor::SetFlipbook(Flipbook* flipbook)
@@ -91,6 +107,9 @@ bool FlipbookActor::IsAnimationEnded()
 		return true;
 
 	const FlipbookInfo& info = _flipbook->GetInfo();
+	if (!info.frameEnds.empty())
+		return !info.loop && _sumTime >= info.duration;
+
 	if (info.loop == false && _idx == info.end)
 		return true;
 

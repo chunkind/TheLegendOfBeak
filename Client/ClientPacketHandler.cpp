@@ -10,6 +10,7 @@
 #include "Scene.h"
 #include "Arrow.h"
 #include "Player.h"
+#include "Monster.h"
 #include "ShopUI.h"
 
 /******* Server -> Client *******/
@@ -177,7 +178,12 @@ void ClientPacketHandler::Handle_S_Move(ServerSessionRef session, BYTE* buffer, 
 		if (gameObject)
 		{
 			gameObject->SetDir(info.dir());
-			gameObject->SetState(info.state());
+			auto* monster = dynamic_cast<Monster*>(gameObject);
+			if (monster && info.state() == SKILL)
+				monster->StartPeck();
+			else
+				gameObject->SetState(info.state());
+
 			gameObject->SetCellPos(Vec2Int{ info.posx(), info.posy() });
 			gameObject->info = info;
 		}
@@ -202,16 +208,19 @@ void ClientPacketHandler::Handle_S_Attack(ServerSessionRef session, BYTE* buffer
 		if (myPlayerId == info.objectid())
 			return;
 
-		//GameObject* myPlayer = scene->GetObject(myPlayerId);
 		GameObject* gameObject = scene->GetObject(info.objectid());
-		if (gameObject)
+		if (auto* monster = dynamic_cast<Monster*>(gameObject))
+		{
+			// S_Attack describes the victim. Do not replay a stale MOVE or SKILL.
+			monster->info.set_hp(info.hp());
+			monster->PlayHurt();
+		}
+		else if (gameObject)
 		{
 			gameObject->SetDir(info.dir());
 			gameObject->SetState(info.state());
 			gameObject->SetCellPos(Vec2Int{ info.posx(), info.posy() });
 			gameObject->info = info;
-
-			//myPlayer->SetState(SKILL);
 		}
 	}
 }

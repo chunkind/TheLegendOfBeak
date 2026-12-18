@@ -13,6 +13,8 @@ struct FlipbookInfo
 	int32 line = 0;
 	float duration = 1.f;
 	bool loop = true;
+	bool useAlpha = false;
+	vector<float> frameEnds; // Optional cumulative end times in seconds.
 };
 
 class Flipbook : public Res

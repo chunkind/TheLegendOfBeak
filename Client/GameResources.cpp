@@ -71,7 +71,11 @@ namespace GameResources
 
 		GET(ResMgr)->LoadTexture(L"StoreNcpIdle", L"Sprite\\Player\\lady001_idle.bmp");
 		GET(ResMgr)->LoadTexture(L"StoreNcpMove", L"Sprite\\Player\\lady001_move.bmp");
-		GET(ResMgr)->LoadTexture(L"Dack", L"Sprite\\Monster\\dack.bmp", RGB(255, 0, 255));
+		for (const wchar_t* motion : { L"idle", L"move", L"peck", L"hurt", L"death" })
+		{
+			const wstring key = wstring(L"chicken_") + motion;
+			GET(ResMgr)->LoadTexture(key, L"Sprite\\Monster\\" + key + L"_a.bmp");
+		}
 		GET(ResMgr)->LoadTexture(L"Hit", L"Sprite\\Effect\\Hit.bmp", RGB(0, 0, 0));
 		// UI
 		GET(ResMgr)->LoadTexture(L"Start", L"Sprite\\UI\\Start.bmp");
@@ -165,13 +169,36 @@ namespace GameResources
 
 	void LoadMonster()
 	{
-		const Vec2Int size = { 32 * 2, 32 * 2 };
+		// Each row is one direction. Durations follow the original Aseprite cels.
+		auto load = [](const wstring& motion, bool loop, std::initializer_list<int32> milliseconds)
+		{
+			FlipbookInfo clip;
+			clip.texture = GET(ResMgr)->GetTexture(L"chicken_" + motion);
+			clip.size = { 64, 64 };
+			clip.useAlpha = true;
+			clip.end = static_cast<int32>(milliseconds.size()) - 1;
+			clip.loop = loop;
+			int32 elapsed = 0;
+			for (int32 ms : milliseconds)
+			{
+				elapsed += ms;
+				clip.frameEnds.push_back(elapsed / 1000.f);
+			}
+			clip.duration = clip.frameEnds.back();
 
-		// MOVE
-		CreateFlipbook(L"FB_SnakeUp",    L"Dack", size, 0, 3, 0, 0.5f);
-		CreateFlipbook(L"FB_SnakeDown",  L"Dack", size, 0, 3, 1, 0.5f);
-		CreateFlipbook(L"FB_SnakeLeft",  L"Dack", size, 0, 3, 2, 0.5f);
-		CreateFlipbook(L"FB_SnakeRight", L"Dack", size, 0, 3, 3, 0.5f);
+			for (int32 row = 0; row < 4; ++row)
+			{
+				clip.line = row;
+				clip.name = L"FB_chicken_" + motion + L"_" + std::to_wstring(row);
+				GET(ResMgr)->CreateFlipbook(clip.name)->SetInfo(clip);
+			}
+		};
+
+		load(L"idle",  true,  { 420, 210, 260, 230, 280, 160, 100, 340 });
+		load(L"move",  true,  { 125, 125, 125, 125 });
+		load(L"peck",  false, { 100, 130, 210, 60, 80, 90, 110, 220 });
+		load(L"hurt",  false, { 50, 70, 90, 90 });
+		load(L"death", false, { 110, 140, 90, 70, 100, 110, 140, 240 });
 	}
 
 	void LoadObjects()

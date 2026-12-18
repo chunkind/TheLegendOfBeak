@@ -1,10 +1,8 @@
 ﻿#include "pch.h"
 #include "Monster.h"
-#include "InputMgr.h"
 #include "TimeMgr.h"
 #include "ResMgr.h"
 #include "Flipbook.h"
-#include "CameraComponent.h"
 #include "SceneMgr.h"
 #include "GameScene.h"
 #include "Player.h"
@@ -12,34 +10,43 @@
 
 Monster::Monster()
 {
-	_flipbookMove[DIR_UP] = GET(ResMgr)->GetFlipbook(L"FB_SnakeUp");
-	_flipbookMove[DIR_DOWN] = GET(ResMgr)->GetFlipbook(L"FB_SnakeDown");
-	_flipbookMove[DIR_LEFT] = GET(ResMgr)->GetFlipbook(L"FB_SnakeLeft");
-	_flipbookMove[DIR_RIGHT] = GET(ResMgr)->GetFlipbook(L"FB_SnakeRight");
-
-}
-
-Monster::~Monster()
-{
-
-}
-
-void Monster::BeginPlay()
-{
-	Super::BeginPlay();
-
-	SetState(MOVE);
-	SetState(IDLE);
+	for (int32 row = 0; row < 4; ++row)
+	{
+		const wstring suffix = std::to_wstring(row);
+		_idle[row] = GET(ResMgr)->GetFlipbook(L"FB_chicken_idle_" + suffix);
+		_move[row] = GET(ResMgr)->GetFlipbook(L"FB_chicken_move_" + suffix);
+		_peck[row] = GET(ResMgr)->GetFlipbook(L"FB_chicken_peck_" + suffix);
+		_hurt[row] = GET(ResMgr)->GetFlipbook(L"FB_chicken_hurt_" + suffix);
+		_death[row] = GET(ResMgr)->GetFlipbook(L"FB_chicken_death_" + suffix);
+	}
 }
 
 void Monster::Tick()
 {
 	Super::Tick();
 
+	if (info.state() == DEAD && IsAnimationEnded())
+	{
+		if (GameScene* scene = GET(SceneMgr)->GetGameScene())
+			scene->RemoveActor(this);
+		return;
+	}
+
+	// A hit temporarily overrides the pose, not the server's movement or skill clock.
+	if (_hurting && IsAnimationEnded())
+	{
+		_hurting = false;
+		UpdateAnimation();
+		if (info.state() == SKILL)
+			SetClipTime(_peckTime);
+	}
 }
 
 void Monster::RenderOverlay(HDC hdc)
 {
+	if (info.state() == DEAD || info.maxhp() <= 0)
+		return;
+
 	Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
 	string name = info.name();
 	float hp = info.hp();
@@ -55,111 +62,81 @@ void Monster::RenderOverlay(HDC hdc)
 		, RGB(255, 0, 0), false);
 }
 
-void Monster::TickIdle()
-{
-	GameScene* scene = dynamic_cast<GameScene*>(GET(SceneMgr)->GetCurrentScene());
-	if (scene == nullptr)
-		return;
-
-	return;
-
-	// Find Player
-	if (_target == nullptr)
-		_target = scene->FindClosestPlayer(GetCellPos());
-
-	if (_target)
-	{
-		Vec2Int dir = _target->GetCellPos() - GetCellPos();
-		int32 dist = abs(dir.x) + abs(dir.y);
-		if (dist == 1)
-		{
-			SetDir(GetLookAtDir(_target->GetCellPos()));
-			SetState(SKILL);
-			_waitSeconds = 0.5f;
-		}
-		else
-		{
-			vector<Vec2Int> path;
-			if (scene->FindPath(GetCellPos(), _target->GetCellPos(), OUT path))
-			{
-				if (path.size() > 1)
-				{
-					Vec2Int nextPos = path[1];
-					if (scene->CanGo(nextPos))
-					{
-						SetCellPos(nextPos);
-						SetState(MOVE);
-					}
-				}
-				else
-					SetCellPos(path[0]);
-			}
-		}
-	}
-}
-
 void Monster::TickMove()
 {
-	Vec2 dir = (_destPos - _pos);
-	if (dir.Length() < 5.f)
+	Vec2 delta = _destPos - _pos;
+	const float remaining = delta.Length();
+	const float travel = 50.f * DT;
+	if (remaining <= travel)
 	{
-		SetState(IDLE);
 		_pos = _destPos;
+		SetState(IDLE);
+		return;
 	}
-	else
-	{
-		bool horizontal = abs(dir.x) > abs(dir.y);
-		if (horizontal)
-			SetDir(dir.x < 0 ? DIR_LEFT : DIR_RIGHT);
-		else
-			SetDir(dir.y < 0 ? DIR_UP : DIR_DOWN);
 
-		switch (info.dir())
-		{
-		case DIR_UP:
-			_pos.y -= 50 * DT;
-			break;
-		case DIR_DOWN:
-			_pos.y += 50 * DT;
-			break;
-		case DIR_LEFT:
-			_pos.x -= 50 * DT;
-			break;
-		case DIR_RIGHT:
-			_pos.x += 50 * DT;
-			break;
-		}
-	}
+	_pos += delta * (travel / remaining);
+}
+
+void Monster::StartPeck()
+{
+	// The server can send consecutive SKILL updates without an intervening IDLE.
+	_peckTime = 0.f;
+	SetState(SKILL);
+	if (!_hurting)
+		Reset();
+}
+
+void Monster::PlayHurt()
+{
+	if (info.state() == DEAD)
+		return;
+
+	_hurting = true;
+	UpdateAnimation();
+	Reset();
 }
 
 void Monster::TickSkill()
 {
-	if (_flipbook == nullptr)
-		return;
-
-	if (_waitSeconds > 0)
+	const FlipbookInfo& peck = _peck[info.dir()]->GetInfo();
+	const float impact = peck.frameEnds[3]; // Start of the fifth frame
+	const float previous = _peckTime;
+	_peckTime += DT;
+	if (previous < impact && _peckTime >= impact)
 	{
-		_waitSeconds = max(0, _waitSeconds - DT);
-		return;
+		GameScene* scene = GET(SceneMgr)->GetGameScene();
+		if (scene)
+		{
+			const Vec2Int cell = GetFrontCellPos();
+			if (Player* target = dynamic_cast<Player*>(scene->GetCreatureAt(cell)))
+			{
+				scene->SpawnObject<HitEffect>(cell);
+				target->OnDamaged(this);
+			}
+		}
 	}
 
+	if (_peckTime >= peck.duration)
 	{
-		GameScene* scene = dynamic_cast<GameScene*>(GET(SceneMgr)->GetCurrentScene());
-		if (scene == nullptr)
-			return;
-
-		Creature* creature = scene->GetCreatureAt(GetFrontCellPos());
-		if (creature)
-		{
-			scene->SpawnObject<HitEffect>(GetFrontCellPos());
-			creature->OnDamaged(this);
-		}
-
+		_peckTime = 0.f;
 		SetState(IDLE);
 	}
 }
 
 void Monster::UpdateAnimation()
 {
-	SetFlipbook(_flipbookMove[info.dir()]);
+	const Dir dir = info.dir();
+	if (info.state() == DEAD)
+	{
+		_hurting = false;
+		SetFlipbook(_death[dir]);
+	}
+	else if (_hurting)
+		SetFlipbook(_hurt[dir]);
+	else if (info.state() == SKILL)
+		SetFlipbook(_peck[dir]);
+	else if (info.state() == MOVE)
+		SetFlipbook(_move[dir]);
+	else
+		SetFlipbook(_idle[dir]);
 }

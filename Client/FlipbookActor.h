@@ -21,6 +21,7 @@ public:
 
 protected:
 	virtual void TickAnimation();
+	void SetClipTime(float elapsed);
 
 	Flipbook* _flipbook = nullptr;
 	float _sumTime = 0.f;

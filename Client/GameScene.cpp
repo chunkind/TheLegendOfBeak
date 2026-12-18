@@ -403,7 +403,15 @@ void GameScene::Handle_S_RemoveObject(Protocol::S_RemoveObject& pkt)
 		const uint64 id = pkt.ids(i);
 
 		GameObject* object = GetObject(id);
-		if (object)
+		if (auto* monster = dynamic_cast<Monster*>(object))
+		{
+			// RemoveActor schedules deletion. Only change layers until the death clip ends.
+			std::erase(_actors[LAYER_OBJECT], monster);
+			monster->SetLayer(LAYER_EFFECT);
+			monster->SetState(DEAD);
+			Super::AddActor(monster);
+		}
+		else if (object)
 			RemoveActor(object);
 	}
 }
