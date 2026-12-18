@@ -19,6 +19,7 @@ public:
 
 public:
 	virtual void SetPos(Vec2 pos);
+	void SetDraggable(bool enabled);
 
 public:
 	// The panel owns each attached control until removal, replacement or destruction.
@@ -36,6 +37,8 @@ private:
 	vector<std::unique_ptr<Button>> _buttons;
 
 protected:
+	bool _controlsPlaced = false;
+	bool _draggable = true;
 	bool _isClick = false;
 	POINT _clickPoint = {};
 	POINT _movePoint = {};

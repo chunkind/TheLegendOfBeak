@@ -2,76 +2,169 @@
 #include "ShopUI.h"
 #include "InputMgr.h"
 #include "SceneMgr.h"
+#include "Scene.h"
+#include "Inven.h"
 #include "MyPlayer.h"
 #include "NetMgr.h"
 #include "ClientPacketHandler.h"
+#include "ResMgr.h"
+#include "Sprite.h"
 
 namespace
 {
-	const int32 HEADER_HEIGHT = 50;		// 제목 영역 높이
-	const int32 ROW_HEIGHT = 40;		// 목록 한 줄 높이
-	const int32 FOOTER_HEIGHT = 80;		// 설명 + 하단 영역 높이
-	const int32 PADDING = 20;			// 창 안쪽 여백
+	constexpr int ROW_COUNT = 2;
+	constexpr int ROW_STEP = 88;
+	constexpr int SHOP_WIDTH = 432;
+	constexpr int SHOP_HEIGHT = 384;
+	constexpr int WINDOW_GAP = 16;
+	constexpr RECT BUY_RECT{ 254, 311, 398, 355 };
+	constexpr RECT CLOSE_RECT{ 380, 12, 412, 44 };
+	constexpr COLORREF INK = RGB(59, 32, 24);
+	constexpr COLORREF MUTED_INK = RGB(105, 64, 43);
+	constexpr COLORREF VERMILION = RGB(159, 47, 31);
+
+	RECT RowRect(int row)
+	{
+		const int y = 78 + row * ROW_STEP;
+		return { 24, y, SHOP_WIDTH - 24, y + 72 };
+	}
+
+	Inven* Inventory()
+	{
+		Scene* scene = GET(SceneMgr)->GetCurrentScene();
+		return scene ? dynamic_cast<Inven*>(scene->GetUIByName("Inven")) : nullptr;
+	}
+
+	// Keep the border, blossoms, seal and binding at 1:1. Only the blank paper
+	// between them is shortened horizontally or repeated vertically.
+	void DrawPaper(HDC dc, Sprite* sprite, const RECT& target)
+	{
+		if (!sprite)
+			return;
+
+		const Vec2Int origin = sprite->GetPos();
+		const Vec2Int size = sprite->GetSize();
+		const int width = target.right - target.left;
+		const int height = target.bottom - target.top;
+		const int trim = (size.x - width) / 2;
+		const int extra = height - size.y;
+		const int split = extra ? 128 : height;
+		const BLENDFUNCTION blend{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+		auto strip = [&](int x, int sourceX, int w)
+		{
+			::AlphaBlend(dc, target.left + x, target.top, w, split,
+				sprite->GetDC(), origin.x + sourceX, origin.y, w, split, blend);
+			if (extra)
+				::AlphaBlend(dc, target.left + x, target.top + split, w, height - split,
+					sprite->GetDC(), origin.x + sourceX, origin.y + split - extra, w, height - split, blend);
+		};
+		strip(0, 0, 156);
+		strip(156, 156 + trim, 156);
+		strip(312, 312 + 2 * trim, width - 312);
+	}
+
 }
 
 ShopUI::ShopUI()
 {
-	_size = { 480, 360 };
+	_size = { SHOP_WIDTH, SHOP_HEIGHT };
+	SetPos({ WINDOW_GAP + SHOP_WIDTH / 2.f, GWinSizeY * 0.5f });
 	SetVisible(false);
 }
 
-ShopUI::~ShopUI()
-{
-}
+ShopUI::~ShopUI() = default;
 
 void ShopUI::Open(const wstring& title, const vector<ShopItem>& items)
 {
+	if (Inven* inventory = Inventory())
+	{
+		if (!IsOpen())
+		{
+			_inventoryWasVisible = inventory->IsVisible();
+			_inventoryPos = inventory->GetPos();
+		}
+
+		const float invX = _pos.x + _size.x * 0.5f + WINDOW_GAP + inventory->GetSize().x * 0.5f;
+		inventory->SetDraggable(false);
+		inventory->SetPos({ invX, _pos.y });
+		inventory->SetVisible(true);
+	}
 	_title = title;
 	_items = items;
 	_selectedIdx = 0;
+	_firstRow = 0;
+	_pressed = Control::None;
 	_skipInputOnce = true;
-	_waitingBuy = false;
 	_resultMsg.clear();
 	SetVisible(true);
+}
+
+void ShopUI::Close()
+{
+	if (!IsOpen())
+		return;
+
+	SetVisible(false);
+	_pressed = Control::None;
+	if (Inven* inventory = Inventory())
+	{
+		inventory->SetPos(_inventoryPos);
+		inventory->SetDraggable(true);
+		inventory->SetVisible(_inventoryWasVisible);
+	}
 }
 
 void ShopUI::OnBuyResult(bool success, Protocol::ITEM_TYPE itemType)
 {
 	_waitingBuy = false;
+	if (!IsOpen())
+		return;
 
 	const ShopItem* item = FindItem(itemType);
-	const wstring name = item ? item->name : L"아이템";
-
 	if (success)
 	{
-		_resultMsg = std::format(L"{}을(를) 구매했습니다.", name);
-		_resultColor = RGB(120, 230, 120);
+		_resultMsg = std::format(L"{} 구매 완료", item ? item->name : L"아이템");
+		_resultColor = RGB(26, 91, 64);
 	}
 	else
 	{
 		_resultMsg = L"골드가 부족합니다.";
-		_resultColor = RGB(255, 110, 110);
+		_resultColor = VERMILION;
 	}
 }
 
 const ShopItem* ShopUI::FindItem(Protocol::ITEM_TYPE itemType)
 {
 	for (const ShopItem& item : _items)
-	{
 		if (item.itemType == itemType)
 			return &item;
-	}
 	return nullptr;
 }
 
-void ShopUI::Close()
+void ShopUI::Select(int index)
 {
-	SetVisible(false);
+	_selectedIdx = index;
+	if (index < _firstRow)
+		_firstRow = index;
+	else if (index >= _firstRow + ROW_COUNT)
+		_firstRow = index - ROW_COUNT + 1;
+	_resultMsg.clear();
+}
+
+void ShopUI::BuySelected()
+{
+	if (_items.empty() || _waitingBuy)
+		return;
+
+	// Only S_Buy confirms the purchase and updates the balance.
+	GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Buy(_items[_selectedIdx].itemType));
+	_waitingBuy = true;
+	_resultMsg.clear();
 }
 
 void ShopUI::Tick()
 {
-	if (IsVisible() == false)
+	if (!IsOpen())
 		return;
 
 	if (_skipInputOnce)
@@ -80,99 +173,125 @@ void ShopUI::Tick()
 		return;
 	}
 
-	if (GET(InputMgr)->GetButtonDown(KeyType::Esc))
+	auto* input = GET(InputMgr);
+	if (input->GetButtonDown(KeyType::Esc))
 	{
 		Close();
 		return;
 	}
 
-	if (_items.empty())
+	if (input->GetButtonDown(KeyType::I))
+	{
+		if (Inven* inventory = Inventory())
+			inventory->SetVisible(!inventory->IsVisible());
+		return;
+	}
+
+	const int count = static_cast<int>(_items.size());
+	const RECT panel = GetRect();
+	POINT mouse = input->GetMousePos();
+	mouse.x -= panel.left;
+	mouse.y -= panel.top;
+	const bool inside = IsMouseInRect();
+
+	if (input->GetButtonDown(KeyType::LeftMouse))
+	{
+		_pressed = Control::None;
+		if (inside && ::PtInRect(&CLOSE_RECT, mouse))
+			_pressed = Control::Close;
+		else if (inside && !_waitingBuy && count > 0)
+		{
+			if (::PtInRect(&BUY_RECT, mouse))
+				_pressed = Control::Buy;
+			for (int row = 0; row < ROW_COUNT && _firstRow + row < count; ++row)
+			{
+				const RECT rect = RowRect(row);
+				if (::PtInRect(&rect, mouse))
+					Select(_firstRow + row);
+			}
+		}
+		return;
+	}
+
+	if (input->GetButtonUp(KeyType::LeftMouse))
+	{
+		const Control clicked = _pressed;
+		_pressed = Control::None;
+		if (inside && clicked == Control::Close && ::PtInRect(&CLOSE_RECT, mouse))
+			Close();
+		else if (inside && clicked == Control::Buy && ::PtInRect(&BUY_RECT, mouse))
+			BuySelected();
+		return;
+	}
+
+	if (count == 0 || _waitingBuy || _pressed != Control::None)
 		return;
 
-	const int32 count = static_cast<int32>(_items.size());
-
-	if (GET(InputMgr)->GetButtonDown(KeyType::W) || GET(InputMgr)->GetButtonDown(KeyType::Up))
-	{
-		_selectedIdx = (_selectedIdx - 1 + count) % count;
-		_resultMsg.clear();
-	}
-	else if (GET(InputMgr)->GetButtonDown(KeyType::S) || GET(InputMgr)->GetButtonDown(KeyType::Down))
-	{
-		_selectedIdx = (_selectedIdx + 1) % count;
-		_resultMsg.clear();
-	}
-
-	// 구매 요청: 골드 차감은 서버가 판정하고 S_Buy로 결과를 받는다
-	if (GET(InputMgr)->GetButtonDown(KeyType::SpaceBar) && _waitingBuy == false)
-	{
-		const ShopItem& item = _items[_selectedIdx];
-		GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Buy(item.itemType));
-		_waitingBuy = true;
-	}
+	if (input->GetButtonDown(KeyType::W) || input->GetButtonDown(KeyType::Up))
+		Select((_selectedIdx + count - 1) % count);
+	else if (input->GetButtonDown(KeyType::S) || input->GetButtonDown(KeyType::Down))
+		Select((_selectedIdx + 1) % count);
+	else if (input->GetButtonDown(KeyType::SpaceBar))
+		BuySelected();
 }
 
 void ShopUI::Render(HDC hdc)
 {
-	if (IsVisible() == false)
+	if (!IsOpen())
 		return;
 
-	const int32 left = static_cast<int32>(_pos.x) - _size.x / 2;
-	const int32 top = static_cast<int32>(_pos.y) - _size.y / 2;
-	const int32 right = left + _size.x;
-	const int32 bottom = top + _size.y;
-
-	// 배경 + 테두리
-	Utils::DrawRectAlpha(hdc, _pos, _size.x, _size.y, RGB(20, 20, 30), 220);
-	Utils::DrawRectBorder(hdc, _pos, _size.x, _size.y, RGB(200, 180, 120), 2);
-
-	// ① 제목
-	Utils::DrawText(hdc, { (float)(left + PADDING), (float)(top + 14) }, _title, true, 20, RGB(255, 220, 120));
-	Utils::DrawLineColored(hdc,
-		{ (float)(left + 10), (float)(top + HEADER_HEIGHT) },
-		{ (float)(right - 10), (float)(top + HEADER_HEIGHT) },
-		RGB(120, 110, 90));
-
-	// ② 목록
-	const int32 listTop = top + HEADER_HEIGHT + 10;
-	for (int32 i = 0; i < static_cast<int32>(_items.size()); i++)
+	const RECT panel = GetRect();
+	DrawPaper(hdc, GetSprite(), panel);
+	const int left = panel.left;
+	const int top = panel.top;
+	auto label = [&](int x, int y, const wstring& text, int size, COLORREF color, bool bold = true, UINT align = TA_LEFT)
 	{
-		const ShopItem& item = _items[i];
-		const int32 rowTop = listTop + i * ROW_HEIGHT;
-		const int32 rowCenterY = rowTop + ROW_HEIGHT / 2;
+		const UINT old = ::SetTextAlign(hdc, align | TA_TOP);
+		Utils::DrawText(hdc, { float(left + x), float(top + y) }, text, bold, size, color);
+		::SetTextAlign(hdc, old);
+	};
 
-		// 선택 줄 강조
-		if (i == _selectedIdx)
-		{
-			Utils::DrawRectAlpha(hdc,
-				{ (float)(left + _size.x / 2), (float)rowCenterY },
-				_size.x - 20, ROW_HEIGHT - 4, RGB(255, 255, 255), 50);
-			Utils::DrawText(hdc, { (float)(left + PADDING), (float)(rowTop + 10) }, L"▶", true, 16, RGB(255, 220, 120));
-		}
+	label(SHOP_WIDTH / 2, 11, _title, 24, INK, true, TA_CENTER);
+	DrawSprite(hdc, _pressed == Control::Close ? L"UI_X_Press" : L"Ui_X", left + CLOSE_RECT.left, top + CLOSE_RECT.top);
 
-		Utils::DrawText(hdc, { (float)(left + PADDING + 30), (float)(rowTop + 10) }, item.name, false, 16);
-		Utils::DrawText(hdc, { (float)(right - PADDING), (float)(rowTop + 10) },
-			std::format(L"{} G", item.price), false, 16, RGB(255, 220, 120), true);
+	const int count = static_cast<int>(_items.size());
+	for (int row = 0; row < ROW_COUNT && _firstRow + row < count; ++row)
+	{
+		const int index = _firstRow + row;
+		const ShopItem& item = _items[index];
+		const RECT rect = RowRect(row);
+		if (index == _selectedIdx)
+			DrawPaper(hdc, GET(ResMgr)->GetSprite(L"ShopSelection"),
+				{ left + rect.left, top + rect.top, left + rect.right, top + rect.bottom });
+
+		DrawItemIcon(hdc, item.itemType, left + 48, top + rect.top + 4, 2);
+		label(122, rect.top + 8, item.name, 19, INK);
+		label(122, rect.top + 37, item.desc, 15, MUTED_INK, false);
+		DrawSprite(hdc, L"ShopCoin", left + 320, top + rect.top + 24);
+		label(388, rect.top + 21, std::to_wstring(item.price), 20, INK, true, TA_RIGHT);
 	}
 
-	// ③ 설명
-	const int32 footerTop = bottom - FOOTER_HEIGHT;
-	Utils::DrawLineColored(hdc,
-		{ (float)(left + 10), (float)footerTop },
-		{ (float)(right - 10), (float)footerTop },
-		RGB(120, 110, 90));
+	if (_items.empty())
+		label(SHOP_WIDTH / 2, 144, L"판매 중인 상품이 없습니다.", 17, MUTED_INK, true, TA_CENTER);
+	if (count > ROW_COUNT)
+		label(340, 18, std::format(L"{} / {}", _selectedIdx + 1, count), 14, MUTED_INK, false, TA_CENTER);
 
-	if (_resultMsg.empty() == false)
-		Utils::DrawText(hdc, { (float)(left + PADDING), (float)(footerTop + 10) }, _resultMsg, true, 14, _resultColor);
-	else if (_selectedIdx >= 0 && _selectedIdx < static_cast<int32>(_items.size()))
-		Utils::DrawText(hdc, { (float)(left + PADDING), (float)(footerTop + 10) }, _items[_selectedIdx].desc, false, 14, RGB(220, 220, 220));
+	if (_waitingBuy)
+		label(SHOP_WIDTH / 2, 273, L"구매 확인 중…", 15, MUTED_INK, true, TA_CENTER);
+	else if (!_resultMsg.empty())
+		label(SHOP_WIDTH / 2, 273, _resultMsg, 15, _resultColor, true, TA_CENTER);
+	else
+		label(SHOP_WIDTH / 2, 273, L"W/S 또는 ↑↓ 선택     Space 구매     Esc 닫기", 14, MUTED_INK, false, TA_CENTER);
 
-	// ④ 보유 골드 + 조작 안내
-	int32 money = 0;
-	if (MyPlayer* myPlayer = GET(SceneMgr)->GetMyPlayer())
-		money = myPlayer->info.money();
+	const MyPlayer* player = GET(SceneMgr)->GetMyPlayer();
+	DrawSprite(hdc, L"ShopCoin", left + 30, top + 321);
+	label(60, 320, L"보유 골드", 17, INK);
+	label(208, 318, std::to_wstring(player ? player->info.money() : 0), 19, INK, true, TA_RIGHT);
 
-	Utils::DrawText(hdc, { (float)(left + PADDING), (float)(bottom - 30) },
-		std::format(L"보유 골드: {} G", money), true, 14, RGB(255, 220, 120));
-	Utils::DrawText(hdc, { (float)(right - PADDING), (float)(bottom - 30) },
-		L"W/S 선택   Space 구매   Esc 닫기", false, 14, RGB(180, 180, 180), true);
+	const bool down = _pressed == Control::Buy;
+	const wchar_t* key = (_waitingBuy || count == 0) ? L"ShopBuyDisabled" : down ? L"ShopBuyPressed" : L"ShopBuy";
+	DrawSprite(hdc, key, left + BUY_RECT.left, top + BUY_RECT.top);
+	const int y = BUY_RECT.top + (down ? 1 : 0);
+	label(BUY_RECT.left + 40, y + 7, L"구매", 20, RGB(255, 244, 222), true, TA_CENTER);
+	label(BUY_RECT.left + 104, y + 11, L"Space", 13, INK, true, TA_CENTER);
 }

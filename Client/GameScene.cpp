@@ -131,12 +131,10 @@ void GameScene::Update()
 
 void GameScene::Render(HDC hdc)
 {
-	Super::Render(hdc);
-
-	// debugger 랜더
-	if (isDebugger) {
+	RenderWorld(hdc);
+	if (isDebugger)
 		RenderDebugger(hdc);
-	}
+	RenderUI(hdc);
 }
 
 void GameScene::RenderDebugger(HDC hdc) {
@@ -332,7 +330,7 @@ void GameScene::LoadUI()
 	// 상점 (처음엔 숨김, EventTrigger가 연다)
 	ShopUI* shopUI = new ShopUI();
 	shopUI->SetUIName("ShopUI");
-	shopUI->SetPos(Vec2(GWinSizeX / 2, GWinSizeY / 2 - 20));
+	shopUI->SetSprite(GET(ResMgr)->GetSprite(L"Shop"));
 
 	// Inven 생성
 	Sprite* invenSprite = GET(ResMgr)->GetSprite(L"Inven");
@@ -348,6 +346,7 @@ void GameScene::LoadUI()
 	AddUI(mpBar);
 	AddUI(mnBar);
 	AddUI(miniMap);
+	// Foreground windows draw after the HUD and minimap.
 	AddUI(shopUI);
 	AddUI(inven);
 }

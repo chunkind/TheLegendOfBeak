@@ -29,6 +29,8 @@ public:
 
 private:
 	const ShopItem* FindItem(Protocol::ITEM_TYPE itemType);
+	void Select(int index);
+	void BuySelected();
 
 private:
 	wstring _resultMsg;					// 구매 결과 메시지
@@ -38,6 +40,11 @@ private:
 	wstring _title;
 	vector<ShopItem> _items;
 	int32 _selectedIdx = 0;
+	int32 _firstRow = 0;
+	enum class Control { None, Close, Buy };
+	Control _pressed = Control::None;
+	bool _inventoryWasVisible = false;
+	Vec2 _inventoryPos = {};
 
 	// 상점을 연 Space 입력이 같은 프레임에 상점 입력으로 처리되지 않도록 한 프레임 무시
 	bool _skipInputOnce = false;

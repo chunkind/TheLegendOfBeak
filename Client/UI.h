@@ -31,6 +31,9 @@ public:
 	Sprite* GetSprite() { return _sprite; }
 
 protected:
+	static void DrawSprite(HDC dc, const wchar_t* key, int x, int y, int scale = 1);
+	static void DrawItemIcon(HDC dc, Protocol::ITEM_TYPE type, int x, int y, int scale = 1);
+
 	bool	_visible = false;
 	string	_uiName = "";
 	Vec2	_pos = { 0, 0 };

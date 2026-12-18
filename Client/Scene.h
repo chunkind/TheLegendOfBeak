@@ -27,6 +27,10 @@ public:
 
 	UI* GetUIByName(string name);
 
+protected:
+	void RenderWorld(HDC hdc);
+	void RenderUI(HDC hdc);
+
 public:
 	vector<Actor*> _actors[LAYER_MAXCOUNT];
 	vector<UI*> _uis;

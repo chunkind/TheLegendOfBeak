@@ -29,13 +29,14 @@ void Panel::BeginPlay()
 		button->SetPos(_pos + button->GetPos());
 		button->BeginPlay();
 	}
+	_controlsPlaced = true;
 }
 
 void Panel::Tick()
 {
 	Super::Tick();
 
-	if (GET(InputMgr)->GetButtonDown(KeyType::LeftMouse)) {
+	if (_draggable && GET(InputMgr)->GetButtonDown(KeyType::LeftMouse)) {
 		if (IsMouseInRect())
 		{
 			_isClick = true;
@@ -53,18 +54,7 @@ void Panel::Tick()
 		_movePoint.x = mousePos.x - _clickPoint.x;
 		_movePoint.y = mousePos.y - _clickPoint.y;
 
-		_pos.x += _movePoint.x;
-		_pos.y += _movePoint.y;
-
-		if (_header != nullptr)
-		{
-			_header->SetPos({ _header->GetPos().x + _movePoint.x , _header->GetPos().y + _movePoint.y });
-		}
-		for (const auto& button : _buttons)
-		{
-			button->SetPos({ button->GetPos().x + _movePoint.x, button->GetPos().y + _movePoint.y });
-		}
-
+		SetPos(_pos + Vec2(_movePoint));
 		_clickPoint = mousePos;
 	}
 
@@ -94,14 +84,25 @@ void Panel::Render(HDC hdc)
 
 void Panel::SetPos(Vec2 pos)
 {
+	const Vec2 delta = pos - _pos;
 	Super::SetPos(pos);
 
-	if (_header != nullptr)
-	{
-		_header->SetSize({ _size.x, 20 });
-		_header->SetPos({ 50, 50 });
-		//_header->SetPos({ pos.x, pos.y - _size.y/2 + _header->GetSize().y/2 });
-	}
+	// BeginPlay converts these local offsets to screen coordinates once.
+	if (!_controlsPlaced)
+		return;
+
+	if (_header)
+		_header->SetPos(_header->GetPos() + delta);
+	for (const auto& button : _buttons)
+		button->SetPos(button->GetPos() + delta);
+}
+
+void Panel::SetDraggable(bool enabled)
+{
+	_draggable = enabled;
+	_isClick = false;
+	for (const auto& button : _buttons)
+		button->SetButtonState(BS_Default);
 }
 
 bool Panel::Owns(const UI* ui) const

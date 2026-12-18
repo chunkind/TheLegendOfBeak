@@ -87,6 +87,8 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"Inven", L"Sprite\\UI\\ui_inven_a.bmp");
 		GET(ResMgr)->LoadTexture(L"InvenHeader", L"Sprite\\UI\\ui_inven_header_a.bmp");
 		GET(ResMgr)->LoadTexture(L"Items", L"Sprite\\UI\\ui_items_a.bmp");
+		GET(ResMgr)->LoadTexture(L"Shop", L"Sprite\\UI\\ui_shop_a.bmp");
+		GET(ResMgr)->LoadTexture(L"ShopParts", L"Sprite\\UI\\ui_shop_parts_a.bmp");
 		//Building
 		GET(ResMgr)->LoadTexture(L"Tree", L"Sprite\\Map\\tree.bmp", RGB(255, 0, 255));
 		GET(ResMgr)->LoadTexture(L"Tree01", L"Sprite\\Map\\tree_01.bmp", RGB(255, 0, 255));
@@ -118,6 +120,14 @@ namespace GameResources
 		GET(ResMgr)->CreateSprite(L"Items_Posion", items, 0, 32, 32, 32);
 		GET(ResMgr)->CreateSprite(L"Items_MpPotion", items, 32, 32, 32, 32);
 		GET(ResMgr)->CreateSprite(L"UI_Slot_Selected", items, 64, 32, 32, 32);
+
+		GET(ResMgr)->CreateSprite(L"Shop", GET(ResMgr)->GetTexture(L"Shop"));
+		Texture* shopParts = GET(ResMgr)->GetTexture(L"ShopParts");
+		GET(ResMgr)->CreateSprite(L"ShopSelection", shopParts, 0, 0, 432, 72);
+		GET(ResMgr)->CreateSprite(L"ShopBuy", shopParts, 0, 72, 144, 44);
+		GET(ResMgr)->CreateSprite(L"ShopBuyPressed", shopParts, 144, 72, 144, 44);
+		GET(ResMgr)->CreateSprite(L"ShopBuyDisabled", shopParts, 288, 72, 144, 44);
+		GET(ResMgr)->CreateSprite(L"ShopCoin", shopParts, 0, 118, 24, 24);
 
 		// 지형지물
 		GET(ResMgr)->CreateSprite(L"TreeDead01", GET(ResMgr)->GetTexture(L"Tree"), 0, 0, 64, 64);

@@ -63,20 +63,32 @@ void Scene::Update()
 
 void Scene::Render(HDC hdc)
 {
+	RenderWorld(hdc);
+	RenderUI(hdc);
+}
+
+void Scene::RenderWorld(HDC hdc)
+{
 	vector<Actor*>& actors = _actors[LAYER_OBJECT];
 	std::sort(actors.begin(), actors.end(), [=](Actor* a, Actor* b)
 		{
 			return a->GetPos().y < b->GetPos().y;
 		});
 
-	for (const vector<Actor*>& actors : _actors)
-		for (Actor* actor : actors)
+	for (int layer = 0; layer < LAYER_MAXCOUNT; ++layer)
+	{
+		// Draw world labels above the canopy but below dialogue and the HUD.
+		if (layer == LAYER_EVENT)
+			for (Actor* actor : _actors[LAYER_OBJECT])
+				actor->RenderOverlay(hdc);
+
+		for (Actor* actor : _actors[layer])
 			actor->Render(hdc);
+	}
+}
 
-	// Draw world labels above the canopy and below the HUD.
-	for (Actor* actor : _actors[LAYER_OBJECT])
-		actor->RenderOverlay(hdc);
-
+void Scene::RenderUI(HDC hdc)
+{
 	for (UI* ui : _uis)
 	{
 		if (ui->IsVisible())

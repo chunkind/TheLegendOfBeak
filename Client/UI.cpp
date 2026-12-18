@@ -2,6 +2,7 @@
 #include "UI.h"
 #include "InputMgr.h"
 #include "Sprite.h"
+#include "ResMgr.h"
 
 UI::UI()
 {
@@ -99,4 +100,28 @@ bool UI::IsMouseInRect()
 		return false;
 
 	return true;
+}
+
+void UI::DrawSprite(HDC dc, const wchar_t* key, int x, int y, int scale)
+{
+	Sprite* sprite = GET(ResMgr)->GetSprite(key);
+	if (!sprite)
+		return;
+
+	const Vec2Int src = sprite->GetPos();
+	const Vec2Int size = sprite->GetSize();
+	const BLENDFUNCTION blend{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+	::AlphaBlend(dc, x, y, size.x * scale, size.y * scale,
+		sprite->GetDC(), src.x, src.y, size.x, size.y, blend);
+}
+
+void UI::DrawItemIcon(HDC dc, Protocol::ITEM_TYPE type, int x, int y, int scale)
+{
+	const wchar_t* icon = L"UI_Slot";
+	if (type == Protocol::ITEM_TYPE_HP_POTION)
+		icon = L"Items_Posion";
+	else if (type == Protocol::ITEM_TYPE_MP_POTION)
+		icon = L"Items_MpPotion";
+
+	DrawSprite(dc, icon, x, y, scale);
 }
