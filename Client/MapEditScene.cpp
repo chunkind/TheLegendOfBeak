@@ -43,6 +43,7 @@ void MapEditScene::Init()
 
 void MapEditScene::Update()
 {
+	const Vec2 previous = _pos;
 	if (GET(InputMgr)->GetButton(KeyType::Up))
 		_pos.y += 10;
 	else if (GET(InputMgr)->GetButton(KeyType::Down))
@@ -60,8 +61,9 @@ void MapEditScene::Update()
 		GET(ResMgr)->LoadTilemap(L"Tilemap_01", VillageMap::CollisionFile);
 	}
 
+	const Vec2 delta = _pos - previous;
 	for (auto* layer : _actors[LAYER_BACKGROUND])
-		layer->SetPos(_pos);
+		layer->SetPos(layer->GetPos() + delta);
 	for (auto* tilemap : _actors[LAYER_OBJECT])
 		tilemap->SetPos(_pos);
 
@@ -75,13 +77,10 @@ void MapEditScene::Render(HDC hdc)
 
 void MapEditScene::LoadMap()
 {
-	// Keep both map layers below the editable grid.
-	for (const auto* key : { L"Stage01", L"Stage01Trees" })
-	{
-		auto* layer = new SpriteActor();
-		layer->SetSprite(GET(ResMgr)->GetSprite(key));
-		layer->SetCenterPos(false);
-		layer->SetLayer(LAYER_BACKGROUND);
-		AddActor(layer);
-	}
+	auto* ground = new SpriteActor();
+	ground->SetSprite(GET(ResMgr)->GetSprite(L"Stage01"));
+	ground->SetCenterPos(false);
+	ground->SetLayer(LAYER_BACKGROUND);
+	AddActor(ground);
+	GameResources::AddVillageObjects(*this, LAYER_BACKGROUND);
 }

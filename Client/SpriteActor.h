@@ -16,10 +16,10 @@ public:
 
 	void SetSprite(Sprite* sprite) { _sprite = sprite; }
 	Sprite* GetSprite() { return _sprite; }
-	void SetCenterPos(bool isCenter) { _isCenterPos = isCenter; }
+	void SetCenterPos(bool isCenter) { _isCenterPos = isCenter; _pivot = {}; }
+	void SetPivot(Vec2Int pivot) { _pivot = pivot; _isCenterPos = false; }
 
 	void SetAlpha(bool alpha) { _isAlpha = alpha; }
-	void SetFooter(bool footer) { _footer = footer; }
 
 	void RenderAlpha(HDC hdc, Vec2Int size, int xPos, int yPos);
 	void RenderNonAlpha(HDC hdc, Vec2Int size, int xPos, int yPos);
@@ -28,6 +28,6 @@ protected:
 	Sprite* _sprite = nullptr;
 	bool _isCenterPos = true;
 	bool _isAlpha = false;
-	bool _footer = false;
+	Vec2Int _pivot = {};
 };
 

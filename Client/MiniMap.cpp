@@ -3,6 +3,7 @@
 #include "GameScene.h"
 #include "SceneMgr.h"
 #include "Actor.h"
+#include "SpriteActor.h"
 #include "Tilemap.h"
 #include "ResMgr.h"
 #include "Core.h"
@@ -138,7 +139,7 @@ void MiniMap::Render(HDC hdc)
 			Actor* obj = actors[i];
 
 			// 나는 다른 점에 가려지지 않게 루프 끝나고 따로 그림
-			if (obj == myPlayer)
+			if (obj == myPlayer || dynamic_cast<SpriteActor*>(obj))
 				continue;
 
 			int32 px = (int32)(obj->GetPos().x / tileSize * ratioX);

@@ -2,6 +2,11 @@
 #include "GameResources.h"
 #include "ResMgr.h"
 #include "Flipbook.h"
+#include "Scene.h"
+#include "SpriteActor.h"
+#include "Texture.h"
+#include <algorithm>
+#include <fstream>
 
 namespace
 {
@@ -45,9 +50,85 @@ namespace GameResources
 	{
 		auto* resources = GET(ResMgr);
 		auto* ground = resources->LoadTexture(L"Stage01", L"Sprite\\Map\\main01.bmp");
-		auto* trees = resources->LoadTexture(L"Stage01Trees", L"Sprite\\Map\\main01_trees.bmp");
 		resources->CreateSprite(L"Stage01", ground);
-		resources->CreateSprite(L"Stage01Trees", trees);
+	}
+
+	void AddVillageObjects(Scene& scene, LAYER_TYPE layer)
+	{
+		auto* resources = GET(ResMgr);
+		const auto folder = resources->GetResourcePath() / L"Sprite\\Map";
+		vector<SpriteActor*> props;
+		auto place = [&](Sprite* sprite, float cellX, int cellY, Vec2Int pivot, bool alpha = false)
+		{
+			auto* prop = new SpriteActor();
+			prop->SetSprite(sprite);
+			prop->SetPivot(pivot);
+			prop->SetAlpha(alpha);
+			prop->SetLayer(layer);
+			prop->SetPos({ (cellX + 0.5f) * GPixcelWidth, (cellY + 0.5f) * GPixcelHeight });
+			props.push_back(prop);
+		};
+
+		// Village objects share the same atlas format. The anchor row controls depth.
+		auto loadAtlas = [&](const wstring& name, const wstring& textureKey, const wstring& spritePrefix)
+		{
+			std::ifstream placements{ folder / (name + L".txt") };
+			if (!placements)
+				return;
+
+			auto* sheet = resources->LoadTexture(textureKey, L"Sprite\\Map\\" + name + L".bmp");
+			const auto size = sheet->GetSize();
+			// Map cell, atlas rectangle and pivot relative to its top left.
+			// Border trees can have their trunks outside the visible map.
+			float cellX;
+			int cellY, x, y, w, h, pivotX, pivotY;
+			while (placements >> cellX >> cellY >> x >> y >> w >> h >> pivotX >> pivotY)
+			{
+				if (x < 0 || y < 0 || w <= 0 || h <= 0 || x > size.x - w || y > size.y - h)
+					continue;
+
+				auto* sprite = resources->CreateSprite(std::format(L"{}_{}_{}", spritePrefix, x, y), sheet, x, y, w, h);
+				place(sprite, cellX, cellY, { pivotX, pivotY }, true);
+			}
+		};
+
+		// Decks sort behind the first walkable row. Rails and posts use their own rows.
+		loadAtlas(L"main01_bridges", L"VillageBridges", L"VillageBridge");
+		loadAtlas(L"main01_dock", L"VillageDock", L"VillageDock");
+
+		// Place walls before lamps and other props on the same row.
+		loadAtlas(L"main01_walls", L"VillageWalls", L"VillageWall");
+
+		if (std::ifstream lamps{ folder / L"main01_lanterns.txt" })
+		{
+			auto* sheet = resources->LoadTexture(L"VillageLanterns", L"Sprite\\Map\\main01_lanterns.bmp");
+			constexpr int frameWidth = 40;
+			const auto size = sheet->GetSize();
+			int x, y, frame;
+			while (lamps >> x >> y >> frame)
+			{
+				if (x < 0 || x >= GMapWidth || y < 0 || y >= GMapHeight || frame < 0 || frame >= size.x / frameWidth)
+					continue;
+
+				auto* sprite = resources->CreateSprite(std::format(L"VillageLantern_{}", frame),
+					sheet, frame * frameWidth, 0, frameWidth, size.y);
+				place(sprite, static_cast<float>(x), y, { frameWidth / 2, size.y - GPixcelHeight / 2 });
+			}
+		}
+
+		loadAtlas(L"main01_buildings", L"VillageBuildings", L"VillageBuilding");
+		loadAtlas(L"main01_wells_jars", L"VillageWellsAndJars", L"VillageWellJar");
+		loadAtlas(L"main01_jumak_furniture", L"VillageJumakFurniture", L"VillageFurniture");
+		loadAtlas(L"main01_jumak_stove", L"VillageJumakStove", L"VillageStove");
+		loadAtlas(L"main01_rocks_shrubs", L"VillageRocksAndShrubs", L"VillageRockShrub");
+		loadAtlas(L"main01_trees", L"VillageTrees", L"VillageTree");
+
+		// The map editor draws props below its grid in insertion order.
+		std::stable_sort(props.begin(), props.end(), [](Actor* a, Actor* b) {
+			return a->GetPos().y < b->GetPos().y;
+		});
+		for (auto* prop : props)
+			scene.AddActor(prop);
 	}
 
 	void LoadTextures()

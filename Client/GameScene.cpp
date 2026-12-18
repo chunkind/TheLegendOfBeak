@@ -255,17 +255,12 @@ bool GameScene::RemoveActor(Actor* actor)
 
 void GameScene::LoadMap()
 {
-	auto addLayer = [this](const wchar_t* key, LAYER_TYPE layer)
-	{
-		auto* actor = new SpriteActor();
-		actor->SetSprite(GET(ResMgr)->GetSprite(key));
-		actor->SetCenterPos(false);
-		actor->SetLayer(layer);
-		AddActor(actor);
-	};
-
-	addLayer(L"Stage01", LAYER_BACKGROUND);
-	addLayer(L"Stage01Trees", LAYER_FOREGROUND);
+	auto* ground = new SpriteActor();
+	ground->SetSprite(GET(ResMgr)->GetSprite(L"Stage01"));
+	ground->SetCenterPos(false);
+	ground->SetLayer(LAYER_BACKGROUND);
+	AddActor(ground);
+	GameResources::AddVillageObjects(*this, LAYER_OBJECT);
 }
 
 void GameScene::LoadTilemap()

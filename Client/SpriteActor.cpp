@@ -34,22 +34,13 @@ void SpriteActor::Render(HDC hdc)
 	if (_sprite == nullptr)
 		return;
 
-	Vec2Int size = _sprite->GetSize();
-	Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
-
-
-	int32 startXpos = 0;
-	int32 startYpos = 0;
-	if (_isCenterPos)
-	{
-		startXpos = (int32)_pos.x - size.x / 2 - ((int32)cameraPos.x - GWinSizeX / 2);
-		startYpos = (int32)_pos.y - size.y / 2 - ((int32)cameraPos.y - GWinSizeY / 2);
-	}
-	else
-	{
-		startXpos = (int32)_pos.x - ((int32)cameraPos.x - GWinSizeX / 2);
-		startYpos = (int32)_pos.y - ((int32)cameraPos.y - GWinSizeY / 2);
-	}
+	const Vec2Int size = _sprite->GetSize();
+	const Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
+	const Vec2Int pivot = _isCenterPos ? Vec2Int{ size.x / 2, size.y / 2 } : _pivot;
+	const int32 startXpos = (int32)_pos.x - pivot.x - ((int32)cameraPos.x - GWinSizeX / 2);
+	const int32 startYpos = (int32)_pos.y - pivot.y - ((int32)cameraPos.y - GWinSizeY / 2);
+	if (startXpos >= GWinSizeX || startYpos >= GWinSizeY || startXpos + size.x <= 0 || startYpos + size.y <= 0)
+		return;
 
 	if (_isAlpha)
 		RenderAlpha(hdc, size, startXpos, startYpos);

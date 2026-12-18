@@ -70,9 +70,13 @@ void Scene::Render(HDC hdc)
 void Scene::RenderWorld(HDC hdc)
 {
 	vector<Actor*>& actors = _actors[LAYER_OBJECT];
-	std::sort(actors.begin(), actors.end(), [=](Actor* a, Actor* b)
+	std::stable_sort(actors.begin(), actors.end(), [](Actor* a, Actor* b)
 		{
-			return a->GetPos().y < b->GetPos().y;
+			if (a->GetPos().y != b->GetPos().y)
+				return a->GetPos().y < b->GetPos().y;
+
+			// On the same row, draw scenery first regardless of approach direction.
+			return dynamic_cast<SpriteActor*>(a) && !dynamic_cast<SpriteActor*>(b);
 		});
 
 	for (int layer = 0; layer < LAYER_MAXCOUNT; ++layer)

@@ -1,10 +1,13 @@
 ﻿#pragma once
 
+class Scene;
+
 // Game resource registration (textures, sprites, flipbooks, sounds).
 // ResMgr only loads/caches; what the game uses is decided here.
 namespace GameResources
 {
 	void LoadAll();
+	void AddVillageObjects(Scene& scene, LAYER_TYPE layer);
 	void LoadVillage();
 
 	// Textures
