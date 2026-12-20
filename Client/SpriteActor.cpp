@@ -27,25 +27,59 @@ void SpriteActor::Tick()
 
 }
 
-void SpriteActor::Render(HDC hdc)
+RECT SpriteActor::GetScreenRect() const
 {
-	Super::Render(hdc);
-
-	if (_sprite == nullptr)
-		return;
+	if (!_sprite)
+		return {};
 
 	const Vec2Int size = _sprite->GetSize();
 	const Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
 	const Vec2Int pivot = _isCenterPos ? Vec2Int{ size.x / 2, size.y / 2 } : _pivot;
-	const int32 startXpos = (int32)_pos.x - pivot.x - ((int32)cameraPos.x - GWinSizeX / 2);
-	const int32 startYpos = (int32)_pos.y - pivot.y - ((int32)cameraPos.y - GWinSizeY / 2);
-	if (startXpos >= GWinSizeX || startYpos >= GWinSizeY || startXpos + size.x <= 0 || startYpos + size.y <= 0)
+	const int32 x = int32(_pos.x) - pivot.x - (int32(cameraPos.x) - GWinSizeX / 2);
+	const int32 y = int32(_pos.y) - pivot.y - (int32(cameraPos.y) - GWinSizeY / 2);
+	return { x, y, x + size.x, y + size.y };
+}
+
+bool SpriteActor::HitTestPixel(POINT mouse) const
+{
+	const RECT rect = GetScreenRect();
+	if (!::PtInRect(&rect, mouse))
+		return false;
+
+	const Vec2Int origin = _sprite->GetPos();
+	const int x = origin.x + (mouse.x - rect.left);
+	const int y = origin.y + (mouse.y - rect.top);
+	const HDC dc = _sprite->GetDC();
+	if (!_isAlpha)
+	{
+		const COLORREF color = ::GetPixel(dc, x, y);
+		return color != CLR_INVALID && color != static_cast<COLORREF>(_sprite->GetTransparent());
+	}
+
+	// GetPixel omits the alpha byte. Read the selected BGRA sheet in its native row order.
+	DIBSECTION dib{};
+	if (::GetObjectW(::GetCurrentObject(dc, OBJ_BITMAP), sizeof(dib), &dib) != sizeof(dib))
+		return false;
+	const auto& bmp = dib.dsBm;
+	if (!bmp.bmBits || bmp.bmBitsPixel != 32 || x < 0 || y < 0 || x >= bmp.bmWidth || y >= bmp.bmHeight)
+		return false;
+	const int row = dib.dsBmih.biHeight > 0 ? bmp.bmHeight - 1 - y : y;
+	const auto* pixels = static_cast<const BYTE*>(bmp.bmBits) + size_t(row) * bmp.bmWidthBytes;
+	return pixels[4 * x + 3] != 0;
+}
+
+void SpriteActor::Render(HDC hdc)
+{
+	Super::Render(hdc);
+
+	const RECT rect = GetScreenRect();
+	if (rect.left >= GWinSizeX || rect.top >= GWinSizeY || rect.right <= 0 || rect.bottom <= 0)
 		return;
 
 	if (_isAlpha)
-		RenderAlpha(hdc, size, startXpos, startYpos);
+		RenderAlpha(hdc, _sprite->GetSize(), rect.left, rect.top);
 	else
-		RenderNonAlpha(hdc, size, startXpos, startYpos);
+		RenderNonAlpha(hdc, _sprite->GetSize(), rect.left, rect.top);
 }
 
 void SpriteActor::RenderAlpha(HDC hdc, Vec2Int size, int xPos, int yPos)

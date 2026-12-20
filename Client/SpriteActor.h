@@ -14,6 +14,9 @@ public:
 	virtual void Tick() override;
 	virtual void Render(HDC hdc) override;
 
+	RECT GetScreenRect() const;
+	bool HitTestPixel(POINT mouse) const;
+
 	void SetSprite(Sprite* sprite) { _sprite = sprite; }
 	Sprite* GetSprite() { return _sprite; }
 	void SetCenterPos(bool isCenter) { _isCenterPos = isCenter; _pivot = {}; }
