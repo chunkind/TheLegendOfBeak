@@ -28,16 +28,23 @@
 #include "TopPanel.h"
 #include "Button.h"
 #include <map>
+#include <string_view>
 
-// Reuse one font and two 32px color swatches for the lifetime of the overlay.
+// GDI resources are shared across frames until the debug overlay is closed.
 struct GameScene::DebugGrid
 {
+	static constexpr int PanelLeft = 172;
+	static constexpr int PanelWidth = 350;
+	static constexpr int PanelHeight = 42;
+
 	explicit DebugGrid(HDC target)
 	{
-		font = ::CreateFont(11, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
+		tileFont = ::CreateFont(11, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
 			DEFAULT_CHARSET, 0, 0, 0, 0, L"Malgun Gothic");
+		panelFont = ::CreateFontW(-12, 0, 0, 0, FW_NORMAL, FALSE, FALSE, FALSE, HANGUL_CHARSET,
+			OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, NONANTIALIASED_QUALITY, DEFAULT_PITCH, L"Dotum");
 		colors = ::CreateCompatibleDC(target);
-		bitmap = ::CreateCompatibleBitmap(target, 2 * GPixcelWidth, GPixcelHeight);
+		bitmap = ::CreateCompatibleBitmap(target, PanelWidth, GPixcelHeight + PanelHeight);
 		if (!colors || !bitmap || !::SelectObject(colors, bitmap))
 			return;
 
@@ -48,6 +55,9 @@ struct GameScene::DebugGrid
 		::OffsetRect(&tile, GPixcelWidth, 0);
 		::SetDCBrushColor(colors, RGB(0, 0, 255));
 		::FillRect(colors, &tile, brush);
+		const RECT panel{ 0, GPixcelHeight, PanelWidth, GPixcelHeight + PanelHeight };
+		::SetDCBrushColor(colors, RGB(52, 29, 33));
+		::FillRect(colors, &panel, brush);
 		ready = true;
 	}
 
@@ -55,7 +65,8 @@ struct GameScene::DebugGrid
 	{
 		if (colors) ::DeleteDC(colors);
 		if (bitmap) ::DeleteObject(bitmap);
-		if (font) ::DeleteObject(font);
+		if (tileFont) ::DeleteObject(tileFont);
+		if (panelFont) ::DeleteObject(panelFont);
 	}
 
 	DebugGrid(const DebugGrid&) = delete;
@@ -74,11 +85,74 @@ struct GameScene::DebugGrid
 		if (added)
 			it->second = std::format(L"({},{})", cell.x, cell.y);
 		const auto& text = it->second;
-		::SetTextColor(target, canGo ? RGB(0, 255, 0) : RGB(255, 255, 255));
+		::SetTextColor(target, canGo ? RGB(31, 69, 63) : RGB(255, 246, 227));
 		::TextOut(target, x, y + 18, text.c_str(), static_cast<int>(text.size()));
 	}
 
-	HFONT font = nullptr;
+	void DrawPanel(HDC dc, const GameScene& scene, std::optional<Vec2Int> mouseCell, int top) const
+	{
+		constexpr int left = PanelLeft;
+		constexpr COLORREF beige = RGB(228, 191, 146);
+		constexpr COLORREF ivory = RGB(255, 246, 227);
+		constexpr COLORREF gold = RGB(255, 213, 123);
+
+		const int saved = ::SaveDC(dc);
+		if (!saved)
+			return;
+
+		// Draw the panel from the same cached bitmap as the collision colors.
+		constexpr BLENDFUNCTION shade{ AC_SRC_OVER, 0, 204, 0 };
+		::AlphaBlend(dc, left, top, PanelWidth, PanelHeight, colors, 0, GPixcelHeight,
+			PanelWidth, PanelHeight, shade);
+		::SelectObject(dc, ::GetStockObject(DC_PEN));
+		::SelectObject(dc, ::GetStockObject(NULL_BRUSH));
+		::SetDCPenColor(dc, RGB(192, 141, 89));
+		::RoundRect(dc, left, top, left + PanelWidth, top + PanelHeight, 5, 5);
+		::SetDCPenColor(dc, RGB(174, 120, 85));
+		for (int x : { 118, 236 })
+		{
+			::MoveToEx(dc, left + x, top + 7, nullptr);
+			::LineTo(dc, left + x, top + PanelHeight - 7);
+		}
+
+		if (panelFont)
+			::SelectObject(dc, panelFont);
+		::SetBkMode(dc, TRANSPARENT);
+		::SetTextAlign(dc, TA_LEFT | TA_TOP);
+		auto text = [&](int x, int row, int width, std::wstring_view value, COLORREF color, UINT align = DT_LEFT)
+		{
+			RECT bounds{ left + x, top + 4 + row * 17, left + x + width, top + 21 + row * 17 };
+			::SetTextColor(dc, color);
+			::DrawTextW(dc, value.data(), static_cast<int>(value.size()), &bounds,
+				DT_SINGLELINE | DT_VCENTER | DT_NOPREFIX | DT_END_ELLIPSIS | align);
+		};
+
+		const auto fps = GET(TimeMgr)->GetFps();
+		const auto rateColor = fps >= 60 ? RGB(168, 195, 86) : fps >= 30 ? RGB(255, 183, 68) : RGB(237, 101, 80);
+		auto count = std::to_wstring(scene.GetActorCount());
+		for (auto i = count.size(); i > 3; i -= 3)
+			count.insert(i - 3, 1, L',');
+
+		text(11, 0, 97, VillageMap::Map(scene.GetMapId()).name, gold);
+		text(129, 0, 46, std::format(L"{} FPS", fps), rateColor);
+		text(176, 0, 50, std::format(L"{:.1f} ms", DT * 1000.f), ivory, DT_RIGHT);
+		text(247, 0, 28, L"객체", beige);
+		text(278, 0, 61, count, ivory, DT_RIGHT);
+
+		auto point = [](Vec2Int p) { return std::format(L"({}, {})", p.x, p.y); };
+		auto* player = GET(SceneMgr)->GetMyPlayer();
+		const auto* input = GET(InputMgr);
+		text(11, 1, 40, L"캐릭터", beige);
+		text(53, 1, 55, player ? point(player->GetCellPos()) : L"-", ivory, DT_RIGHT);
+		text(129, 1, 40, L"마우스", beige);
+		text(171, 1, 55, mouseCell ? point(*mouseCell) : L"-", ivory, DT_RIGHT);
+		text(247, 1, 28, L"픽셀", beige);
+		text(278, 1, 61, input->IsMouseInViewport() ? point(input->GetMousePos()) : L"-", ivory, DT_RIGHT);
+		::RestoreDC(dc, saved);
+	}
+
+	HFONT tileFont = nullptr;
+	HFONT panelFont = nullptr;
 	HDC colors = nullptr;
 	HBITMAP bitmap = nullptr;
 	bool ready = false;
@@ -182,10 +256,11 @@ void GameScene::Render(HDC hdc)
 		_arcade.Render(hdc);
 		if (auto* money = dynamic_cast<RectBar*>(GetUIByName("MnBar")); money && money->IsVisible())
 			money->RenderBalance(hdc, _arcade.DisplayedMoney());
-		return;
 	}
 	if (isDebugger)
 		RenderDebugger(hdc);
+	if (_arcade.IsOpen())
+		return;
 
 	if (_mapId == VillageMap::HeroHomeId)
 		RenderBedHint(hdc);
@@ -521,6 +596,27 @@ void GameScene::RenderDebugger(HDC hdc)
 	if (!_debugGrid->ready)
 		return;
 
+	// Leave room for the temporary reward and revival messages above the panel.
+	const auto now = ::GetTickCount64();
+	const bool reward = now < _rewardUntil;
+	const int top = reward && _rewardLevel ? 110 : (reward || now < _reviveUntil) ? 56 : 11;
+	const auto mouseCell = GetMouseCell();
+	if (!_arcade.IsOpen())
+	{
+		if (const int saved = ::SaveDC(hdc))
+		{
+			// Show the world through the translucent panel without a second layer of numbers.
+			::ExcludeClipRect(hdc, DebugGrid::PanelLeft, top,
+				DebugGrid::PanelLeft + DebugGrid::PanelWidth, top + DebugGrid::PanelHeight);
+			RenderDebugGrid(hdc, mouseCell);
+			::RestoreDC(hdc, saved);
+		}
+	}
+	_debugGrid->DrawPanel(hdc, *this, mouseCell, top);
+}
+
+void GameScene::RenderDebugGrid(HDC hdc, std::optional<Vec2Int> mouseCell)
+{
 	const auto [offsetX, offsetY] = CameraTopLeft();
 	const int startX = -(offsetX % GPixcelWidth);
 	const int startY = -(offsetY % GPixcelHeight);
@@ -571,11 +667,8 @@ void GameScene::RenderDebugger(HDC hdc)
 			slot->event = true;
 	}
 
-	const int saved = ::SaveDC(hdc);
-	if (!saved)
-		return;
-	if (_debugGrid->font)
-		::SelectObject(hdc, _debugGrid->font);
+	if (_debugGrid->tileFont)
+		::SelectObject(hdc, _debugGrid->tileFont);
 	::SetBkMode(hdc, TRANSPARENT);
 	for (int y = startY, row = 0; y < GWinSizeY; y += GPixcelHeight, ++row)
 	{
@@ -589,7 +682,7 @@ void GameScene::RenderDebugger(HDC hdc)
 	}
 
 	::SelectObject(hdc, ::GetStockObject(DC_PEN));
-	::SetDCPenColor(hdc, RGB(0, 255, 0));
+	::SetDCPenColor(hdc, RGB(76, 128, 61));
 	for (int x = startX; x < GWinSizeX; x += GPixcelWidth)
 	{
 		::MoveToEx(hdc, x, 0, nullptr);
@@ -600,7 +693,18 @@ void GameScene::RenderDebugger(HDC hdc)
 		::MoveToEx(hdc, 0, y, nullptr);
 		::LineTo(hdc, GWinSizeX, y);
 	}
-	::RestoreDC(hdc, saved);
+
+	if (mouseCell)
+	{
+		const int x = mouseCell->x * GPixcelWidth - offsetX;
+		const int y = mouseCell->y * GPixcelHeight - offsetY;
+		constexpr BLENDFUNCTION shade{ AC_SRC_OVER, 0, 80, 0 };
+		::AlphaBlend(hdc, x, y, GPixcelWidth, GPixcelHeight, _debugGrid->colors,
+			0, GPixcelHeight, GPixcelWidth, GPixcelHeight, shade);
+		const RECT tile{ x, y, x + GPixcelWidth, y + GPixcelHeight };
+		::SetDCBrushColor(hdc, RGB(255, 232, 82));
+		::FrameRect(hdc, &tile, static_cast<HBRUSH>(::GetStockObject(DC_BRUSH)));
+	}
 }
 
 bool GameScene::AddActor(Actor* actor)

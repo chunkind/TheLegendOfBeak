@@ -3,8 +3,6 @@
 #include "TimeMgr.h"
 #include "InputMgr.h"
 #include "SceneMgr.h"
-#include "GameScene.h"
-#include "MyPlayer.h"
 #include "ResMgr.h"
 #include "SoundMgr.h"
 #include "NetMgr.h"
@@ -120,30 +118,6 @@ void Core::Render()
 	// VideoScene에서만 그려주지말자
 	if (currScene != SceneType::VideoScene)
 	{
-		GameScene* game = GET(SceneMgr)->GetGameScene();
-		if (game && game->IsDebuggerVisible())
-		{
-			const auto drawDebugLine = [this](int y, const wstring& text)
-			{
-				::TextOut(hdcBack, 180, y, text.c_str(), static_cast<int32>(text.size()));
-			};
-
-			const POINT mouse = GET(InputMgr)->GetMousePos();
-			drawDebugLine(10, std::format(L"Mouse({}, {})", mouse.x, mouse.y));
-			drawDebugLine(30, std::format(L"FPS({}), DT({})", GET(TimeMgr)->GetFps(), DT));
-			drawDebugLine(50, std::format(L"ObjectCount: {}", game->GetActorCount()));
-			drawDebugLine(70, std::format(L"Map: {}", VillageMap::Map(game->GetMapId()).name));
-			if (auto* player = GET(SceneMgr)->GetMyPlayer())
-			{
-				const auto cell = player->GetCellPos();
-				drawDebugLine(90, std::format(L"Player Cell: ({}, {})", cell.x, cell.y));
-			}
-			if (const auto cell = game->GetMouseCell())
-				drawDebugLine(110, std::format(L"Mouse Cell: ({}, {})", cell->x, cell->y));
-			else
-				drawDebugLine(110, L"Mouse Cell: -");
-		}
-
 		// The black window background fills the margins when the window is resized.
 		HDC hdc = ::GetDC(_hwnd);
 		::SetStretchBltMode(hdc, COLORONCOLOR);

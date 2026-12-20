@@ -36,9 +36,6 @@ public:
 	VillageMap::Id GetMapId() const { return _mapId; }
 	void LoadUI();
 
-	void RenderDebugger(HDC hdc);
-	std::optional<Vec2Int> GetMouseCell() const;
-
 	template<typename T>
 	T* SpawnObject(Vec2Int pos)
 	{
@@ -73,13 +70,15 @@ public:
 	bool CanGo(Vec2Int cellPos);
 	Vec2 ConvertPos(Vec2Int cellPos);
 	void ToggleDebugger();
-	bool IsDebuggerVisible() const { return isDebugger; }
 
 	//class ShopUI* GetShopUI() { return _shopUI; }
 
 private:
 	struct DebugGrid;
 	std::unique_ptr<DebugGrid> _debugGrid;
+	void RenderDebugger(HDC hdc);
+	void RenderDebugGrid(HDC hdc, std::optional<Vec2Int> mouseCell);
+	std::optional<Vec2Int> GetMouseCell() const;
 	bool CanEnterCell(Vec2Int cellPos, Creature* occupant) const;
 
 	void RenderBedHint(HDC hdc);
