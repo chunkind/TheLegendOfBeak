@@ -75,12 +75,6 @@ void GameObject::SetDir(Dir dir)
 	_dirtyFlag = true;
 }
 
-bool GameObject::HasReachedDest()
-{
-	Vec2 dir = (_destPos - _pos);
-	return (dir.Length() < 5.f);
-}
-
 bool GameObject::CanGo(Vec2Int cellPos)
 {
 	GameScene* scene = dynamic_cast<GameScene*>(GET(SceneMgr)->GetCurrentScene());

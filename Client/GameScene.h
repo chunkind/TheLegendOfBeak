@@ -12,20 +12,8 @@ class Creature;
 class TownResident;
 class HomeDoor;
 class MyPlayer;
-class Player;
 class GameObject;
 class UI;
-
-struct PQNode
-{
-	PQNode(int32 cost, Vec2Int pos) : cost(cost), pos(pos) {}
-
-	bool operator<(const PQNode& other) const { return cost < other.cost; }
-	bool operator>(const PQNode& other) const { return cost > other.cost; }
-
-	int32 cost;
-	Vec2Int pos;
-};
 
 class GameScene : public Scene
 {
@@ -63,13 +51,6 @@ public:
 		return ret;
 	}
 
-	template<typename T>
-	T* SpawnObjectAtRandomPos()
-	{
-		Vec2Int randPos = GetRandomEmptyCellPos();
-		return SpawnObject<T>(randPos);
-	}
-
 public:
 	bool TryInteract(MyPlayer& player);
 	bool IsTalking() const { return _dialogue.IsTalking(); }
@@ -86,19 +67,14 @@ public:
 public:
 	GameObject* GetObject(uint64 id);
 
-	Player* FindClosestPlayer(Vec2Int pos);
-	bool FindPath(Vec2Int src, Vec2Int dest, vector<Vec2Int>& path, int32 maxDepth = 10);
 	bool CanGo(Vec2Int cellPos);
 	Vec2 ConvertPos(Vec2Int cellPos);
-	Vec2Int GetRandomEmptyCellPos();
-	GameObject* GetGameObjectAt(Vec2Int cellPos);
 	void ToggleDebugger();
 	bool IsDebuggerVisible() const { return isDebugger; }
 
 	//class ShopUI* GetShopUI() { return _shopUI; }
 
 private:
-	void TickMonsterSpawn();
 	void RenderBedHint(HDC hdc);
 	void RenderTravelHint(HDC hdc);
 	void RenderMonsterReward(HDC hdc);
@@ -130,11 +106,9 @@ private:
 	MyPlayer* QuickSlotPlayer() const;
 	map<uint32, TownResident*> _residents; // Owned by Scene.
 
-	const int32 DESIRED_COUNT = 1;
 	VillageMap::Id _mapId = 0;
 	class TilemapActor* _tilemapActor = nullptr;
 	//class ShopUI* _shopUI = nullptr;	// 소유는 Scene::_uis (Scene 소멸자에서 삭제)
-	int32 _monsterCount = 0;
 	bool isDebugger = false;
 };
 
