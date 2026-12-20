@@ -1,0 +1,12 @@
+northforest_objects 0 0 17 169 430 328
+northforest_objects 576 0 15 102 174 163
+northforest_objects 736 0 19 104 146 163
+northforest_objects 576 160 8 103 99 163
+northforest_objects 416 256 11 45 66 62
+northforest_objects 480 192 10 50 67 67
+northforest_objects 672 256 3 19 66 32
+northforest_objects 736 256 6 22 67 33
+northforest_objects 416 192 9 50 66 63
+northforest_objects 544 224 4 22 35 31
+northforest_objects 544 192 4 22 35 31
+northforest_objects 480 256 4 53 67 66

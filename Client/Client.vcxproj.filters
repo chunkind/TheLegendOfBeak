@@ -289,6 +289,9 @@
     <ClInclude Include="WaterShimmer.h">
       <Filter>src\03. Objects</Filter>
     </ClInclude>
+    <ClInclude Include="PlacementShadows.h">
+      <Filter>src\03. Objects</Filter>
+    </ClInclude>
     <ClInclude Include="StoreNcp.h">
       <Filter>src\03. Objects\Creature\Npc</Filter>
     </ClInclude>
@@ -496,6 +499,9 @@
       <Filter>src\03. Objects</Filter>
     </ClCompile>
     <ClCompile Include="WaterShimmer.cpp">
+      <Filter>src\03. Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="PlacementShadows.cpp">
       <Filter>src\03. Objects</Filter>
     </ClCompile>
     <ClCompile Include="StoreNcp.cpp">

@@ -27,17 +27,24 @@ void SpriteActor::Tick()
 
 }
 
-RECT SpriteActor::GetScreenRect() const
+RECT SpriteActor::GetBoundsAt(Vec2 anchor) const
 {
 	if (!_sprite)
 		return {};
 
 	const Vec2Int size = _sprite->GetSize();
-	const Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
 	const Vec2Int pivot = _isCenterPos ? Vec2Int{ size.x / 2, size.y / 2 } : _pivot;
-	const int32 x = int32(_pos.x) - pivot.x - (int32(cameraPos.x) - GWinSizeX / 2);
-	const int32 y = int32(_pos.y) - pivot.y - (int32(cameraPos.y) - GWinSizeY / 2);
+	const int32 x = int32(anchor.x) - pivot.x;
+	const int32 y = int32(anchor.y) - pivot.y;
 	return { x, y, x + size.x, y + size.y };
+}
+
+RECT SpriteActor::GetScreenRect() const
+{
+	auto rect = GetBoundsAt(_pos);
+	const Vec2 camera = GET(SceneMgr)->GetCameraPos();
+	::OffsetRect(&rect, GWinSizeX / 2 - int(camera.x), GWinSizeY / 2 - int(camera.y));
+	return rect;
 }
 
 bool SpriteActor::HitTestPixel(POINT mouse) const
@@ -73,7 +80,7 @@ void SpriteActor::Render(HDC hdc)
 	Super::Render(hdc);
 
 	const RECT rect = GetScreenRect();
-	if (rect.left >= GWinSizeX || rect.top >= GWinSizeY || rect.right <= 0 || rect.bottom <= 0)
+	if (!_sprite || rect.left >= GWinSizeX || rect.top >= GWinSizeY || rect.right <= 0 || rect.bottom <= 0)
 		return;
 
 	if (_isAlpha)

@@ -205,6 +205,7 @@
     <ClInclude Include="Sprite.h" />
     <ClInclude Include="SpriteActor.h" />
     <ClInclude Include="WaterShimmer.h" />
+    <ClInclude Include="PlacementShadows.h" />
     <ClInclude Include="StoreNcp.h" />
     <ClInclude Include="Struct.pb.h" />
     <ClInclude Include="targetver.h" />
@@ -292,6 +293,7 @@
     <ClCompile Include="Sprite.cpp" />
     <ClCompile Include="SpriteActor.cpp" />
     <ClCompile Include="WaterShimmer.cpp" />
+    <ClCompile Include="PlacementShadows.cpp" />
     <ClCompile Include="StoreNcp.cpp" />
     <ClCompile Include="Struct.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>

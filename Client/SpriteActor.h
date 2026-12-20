@@ -14,6 +14,7 @@ public:
 	virtual void Tick() override;
 	virtual void Render(HDC hdc) override;
 
+	RECT GetBoundsAt(Vec2 anchor) const;
 	RECT GetScreenRect() const;
 	bool HitTestPixel(POINT mouse) const;
 
