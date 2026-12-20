@@ -20,7 +20,6 @@ namespace GameResources
 	void LoadPlayer();
 	void LoadNpc();
 	void LoadMonster();
-	void LoadObjects();
 	void LoadProjectiles();
 	void LoadEffect();
 

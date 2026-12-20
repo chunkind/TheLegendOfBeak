@@ -35,7 +35,6 @@ namespace GameResources
 		LoadPlayer();
 		LoadNpc();
 		LoadMonster();
-		LoadObjects();
 		LoadProjectiles();
 		LoadEffect();
 
@@ -253,8 +252,7 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"Shop", L"Sprite\\UI\\Shop\\ui_shop_a.bmp");
 		GET(ResMgr)->LoadTexture(L"ShopParts", L"Sprite\\UI\\Shop\\ui_shop_parts_a.bmp");
 		GET(ResMgr)->LoadTexture(L"MonsterUI", L"Sprite\\UI\\HUD\\ui_monster_a.bmp");
-		//Building
-		GET(ResMgr)->LoadTexture(L"Tree", L"Sprite\\Map\\Common\\tree.bmp", RGB(255, 0, 255));
+
 		GET(ResMgr)->LoadTexture(L"Tree01", L"Sprite\\Map\\Common\\tree_01.bmp", RGB(255, 0, 255));
 	}
 
@@ -315,12 +313,6 @@ namespace GameResources
 		GET(ResMgr)->CreateSprite(L"MonsterHpFill", monsterUI, 5, 10, 38, 3);
 		GET(ResMgr)->CreateSprite(L"MonsterBossLeft", monsterUI, 4, 18, 11, 8);
 		GET(ResMgr)->CreateSprite(L"MonsterBossRight", monsterUI, 33, 18, 11, 8);
-
-		// 지형지물
-		GET(ResMgr)->CreateSprite(L"TreeDead01", GET(ResMgr)->GetTexture(L"Tree"), 0, 0, 64, 64);
-		GET(ResMgr)->CreateSprite(L"TreeDead02", GET(ResMgr)->GetTexture(L"Tree"), 0, 64, 64, 64);
-		GET(ResMgr)->CreateSprite(L"TreeDead03", GET(ResMgr)->GetTexture(L"Tree"), 0, 64 * 2, 64, 64);
-		GET(ResMgr)->CreateSprite(L"TreeDead04", GET(ResMgr)->GetTexture(L"Tree"), 0, 64 * 3, 64, 64);
 
 		// 나무
 		GET(ResMgr)->CreateSprite(L"Tree01", GET(ResMgr)->GetTexture(L"Tree01"), 0, 0, 32 * 4, 32 * 4);
@@ -401,14 +393,6 @@ namespace GameResources
 		load(L"peck",  false, { 100, 130, 210, 60, 80, 90, 110, 220 });
 		load(L"hurt",  false, { 50, 70, 90, 90 });
 		load(L"death", false, { 110, 140, 90, 70, 100, 110, 140, 240 });
-	}
-
-	void LoadObjects()
-	{
-		const Vec2Int size = { 32 * 2, 32 * 2 };
-
-		CreateFlipbook(L"FB_TreeDead", L"Tree", size, 0, 4, 0, 1.0f);
-		CreateFlipbook(L"FB_TreeIdle", L"Tree", size, 1, 4, 0, 1.0f);
 	}
 
 	void LoadProjectiles()
