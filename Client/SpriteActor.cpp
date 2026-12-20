@@ -49,6 +49,7 @@ RECT SpriteActor::GetScreenRect() const
 
 bool SpriteActor::HitTestPixel(POINT mouse) const
 {
+	if (_placementHidden || !_sprite) return false;
 	const RECT rect = GetScreenRect();
 	if (!::PtInRect(&rect, mouse))
 		return false;
@@ -75,8 +76,47 @@ bool SpriteActor::HitTestPixel(POINT mouse) const
 	return pixels[4 * x + 3] != 0;
 }
 
+void SpriteActor::CopyAppearance(const SpriteActor& source)
+{
+	_sprite = source._sprite;
+	_pivot = source._pivot;
+	_isCenterPos = source._isCenterPos;
+	_isAlpha = source._isAlpha;
+}
+
+// Preview anchors are screen coordinates. Hidden originals are still usable as templates.
+void SpriteActor::RenderPreview(HDC dc, Vec2 anchor, BYTE opacity) const
+{
+	if (!_sprite || !opacity) return;
+	const RECT r = GetBoundsAt(anchor);
+	const auto size = _sprite->GetSize();
+	const auto src = _sprite->GetPos();
+	if (_isAlpha)
+	{
+		::AlphaBlend(dc, r.left, r.top, size.x, size.y, _sprite->GetDC(), src.x, src.y, size.x, size.y,
+			{ AC_SRC_OVER, 0, opacity, AC_SRC_ALPHA });
+		return;
+	}
+
+	// Color-keyed lanterns have no alpha channel. Blend a keyed copy over the visible background.
+	RECT clip{}, visible{};
+	if (!::GetClipBox(dc, &clip) || !::IntersectRect(&visible, &r, &clip)) return;
+	const int x = visible.left, y = visible.top, w = visible.right - x, h = visible.bottom - y;
+	const HDC temp = ::CreateCompatibleDC(dc);
+	if (!temp) return;
+	const auto bitmap = ::CreateCompatibleBitmap(dc, w, h);
+	if (bitmap && ::SelectObject(temp, bitmap) &&
+		::BitBlt(temp, 0, 0, w, h, dc, x, y, SRCCOPY) &&
+		::TransparentBlt(temp, 0, 0, w, h, _sprite->GetDC(), src.x + x - r.left, src.y + y - r.top,
+			w, h, _sprite->GetTransparent()))
+		::AlphaBlend(dc, x, y, w, h, temp, 0, 0, w, h, { AC_SRC_OVER, 0, opacity, 0 });
+	::DeleteDC(temp);
+	if (bitmap) ::DeleteObject(bitmap);
+}
+
 void SpriteActor::Render(HDC hdc)
 {
+	if (_placementHidden) return;
 	Super::Render(hdc);
 
 	const RECT rect = GetScreenRect();
