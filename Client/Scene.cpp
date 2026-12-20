@@ -72,6 +72,8 @@ void Scene::RenderWorld(HDC hdc)
 	vector<Actor*>& actors = _actors[LAYER_OBJECT];
 	std::stable_sort(actors.begin(), actors.end(), [](Actor* a, Actor* b)
 		{
+			if (a->GetDrawOrder() != b->GetDrawOrder())
+				return a->GetDrawOrder() < b->GetDrawOrder();
 			if (a->GetPos().y != b->GetPos().y)
 				return a->GetPos().y < b->GetPos().y;
 

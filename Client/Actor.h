@@ -23,6 +23,10 @@ public:
 	void SetLayer(LAYER_TYPE layer) { _layer = layer; }
 	LAYER_TYPE GetLayer() { return _layer; }
 
+	// Visual priority within the object layer. Equal priorities keep the normal Y sort.
+	void SetDrawOrder(int order) { _drawOrder = order; }
+	int GetDrawOrder() const { return _drawOrder; }
+
 	void AddComponent(Component* component);
 	void RemoveComponent(Component* component);
 
@@ -35,6 +39,7 @@ protected:
 	Vec2 _pos = { 0, 0 };
 	Vec2 _destPos = { 0, 0 };
 	LAYER_TYPE _layer = LAYER_OBJECT;
+	int _drawOrder = 0;
 	vector<unique_ptr<Component>> _components;
 };
 

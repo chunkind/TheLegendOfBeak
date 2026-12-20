@@ -1,7 +1,9 @@
 #pragma once
 
 #include <array>
+#include <map>
 #include <string>
+#include <utility>
 #include <vector>
 
 namespace VillageMap
@@ -213,6 +215,13 @@ namespace VillageMap
 			for (int x = 0; x < Width; ++x)
 				grid[y][x].value = rows[y][x] - '0';
 	}
+
+	// Optional visual overrides are keyed by sheet and zero-based placement index.
+	using DrawOrderKey = std::pair<std::wstring, unsigned>;
+	using DrawOrders = std::map<DrawOrderKey, int>;
+	constexpr int MaxDrawOrder = 99;
+	DrawOrders ReadDrawOrders(Id id);
+	void SaveDrawOrders(Id id, const DrawOrders& orders);
 
 	// Editor operations validate both sides of every link before publishing changes.
 	void SaveSettings(Id id, const std::wstring& name, int monsters, int merchantX, int merchantY,

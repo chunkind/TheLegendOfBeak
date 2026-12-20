@@ -1,6 +1,7 @@
 #include "VillageMap.h"
 
 #include <algorithm>
+#include <cctype>
 #include <fstream>
 #include <iomanip>
 #include <set>
@@ -58,9 +59,16 @@ namespace VillageMap
 			return x >= 0 && x < Width && y >= 0 && y < Height;
 		}
 
-		std::string ReadText(const std::string& file)
+		std::string ReadText(const std::string& file, bool optional = false)
 		{
-			std::ifstream input((ResourceRoot() + L"Data\\" + Wide(file)).c_str(), std::ios::binary);
+			const auto path = ResourceRoot() + L"Data\\" + Wide(file);
+			if (optional && ::GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES)
+			{
+				const auto error = ::GetLastError();
+				if (error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND)
+					return {};
+			}
+			std::ifstream input(path.c_str(), std::ios::binary);
 			if (!input)
 				throw std::runtime_error("Cannot open Resources/Data/" + file);
 			std::ostringstream contents;
@@ -344,16 +352,16 @@ namespace VillageMap
 			std::string bytes(n, 0);
 			::WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS, name.c_str(), -1, &bytes[0], n, nullptr, nullptr);
 			bytes.pop_back();
-			std::ostringstream quoted;
-			quoted << std::quoted(bytes);
-			return quoted.str();
+			return bytes;
 		}
 
 		// Patch just the changed fields. Leave comments, BOM, layer order and line endings intact.
 		std::string EditMapsText(const MapInfo& map, const std::wstring& name, int monsters,
 			int merchantX, int merchantY, bool setStart, int spawnX, int spawnY)
 		{
-			const auto quotedName = EncodeName(name);
+			std::ostringstream quoted;
+			quoted << std::quoted(EncodeName(name));
+			const auto quotedName = quoted.str();
 			const auto& text = MapsText();
 			const size_t bom = text.compare(0, 3, "\xEF\xBB\xBF") == 0 ? 3 : 0;
 			std::string result = text.substr(0, bom);
@@ -631,6 +639,53 @@ namespace VillageMap
 		data.startMap = pending.startMap;
 		data.spawnX = pending.spawnX;
 		data.spawnY = pending.spawnY;
+	}
+
+	DrawOrders ReadDrawOrders(Id id)
+	{
+		const auto file = "DrawOrder\\" + std::to_string(id) + ".txt";
+		DrawOrders orders;
+		ReadLines(file, ReadText(file, true), [&](std::istringstream& row)
+		{
+			std::string sheet;
+			unsigned index;
+			int order;
+			row >> sheet >> std::ws;
+			if (row.peek() == '-' || !(row >> index) || !std::isspace(row.peek()) ||
+				!(row >> order) || order < -MaxDrawOrder || order > MaxDrawOrder)
+				throw std::runtime_error("Expected sheet placementIndex drawOrder (-99..99)");
+			if (!orders.emplace(DrawOrderKey{ FileName(sheet, ""), index }, order).second)
+				throw std::runtime_error("Duplicate draw order for the same placement");
+		});
+		// Zero is automatic. Normalize it after checking for duplicate keys.
+		for (auto it = orders.begin(); it != orders.end(); )
+			if (it->second == 0) it = orders.erase(it);
+			else ++it;
+		return orders;
+	}
+
+	void SaveDrawOrders(Id id, const DrawOrders& orders)
+	{
+		std::ostringstream file;
+		file << "# sheet placementIndex drawOrder (zero-based index, 0 = automatic)\n";
+		for (const auto& entry : orders)
+		{
+			const int order = entry.second;
+			if (order == 0)
+				continue;
+			if (order < -MaxDrawOrder || order > MaxDrawOrder)
+				throw std::runtime_error("Draw order must be between -99 and 99");
+			const auto sheet = EncodeName(entry.first.first);
+			FileName(sheet, "");
+			if (sheet.front() == '#' || sheet.find(' ') != std::string::npos)
+				throw std::runtime_error("Invalid draw order sheet name");
+			file << sheet << ' ' << entry.first.second << ' ' << order << '\n';
+		}
+
+		const auto folder = ResourceRoot() + L"Data\\DrawOrder";
+		if (!::CreateDirectoryW(folder.c_str(), nullptr) && ::GetLastError() != ERROR_ALREADY_EXISTS)
+			throw std::runtime_error("Cannot create Resources/Data/DrawOrder");
+		ReplaceFileContents(folder + L"\\" + std::to_wstring(id) + L".txt", file.str());
 	}
 
 	std::vector<Portal> ReadPortals()
