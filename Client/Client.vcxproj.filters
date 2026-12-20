@@ -139,9 +139,6 @@
     <ClInclude Include="ResidentDialogue.h">
       <Filter>src\02. Scene\Game</Filter>
     </ClInclude>
-    <ClInclude Include="EditScene.h">
-      <Filter>src\02. Scene\Game</Filter>
-    </ClInclude>
     <ClInclude Include="Values.h">
       <Filter>src\99. Headers</Filter>
     </ClInclude>
@@ -204,9 +201,6 @@
     </ClInclude>
     <ClInclude Include="Res.h">
       <Filter>src\04. Resources</Filter>
-    </ClInclude>
-    <ClInclude Include="ObjMgr.h">
-      <Filter>src\01. Manager\Game</Filter>
     </ClInclude>
     <ClInclude Include="ServerSession.h">
       <Filter>src\07. Network</Filter>
@@ -298,9 +292,6 @@
     <ClInclude Include="StoreNcp.h">
       <Filter>src\03. Objects\Creature\Npc</Filter>
     </ClInclude>
-    <ClInclude Include="MsgBox.h">
-      <Filter>src\06. UI\Game</Filter>
-    </ClInclude>
     <ClInclude Include="EventTrigger.h">
       <Filter>src\03. Objects\Event</Filter>
     </ClInclude>
@@ -352,9 +343,6 @@
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>
     <ClCompile Include="ResidentDialogue.cpp">
-      <Filter>src\02. Scene\Game</Filter>
-    </ClCompile>
-    <ClCompile Include="EditScene.cpp">
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>
     <ClCompile Include="UI.cpp">
@@ -416,9 +404,6 @@
     </ClCompile>
     <ClCompile Include="Res.cpp">
       <Filter>src\04. Resources</Filter>
-    </ClCompile>
-    <ClCompile Include="ObjMgr.cpp">
-      <Filter>src\01. Manager\Game</Filter>
     </ClCompile>
     <ClCompile Include="ServerSession.cpp">
       <Filter>src\07. Network</Filter>
@@ -515,9 +500,6 @@
     </ClCompile>
     <ClCompile Include="StoreNcp.cpp">
       <Filter>src\03. Objects\Creature\Npc</Filter>
-    </ClCompile>
-    <ClCompile Include="MsgBox.cpp">
-      <Filter>src\06. UI\Game</Filter>
     </ClCompile>
     <ClCompile Include="EventTrigger.cpp">
       <Filter>src\03. Objects\Event</Filter>

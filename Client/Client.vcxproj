@@ -161,7 +161,6 @@
     <ClInclude Include="TownResident.h" />
     <ClInclude Include="HomeDoor.h" />
     <ClInclude Include="ResidentDialogue.h" />
-    <ClInclude Include="EditScene.h" />
     <ClInclude Include="Enum.pb.h" />
     <ClInclude Include="Enums.h" />
     <ClInclude Include="Flipbook.h" />
@@ -181,14 +180,12 @@
     <ClInclude Include="MiniMap.h" />
     <ClInclude Include="GameMenuUI.h" />
     <ClInclude Include="ArcadeRps.h" />
-    <ClInclude Include="MsgBox.h" />
     <ClInclude Include="RectBar.h" />
     <ClInclude Include="ShopUI.h" />
     <ClInclude Include="InputMgr.h" />
     <ClInclude Include="Monster.h" />
     <ClInclude Include="MyPlayer.h" />
     <ClInclude Include="NetMgr.h" />
-    <ClInclude Include="ObjMgr.h" />
     <ClInclude Include="Panel.h" />
     <ClInclude Include="..\Common\VillageMap.h" />
     <ClInclude Include="pch.h" />
@@ -239,7 +236,6 @@
     <ClCompile Include="TownResident.cpp" />
     <ClCompile Include="HomeDoor.cpp" />
     <ClCompile Include="ResidentDialogue.cpp" />
-    <ClCompile Include="EditScene.cpp" />
     <ClCompile Include="Enum.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
@@ -262,14 +258,12 @@
     <ClCompile Include="GameMenuUI.cpp" />
     <ClCompile Include="CharacterInfoUI.cpp" />
     <ClCompile Include="ArcadeRps.cpp" />
-    <ClCompile Include="MsgBox.cpp" />
     <ClCompile Include="RectBar.cpp" />
     <ClCompile Include="ShopUI.cpp" />
     <ClCompile Include="InputMgr.cpp" />
     <ClCompile Include="Monster.cpp" />
     <ClCompile Include="MyPlayer.cpp" />
     <ClCompile Include="NetMgr.cpp" />
-    <ClCompile Include="ObjMgr.cpp" />
     <ClCompile Include="Panel.cpp" />
     <ClCompile Include="..\Common\VillageMap.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>

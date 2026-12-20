@@ -59,10 +59,8 @@ UI 작업(MenuScene, Utils::DrawText, 초기화 위치 이동) 코드 리뷰 결
 - 조치: `PreLoad`는 `SoundMgr`/`NetMgr` 초기화만 남기고 한 번만 실행되게 한다. 중복 `Init`과 주석 줄, `virtual`을 정리한다.
 - [ ] 수정
 
-### 6. "맵 제작"이 EditScene으로 연결
-- 위치: `MenuScene.cpp` `Update()` case 1
-- `SceneType`에는 `MapEditScene`도 있다. 의도한 씬이 `EditScene`인지 확인한다.
-- [ ] 확인
+### 6. "맵 제작" 메뉴 연결
+- [x] `MenuScene.cpp`에서 "맵 제작"을 선택하면 `MapEditScene`으로 이동한다.
 
 ### 7. 입력 처리
 - Enter가 `GetButton`(누르고 있는 동안)이라서, 다른 씬에서 Enter를 누른 채로 메뉴에 들어오면 바로 전환된다. `GetButtonDown`이 안전하다.

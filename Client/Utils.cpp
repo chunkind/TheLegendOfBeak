@@ -171,14 +171,6 @@ void Utils::DrawRectBorder(HDC hdc, Pos pos, int32 w, int32 h, COLORREF color, i
 	::DeleteObject(pen);
 }
 
-void Utils::ReadBmp(const wstring& path)
-{
-	HBITMAP bitmap = (HBITMAP)::LoadImage(nullptr, path.c_str(), IMAGE_BITMAP, 0, 0,
-		LR_LOADFROMFILE | LR_CREATEDIBSECTION);
-	if (bitmap)
-		::DeleteObject(bitmap);
-}
-
 wstring Utils::GetFileName(const fs::path& fullPath)
 {
 	fs::path p = fullPath;

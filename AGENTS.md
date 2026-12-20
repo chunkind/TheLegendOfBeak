@@ -51,14 +51,13 @@ Actor → FlipbookActor → GameObject → Creature → Player → MyPlayer
 **매니저 (싱글톤, SING() 매크로):**
 - SceneMgr - 씬 관리, 카메라, MyPlayer 추적
 - NetMgr - 네트워크 송수신
-- ObjMgr - 게임오브젝트 ID/인스턴스 관리
 - ResMgr - 리소스 로딩/캐싱 (텍스처, 스프라이트, 플립북, 타일맵, 사운드)
 - InputMgr - 키보드/마우스 입력
 - TimeMgr - 델타타임, FPS (QueryPerformanceCounter)
 - CollisionMgr - 충돌 감지
 - SoundMgr - DirectSound 오디오
 
-**씬:** GameScene (메인 게임플레이), EditScene, MapEditScene
+**씬:** VideoScene (인트로), MenuScene (메뉴), GameScene (게임 진행 및 오브젝트 관리), MapEditScene (맵 편집)
 
 **렌더링:** Texture → Sprite → Flipbook → FlipbookActor, 레이어 기반 렌더링
 

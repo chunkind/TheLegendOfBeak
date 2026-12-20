@@ -4,8 +4,7 @@ enum class SceneType
 {
 	None,
 	GameScene,
-	EditScene,
-	MapEditScene,
+	MapEditScene = 3,
 	MenuScene,
 	VideoScene,
 };
