@@ -17,10 +17,10 @@ PlayerRef GameObject::CreatePlayer()
 	PlayerRef player = make_shared<Player>();
 	player->info.set_objectid(s_idGenerator++);
 	player->info.set_objecttype(Protocol::OBJECT_TYPE_PLAYER);
-	player->info.set_name("Player " + std::to_string(s_idGenerator));
-	player->info.set_hp(50);
-	player->info.set_maxhp(50);
-	player->info.set_attack(20);
+	player->info.set_name("Player " + std::to_string(player->info.objectid()));
+	player->info.set_hp(PlayerStats::Base.maxHp);
+	player->info.set_maxhp(PlayerStats::Base.maxHp);
+	player->info.set_attack(PlayerStats::Base.attack);
 	player->info.set_money(500);
 
 	return player;

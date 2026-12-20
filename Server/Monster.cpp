@@ -8,7 +8,7 @@ Monster::Monster()
 	info.set_name("MonsterName");
 	info.set_hp(50);
 	info.set_maxhp(50);
-	info.set_attack(5);
+	info.set_attack(10); // Match the damage previously applied by the client.
 	info.set_defence(0);
 }
 
@@ -41,11 +41,12 @@ void Monster::UpdateIdle()
 	if (!currentRoom)
 		return;
 
-	// Find Player
-	if (_target.lock() == nullptr)
-		_target = currentRoom->FindClosestPlayer(GetCellPos());
-
 	PlayerRef target = _target.lock();
+	if (!target || target->room.lock() != currentRoom)
+	{
+		target = currentRoom->FindClosestPlayer(GetCellPos());
+		_target = target;
+	}
 	if (target)
 	{
 		Vec2Int dir = target->GetCellPos() - GetCellPos();
@@ -53,8 +54,10 @@ void Monster::UpdateIdle()
 		if (dist == 1)
 		{
 			SetDir(GetLookAtDir(target->GetCellPos()));
+			const uint64 now = GetTickCount64();
+			_impactAt = now + 500; // Start of peck frame 5 (100 + 130 + 210 + 60 ms).
+			_waitUntil = now + 1000;
 			SetState(SKILL, true);
-			_waitUntil = GetTickCount64() + 1000;
 		}
 		else if (dist >= 10)
 		{
@@ -95,7 +98,13 @@ void Monster::UpdateMove()
 
 void Monster::UpdateSkill()
 {
-	uint64 now = GetTickCount64();
+	const uint64 now = GetTickCount64();
+	if (_impactAt && now >= _impactAt)
+	{
+		_impactAt = 0;
+		if (auto currentRoom = room.lock())
+			currentRoom->ResolveAttack(*this, currentRoom->GetGameObjectAt(GetFrontCellPos()));
+	}
 
 	if (_waitUntil > now)
 		return;

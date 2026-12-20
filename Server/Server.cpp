@@ -30,7 +30,22 @@ namespace
 int main()
 {
 	SocketUtils::Init();
-	GRoom->Init();
+	try
+	{
+		for (const auto& info : VillageMap::Data().maps)
+		{
+			auto room = make_shared<GameRoom>(info.id);
+			room->Init();
+			GRooms.emplace(info.id, room);
+		}
+	}
+	catch (const std::exception& error)
+	{
+		cerr << "Map initialization failed (" << error.what() << ")" << endl;
+		GRooms.clear();
+		SocketUtils::Clear();
+		return 1;
+	}
 
 	ServerServiceRef service = make_shared<ServerService>(
 		NetAddress(L"127.0.0.1", 8989),
@@ -43,13 +58,14 @@ int main()
 	while (started && !stopRequested.load())
 	{
 		service->GetIocpCore()->Dispatch(10);
-		GRoom->Update();
+		for (const auto& entry : GRooms)
+			entry.second->Update();
 	}
 
 	GThreadManager->Join();
 	service->CloseService();
 	service.reset();
-	GRoom.reset();
+	GRooms.clear();
 	::SetConsoleCtrlHandler(RequestStop, FALSE);
 
 	// 윈속 종료

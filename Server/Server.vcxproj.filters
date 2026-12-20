@@ -52,8 +52,14 @@
     <ClCompile Include="GameRoom.cpp">
       <Filter>소스 파일\03. Network\Room</Filter>
     </ClCompile>
+    <ClCompile Include="Residents.cpp">
+      <Filter>소스 파일\03. Network\Room</Filter>
+    </ClCompile>
     <ClCompile Include="Tilemap.cpp">
       <Filter>소스 파일\03. Network\Room</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Common\VillageMap.cpp">
+      <Filter>소스 파일\99. Header</Filter>
     </ClCompile>
     <ClCompile Include="pch.cpp">
       <Filter>소스 파일\99. Header</Filter>
@@ -65,6 +71,9 @@
       <Filter>소스 파일\02. Objects\Creature</Filter>
     </ClCompile>
     <ClCompile Include="Player.cpp">
+      <Filter>소스 파일\02. Objects\Creature</Filter>
+    </ClCompile>
+    <ClCompile Include="SkillProgress.cpp">
       <Filter>소스 파일\02. Objects\Creature</Filter>
     </ClCompile>
     <ClCompile Include="ServerPacketHandler.cpp">
@@ -98,6 +107,9 @@
     </ClInclude>
     <ClInclude Include="Tilemap.h">
       <Filter>소스 파일\03. Network\Room</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Common\VillageMap.h">
+      <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
     <ClInclude Include="pch.h">
       <Filter>소스 파일\99. Header</Filter>

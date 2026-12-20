@@ -5,13 +5,17 @@
 #include "GameSession.h"
 #include "CoreUtil.h"
 #include "EventTrigger.h"
-#include "../Common/VillageMap.h"
+#include "../Common/PlayerStats.h"
 
-GameRoomRef GRoom = make_shared<GameRoom>();
+#include <algorithm>
+#include <random>
 
-GameRoom::GameRoom()
+map<VillageMap::Id, GameRoomRef> GRooms;
+
+constexpr uint64 MonsterRespawnMs = 10'000;
+
+GameRoom::GameRoom(VillageMap::Id mapId) : _map(VillageMap::Map(mapId))
 {
-
 }
 
 GameRoom::~GameRoom()
@@ -20,33 +24,97 @@ GameRoom::~GameRoom()
 
 void GameRoom::Init()
 {
-	_tilemap.LoadFile(VillageMap::ResourceRoot() + VillageMap::CollisionFile);
-	_tilemap.SetTileSize(VillageMap::CellSize);
+	VillageMap::LoadMap(_tilemap, _map.id);
+	if (_map.id == VillageMap::Neuti95Id || !_map.indoorResidents.empty())
+		InitResidents();
+	InitMonsters();
 
-	for (int32 i = 0; i < 100; ++i)
-	{
-		Vec2Int pos = GetRandomEmptyCellPos();
+	if (_map.merchantX < 0)
+		return;
 
-		MonsterRef monster = GameObject::CreateMonster();
-		monster->info.set_posx(pos.x);
-		monster->info.set_posy(pos.y);
-		//monster->info.set_posx(15);
-		//monster->info.set_posy(15);
-		AddObject(monster);
-	}
-
-	// 이벤트
 	EventTriggerRef event = GameObject::CreateEventTrigger();
-	event->SetCellPos({ VillageMap::MerchantX, VillageMap::MerchantY + 1 });
+	event->SetCellPos({ _map.merchantX, _map.MerchantEventY() });
 	AddObject(event);
+}
+
+void GameRoom::InitMonsters()
+{
+	if (_map.monsters == 0)
+		return;
+
+	// Reuse the map's spawn area, but check current occupancy on every spawn.
+	const auto size = _tilemap.GetMapSize();
+	for (int y = 0; y < size.y; ++y)
+	{
+		for (int x = 0; x < size.x; ++x)
+		{
+			if (CanGo({ x, y }) && std::none_of(_map.noSpawn.begin(), _map.noSpawn.end(),
+				[x, y](const auto& zone) { return zone.Contains(x, y); }))
+				_monsterSpawnCells.emplace_back(x, y);
+		}
+	}
+	for (int i = 0; i < _map.monsters; ++i)
+		if (!TrySpawnMonster())
+			throw std::runtime_error("Not enough monster spawn cells on map " + std::to_string(_map.id));
+}
+
+bool GameRoom::TrySpawnMonster()
+{
+	// Draw without replacement, stopping as soon as a free cell is found.
+	static thread_local std::mt19937 rng{ std::random_device{}() };
+	for (size_t n = _monsterSpawnCells.size(); n > 0; --n)
+	{
+		const auto index = std::uniform_int_distribution<size_t>(0, n - 1)(rng);
+		std::swap(_monsterSpawnCells[index], _monsterSpawnCells[n - 1]);
+		const auto cell = _monsterSpawnCells[n - 1];
+		if (!CanGo(cell))
+			continue;
+
+		auto monster = GameObject::CreateMonster();
+		monster->SetCellPos(cell);
+		AddObject(monster);
+		return true;
+	}
+	return false;
+}
+
+void GameRoom::UpdateMonsterRespawns()
+{
+	const uint64 now = ::GetTickCount64();
+	while (!_monsterRespawnTimes.empty() && _monsterRespawnTimes.front() <= now)
+	{
+		if (!TrySpawnMonster())
+		{
+			// Every spawn cell is occupied. Keep all pending deaths and retry shortly.
+			_monsterRespawnTimes.front() = now + 250;
+			break;
+		}
+		_monsterRespawnTimes.pop();
+	}
 }
 
 void GameRoom::Update()
 {
+	if (!_crossings.empty())
+		UpdateHomeDoor();
+
+	if (!_residents.empty() && ::GetTickCount64() >= _nextResidentUpdate)
+		UpdateResidents();
+
+	// Sending a heal may disconnect its recipient. Do this outside the player loop.
+	if (_bedHealLeft > 0)
+		UpdateBed();
+
+	vector<PlayerRef> saveNotifications;
 	for (auto& item : _players)
 	{
 		item.second->Update();
+		if (item.second->FlushPosition(false))
+			saveNotifications.push_back(item.second);
 	}
+	// Sending can disconnect a player and invalidate the room iterator.
+	for (const auto& player : saveNotifications)
+		player->SendSkillState();
 
 	for (auto& item : _monsters)
 	{
@@ -57,24 +125,131 @@ void GameRoom::Update()
 	{
 		item.second->Update();
 	}
+
+	if (!_monsterRespawnTimes.empty())
+		UpdateMonsterRespawns();
 }
 
-void GameRoom::EnterRoom(GameSessionRef session)
+void GameRoom::EnterRoom(GameSessionRef session, const std::string& profileId)
 {
-	PlayerRef player = GameObject::CreatePlayer();
+	auto player = GameObject::CreatePlayer();
+	player->LoadProgress(profileId);
+	SpawnPlayer(session, player);
+}
 
-	// 양방향 연결을 설정
+void GameRoom::SpawnPlayer(GameSessionRef session, PlayerRef player)
+{
+	// Both a live defeat and an interrupted revival use the same destination.
+	// Resolve the standing cell before publishing any room or character data.
+	const auto& last = player->LastLocation();
+	const bool defeated = player->info.hp() == 0;
+	const auto room = GRooms.find(defeated ? VillageMap::HeroHomeId : last.mapId);
+	Vec2Int spawn;
+	if (room != GRooms.end())
+	{
+		auto& destination = *room->second;
+		const Vec2Int origin = defeated ? Vec2Int{ VillageMap::BedX + 2, VillageMap::BedY } : last.cell;
+		if (destination.FindOpenCell(origin, spawn))
+		{
+			player->SetDir(defeated ? DIR_LEFT : last.facing);
+			destination.AttachPlayer(session, player, spawn);
+			return;
+		}
+	}
+
+	const auto& world = VillageMap::Data();
+	auto& start = *GRooms.at(world.startMap);
+	if (!start.FindOpenCell({ world.spawnX, world.spawnY }, spawn))
+	{
+		session->Disconnect(L"No available spawn cell");
+		return;
+	}
+	start.AttachPlayer(session, player, spawn);
+}
+
+bool GameRoom::FindOpenCell(Vec2Int origin, Vec2Int& result)
+{
+	// The shared tile grid is larger than the actual interiors. Check bounds
+	// before doing arithmetic on coordinates from an older save.
+	const int cols = VillageMap::Columns(_map.id), rows = VillageMap::Rows(_map.id);
+	auto inside = [cols, rows](int x, int y) { return x >= 0 && x < cols && y >= 0 && y < rows; };
+	if (!inside(origin.x, origin.y)) return false;
+
+	// Break ties in favor of the second interaction tile. A sleeper, a
+	// returning player and a newly revived player must all be able to use it.
+	if (VillageMap::IsBedside(_map.id, origin.x, origin.y) &&
+		(!IsWalkable(origin) || GetGameObjectAt(origin)))
+	{
+		const Vec2Int other{ origin.x, origin.y == VillageMap::BedY ? origin.y + 1 : origin.y - 1 };
+		if (IsWalkable(other) && !GetGameObjectAt(other))
+		{
+			result = other;
+			return true;
+		}
+	}
+
+	// Search in increasing Manhattan distance. Unlike monster spawns, the
+	// player may resume at an entrance, staircase, shop counter or safe zone.
+	for (int radius = 0; radius < cols + rows; ++radius)
+	{
+		const int top = (std::max)(0, origin.y - radius);
+		const int bottom = (std::min)(rows - 1, origin.y + radius);
+		for (int y = top; y <= bottom; ++y)
+		{
+			const int dx = radius - abs(y - origin.y);
+			for (int x : { origin.x - dx, origin.x + dx })
+			{
+				if (!inside(x, y)) continue;
+				if (_map.id == VillageMap::HeroHomeId && x == VillageMap::BedX && y == VillageMap::BedY)
+					continue;
+				const Vec2Int cell{ x, y };
+				if (IsWalkable(cell) && !GetGameObjectAt(cell))
+				{
+					result = cell;
+					return true;
+				}
+				if (dx == 0) break;
+			}
+		}
+	}
+	return false;
+}
+
+void GameRoom::AttachPlayer(GameSessionRef session, PlayerRef player, Vec2Int spawn)
+{
+	if (!session->IsConnected())
+		return;
+
 	session->gameRoom = GetRoomRef();
 	session->player = player;
 	player->session = session;
-
-	// Market crossroads, outside the monster zone.
-	player->SetCellPos({ 23, 26 });
-
-	// 플레이어 클라에게 본인을 알려주기
+	player->info.set_map_id(_map.id);
+	player->SetCellPos(spawn);
+	player->SetState(IDLE);
+	const bool revived = player->info.hp() == 0;
+	uint32 experienceLost = 0;
+	if (revived)
 	{
-		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_MyPlayer(*player);
+		experienceLost = player->Revive();
+		if (_map.id == VillageMap::HeroHomeId && _sleeper.expired())
+			StartRest(player);
+	}
+	else
+		player->FlushPosition(true);
+
+	// The client needs the new map and local position before the room snapshot.
+	{
+		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_MyPlayer(*player, revived, experienceLost);
 		session->Send(sendBuffer);
+		player->SendSkillState();
+	}
+	// Include the current door pose for players joining in the middle of a swing.
+	const auto age = ::GetTickCount64() - _doorStarted;
+	if (_doorStarted && age < VillageMap::DoorEndMs)
+	{
+		Protocol::S_HomeDoor door;
+		door.set_elapsed_ms(static_cast<uint32>(age));
+		session->Send(ServerPacketHandler::MakeSendBuffer(door, S_HomeDoor));
 	}
 	// 모든 오브젝트 정보 전송
 	{
@@ -102,20 +277,29 @@ void GameRoom::EnterRoom(GameSessionRef session)
 		session->Send(sendBuffer);
 	}
 
-	// An immediate send error may have disconnected this player during entry.
+	if (session->IsConnected() && !_residents.empty())
+		SendResidents(session);
+
+	// Sending the snapshot can disconnect the player synchronously.
 	if (session->IsConnected())
 		AddObject(player);
 }
 
 void GameRoom::LeaveRoom(GameSessionRef session)
 {
-	if (session == nullptr)
-		return;
-	if (session->player.lock() == nullptr)
+	if (!session || session->gameRoom.lock().get() != this)
 		return;
 
-	uint64 id = session->player.lock()->info.objectid();
-	RemoveObject(id);
+	auto player = session->player.lock();
+	session->gameRoom.reset();
+	session->player.reset();
+	if (player)
+	{
+		player->FlushPosition(true);
+		if (_map.id == VillageMap::ArcadeId)
+			player->LeaveArcade();
+		RemoveObject(player->info.objectid());
+	}
 }
 
 GameObjectRef GameRoom::FindObject(uint64 id)
@@ -139,113 +323,427 @@ GameObjectRef GameRoom::FindObject(uint64 id)
 	return nullptr;
 }
 
-void GameRoom::Handle_C_Move(GameSessionRef session, const Protocol::C_Move& pkt)
+bool GameRoom::IsWalkable(Vec2Int pos)
 {
-	PlayerRef player = session->player.lock();
-	if (!player || player->info.objectid() != pkt.info().objectid())
+	const Tile* tile = _tilemap.GetTileAt(pos);
+	if (!tile || tile->value == 1)
+		return false;
+
+	return (pos.x != _map.merchantX || pos.y != _map.merchantY) && !ResidentCell(pos);
+}
+
+void GameRoom::StartRest(PlayerRef player)
+{
+	_sleeper = player;
+	_bedside = player->GetCellPos();
+	_nextBedHeal = ::GetTickCount64() + 1000;
+	_bedHealLeft = (std::max)(player->info.maxhp(), player->GetMaxMp());
+	player->info.set_resting(true);
+	player->SetCellPos({ VillageMap::BedX, VillageMap::BedY });
+}
+
+bool GameRoom::ToggleBed(PlayerRef player)
+{
+	const auto pos = player->GetCellPos();
+	if (!player->info.resting())
+	{
+		if (!VillageMap::IsBedside(_map.id, pos.x, pos.y) ||
+			!_sleeper.expired() || player->info.hp() <= 0 ||
+			player->info.state() == Protocol::OBJECT_STATE_TYPE_DEAD)
+			return false;
+
+		StartRest(player);
+	}
+	else
+	{
+		if (_sleeper.lock() != player || pos.x != VillageMap::BedX || pos.y != VillageMap::BedY)
+			return false;
+
+		// A player may have moved onto the bedside while the sleeper rested.
+		Vec2Int arrival;
+		if (!FindOpenCell(_bedside, arrival))
+			return false;
+		player->info.set_resting(false);
+		_sleeper.reset();
+		_bedHealLeft = 0;
+		player->SetCellPos(arrival);
+	}
+
+	player->SetState(IDLE);
+	const bool notify = player->FlushPosition(true);
+	player->BroadcastMove();
+	if (notify) player->SendSkillState();
+	return true;
+}
+
+void GameRoom::UpdateBed()
+{
+	if (::GetTickCount64() < _nextBedHeal)
 		return;
 
-	const Vec2Int from = player->GetCellPos();
-	const Vec2Int to{ pkt.info().posx(), pkt.info().posy() };
-	const Tile* tile = _tilemap.GetTileAt(to);
-	if (!tile || tile->value == 1 ||
-		(to.x == VillageMap::MerchantX && to.y == VillageMap::MerchantY) ||
-		abs(to.x - from.x) + abs(to.y - from.y) > 1)
+	auto player = _sleeper.lock();
+	if (!player || player->info.hp() <= 0)
 	{
-		// Only rejected predictions need a position update on the sending client.
+		_bedHealLeft = 0;
+		return;
+	}
+
+	// Rest still recovers MP at full HP. The sleeper receives the same capped delta.
+	const int32 amount = (std::min)(5, _bedHealLeft);
+	_nextBedHeal += 1000;
+	_bedHealLeft -= amount;
+	const auto hpBefore = player->info.hp();
+	const bool wasUnavailable = player->SaveUnavailable();
+	player->RecoverAtBed(amount);
+	Protocol::S_BedHeal heal;
+	heal.set_amount(amount);
+	player->session->Send(ServerPacketHandler::MakeSendBuffer(heal, S_BedHeal));
+
+	// Other players see the HP bar. Only the sleeper receives the combined HP/MP pulse.
+	if (player->info.hp() > hpBefore && _players.size() > 1)
+		BroadcastHeal(*player, player->info.hp() - hpBefore, player->session);
+	if (wasUnavailable != player->SaveUnavailable()) player->SendSkillState();
+}
+
+void GameRoom::StartHomeDoor(PlayerRef player, const VillageMap::Portal& portal)
+{
+	using namespace VillageMap;
+	const auto now = ::GetTickCount64();
+	// Reversing a closing door starts at its current angle. Players walking
+	// through together share the same opening, even from opposite sides.
+	const auto age = now - _doorStarted;
+	uint64 elapsed = 0;
+	if (_doorStarted && age < DoorEndMs)
+	{
+		if (age <= DoorCloseMs)
+			elapsed = (std::min<uint64>)(age, DoorOpenMs);
+		else
+			elapsed = (DoorEndMs - age) * DoorOpenMs / (DoorEndMs - DoorCloseMs);
+	}
+	auto& other = *GRooms.at(portal.to);
+	_doorStarted = other._doorStarted = now - elapsed;
+	_crossings.emplace(player->info.objectid(), portal);
+
+	Protocol::S_HomeDoor door;
+	door.set_elapsed_ms(static_cast<uint32>(elapsed));
+	auto open = ServerPacketHandler::MakeSendBuffer(door, S_HomeDoor);
+	Broadcast(open);
+	other.Broadcast(open);
+}
+
+void GameRoom::UpdateHomeDoor()
+{
+	if (::GetTickCount64() - _doorStarted < VillageMap::DoorCrossMs)
+		return;
+
+	// Sending or transferring can remove other players. Iterate an independent batch.
+	map<uint64, VillageMap::Portal> ready;
+	ready.swap(_crossings);
+	for (const auto& entry : ready)
+	{
+		auto it = _players.find(entry.first);
+		if (it == _players.end())
+			continue;
+		auto player = it->second;
+		const auto& portal = entry.second;
+		const auto cell = player->GetCellPos();
+		if (player->info.hp() > 0 && cell.x == portal.x && cell.y == portal.y)
+			CrossPortal(player, portal);
+		else
+			player->session->Send(ServerPacketHandler::Make_S_Move(player->info));
+	}
+}
+
+void GameRoom::CrossPortal(PlayerRef player, const VillageMap::Portal& portal)
+{
+	const auto session = player->session;
+	const auto& destination = GRooms.at(portal.to);
+	const Vec2Int entrance{ portal.destX, portal.destY };
+	// Check occupancy at crossing time, after any door animation.
+	const auto occupant = destination->GetGameObjectAt(entrance);
+	const bool sharedLanding = VillageMap::IsSharedLanding(portal.to, entrance.x, entrance.y) &&
+		occupant && occupant->info.objecttype() == Protocol::OBJECT_TYPE_PLAYER;
+	if (!destination->IsWalkable(entrance) || (occupant && !sharedLanding))
+	{
 		session->Send(ServerPacketHandler::Make_S_Move(player->info));
 		return;
 	}
 
-	player->info.set_state(pkt.info().state());
-	player->info.set_dir(pkt.info().dir());
-	player->SetCellPos(to);
-	auto move = ServerPacketHandler::Make_S_Move(player->info);
-	Broadcast(move, session);
-}
-
-void GameRoom::Handle_C_Attack(Protocol::C_Attack& pkt)
-{
-	uint64 objectId = pkt.info().objectid();
-	uint64 targetId = pkt.info().targetid();
-	int32 damage = pkt.info().damege();
-
-	GameObjectRef gameObject = FindObject(objectId);
-	GameObjectRef targetObject = FindObject(targetId);
-
-	if (gameObject == nullptr || targetObject == nullptr)
-		return;
-
-	Vec2Int frontPos = gameObject->GetFrontCellPos();
-	//if (frontPos == targetObject->GetCellPos()) {
-		int32 mhp = targetObject->info.hp() - damage;
-
-		if (mhp <= 0)
-		{
-			uint64 id = targetObject->info.objectid();
-			Protocol::S_RemoveObject bpkt;
-			bpkt.add_ids(id);
-			RemoveObject(id);
-			SendBufferRef sendBuffer = ServerPacketHandler::Make_S_RemoveObject(bpkt);
-			Broadcast(sendBuffer);
-		}
-		else
-		{
-			targetObject->info.set_hp(mhp);
-			SendBufferRef sendBuffer = ServerPacketHandler::Make_S_Attack(targetObject->info);
-			Broadcast(sendBuffer);
-		}
-	//}
-}
-
-void GameRoom::Handle_C_RemoveObject(Protocol::C_RemoveObject& pkt)
-{
-	Protocol::S_RemoveObject bpkt;
-
-	const int32 size = pkt.ids_size();
-	for (int32 i = 0; i < size; i++)
+	if (destination.get() == this)
 	{
-		uint64 id = pkt.ids(i);
-		bpkt.add_ids(id);
-		RemoveObject(id);
+		player->SetState(IDLE);
+		player->SetCellPos(entrance);
+		const bool notify = player->FlushPosition(true);
+		player->BroadcastMove();
+		if (notify) player->SendSkillState();
+		EndResidentTalk(player->info.objectid(), true);
+		return;
 	}
 
-	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_RemoveObject(bpkt);
-	Broadcast(sendBuffer);
+	// Keep the same player, inventory and cooldowns on the IOCP dispatch thread.
+	LeaveRoom(session);
+	destination->AttachPlayer(session, player, entrance);
 }
 
-void GameRoom::Handle_C_Attack_Arrow(Protocol::C_Attack_Arrow& pkt)
+void GameRoom::Handle_C_Move(GameSessionRef session, const Protocol::C_Move& pkt)
 {
-	Protocol::S_Attack_Arrow bpkt;
+	PlayerRef player = session->player.lock();
+	if (!player || session->gameRoom.lock().get() != this)
+		return;
 
-	uint64 objectId = pkt.info().objectid();
-	uint64 targetId = pkt.info().targetid();
-	int32 damage = pkt.info().damege();
-	bool hitFlag = true;
+	if (_crossings.count(player->info.objectid()))
+		return;
 
-	GameObjectRef gameObject = FindObject(objectId);
-	GameObjectRef targetObject = FindObject(targetId);
+	const auto& request = pkt.info();
+	if (request.objectid() != player->info.objectid() || request.map_id() != _map.id)
+	{
+		session->Send(ServerPacketHandler::Make_S_Move(player->info));
+		return;
+	}
 
-	if (gameObject == nullptr || targetObject == nullptr)
-		hitFlag = false;
-	else if (targetObject->info.hp() <= 0)
-		hitFlag = false;
+	const Vec2Int from = player->GetCellPos();
+	const Vec2Int to{ request.posx(), request.posy() };
+	if (player->info.resting() || request.resting())
+	{
+		// Entering and leaving the bed are unpredicted same-cell requests.
+		if (request.state() != IDLE || from.x != to.x || from.y != to.y ||
+			player->info.resting() == request.resting() || !ToggleBed(player))
+			session->Send(ServerPacketHandler::Make_S_Move(player->info));
+		return;
+	}
 
-	bpkt.mutable_info()->CopyFrom(pkt.info());
-	bpkt.mutable_info()->set_hitflag(hitFlag);
-	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_Attack_Arrow(bpkt);
-	Broadcast(sendBuffer);
+	if (request.state() == SKILL)
+	{
+		// A punch is a one-shot pose. Never move the player or persist it in room snapshots.
+		if (to.x != from.x || to.y != from.y || player->info.hp() <= 0 || !Protocol::DIR_TYPE_IsValid(request.dir()))
+			return;
+		player->SetDir(request.dir());
+		player->RecordPosition();
+		player->SetState(IDLE);
+		auto pose = player->info;
+		pose.set_state(SKILL);
+		auto swing = ServerPacketHandler::Make_S_Move(pose);
+		Broadcast(swing, session);
+		return;
+	}
+
+	if (const auto* portal = VillageMap::FindPortal(_map.id, from.x, from.y, to.x, to.y))
+	{
+		player->SetDir(player->GetLookAtDir(to));
+		if (VillageMap::IsHomeDoor(*portal))
+		{
+			player->SetState(IDLE);
+			StartHomeDoor(player, *portal);
+		}
+		else
+			CrossPortal(player, *portal);
+		return;
+	}
+
+	if (!Protocol::DIR_TYPE_IsValid(request.dir()) || !IsWalkable(to) || abs(to.x - from.x) + abs(to.y - from.y) > 1)
+	{
+		session->Send(ServerPacketHandler::Make_S_Move(player->info));
+		return;
+	}
+
+	player->info.set_state(request.state());
+	player->info.set_dir(request.dir());
+	player->SetCellPos(to);
+	player->RecordPosition();
+	auto move = ServerPacketHandler::Make_S_Move(player->info);
+	// A portal request waits for an answer. If the client's portal list is newer
+	// than ours, acknowledge its unpredicted idle step even on ordinary ground.
+	const bool needsAck = request.state() == IDLE && (to.x != from.x || to.y != from.y);
+	Broadcast(move, needsAck ? nullptr : session);
+	if (from.x != to.x || from.y != to.y)
+	{
+		if (_map.id == VillageMap::ArcadeId)
+			player->LeaveArcade();
+		EndResidentTalk(player->info.objectid(), true);
+	}
 }
 
-void GameRoom::Handle_C_ObjectWeaponChange(Protocol::A_ObjectWeaponChange& pkt)
+void GameRoom::Handle_C_Attack(GameSessionRef session, const Protocol::C_Attack& pkt)
 {
-	//Protocol::A_ObjectWeaponChange bpkt;
+	// Punches and arrow impacts share one damage path. Identity and damage come from the session.
+	const auto attacker = session->player.lock();
+	if (!attacker || attacker->info.resting() || session->gameRoom.lock().get() != this || attacker->info.hp() <= 0 ||
+		attacker->info.objectid() != pkt.info().objectid() || attacker->info.attack() <= 0)
+		return;
 
-	uint64 objectId = pkt.objectid();
-	Protocol::OBJECT_WEAPON_TYPE weaponType = pkt.state();
+	if (ResolvePlayerAttack(*attacker, FindObject(pkt.info().targetid())))
+		attacker->SendSkillState();
+}
 
-	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_ObjectWeaponChange(objectId, weaponType);
-	Broadcast(sendBuffer);
+bool GameRoom::ResolvePlayerAttack(Player& attacker, const GameObjectRef& target, int32 bonusAttack)
+{
+	if (!ResolveAttack(attacker, target, bonusAttack) || target->info.objecttype() != Protocol::OBJECT_TYPE_MONSTER)
+		return false;
+
+	const auto previousLevel = attacker.GetLevel();
+	const bool wasUnavailable = attacker.SaveUnavailable();
+	auto reward = attacker.GrantMonsterReward();
+	attacker.session->Send(ServerPacketHandler::MakeSendBuffer(reward, S_MonsterReward));
+	if (attacker.GetLevel() == previousLevel)
+		return wasUnavailable != attacker.SaveUnavailable();
+
+	// The owner already receives the exact experience total.
+	Protocol::S_LevelUp levelUp;
+	levelUp.set_player_id(attacker.info.objectid());
+	levelUp.set_level(attacker.GetLevel());
+	auto update = ServerPacketHandler::MakeSendBuffer(levelUp, S_LevelUp);
+	Broadcast(update, attacker.session);
+	return true;
+}
+
+bool GameRoom::ResolveAttack(GameObject& attacker, const GameObjectRef& target, int32 bonusAttack)
+{
+	if (!target || target.get() == &attacker || target->info.hp() <= 0)
+		return false;
+
+	const bool monsterHit = attacker.info.objecttype() == Protocol::OBJECT_TYPE_MONSTER;
+	if (target->info.objecttype() != Protocol::OBJECT_TYPE_PLAYER &&
+		(monsterHit || target->info.objecttype() != Protocol::OBJECT_TYPE_MONSTER))
+		return false;
+
+	const auto victim = target->info.objecttype() == Protocol::OBJECT_TYPE_PLAYER ?
+		static_pointer_cast<Player>(target) : nullptr;
+	if (victim && (victim->room.lock().get() != this || victim->IsDodging()))
+		return false;
+
+	const int32 damage = (std::max)(1, attacker.info.attack() + bonusAttack - target->info.defence());
+	const bool wasUnavailable = victim && victim->SaveUnavailable();
+	if (victim)
+		victim->TakeDamage(damage);
+	else
+		target->info.set_hp((std::max)(0, target->info.hp() - damage));
+	if (target->info.hp() > 0)
+	{
+		auto hit = ServerPacketHandler::Make_S_Attack(target->info, monsterHit);
+		Broadcast(hit);
+		if (victim && wasUnavailable != victim->SaveUnavailable()) victim->SendSkillState();
+		return false;
+	}
+
+	if (victim)
+	{
+		// LeaveRoom removes the victim only for observers. The owner keeps
+		// the same session and character, including inventory and cooldowns.
+		const auto session = victim->session;
+		LeaveRoom(session);
+		SpawnPlayer(session, victim);
+	}
+	else
+		RemoveObject(target->info.objectid());
+	return true;
+}
+
+void GameRoom::Handle_C_Attack_Arrow(GameSessionRef session, const Protocol::C_Attack_Arrow& pkt)
+{
+	const auto shooter = session->player.lock();
+	if (!shooter || shooter->info.resting() || session->gameRoom.lock().get() != this || shooter->info.hp() <= 0 ||
+		shooter->info.objectid() != pkt.info().objectid() || shooter->info.weapon() != Protocol::GEAR_BOW)
+		return;
+
+	// Release is visual only. The firing client already spawned its projectile.
+	Protocol::S_Attack_Arrow shot;
+	shot.mutable_info()->set_objectid(shooter->info.objectid());
+	shot.mutable_info()->set_targetid(static_cast<uint64>(-1));
+	auto release = ServerPacketHandler::Make_S_Attack_Arrow(shot);
+	Broadcast(release, session);
+}
+
+void GameRoom::AttackInFront(Player& player, int32 range, int32 bonusAttack)
+{
+	auto cell = player.GetCellPos();
+	const auto step = player.GetFrontCellPos() - cell;
+	for (int32 i = 0; i < range; ++i)
+	{
+		cell += step;
+		if (!IsWalkable(cell))
+			return;
+
+		auto target = GetGameObjectAt(cell);
+		if (!target)
+			continue;
+		if (target->info.objecttype() == Protocol::OBJECT_TYPE_MONSTER)
+			ResolvePlayerAttack(player, target, bonusAttack);
+		return;
+	}
+}
+
+void GameRoom::Handle_C_Skill(GameSessionRef session, const Protocol::C_Skill& pkt)
+{
+	auto player = session->player.lock();
+	if (!player || player->session != session || session->gameRoom.lock().get() != this ||
+		player->room.lock().get() != this)
+		return;
+
+	const auto& info = player->info;
+	if (info.hp() > 0 && !info.resting() && !_crossings.count(info.objectid()) &&
+		pkt.skill() > Skills::Basic && pkt.skill() < Skills::Count)
+	{
+		const auto id = static_cast<Skills::Id>(pkt.skill());
+		if (pkt.upgrade())
+			player->TryUpgradeSkill(id);
+		else if (Protocol::DIR_TYPE_IsValid(pkt.dir()) && player->TryCastSkill(id))
+		{
+			player->SetDir(pkt.dir());
+			player->RecordPosition();
+			const int32 power = player->SkillPower(id);
+			Protocol::S_SkillCast cast;
+			cast.set_player_id(info.objectid());
+			cast.set_skill(pkt.skill());
+			cast.set_dir(info.dir());
+			if (id == Skills::Dodge)
+				cast.set_duration_ms(power);
+			auto animation = ServerPacketHandler::MakeSendBuffer(cast, S_SkillCast);
+			Broadcast(animation);
+
+			if (id == Skills::Heal)
+				BroadcastHeal(*player, power);
+			else if (Skills::Range(id) > 0)
+				AttackInFront(*player, Skills::Range(id), power);
+		}
+	}
+
+	// Reconcile rejected requests too. A kill may have raised MP and earned a point.
+	player->SendSkillState();
+}
+
+void GameRoom::Handle_C_Equip(GameSessionRef session, const Protocol::C_Equip& pkt)
+{
+	auto player = session->player.lock();
+	if (!player || session->gameRoom.lock().get() != this || player->room.lock().get() != this)
+		return;
+
+	const bool wasUnavailable = player->SaveUnavailable();
+	const bool changed = player->TryEquip(pkt);
+	const auto& info = player->info;
+	Protocol::S_Equipment result;
+	result.set_player_id(info.objectid());
+	result.set_weapon(info.weapon());
+	result.set_armor(info.armor());
+	result.set_attack(info.attack());
+	result.set_defence(info.defence());
+	auto update = ServerPacketHandler::MakeSendBuffer(result, S_Equipment);
+	if (changed)
+		Broadcast(update);
+	else
+		session->Send(update);
+	if (wasUnavailable != player->SaveUnavailable()) player->SendSkillState();
+}
+
+void GameRoom::Handle_C_ArcadePlay(GameSessionRef session, const Protocol::C_ArcadePlay& pkt)
+{
+	auto player = session->player.lock();
+	if (!player || player->session != session || player->room.lock().get() != this)
+		return;
+
+	const bool wasUnavailable = player->SaveUnavailable();
+	auto reply = player->PlayArcade(pkt);
+	session->Send(ServerPacketHandler::MakeSendBuffer(reply, S_ArcadePlay));
+	if (wasUnavailable != player->SaveUnavailable()) player->SendSkillState();
 }
 
 void GameRoom::Handle_C_Buy(GameSessionRef session, Protocol::C_Buy& pkt)
@@ -255,10 +753,14 @@ void GameRoom::Handle_C_Buy(GameSessionRef session, Protocol::C_Buy& pkt)
 		return;
 
 	const Protocol::ITEM_TYPE itemType = pkt.itemtype();
-	const bool success = player->TryBuy(itemType);
+	const auto pos = player->GetCellPos();
+	const bool inRange = _map.id != VillageMap::EunhaMarketId || _map.AtCounter(pos.x, pos.y);
+	const bool wasUnavailable = player->SaveUnavailable();
+	const bool success = _map.merchantX >= 0 && inRange && player->TryBuy(itemType);
 
 	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_Buy(success, itemType, *player);
 	session->Send(sendBuffer);
+	if (wasUnavailable != player->SaveUnavailable()) player->SendSkillState();
 }
 
 void GameRoom::Handle_C_UseItem(GameSessionRef session, Protocol::C_UseItem& pkt)
@@ -268,10 +770,25 @@ void GameRoom::Handle_C_UseItem(GameSessionRef session, Protocol::C_UseItem& pkt
 		return;
 
 	Protocol::ITEM_TYPE itemType = Protocol::ITEM_TYPE_NONE;
-	const bool success = player->TryUseItem(pkt.slotindex(), itemType);
+	const bool wasUnavailable = player->SaveUnavailable();
+	const auto hpBefore = player->info.hp();
+	const bool success = !player->info.resting() && player->TryUseItem(pkt.slotindex(), itemType);
 
 	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_UseItem(success, itemType, *player);
 	session->Send(sendBuffer);
+
+	if (player->info.hp() > hpBefore)
+		BroadcastHeal(*player, player->info.hp() - hpBefore);
+	if (wasUnavailable != player->SaveUnavailable()) player->SendSkillState();
+}
+
+void GameRoom::BroadcastHeal(const Player& player, int32 amount, GameSessionRef except)
+{
+	Protocol::S_PlayerHeal healing;
+	healing.set_objectid(player.info.objectid());
+	healing.set_amount(amount);
+	auto update = ServerPacketHandler::MakeSendBuffer(healing, S_PlayerHeal);
+	Broadcast(update, except);
 }
 
 void GameRoom::AddObject(GameObjectRef gameObject)
@@ -296,6 +813,7 @@ void GameRoom::AddObject(GameObjectRef gameObject)
 	}
 
 	gameObject->room = GetRoomRef();
+	gameObject->info.set_map_id(_map.id);
 
 	// 타겟 오브젝트 정보 전송
 	{
@@ -305,7 +823,9 @@ void GameRoom::AddObject(GameObjectRef gameObject)
 		*info = gameObject->info;
 
 		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_AddObject(pkt);
-		Broadcast(sendBuffer);
+		auto entering = objectType == Protocol::OBJECT_TYPE_PLAYER ?
+			static_pointer_cast<Player>(gameObject)->session : nullptr;
+		Broadcast(sendBuffer, entering);
 	}
 }
 
@@ -318,9 +838,18 @@ void GameRoom::RemoveObject(uint64 id)
 	switch (gameObject->info.objecttype())
 	{
 	case Protocol::OBJECT_TYPE_PLAYER:
+		if (gameObject->info.resting())
+		{
+			_sleeper.reset();
+			_bedHealLeft = 0;
+		}
+		_crossings.erase(id);
+		EndResidentTalk(id, false);
 		_players.erase(id);
 		break;
 	case Protocol::OBJECT_TYPE_MONSTER:
+		if (gameObject->info.hp() == 0)
+			_monsterRespawnTimes.push(::GetTickCount64() + MonsterRespawnMs);
 		_monsters.erase(id);
 		break;
 	case Protocol::OBJECT_TYPE_EVENT:
@@ -499,49 +1028,21 @@ bool GameRoom::FindPath(Vec2Int src, Vec2Int dest, vector<Vec2Int>& path, int32 
 
 bool GameRoom::CanGo(Vec2Int cellPos)
 {
-	// Monster navigation and spawning avoid the market. Player terrain does not.
-	if (cellPos.x <= 48 && cellPos.y <= 32)
+	// Monster pathfinding and spawning must leave all interaction cells accessible.
+	if (!IsWalkable(cellPos))
 		return false;
-
-	Tile* tile = _tilemap.GetTileAt(cellPos);
-	if (tile == nullptr)
+	const auto& world = VillageMap::Data();
+	if (_map.id == world.startMap && cellPos.x == world.spawnX && cellPos.y == world.spawnY)
 		return false;
-
-	// 오브젝트 충돌?
-	if (GetGameObjectAt(cellPos) != nullptr)
+	if (_map.AtCounter(cellPos.x, cellPos.y))
 		return false;
+	if (VillageMap::IsPortalCell(_map.id, cellPos.x, cellPos.y))
+		return false;
+	for (const auto& zone : _map.safeZones)
+		if (zone.Contains(cellPos.x, cellPos.y))
+			return false;
 
-	return tile->value != 1;
-}
-
-Vec2Int GameRoom::GetRandomEmptyCellPos()
-{
-	Vec2Int ret = { -1, -1 };
-
-	Vec2Int size = _tilemap.GetMapSize();
-
-	// 몇 번 시도?
-	while (true)
-	{
-		int32 x = rand() % size.x;
-		int32 y = rand() % size.y;
-		Vec2Int cellPos{ x, y };
-
-		// Keep bridge decks, entrances and enclosed yards clear at spawn.
-		// These cells remain walkable during play.
-		auto inside = [x, y](int left, int top, int right, int bottom)
-		{
-			return x >= left && x <= right && y >= top && y <= bottom;
-		};
-		if (inside(21, 30, 26, 39) || inside(46, 24, 53, 29) || inside(46, 74, 53, 79) ||
-			inside(53, 29, 80, 51) || inside(63, 8, 88, 24) || // tavern, magistrate
-			inside(8, 43, 21, 55) || inside(34, 38, 43, 50) || // west house, mill
-			inside(56, 58, 69, 70) || inside(80, 56, 91, 66))  // south and east houses
-			continue;
-
-		if (CanGo(cellPos))
-			return cellPos;
-	}
+	return !GetGameObjectAt(cellPos);
 }
 
 GameObjectRef GameRoom::GetGameObjectAt(Vec2Int cellPos)

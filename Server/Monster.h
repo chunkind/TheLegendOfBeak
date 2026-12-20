@@ -18,6 +18,7 @@ private:
 
 private:
 	uint64 _waitUntil = 0;
+	uint64 _impactAt = 0;
 	weak_ptr<Player> _target;
 };
 

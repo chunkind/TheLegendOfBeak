@@ -15,6 +15,46 @@ void ServerPacketHandler::HandlePacket(GameSessionRef session, BYTE* buffer, int
 
 	switch (header.id)
 	{
+	case C_EnterGame:
+	{
+		Protocol::C_EnterGame pkt;
+		constexpr int32 size = sizeof(PacketHeader);
+		if (len >= size && pkt.ParseFromArray(buffer + size, len - size))
+			session->EnterGame(pkt.profile_id());
+		break;
+	}
+	case C_Skill:
+	{
+		Protocol::C_Skill pkt;
+		constexpr int32 size = sizeof(PacketHeader);
+		auto room = session->gameRoom.lock();
+		if (room && len >= size && pkt.ParseFromArray(buffer + size, len - size))
+			room->Handle_C_Skill(session, pkt);
+		break;
+	}
+	case C_Equip:
+	{
+		Protocol::C_Equip pkt;
+		constexpr int32 size = sizeof(PacketHeader);
+		auto room = session->gameRoom.lock();
+		if (room && len >= size && pkt.ParseFromArray(buffer + size, len - size))
+			room->Handle_C_Equip(session, pkt);
+		break;
+	}
+	case C_ArcadePlay:
+	{
+		Protocol::C_ArcadePlay pkt;
+		constexpr int32 size = sizeof(PacketHeader);
+		if (len >= size && pkt.ParseFromArray(buffer + size, len - size))
+		{
+			if (auto room = session->gameRoom.lock())
+				room->Handle_C_ArcadePlay(session, pkt);
+		}
+		break;
+	}
+	case C_ResidentTalk:
+		Handle_C_ResidentTalk(session, buffer, len);
+		break;
 	case C_Move:
 		Handle_C_Move(session, buffer, len);
 		break;
@@ -22,7 +62,7 @@ void ServerPacketHandler::HandlePacket(GameSessionRef session, BYTE* buffer, int
 		Handle_C_Attack(session, buffer, len);
 		break;
 	case C_RemoveObject:
-		Handle_C_RemoveObject(session, buffer, len);
+		// Legacy death reports must never remove an already revived player.
 		break;
 	case C_Attack_Arrow:
 		Handle_C_Attack_Arrow(session, buffer, len);
@@ -43,6 +83,17 @@ void ServerPacketHandler::HandlePacket(GameSessionRef session, BYTE* buffer, int
 
 /******** Client -> Server ********/
 
+void ServerPacketHandler::Handle_C_ResidentTalk(GameSessionRef session, BYTE* buffer, int32 len)
+{
+	Protocol::C_ResidentTalk pkt;
+	constexpr int32 headerSize = sizeof(PacketHeader);
+	if (len < headerSize || !pkt.ParseFromArray(buffer + headerSize, len - headerSize))
+		return;
+
+	if (auto room = session->gameRoom.lock())
+		room->Handle_C_ResidentTalk(session, pkt);
+}
+
 void ServerPacketHandler::Handle_C_Move(GameSessionRef session, BYTE* buffer, int32 len)
 {
 	PacketHeader* header = (PacketHeader*)buffer;
@@ -62,58 +113,45 @@ void ServerPacketHandler::Handle_C_Move(GameSessionRef session, BYTE* buffer, in
 
 void ServerPacketHandler::Handle_C_Attack(GameSessionRef session, BYTE* buffer, int32 len)
 {
-	PacketHeader* header = (PacketHeader*)buffer;
-	uint16 id = header->id;
-	uint16 size = header->size;
-
 	Protocol::C_Attack pkt;
-	pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader));
+	constexpr int32 headerSize = sizeof(PacketHeader);
+	if (len < headerSize || !pkt.ParseFromArray(buffer + headerSize, len - headerSize) || !pkt.has_info())
+		return;
 
-	GameRoomRef room = session->gameRoom.lock();
-	if (room)
-		room->Handle_C_Attack(pkt);
-}
-
-void ServerPacketHandler::Handle_C_RemoveObject(GameSessionRef session, BYTE* buffer, int32 len)
-{
-	PacketHeader* header = (PacketHeader*)buffer;
-	uint16 id = header->id;
-	uint16 size = header->size;
-
-	Protocol::C_RemoveObject pkt;
-	pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader));
-
-	GameRoomRef room = session->gameRoom.lock();
-	if (room)
-		room->Handle_C_RemoveObject(pkt);
+	if (auto room = session->gameRoom.lock())
+		room->Handle_C_Attack(session, pkt);
 }
 
 void ServerPacketHandler::Handle_C_Attack_Arrow(GameSessionRef session, BYTE* buffer, int32 len)
 {
-	PacketHeader* header = (PacketHeader*)buffer;
-	uint16 id = header->id;
-	uint16 size = header->size;
-
 	Protocol::C_Attack_Arrow pkt;
-	pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader));
+	constexpr int32 headerSize = sizeof(PacketHeader);
+	if (len < headerSize || !pkt.ParseFromArray(buffer + headerSize, len - headerSize) || !pkt.has_info())
+		return;
 
-	GameRoomRef room = session->gameRoom.lock();
-	if (room)
-		room->Handle_C_Attack_Arrow(pkt);
+	if (auto room = session->gameRoom.lock())
+		room->Handle_C_Attack_Arrow(session, pkt);
 }
 
 void ServerPacketHandler::Handle_C_ObjectWeaponChange(GameSessionRef session, BYTE* buffer, int32 len)
 {
-	PacketHeader* header = (PacketHeader*)buffer;
-	uint16 id = header->id;
-	uint16 size = header->size;
-
+	// Legacy number keys select bare hands (1) or the bow (2).
 	Protocol::A_ObjectWeaponChange pkt;
-	pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader));
+	constexpr int32 size = sizeof(PacketHeader);
+	auto player = session->player.lock();
+	auto room = session->gameRoom.lock();
+	if (!room || !player || len < size || !pkt.ParseFromArray(buffer + size, len - size) ||
+		pkt.objectid() != player->info.objectid())
+		return;
 
-	GameRoomRef room = session->gameRoom.lock();
-	if (room)
-		room->Handle_C_ObjectWeaponChange(pkt);
+	Protocol::C_Equip request;
+	if (pkt.state() == Protocol::OBJECT_WEAPON_TYPE_BOW)
+		request.set_weapon(Protocol::GEAR_BOW);
+	else if (pkt.state() == Protocol::OBJECT_WEAPON_TYPE_SWORD)
+		request.set_weapon(Protocol::GEAR_NONE);
+	else
+		return;
+	room->Handle_C_Equip(session, request);
 }
 
 void ServerPacketHandler::Handle_C_Buy(GameSessionRef session, BYTE* buffer, int32 len)
@@ -187,10 +225,13 @@ SendBufferRef ServerPacketHandler::Make_S_EnterGame()
 	return MakeSendBuffer(pkt, S_EnterGame);
 }
 
-SendBufferRef ServerPacketHandler::Make_S_MyPlayer(const Player& player)
+SendBufferRef ServerPacketHandler::Make_S_MyPlayer(const Player& player, bool revived, uint32 experienceLost)
 {
 	Protocol::S_MyPlayer pkt;
+	pkt.set_revived(revived);
+	pkt.set_experience_lost(experienceLost);
 	*pkt.mutable_info() = player.info;
+	pkt.set_experience(player.GetExperience());
 	*pkt.mutable_inventory() = player.GetInventory();
 
 	return MakeSendBuffer(pkt, S_MyPlayer);
@@ -216,9 +257,10 @@ SendBufferRef ServerPacketHandler::Make_S_Move(const Protocol::ObjectInfo& info)
 	return MakeSendBuffer(pkt, S_Move);
 }
 
-SendBufferRef ServerPacketHandler::Make_S_Attack(const Protocol::ObjectInfo& info)
+SendBufferRef ServerPacketHandler::Make_S_Attack(const Protocol::ObjectInfo& info, bool monsterHit)
 {
 	Protocol::S_Attack pkt;
+	pkt.set_monster_hit(monsterHit);
 
 	Protocol::ObjectInfo* attackInfo = pkt.mutable_info();
 	*attackInfo = info;

@@ -1,5 +1,8 @@
 #pragma once
 #include "GameObject.h"
+#include "../Common/PlayerStats.h"
+#include "../Common/Skills.h"
+#include "../Common/SaveFile.h"
 
 class Player : public GameObject
 {
@@ -8,6 +11,34 @@ public:
 	virtual ~Player();
 
 public:
+	uint32 GetExperience() const { return _experience; }
+	uint32 GetLevel() const { return PlayerStats::LevelFromExperience(_experience); }
+	uint32 GetLevelExperience() const { return PlayerStats::LevelExperience(_experience); }
+	int32 GetMaxMp() const { return PlayerStats::AtLevel(GetLevel()).maxMp; }
+	void TakeDamage(int32 damage);
+	uint32 Revive(); // Returns the experience lost on this death.
+	void RecoverAtBed(int32 amount);
+	struct Location
+	{
+		uint32 mapId = 0;
+		Vec2Int cell{};
+		Dir facing = DIR_UP;
+	};
+	const Location& LastLocation() const { return _location; }
+	void RecordPosition();
+	bool FlushPosition(bool force);
+	void LoadProgress(const std::string& profileId);
+	bool SaveUnavailable() const { return _progressPath.empty() || _saveFailed; }
+	void SendSkillState() const;
+	void TryUpgradeSkill(Skills::Id id);
+	bool TryCastSkill(Skills::Id id);
+	int32 SkillPower(Skills::Id id) const { return Skills::Power(id, _ranks[id]); }
+	bool IsDodging() const { return ::GetTickCount64() < _dodgeUntil; }
+	Protocol::S_MonsterReward GrantMonsterReward();
+	bool TryEquip(const Protocol::C_Equip& request);
+	Protocol::S_ArcadePlay PlayArcade(const Protocol::C_ArcadePlay& request);
+	void LeaveArcade() { _arcade.set_success(false); }
+	static constexpr int InventoryCapacity = 8 * 8;
 	bool TryBuy(Protocol::ITEM_TYPE itemType);
 	bool TryUseItem(uint32 slotIndex, Protocol::ITEM_TYPE& outItemType);
 	const auto& GetInventory() const { return _inventory; }
@@ -15,6 +46,28 @@ public:
 	GameSessionRef session;
 
 private:
+	void SaveProgress();
+	SaveFile::Lease _profileLease;
+	std::wstring _progressPath;
+	bool _saveFailed = false;
+	Location _location;
+	uint64 _positionDue = 0;
+	uint64 _positionLimit = 0;
+
+	void RecoverHp(int32 amount);
+	void RecoverMp(int32 amount);
+	void RefreshEquipmentStats();
+	int32 SkillPoints() const;
+	uint32 _experience = 0;
+	int32 _mp = PlayerStats::Base.maxMp;
+	int32 _ranks[Skills::Count] = {};
+	uint64 _skillReady[Skills::Count] = {};
+	uint64 _dodgeUntil = 0;
+
+	// Keep the last accepted throw across retries. Leaving invalidates play but preserves the ID.
+	Protocol::S_ArcadePlay _arcade;
+	Protocol::ArcadeHand _lastHand = Protocol::ARCADE_NONE;
+
 	google::protobuf::RepeatedPtrField<Protocol::InventoryItem> _inventory;
 
 	// Next time (ms, GetTickCount64) each item type can be used again.
