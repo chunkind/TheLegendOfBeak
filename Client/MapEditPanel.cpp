@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "MapEditScene.h"
 #include "MapEditCanvas.h"
+#include "SpriteActor.h"
 
 namespace
 {
@@ -48,8 +49,10 @@ std::vector<MapEditScene::Button> MapEditScene::Buttons(bool menu) const
 	const auto& world = VillageMap::Data();
 	const auto& map = VillageMap::Map(_mapId);
 	const auto& draft = _maps.at(_mapId);
-	const auto& history = _portalMode ? _linkHistory : draft.history;
-	const auto count = std::count_if(_portals.begin(), _portals.end(), [&](const auto& p) { return p.from == _mapId; });
+	const bool portals = _mode == Mode::Portals;
+	const bool ordering = _mode == Mode::Order;
+	const auto& history = portals ? _linkHistory : ordering ? draft.orderHistory : draft.history;
+	const bool readOnly = ordering && draft.orderLoadFailed;
 	std::vector<Button> buttons = {
 		{ Action::MapList, {138, 9, 292, 43}, map.name, 0, _menu },
 	};
@@ -60,7 +63,8 @@ std::vector<MapEditScene::Button> MapEditScene::Buttons(bool menu) const
 		for (size_t i = first; i < world.maps.size() && i < first + PageSize; ++i, y += 36)
 		{
 			const auto& item = world.maps[i];
-			const bool dirty = _maps.contains(item.id) && _maps.at(item.id).dirty;
+			const auto it = _maps.find(item.id);
+			const bool dirty = it != _maps.end() && (it->second.dirty || it->second.orderDirty);
 			buttons.push_back({Action::PickMap, {138,y,352,y+34},
 				std::format(L"{:02}    {}{}", item.id, item.name, dirty ? L"  *" : L""), item.id, item.id == _mapId});
 		}
@@ -80,14 +84,30 @@ std::vector<MapEditScene::Button> MapEditScene::Buttons(bool menu) const
 		{ Action::Undo, {408, 9, 450, 43}, L"", 0, false, !history.undo.empty() },
 		{ Action::Redo, {454, 9, 496, 43}, L"", 0, false, !history.redo.empty() },
 		{ Action::Reload, {526, 9, 644, 43}, _confirmReload ? L"변경 버리기" : L"불러오기" },
-		{ Action::Save, {652, 9, 788, 43}, _portalMode ? L"포탈 저장" : L"충돌 저장" },
-		{ Action::Collision, {588,304,686,340}, draft.dirty ? L"충돌  *" : L"충돌", 0, !_portalMode },
-		{ Action::Portals, {690,304,788,340}, _portalsDirty ? L"포탈  *" : L"포탈", 0, _portalMode },
+		{ Action::Save, {652, 9, 788, 43}, portals ? L"포탈 저장" : ordering ? L"순서 저장" : L"충돌 저장", 0, false, !readOnly },
+		{ Action::Collision, {588,304,652,340}, draft.dirty ? L"충돌 *" : L"충돌", 0, _mode == Mode::Collision },
+		{ Action::Portals, {656,304,720,340}, _portalsDirty ? L"포탈 *" : L"포탈", 0, portals },
+		{ Action::Order, {724,304,788,340}, draft.orderDirty ? L"순서 *" : L"순서", 0, ordering },
 		{ Action::Pan, {588,514,686,550}, L"이동", 0, _pan },
 		{ Action::Grid, {690,514,788,550}, L"격자", 0, _grid },
-		{ Action::Focus, {588,464,_portalMode ? 710 : 788,498}, std::format(L"다음 포탈  ·  {}", count), 0, false, count > 0 },
 	});
-	if (_portalMode)
+	if (ordering)
+	{
+		const int order = _selected ? _selected->GetDrawOrder() : 0;
+		const bool editable = _selected && !readOnly;
+		buttons.insert(buttons.end(), {
+			{ Action::Lower, {588,378,652,414}, L"아래로", 0, false, editable && order > -VillageMap::MaxDrawOrder },
+			{ Action::AutoOrder, {656,378,720,414}, L"자동", 0, editable && order == 0, editable },
+			{ Action::Raise, {724,378,788,414}, L"위로", 0, false, editable && order < VillageMap::MaxDrawOrder },
+			{ Action::Preview, {588,464,788,498}, L"하리 미리보기", 0, _previewOn },
+		});
+		return buttons;
+	}
+
+	const auto count = std::count_if(_portals.begin(), _portals.end(), [&](const auto& p) { return p.from == _mapId; });
+	buttons.push_back({ Action::Focus, {588,464,portals ? 710 : 788,498},
+		std::format(L"다음 포탈  ·  {}", count), 0, false, count > 0 });
+	if (portals)
 	{
 		constexpr char dirs[] = "LRUD";
 		for (int i = 0; i < 4; ++i)
@@ -182,15 +202,42 @@ void MapEditScene::DrawPanel(HDC hdc)
 	Label(hdc, _font, {588,56,682,85}, L"미니맵", Text, DT_LEFT);
 	Label(hdc, _small, {683,56,788,85}, std::format(L"{} × {}", VillageMap::Columns(_mapId), VillageMap::Rows(_mapId)), Muted, DT_RIGHT);
 	DrawMiniMap(hdc);
-	Label(hdc, _font, {588,344,685,378}, _portalMode ? L"출발 방향" : L"충돌 브러시", Text, DT_LEFT);
-	Label(hdc, _small, {683,344,788,378}, _portalMode ? Direction(_direction) : L"드래그로 칠하기", Muted, DT_RIGHT);
+	if (_mode == Mode::Order)
+	{
+		Label(hdc, _font, {588,344,685,378}, L"그리기 순서", Text, DT_LEFT);
+		Box(hdc, {588,422,788,456}, Top, 8);
+		if (_maps.at(_mapId).orderLoadFailed)
+		{
+			Label(hdc, _small, {685,344,788,378}, L"저장 불가", Coral, DT_RIGHT);
+			Label(hdc, _small, {592,422,784,456}, L"순서 파일 읽기 오류", Coral);
+		}
+		else if (_selected)
+		{
+			const int order = _selected->GetDrawOrder();
+			const auto value = order == 0 ? L"자동  0" :
+				std::format(L"하리 {}  {:+}", order > 0 ? L"위" : L"아래", order);
+			Label(hdc, _font, {685,344,788,378}, value, order ? Gold : Mint, DT_RIGHT);
+			const auto& [sheet, index] = _propKeys.at(_selected);
+			Label(hdc, _small, {596,422,729,456}, sheet, Text, DT_LEFT);
+			Label(hdc, _small, {730,422,780,456}, std::format(L"#{}", index + 1), Mint, DT_RIGHT);
+		}
+		else
+			Label(hdc, _small, {592,422,784,456}, L"지도에서 소품을 선택하세요", Muted);
+	}
+	else
+	{
+		const bool portals = _mode == Mode::Portals;
+		Label(hdc, _font, {588,344,685,378}, portals ? L"출발 방향" : L"충돌 브러시", Text, DT_LEFT);
+		Label(hdc, _small, {683,344,788,378}, portals ? Direction(_direction) : L"드래그로 칠하기", Muted, DT_RIGHT);
+	}
 	Box(hdc, {588,505,788,506}, Border);
 
 	auto drawButton = [&](const Button& b) {
 		auto r = b.rect;
 		const auto a = b.action;
 		const bool hover = b.enabled && ::PtInRect(&r, mouse) && (!_menu || a == Action::PickMap || a == Action::OpenFile || a == Action::Previous || a == Action::Next);
-		const bool primary = a == Action::Save || ((a == Action::Collision || a == Action::Portals) && b.selected);
+		const bool modeTab = a == Action::Collision || a == Action::Portals || a == Action::Order;
+		const bool primary = (a == Action::Save && b.enabled) || (modeTab && b.selected);
 		const bool danger = (a == Action::Erase && b.selected) || (a == Action::Reload && _confirmReload)
 			|| (a == Action::Brush && b.selected && b.value == 2);
 		const COLORREF accent = danger ? Coral : Mint;
@@ -237,7 +284,7 @@ void MapEditScene::DrawPanel(HDC hdc)
 		}
 
 		const LONG x = r.left + 19;
-		if (a == Action::Pair || a == Action::Grid || a == Action::Pan)
+		if (a == Action::Pair || a == Action::Grid || a == Action::Pan || a == Action::Preview)
 		{
 			Box(hdc, {x-6,cy-6,x+7,cy+7}, b.selected ? Mint : Muted, 4);
 			Box(hdc, {x-5,cy-5,x+6,cy+6}, fill, 3);
@@ -276,11 +323,16 @@ void MapEditScene::DrawPanel(HDC hdc)
 	std::wstring hint = _message;
 	COLORREF hintColor = Gold;
 	if (_menu)
-		hint = L"이동할 맵을 선택하세요. 별표는 저장하지 않은 충돌 변경입니다.";
+		hint = L"이동할 맵을 선택하세요. 별표는 저장하지 않은 충돌 또는 순서 변경을 뜻합니다.";
 	else if (::PtInRect(&Mini, mouse))
 		hint = L"미니맵을 클릭하거나 드래그해서 원하는 위치로 이동하세요.";
 	else if (mouse.y >= 9 && mouse.y < 43 && mouse.x >= 408 && mouse.x < 496)
 		hint = mouse.x < 452 ? L"실행 취소   Ctrl + Z" : L"다시 실행   Ctrl + Y";
+	else if (hint.empty() && _mode == Mode::Order && _maps.at(_mapId).orderLoadFailed)
+	{
+		hintColor = Coral;
+		hint = L"순서 파일을 읽지 못해 저장할 수 없습니다. 파일을 확인하고 불러오기를 누르세요.";
+	}
 	else if (hint.empty() && _source)
 		hint = std::format(L"{} ({}, {}) {}   →   도착 칸을 선택하세요. 맵을 바꿔도 출발 칸은 유지됩니다.",
 			VillageMap::Map(_source->from).name, _source->x, _source->y, Direction(_direction));
@@ -288,11 +340,17 @@ void MapEditScene::DrawPanel(HDC hdc)
 	{
 		hintColor = Muted;
 		if (_pan) hint = L"지도를 드래그하세요. 이동 버튼을 한 번 더 누르면 편집으로 돌아갑니다.";
+		else if (_mode == Mode::Order)
+		{
+			hint = _previewOn ? L"마우스를 움직여 하리와 소품의 앞뒤를 확인하세요." :
+				L"같은 곳을 다시 클릭하면 겹친 소품을 차례로 선택합니다.";
+			hint += L"    1 아래로   ·   2 자동   ·   3 위로";
+		}
 		else if (_erase) hint = _pair ? L"출발 칸을 클릭하면 연결된 왕복 포탈이 삭제됩니다." : L"출발 칸을 클릭하면 현재 방향의 포탈이 삭제됩니다.";
-		else if (_portalMode) hint = L"방향을 고르고 출발 칸과 도착 칸을 클릭하세요. 우클릭으로 삭제하거나 취소합니다.";
+		else if (_mode == Mode::Portals) hint = L"방향을 고르고 출발 칸과 도착 칸을 클릭하세요. 우클릭으로 삭제하거나 취소합니다.";
 		else hint = L"칸을 클릭하거나 드래그해 통행을 설정하세요. 마우스 가운데 버튼으로 지도를 움직입니다.";
 		for (const auto& p : _portals)
-			if (p.from == _mapId && p.x == cell.x && p.y == cell.y)
+			if (_mode != Mode::Order && p.from == _mapId && p.x == cell.x && p.y == cell.y)
 			{
 				hint = std::format(L"{}   ({}, {})   {}   →   {}   ({}, {})", map.name, p.x, p.y, Direction(p.direction),
 					VillageMap::Map(p.to).name, p.destX, p.destY);

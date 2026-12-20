@@ -2,7 +2,8 @@
 #include "MapEditScene.h"
 #include "MapEditCanvas.h"
 #include "MapSettingsDialog.h"
-#include "GameResources.h"
+#include "SpriteActor.h"
+#include "ResMgr.h"
 #include "Core.h"
 #include "Actor.h"
 #include "SceneMgr.h"
@@ -51,6 +52,9 @@ void MapEditScene::Init()
 	_font = font(14, FW_SEMIBOLD);
 	_bold = font(16, FW_BOLD);
 	_small = font(13, FW_NORMAL);
+	auto* resources = GET(ResMgr);
+	auto* idle = resources->LoadTexture(L"PlayerHariIdle", L"Sprite\\Player\\Hari\\hari_idle_a.bmp");
+	_hari = resources->CreateSprite(L"MapEditHari", idle, 0, 64, 64, 64);
 	_portals = VillageMap::Data().portals;
 	ShowMap(VillageMap::Data().startMap);
 	Super::Init();
@@ -63,19 +67,38 @@ void MapEditScene::ShowMap(Id id)
 	const auto& data = VillageMap::Data();
 	const bool first = draft.tiles.GetMapSize().x == 0;
 	if (first)
-		VillageMap::LoadMap(draft.tiles, id);
-
-	auto& background = _actors[LAYER_BACKGROUND];
-	while (!background.empty())
 	{
-		Actor* actor = background.back();
-		RemoveActor(actor);
+		VillageMap::LoadMap(draft.tiles, id);
+		try
+		{
+			draft.savedOrders = VillageMap::ReadDrawOrders(id);
+			draft.orders = draft.savedOrders;
+		}
+		catch (const std::exception&)
+		{
+			// Keep collision and portal editing available, but never overwrite a broken file.
+			draft.orderLoadFailed = true;
+		}
 	}
+
+	_selected = nullptr;
+	_previewCell = { -1, -1 };
+	_propKeys.clear();
+	_placementOrder.clear();
+	for (auto& actors : _actors)
+		while (!actors.empty())
+			RemoveActor(actors.back());
 	const bool switching = _mapId != 0;
 	_mapId = id;
 	_nextPortal = 0;
 	GET(SceneMgr)->SetCameraPos({ GWinSizeX / 2.f, GWinSizeY / 2.f });
-	GameResources::AddMap(*this, LAYER_BACKGROUND, id);
+	GameResources::AddMap(*this, id, &_propKeys);
+	_preview = new SpriteActor();
+	_preview->SetPivot({ 32, 48 });
+	_preview->SetAlpha(true);
+	AddActor(_preview);
+	_placementOrder = _actors[LAYER_OBJECT];
+	ApplyOrders();
 	_pos = {};
 	if (!first)
 		ScrollTo(draft.scroll);
@@ -89,7 +112,8 @@ void MapEditScene::ShowMap(Id id)
 		else Center(VillageMap::Columns(id) / 2, VillageMap::Rows(id) / 2);
 	}
 	if (switching)
-		for (auto* layer : background) layer->BeginPlay();
+		for (auto& actors : _actors)
+			for (auto* actor : actors) actor->BeginPlay();
 }
 
 void MapEditScene::ScrollTo(Vec2 pos)
@@ -100,8 +124,9 @@ void MapEditScene::ScrollTo(Vec2 pos)
 	pos.y = std::clamp(pos.y, float((std::min)(View.bottom - height, View.top)), float(View.top));
 	const Vec2 delta = pos - _pos;
 	if (delta.x != 0 || delta.y != 0)
-		for (auto* layer : _actors[LAYER_BACKGROUND])
-			layer->SetPos(layer->GetPos() + delta);
+		for (auto& actors : _actors)
+			for (auto* actor : actors)
+				actor->SetPos(actor->GetPos() + delta);
 
 	_maps.at(_mapId).scroll = _pos = pos;
 }
@@ -148,7 +173,7 @@ Vec2Int MapEditScene::CursorCell() const
 bool MapEditScene::HasEdits() const
 {
 	if (_portalsDirty || !_stroke.cells.empty()) return true;
-	return std::any_of(_maps.begin(), _maps.end(), [](const auto& entry) { return entry.second.dirty; });
+	return std::any_of(_maps.begin(), _maps.end(), [](const auto& entry) { return entry.second.dirty || entry.second.orderDirty; });
 }
 
 void MapEditScene::History::Push(Change change)
@@ -176,15 +201,118 @@ void MapEditScene::RefreshDirty()
 			}
 }
 
+// Restore placement order before each edit so a reset also restores ties on the same row.
+void MapEditScene::ApplyOrders()
+{
+	auto& draft = _maps.at(_mapId);
+	_actors[LAYER_OBJECT] = _placementOrder;
+	for (const auto& [actor, key] : _propKeys)
+	{
+		const auto it = draft.orders.find(key);
+		actor->SetDrawOrder(it == draft.orders.end() ? 0 : it->second);
+	}
+	draft.orderDirty = draft.orders != draft.savedOrders;
+}
+
+void MapEditScene::ChangeOrder(int order)
+{
+	auto& draft = _maps.at(_mapId);
+	if (!_selected || draft.orderLoadFailed || order == _selected->GetDrawOrder() ||
+		order < -VillageMap::MaxDrawOrder || order > VillageMap::MaxDrawOrder)
+		return;
+
+	Change change;
+	change.prop = _propKeys.at(_selected);
+	change.order = _selected->GetDrawOrder();
+	if (order)
+		draft.orders[change.prop] = order;
+	else
+		draft.orders.erase(change.prop);
+	draft.orderHistory.Push(std::move(change));
+	ApplyOrders();
+}
+
+void MapEditScene::SaveOrReloadOrders(bool reload)
+{
+	auto& draft = _maps.at(_mapId);
+	if (reload)
+	{
+		draft.orders = VillageMap::ReadDrawOrders(_mapId);
+		draft.orderHistory = {};
+		draft.orderLoadFailed = false;
+	}
+	else
+	{
+		if (draft.orderLoadFailed || VillageMap::ReadDrawOrders(_mapId) != draft.savedOrders)
+		{
+			_message = L"순서 파일을 확인하고 다시 불러온 뒤 저장하세요.";
+			return;
+		}
+		VillageMap::SaveDrawOrders(_mapId, draft.orders);
+	}
+	draft.savedOrders = draft.orders;
+	ApplyOrders();
+	_message = reload ? L"이 맵의 그리기 순서를 불러왔습니다." :
+		L"순서를 저장했습니다. 게임에서 이 맵에 다시 들어가면 적용됩니다.";
+}
+
+SpriteActor* MapEditScene::PickProp(POINT mouse, SpriteActor* after) const
+{
+	// Walk the same list as the renderer, front to back. Repeated clicks cycle through overlaps.
+	const auto& actors = _actors[LAYER_OBJECT];
+	SpriteActor* first = nullptr;
+	for (auto it = actors.rbegin(); it != actors.rend(); ++it)
+	{
+		if (!_propKeys.contains(*it)) continue;
+		auto* prop = static_cast<SpriteActor*>(*it);
+		if (!prop->HitTestPixel(mouse)) continue;
+		if (!first) first = prop;
+		if (!after) return prop;
+		if (after == prop) after = nullptr;
+	}
+	return first;
+}
+
+void MapEditScene::DrawSelection(HDC hdc) const
+{
+	auto outline = [hdc](const SpriteActor* prop, COLORREF color)
+	{
+		auto r = prop->GetScreenRect();
+		const auto brush = static_cast<HBRUSH>(::GetStockObject(DC_BRUSH));
+		::SetDCBrushColor(hdc, RGB(20, 34, 44));
+		::InflateRect(&r, 2, 2);
+		::FrameRect(hdc, &r, brush);
+		::InflateRect(&r, -1, -1);
+		::SetDCBrushColor(hdc, color);
+		::FrameRect(hdc, &r, brush);
+	};
+	if (!_pan && !_menu && _drag == Drag::None && CursorCell().x >= 0)
+	{
+		if (auto* hover = PickProp(Mouse(), nullptr); hover && hover != _selected)
+			outline(hover, RGB(102, 226, 195));
+	}
+	if (_selected)
+		outline(_selected, RGB(255, 208, 114));
+}
+
 void MapEditScene::Undo(bool redo)
 {
 	auto& draft = _maps.at(_mapId);
-	auto& history = _portalMode ? _linkHistory : draft.history;
+	auto& history = _mode == Mode::Portals ? _linkHistory :
+		_mode == Mode::Order ? draft.orderHistory : draft.history;
 	auto& from = redo ? history.redo : history.undo;
 	auto& to = redo ? history.undo : history.redo;
 	if (from.empty()) return;
 	auto& change = from.back();
-	if (_portalMode)
+	if (_mode == Mode::Order)
+	{
+		std::swap(draft.orders[change.prop], change.order);
+		if (draft.orders.at(change.prop) == 0) draft.orders.erase(change.prop);
+		ApplyOrders();
+		for (auto& [actor, key] : _propKeys)
+			if (key == change.prop) _selected = static_cast<SpriteActor*>(actor);
+	}
+	else if (_mode == Mode::Portals)
 		_portals.swap(change.links);
 	else
 		for (auto cell : change.cells)
@@ -192,7 +320,7 @@ void MapEditScene::Undo(bool redo)
 	to.push_back(std::move(change));
 	from.pop_back();
 	_source.reset();
-	RefreshDirty();
+	if (_mode != Mode::Order) RefreshDirty();
 	_message = redo ? L"다시 실행했습니다." : L"실행을 취소했습니다.";
 }
 
@@ -365,7 +493,8 @@ void MapEditScene::EditPortal(Vec2Int cell, bool remove)
 void MapEditScene::SaveOrReload(bool reload)
 {
 	auto& draft = _maps.at(_mapId);
-	bool& dirty = _portalMode ? _portalsDirty : draft.dirty;
+	bool& dirty = _mode == Mode::Portals ? _portalsDirty :
+		_mode == Mode::Order ? draft.orderDirty : draft.dirty;
 	if (reload && (dirty || _source) && !_confirmReload)
 	{
 		_confirmReload = true;
@@ -373,7 +502,12 @@ void MapEditScene::SaveOrReload(bool reload)
 		return;
 	}
 	_confirmReload = false;
-	if (_portalMode)
+	if (_mode == Mode::Order)
+	{
+		SaveOrReloadOrders(reload);
+		return;
+	}
+	if (_mode == Mode::Portals)
 	{
 		if (reload)
 		{
@@ -401,13 +535,16 @@ void MapEditScene::SaveOrReload(bool reload)
 		VillageMap::SaveMap(draft.tiles, _mapId);
 
 	dirty = false;
-	_message = _portalMode ? L"Portals.txt" : VillageMap::Map(_mapId).CollisionPath();
+	_message = _mode == Mode::Portals ? L"Portals.txt" : VillageMap::Map(_mapId).CollisionPath();
 	_message += reload ? L" 불러오기 완료" : L" 저장 완료. 게임에 적용하려면 서버와 클라이언트를 다시 시작하세요.";
 }
 
 void MapEditScene::CancelTool()
 {
 	_source.reset();
+	_selected = nullptr;
+	_previewOn = false;
+	_previewCell = { -1, -1 };
 	_pan = _erase = _menu = _confirmReload = false;
 	_message.clear();
 }
@@ -460,9 +597,18 @@ void MapEditScene::Activate(Action action, unsigned value)
 		break;
 	case Action::Undo: case Action::Redo: Undo(action == Action::Redo); break;
 	case Action::Reload: case Action::Save: SaveOrReload(action == Action::Reload); break;
-	case Action::Collision: case Action::Portals:
+	case Action::Collision: case Action::Portals: case Action::Order:
 		CancelTool();
-		_portalMode = action == Action::Portals;
+		_mode = action == Action::Order ? Mode::Order :
+			action == Action::Portals ? Mode::Portals : Mode::Collision;
+		break;
+	case Action::Lower: case Action::Raise: case Action::AutoOrder:
+		if (_selected)
+			ChangeOrder(action == Action::AutoOrder ? 0 : _selected->GetDrawOrder() + (action == Action::Raise ? 1 : -1));
+		break;
+	case Action::Preview:
+		_previewOn = !_previewOn;
+		_pan = false;
 		break;
 	case Action::Brush:
 		_pan = false;
@@ -548,7 +694,13 @@ void MapEditScene::HandleInput()
 			_startScroll = _pos;
 			_drag = Drag::Pan;
 		}
-		else if (_portalMode)
+		else if (_mode == Mode::Order)
+		{
+			_selected = left ? PickProp(mouse, _selected) : nullptr;
+			_previewCell = cell;
+			if (left && !_selected) _message = L"건물이나 소품의 그림을 클릭하세요.";
+		}
+		else if (_mode == Mode::Portals)
 			EditPortal(cell, !left || _erase);
 		else if (left)
 		{
@@ -567,17 +719,22 @@ void MapEditScene::HandleInput()
 		Activate(Action::PickMap, it->id);
 	}
 	else if (down(KeyType::M)) Activate(Action::OpenFile);
-	else if (down(KeyType::P)) Activate(_portalMode ? Action::Collision : Action::Portals);
+	else if (down(KeyType::P)) Activate(_mode == Mode::Portals ? Action::Collision : Action::Portals);
+	else if (down(KeyType::O)) Activate(_mode == Mode::Order ? Action::Collision : Action::Order);
+	else if (_mode == Mode::Order && down(KeyType::KEY_1)) Activate(Action::Lower);
+	else if (_mode == Mode::Order && down(KeyType::KEY_2)) Activate(Action::AutoOrder);
+	else if (_mode == Mode::Order && down(KeyType::KEY_3)) Activate(Action::Raise);
+	else if (_mode == Mode::Order && down(KeyType::H)) Activate(Action::Preview);
 	else if (down(KeyType::L)) Activate(Action::Reload);
 	else if (down(KeyType::S)) Activate(Action::Save);
 	else if (down(KeyType::F)) Activate(Action::Focus);
 	else if (down(KeyType::G)) Activate(Action::Grid);
 	else if (input->GetButton(static_cast<KeyType>(VK_CONTROL)) && down(KeyType::Z)) Activate(Action::Undo);
 	else if (input->GetButton(static_cast<KeyType>(VK_CONTROL)) && down(KeyType::Y)) Activate(Action::Redo);
-	else if (_portalMode && down(KeyType::KEY_1)) Activate(Action::Direction, 'L');
-	else if (_portalMode && down(KeyType::KEY_2)) Activate(Action::Direction, 'R');
-	else if (_portalMode && down(KeyType::KEY_3)) Activate(Action::Direction, 'U');
-	else if (_portalMode && down(KeyType::KEY_4)) Activate(Action::Direction, 'D');
+	else if (_mode == Mode::Portals && down(KeyType::KEY_1)) Activate(Action::Direction, 'L');
+	else if (_mode == Mode::Portals && down(KeyType::KEY_2)) Activate(Action::Direction, 'R');
+	else if (_mode == Mode::Portals && down(KeyType::KEY_3)) Activate(Action::Direction, 'U');
+	else if (_mode == Mode::Portals && down(KeyType::KEY_4)) Activate(Action::Direction, 'D');
 	else
 	{
 		Vec2 pos = _pos;
@@ -626,9 +783,22 @@ void MapEditScene::Render(HDC hdc)
 {
 	const int clip = ::SaveDC(hdc);
 	::IntersectClipRect(hdc, View.left, View.top, View.right, View.bottom);
+	const bool orderMode = _mode == Mode::Order;
+	const auto cell = CursorCell();
+	if (orderMode && _previewOn && !_pan && cell.x >= 0)
+		_previewCell = cell;
+	const bool showHari = orderMode && _previewOn && _previewCell.x >= 0;
+	_preview->SetSprite(showHari ? _hari : nullptr);
+	if (showHari)
+	{
+		// Match the player foot anchor. A fractional tie-break draws Hari after scenery on the same row.
+		_preview->SetPos({ _pos.x + (_previewCell.x + 0.5f) * Cell,
+			_pos.y + (_previewCell.y + 0.5f) * Cell + 0.25f });
+	}
 	Super::Render(hdc);
 	MapEditCanvas::Paint(hdc, _maps.at(_mapId).tiles, _mapId, _portals, _source ? &*_source : nullptr,
-		CursorCell(), _pos, _portalMode, _grid);
+		cell, _pos, _mode == Mode::Portals, _grid, orderMode);
+	if (orderMode) DrawSelection(hdc);
 	::RestoreDC(hdc, clip);
 	const int panel = ::SaveDC(hdc);
 	DrawPanel(hdc);

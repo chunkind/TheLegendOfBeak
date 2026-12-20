@@ -1,9 +1,13 @@
 ﻿#pragma once
 #include "Scene.h"
+#include "GameResources.h"
 #include "Tilemap.h"
 #include "../Common/VillageMap.h"
 #include <map>
 #include <optional>
+
+class SpriteActor;
+class Sprite;
 
 class MapEditScene : public Scene
 {
@@ -25,6 +29,8 @@ private:
 	{
 		std::vector<Vec2Int> cells;
 		std::vector<Portal> links;
+		VillageMap::DrawOrderKey prop;
+		int order = 0;
 	};
 	struct History
 	{
@@ -37,12 +43,16 @@ private:
 		Vec2 scroll = {};
 		History history;
 		bool dirty = false;
+		VillageMap::DrawOrders orders, savedOrders;
+		History orderHistory;
+		bool orderDirty = false, orderLoadFailed = false;
 	};
 
+	enum class Mode { Collision, Portals, Order };
 	enum class Action
 	{
 		MainMenu, MapList, PickMap, Previous, Next, OpenFile, Settings, Undo, Redo, Reload, Save,
-		Collision, Portals, Brush, Direction, Pair, Erase, Focus, Cancel, Spawn, Merchant, Pan, Grid
+		Collision, Portals, Order, Lower, AutoOrder, Raise, Preview, Brush, Direction, Pair, Erase, Focus, Cancel, Spawn, Merchant, Pan, Grid
 	};
 	struct Button
 	{
@@ -67,6 +77,11 @@ private:
 	void FinishDrag();
 	void PaintCell(Vec2Int cell);
 	void EditPortal(Vec2Int cell, bool remove);
+	void ApplyOrders();
+	void ChangeOrder(int order);
+	SpriteActor* PickProp(POINT mouse, SpriteActor* after) const;
+	void DrawSelection(HDC hdc) const;
+	void SaveOrReloadOrders(bool reload);
 	void Undo(bool redo);
 	void RefreshDirty();
 	void SaveOrReload(bool reload);
@@ -87,7 +102,15 @@ private:
 	size_t _nextPortal = 0;
 	char _direction = 'L';
 	int _brush = -1;
-	bool _portalMode = false, _portalsDirty = false, _pair = false, _erase = false;
+	Mode _mode = Mode::Collision;
+	bool _portalsDirty = false, _pair = false, _erase = false;
+	GameResources::PropIndex _propKeys;
+	std::vector<Actor*> _placementOrder;
+	SpriteActor* _selected = nullptr;
+	SpriteActor* _preview = nullptr;
+	Sprite* _hari = nullptr;
+	bool _previewOn = false;
+	Vec2Int _previewCell{ -1, -1 };
 	bool _pan = false, _grid = true, _confirmReload = false, _menu = false;
 	bool _returnToMenu = false;
 	size_t _page = 0;

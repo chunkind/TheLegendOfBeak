@@ -816,7 +816,7 @@ void GameScene::LoadMap(VillageMap::Id map, bool revived, uint32 experienceLost)
 	_mapId = map;
 	_reviveUntil = revived ? ::GetTickCount64() + 2400 : 0;
 	_reviveExperienceLost = experienceLost;
-	GameResources::AddMap(*this, LAYER_OBJECT, map);
+	GameResources::AddMap(*this, map);
 	if (crossing)
 		SyncHomeDoor(VillageMap::DoorCrossMs);
 	const auto& config = VillageMap::Map(map);

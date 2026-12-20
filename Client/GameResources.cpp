@@ -39,7 +39,7 @@ namespace GameResources
 		LoadEffect();
 	}
 
-	void AddMap(Scene& scene, LAYER_TYPE layer, VillageMap::Id map)
+	void AddMap(Scene& scene, VillageMap::Id map, PropIndex* editor)
 	{
 		const auto& config = VillageMap::Map(map);
 		const auto prefix = std::format(L"Map_{}_", map);
@@ -55,7 +55,7 @@ namespace GameResources
 			scene.AddActor(actor);
 			return actor->GetSprite();
 		};
-		const bool homeDoor = layer == LAYER_OBJECT && map == VillageMap::HeroHomeId;
+		const bool homeDoor = !editor && map == VillageMap::HeroHomeId;
 		// The editor uses the original flattened doorway. Use a separate cache key
 		// for the playable floor with the old angled door removed.
 		auto* ground = homeDoor
@@ -64,8 +64,29 @@ namespace GameResources
 		if (homeDoor)
 			scene.AddActor(new HomeDoor(HomeDoor::Kind::Inside, { 304.f, 336.f }));
 		// Draw on top of the water but below piers, bridges and all characters.
-		if (layer == LAYER_OBJECT && ground && !VillageMap::IsInterior(map))
+		if (!editor && ground && !VillageMap::IsInterior(map))
 			scene.AddActor(new WaterShimmer(*ground));
+
+		VillageMap::DrawOrders orders;
+		if (!editor)
+		{
+			try { orders = VillageMap::ReadDrawOrders(map); }
+			catch (const std::exception& error)
+			{
+				// A broken optional file should not prevent entering a playable map.
+				::OutputDebugStringA(error.what());
+			}
+		}
+		auto bindOrder = [&](SpriteActor* prop, const std::wstring& sheet, unsigned row)
+		{
+			if (editor)
+				editor->emplace(prop, VillageMap::DrawOrderKey{ sheet, row });
+			else if (!orders.empty())
+			{
+				if (auto it = orders.find({ sheet, row }); it != orders.end())
+					prop->SetDrawOrder(it->second);
+			}
+		};
 
 		vector<SpriteActor*> props;
 		auto place = [&](Sprite* sprite, float cellX, int cellY, Vec2Int pivot, bool alpha)
@@ -74,9 +95,10 @@ namespace GameResources
 			prop->SetSprite(sprite);
 			prop->SetPivot(pivot);
 			prop->SetAlpha(alpha);
-			prop->SetLayer(layer);
+			prop->SetLayer(LAYER_OBJECT);
 			prop->SetPos({ (cellX + 0.5f) * GPixcelWidth, (cellY + 0.5f) * GPixcelHeight });
 			props.push_back(prop);
+			return prop;
 		};
 
 		// The order in Maps.txt breaks ties between props anchored on the same row.
@@ -92,18 +114,21 @@ namespace GameResources
 
 			auto* sheet = resources->LoadTexture(key, config.SpritePath(art.name + L".bmp"));
 			const auto size = sheet->GetSize();
+			unsigned placement = 0;
 			if (art.kind == "lanterns")
 			{
 				constexpr int frameWidth = 40;
 				int x, y, frame;
 				while (placements >> x >> y >> frame)
 				{
+					const auto id = placement++;
 					if (x < 0 || x >= VillageMap::Width || y < 0 || y >= VillageMap::Height || frame < 0 || frame >= size.x / frameWidth)
 						continue;
 
 					auto* sprite = resources->CreateSprite(std::format(L"{}_Lamp_{}", key, frame),
 						sheet, frame * frameWidth, 0, frameWidth, size.y);
-					place(sprite, static_cast<float>(x), y, { frameWidth / 2, size.y - GPixcelHeight / 2 }, false);
+					auto* lamp = place(sprite, static_cast<float>(x), y, { frameWidth / 2, size.y - GPixcelHeight / 2 }, false);
+					bindOrder(lamp, art.name, id);
 				}
 				continue;
 			}
@@ -112,18 +137,19 @@ namespace GameResources
 			float cellX;
 			int cellY, x, y, w, h, pivotX, pivotY;
 			const bool residents = map == VillageMap::Neuti95Id && art.name == L"neuti95_people";
-			uint32 placement = 0;
 			while (placements >> cellX >> cellY >> x >> y >> w >> h >> pivotX >> pivotY)
 			{
 				const uint32 id = placement++;
 				if (x < 0 || y < 0 || w <= 0 || h <= 0 || x > size.x - w || y > size.y - h)
 					continue;
 
-				const bool town = layer == LAYER_OBJECT && map == VillageMap::Neuti95Id;
+				const bool town = !editor && map == VillageMap::Neuti95Id;
 				const Vec2 anchor{ (cellX + 0.5f) * GPixcelWidth, (cellY + 0.5f) * GPixcelHeight };
 				if (town && art.name == L"neuti95_props" && cellX == 20 && cellY == 33 && w == 96 && h == 64)
 				{
-					props.push_back(new HomeDoor(HomeDoor::Kind::Gate, anchor));
+					auto* gate = new HomeDoor(HomeDoor::Kind::Gate, anchor);
+					bindOrder(gate, art.name, id);
+					props.push_back(gate);
 					continue;
 				}
 
@@ -133,7 +159,7 @@ namespace GameResources
 					if (id == VillageMap::GicheolId && VillageMap::HasMap(VillageMap::ArcadeId))
 						continue;
 					auto* resident = new TownResident(id, x / 32, { static_cast<int>(cellX), cellY }, { pivotX, pivotY });
-					resident->SetLayer(layer);
+					resident->SetLayer(LAYER_OBJECT);
 					props.push_back(resident);
 					continue;
 				}
@@ -142,10 +168,15 @@ namespace GameResources
 				const auto spriteKey = map == VillageMap::HeroHomeId && art.name == L"hero_home_bed"
 					? L"HeroHomeBed" : std::format(L"{}_{}_{}_{}_{}", key, x, y, w, h);
 				auto* sprite = resources->CreateSprite(spriteKey, sheet, x, y, w, h);
-				place(sprite, cellX, cellY, { pivotX, pivotY }, true);
+				auto* prop = place(sprite, cellX, cellY, { pivotX, pivotY }, true);
+				bindOrder(prop, art.name, id);
 				// Same sort anchor as the house so its door stays behind every closer actor.
 				if (town && art.name == L"neuti95_buildings" && cellX == 20 && cellY == 28)
-					props.push_back(new HomeDoor(HomeDoor::Kind::Outside, anchor));
+				{
+					auto* door = new HomeDoor(HomeDoor::Kind::Outside, anchor);
+					door->SetDrawOrder(prop->GetDrawOrder());
+					props.push_back(door);
+				}
 			}
 		}
 
@@ -153,7 +184,7 @@ namespace GameResources
 		for (const auto& person : config.indoorResidents)
 		{
 			auto* resident = new TownResident(person.id, person.column, { person.x, person.y }, { 16, 48 });
-			resident->SetLayer(layer);
+			resident->SetLayer(LAYER_OBJECT);
 			props.push_back(resident);
 		}
 
@@ -178,12 +209,12 @@ namespace GameResources
 				{ VillageMap::ArcadeSeatX, VillageMap::ArcadeSeatY }, { 16, 69 }, boy, portrait);
 			for (auto* person : { clerk, gamer })
 			{
-				person->SetLayer(layer);
+				person->SetLayer(LAYER_OBJECT);
 				props.push_back(person);
 			}
 		}
 
-		// The map editor draws the entire scene below its collision grid.
+		// Preserve placement order for equal anchors in the editor and in play.
 		std::stable_sort(props.begin(), props.end(), [](Actor* a, Actor* b) {
 			return a->GetPos().y < b->GetPos().y;
 		});
@@ -194,7 +225,7 @@ namespace GameResources
 		{
 			if (art.kind == "foreground")
 				addLayer(prefix + L"Foreground_" + art.name, art.name + L".bmp",
-					layer == LAYER_BACKGROUND ? LAYER_BACKGROUND : LAYER_FOREGROUND);
+					LAYER_FOREGROUND);
 		}
 	}
 
