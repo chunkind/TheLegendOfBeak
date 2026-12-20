@@ -13,6 +13,7 @@ class MapEditScene : public Scene
 {
 	using Super = Scene;
 	using Id = VillageMap::Id;
+	using Offset = VillageMap::PlacementOffset;
 	using Portal = VillageMap::Portal;
 
 public:
@@ -31,6 +32,7 @@ private:
 		std::vector<Portal> links;
 		VillageMap::DrawOrderKey prop;
 		int order = 0;
+		Offset offset;
 	};
 	struct History
 	{
@@ -46,13 +48,17 @@ private:
 		VillageMap::DrawOrders orders, savedOrders;
 		History orderHistory;
 		bool orderDirty = false, orderLoadFailed = false;
+		VillageMap::PlacementOffsets positions, savedPositions;
+		History positionHistory;
+		bool positionDirty = false, positionLoadFailed = false;
 	};
 
-	enum class Mode { Collision, Portals, Order };
+	enum class Mode { Collision, Portals, Order, Position };
 	enum class Action
 	{
 		MainMenu, MapList, PickMap, Previous, Next, OpenFile, Settings, Undo, Redo, Reload, Save,
-		Collision, Portals, Order, Lower, AutoOrder, Raise, Preview, Brush, Direction, Pair, Erase, Focus, Cancel, Spawn, Merchant, Pan, Grid
+		Collision, Portals, Order, Position, Lower, AutoOrder, Raise, Preview, Nudge, ResetPosition, Overlay,
+		Brush, Direction, Pair, Erase, Focus, Cancel, Spawn, Merchant, Pan, Grid
 	};
 	struct Button
 	{
@@ -63,7 +69,7 @@ private:
 		bool selected = false;
 		bool enabled = true;
 	};
-	enum class Drag { None, Pan, Mini, Paint };
+	enum class Drag { None, Pan, Mini, Paint, Prop };
 
 	void ShowMap(Id id);
 	void ScrollTo(Vec2 pos);
@@ -77,10 +83,16 @@ private:
 	void FinishDrag();
 	void PaintCell(Vec2Int cell);
 	void EditPortal(Vec2Int cell, bool remove);
-	void ApplyOrders();
+	void ApplyPlacements();
+	Offset SelectedOffset() const;
+	Offset LimitPosition(Offset offset) const;
+	void ChangePosition(Offset offset);
+	void SaveOrReloadPositions(bool reload);
+	void FinishPropDrag(bool cancel);
 	void ChangeOrder(int order);
 	SpriteActor* PickProp(POINT mouse, SpriteActor* after) const;
 	void DrawSelection(HDC hdc) const;
+	void RevealSelection();
 	void SaveOrReloadOrders(bool reload);
 	void Undo(bool redo);
 	void RefreshDirty();
@@ -105,6 +117,9 @@ private:
 	Mode _mode = Mode::Collision;
 	bool _portalsDirty = false, _pair = false, _erase = false;
 	GameResources::PropIndex _propKeys;
+	std::unordered_map<Actor*, Vec2> _origins;
+	Offset _dragStart, _dragOffset;
+	bool _cycleOnClick = false, _overlay = false;
 	std::vector<Actor*> _placementOrder;
 	SpriteActor* _selected = nullptr;
 	SpriteActor* _preview = nullptr;

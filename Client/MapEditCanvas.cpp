@@ -128,7 +128,7 @@ namespace MapEditCanvas
 
 	void Paint(HDC hdc, Tilemap& tiles, VillageMap::Id mapId,
 		const std::vector<VillageMap::Portal>& portals, const VillageMap::Portal* source,
-		Vec2Int cursor, Vec2 offset, bool portalMode, bool showGrid, bool orderMode)
+		Vec2Int cursor, Vec2 offset, bool portalMode, bool showGrid, bool plainGrid, bool showCollision)
 	{
 		const auto& world = VillageMap::Data();
 		const auto& map = VillageMap::Map(mapId);
@@ -161,14 +161,14 @@ namespace MapEditCanvas
 				const bool shop = map.merchantX == x && map.merchantY == y;
 				const bool spawn = world.startMap == mapId && world.spawnX == x && world.spawnY == y;
 				const bool blocked = grid[y][x].value != 0 || shop;
-				if (showGrid && strip.bitmap)
+				if ((showGrid || (showCollision && blocked)) && strip.bitmap)
 				{
-					const int index = !orderMode && blocked ? (portalMode ? 2 : 1) : 0;
+					const int index = !plainGrid && blocked ? (portalMode ? 2 : 1) : 0;
 					::AlphaBlend(hdc, left, top, Cell, Cell, strip.dc, index * Cell, 0, Cell, Cell,
 						{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA });
 				}
 
-				if (orderMode) continue;
+				if (plainGrid) continue;
 				const bool selected = source && source->from == mapId && source->x == x && source->y == y;
 				if (selected || markers[y][x])
 					DrawPortal(hdc, left + Cell / 2, top + Cell / 2, markers[y][x],
