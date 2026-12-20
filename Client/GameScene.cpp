@@ -446,18 +446,16 @@ void GameScene::RenderDebugger(HDC hdc) {
 	// cameraPos = 플레이어 위치 (화면 중심)
 	// offsetX/Y = 화면 좌상단의 월드 좌표
 	//   예) cameraPos=(500,400), 화면=800x600 -> offsetX=100, offsetY=100
-	Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
-	float offsetX = (int32)cameraPos.x - GWinSizeX / 2;
-	float offsetY = (int32)cameraPos.y - GWinSizeY / 2;
+	const Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
+	const int32 offsetX = static_cast<int32>(cameraPos.x) - GWinSizeX / 2;
+	const int32 offsetY = static_cast<int32>(cameraPos.y) - GWinSizeY / 2;
 
-	float screenWidth = GET(Core)->GetScreenWidth();
-	float screenHeight = GET(Core)->GetScreenHeight();
+	const int32 screenWidth = GET(Core)->GetScreenWidth();
+	const int32 screenHeight = GET(Core)->GetScreenHeight();
 
-	// startX/Y = 그리드가 화면 가장자리에서 몇 픽셀 밀려야 하는지 (나머지 연산)
-	//   예) offsetX=100, 타일크기=32 -> fmod(100,32) = 4 (3.125)
-	//   -> x=-4부터 시작해야 월드 타일 경계와 그리드 선이 정렬됨
-	float startX = fmod(offsetX, GPixcelWidth);
-	float startY = fmod(offsetY, GPixcelHeight);
+	// 카메라가 이동한 픽셀만큼 그리드를 밀어 월드 타일 경계에 맞춘다.
+	const int32 startX = -(offsetX % GPixcelWidth);
+	const int32 startY = -(offsetY % GPixcelHeight);
 
 	// 폰트를 루프 밖에서 1번만 생성 (CreateFont는 비용이 큼)
 	HFONT hFont = ::CreateFont(
@@ -468,38 +466,28 @@ void GameScene::RenderDebugger(HDC hdc) {
 	::SetBkMode(hdc, TRANSPARENT); // 텍스트 배경 투명
 
 	// --- 화면에 보이는 타일만 순회 ---
-	// -startX / -startY부터 시작해서 월드 타일과 정렬
 	// x,y = 각 타일의 화면상 좌상단 픽셀 좌표
-	for (float y = - startY; y < screenHeight; y += GPixcelHeight) {
-		for (float x = - startX; x < screenWidth; x += GPixcelWidth) {
+	for (int32 y = startY; y < screenHeight; y += GPixcelHeight) {
+		for (int32 x = startX; x < screenWidth; x += GPixcelWidth) {
 			// 화면 픽셀 좌표 -> 월드 타일 인덱스 변환
-			int32 tileX = static_cast<int32>(x + offsetX) / GPixcelWidth;
-			int32 tileY = static_cast<int32>(y + offsetY) / GPixcelHeight;
+			const int32 tileX = (x + offsetX) / GPixcelWidth;
+			const int32 tileY = (y + offsetY) / GPixcelHeight;
 
 			// 해당 타일이 이동 가능한지 체크 (tile->value != 1이면 이동 가능)
-			bool canGo = CanGo(Vec2Int{ tileX, tileY });
-			bool isEvent = GetEventAt(Vec2Int{ tileX, tileY });
-
-			// 이동 불가 타일 -> 빨간색 반투명 사각형 (alpha=100)
-			
-			if (isEvent) {
-				Utils::DrawRectAlpha(hdc,
-					Pos{ x + GPixcelWidth / 2, y + GPixcelHeight / 2 },
-					(int32)GPixcelWidth, (int32)GPixcelHeight, RGB(0, 0, 255), 100);
-			}
-			else
+			const bool canGo = CanGo({ tileX, tileY });
+			const bool isEvent = GetEventAt({ tileX, tileY }) != nullptr;
+			if (isEvent || !canGo)
 			{
-				if (!canGo) {
-					Utils::DrawRectAlpha(hdc,
-						Pos{ x + GPixcelWidth / 2, y + GPixcelHeight / 2 },
-						(int32)GPixcelWidth, (int32)GPixcelHeight, RGB(255, 0, 0), 100);
-				}
+				const Pos center{ static_cast<float>(x + GPixcelWidth / 2),
+					static_cast<float>(y + GPixcelHeight / 2) };
+				Utils::DrawRectAlpha(hdc, center, GPixcelWidth, GPixcelHeight,
+					isEvent ? RGB(0, 0, 255) : RGB(255, 0, 0), 100);
 			}
 
 			// 이동 가능 -> 연두색 글씨, 이동 불가 -> 흰색 글씨
 			::SetTextColor(hdc, canGo ? RGB(0, 255, 0) : RGB(255, 255, 255));
 			wstring tileStr = std::format(L"({0},{1})", tileX, tileY);
-			::TextOut(hdc, (int32)x, (int32)y + 18, tileStr.c_str(), static_cast<int32>(tileStr.size()));
+			::TextOut(hdc, x, y + 18, tileStr.c_str(), static_cast<int32>(tileStr.size()));
 		}
 	}
 
@@ -511,12 +499,12 @@ void GameScene::RenderDebugger(HDC hdc) {
 
 	// --- 그리드 선 (화면 영역만) ---
 	// 세로선
-	for (float x = -startX; x < screenWidth; x += GPixcelWidth) {
+	for (int32 x = startX; x < screenWidth; x += GPixcelWidth) {
 		Utils::DrawLineColored(hdc, { x, 0 }, { x, screenHeight }, RGB(0, 255, 0));
 	}
 
 	// 가로선
-	for (float y = -startY; y < screenHeight; y += GPixcelHeight) {
+	for (int32 y = startY; y < screenHeight; y += GPixcelHeight) {
 		Utils::DrawLineColored(hdc, { 0, y }, { screenWidth, y }, RGB(0, 255, 0));
 	}
 }
@@ -838,11 +826,11 @@ bool GameScene::CanGo(Vec2Int cellPos)
 		if (creature)
 		{
 			Vec2 cpos = creature->GetPos();
-			int x = cpos.x / 32;
-			int y = cpos.y / 32;
+			const int32 x = static_cast<int32>(cpos.x / GPixcelWidth);
+			const int32 y = static_cast<int32>(cpos.y / GPixcelHeight);
 			Vec2Int size = creature->GetSprite()->GetSize();
-			int cx = size.x / 32 + x - 1;
-			int cy = size.y / 32 + y - 1;
+			const int32 cx = size.x / GPixcelWidth + x - 1;
+			const int32 cy = size.y / GPixcelHeight + y - 1;
 			if (x <= cellPos.x && cellPos.x <= cx
 				&& y <= cellPos.y && cellPos.y <= cy)
 				return false;

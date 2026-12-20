@@ -42,7 +42,7 @@ void SphereCollider::Render(HDC hdc)
 
 	HBRUSH myBrush = (HBRUSH)::GetStockObject(NULL_BRUSH);
 	HBRUSH oldBrush = (HBRUSH)::SelectObject(hdc, myBrush);
-	Utils::DrawCircle(hdc, pos, _radius);
+	Utils::DrawCircle(hdc, pos, static_cast<int32>(_radius));
 	::SelectObject(hdc, oldBrush);
 	::DeleteObject(myBrush);
 }

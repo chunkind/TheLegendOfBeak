@@ -69,15 +69,7 @@ void UI::Render(HDC hdc)
 
 RECT UI::GetRect()
 {
-	RECT rect =
-	{
-		_pos.x - _size.x / 2,
-		_pos.y - _size.y / 2,
-		_pos.x + _size.x / 2,
-		_pos.y + _size.y / 2
-	};
-
-	return rect;
+	return Utils::CenteredRect(_pos, _size.x, _size.y);
 }
 
 bool UI::IsMouseInRect()

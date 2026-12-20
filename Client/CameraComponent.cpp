@@ -39,8 +39,8 @@ void CameraComponent::TickComponent()
     // 맵 전체 픽셀 크기 (타일 수 x 타일 픽셀 크기)
     const auto* scene = GET(SceneMgr)->GetGameScene();
     const auto map = scene ? scene->GetMapId() : 0;
-    const float mapFullWidth = VillageMap::Columns(map) * GPixcelWidth;
-    const float mapFullHeight = VillageMap::Rows(map) * GPixcelHeight;
+    const float mapFullWidth = static_cast<float>(VillageMap::Columns(map) * GPixcelWidth);
+    const float mapFullHeight = static_cast<float>(VillageMap::Rows(map) * GPixcelHeight);
 
     // 카메라 클램프: 화면 밖으로 맵이 벗어나지 않도록 제한
     // 최소값 = 화면 절반 (좌상단이 맵 원점 밖으로 안 나감)

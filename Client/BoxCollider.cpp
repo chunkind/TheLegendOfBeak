@@ -39,7 +39,7 @@ void BoxCollider::Render(HDC hdc)
 
 	HBRUSH myBrush = (HBRUSH)::GetStockObject(NULL_BRUSH);
 	HBRUSH oldBrush = (HBRUSH)::SelectObject(hdc, myBrush);
-	Utils::DrawRect(hdc, pos, _size.x, _size.y);
+	Utils::DrawRect(hdc, pos, static_cast<int32>(_size.x), static_cast<int32>(_size.y));
 	::SelectObject(hdc, oldBrush);
 	::DeleteObject(myBrush);
 }

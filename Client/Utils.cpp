@@ -51,10 +51,21 @@ void Utils::DrawText(HDC hdc, Pos pos, const wstring& str, bool bold, int32 font
 	::DeleteObject(hFont);
 }
 
+RECT Utils::CenteredRect(Pos center, int32 width, int32 height)
+{
+	const int32 halfWidth = width / 2;
+	const int32 halfHeight = height / 2;
+	return {
+		static_cast<LONG>(center.x - halfWidth),
+		static_cast<LONG>(center.y - halfHeight),
+		static_cast<LONG>(center.x + halfWidth),
+		static_cast<LONG>(center.y + halfHeight)
+	};
+}
+
 void Utils::DrawDot(HDC hdc, Pos pos, int32 dotSize, COLORREF color)
 {
-	// left, top, right, bottom
-	RECT rect = { pos.x - dotSize/2, pos.y - dotSize/2, pos.x + dotSize/2, pos.y + dotSize/2 };
+	const RECT rect = CenteredRect(pos, dotSize, dotSize);
 	HBRUSH brush = ::CreateSolidBrush(color);
 	::FillRect(hdc, &rect, brush);
 	::DeleteObject(brush);
@@ -62,12 +73,8 @@ void Utils::DrawDot(HDC hdc, Pos pos, int32 dotSize, COLORREF color)
 
 void Utils::DrawRect(HDC hdc, Pos pos, int32 w, int32 h)
 {
-	::Rectangle(hdc
-		, static_cast<int32>(pos.x - w / 2)
-		, static_cast<int32>(pos.y - h / 2)
-		, static_cast<int32>(pos.x + w / 2)
-		, static_cast<int32>(pos.y + h / 2)
-	);
+	const RECT rect = CenteredRect(pos, w, h);
+	::Rectangle(hdc, rect.left, rect.top, rect.right, rect.bottom);
 }
 
 void Utils::DrawCircle(HDC hdc, Pos pos, int32 radius)
@@ -89,11 +96,7 @@ void Utils::DrawRectColored(HDC hdc, Pos pos, int32 w, int32 h, COLORREF color, 
 	HBRUSH oldBrush = (HBRUSH)::SelectObject(hdc, (HGDIOBJ)brush);
 
 	if (isAutoPos) {
-		::Rectangle(hdc,
-			static_cast<int32>(pos.x - w / 2),
-			static_cast<int32>(pos.y - h / 2),
-			static_cast<int32>(pos.x + w / 2),
-			static_cast<int32>(pos.y + h / 2));
+		DrawRect(hdc, pos, w, h);
 	}
 	else
 	{
@@ -115,13 +118,13 @@ void Utils::DrawRectColored(HDC hdc, Pos pos, int32 w, int32 h, COLORREF color, 
 }
 
 
-void Utils::DrawLineColored(HDC hdc, Pos from, Pos to, COLORREF color)
+void Utils::DrawLineColored(HDC hdc, Vec2Int from, Vec2Int to, COLORREF color)
 {
 	HPEN pen = ::CreatePen(PS_SOLID, 1, color);
 	HPEN oldPen = (HPEN)::SelectObject(hdc, (HGDIOBJ)pen);
 
-	::MoveToEx(hdc, static_cast<int32>(from.x), static_cast<int32>(from.y), nullptr);
-	::LineTo(hdc, static_cast<int32>(to.x), static_cast<int32>(to.y));
+	::MoveToEx(hdc, from.x, from.y, nullptr);
+	::LineTo(hdc, to.x, to.y);
 
 	::SelectObject(hdc, oldPen);
 	::DeleteObject(pen);

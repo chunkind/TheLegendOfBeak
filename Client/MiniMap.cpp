@@ -170,14 +170,8 @@ void MiniMap::SetSize(Vec2Int pos)
 
 void MiniMap::PrintDot(HDC hdc, int32 x, int32 y, int32 size, COLORREF color)
 {
-	float marginX = _size.x - _scrinSize.x;
-	float marginY = _size.x - _scrinSize.y;
-
-	Utils::DrawDot(hdc, 
-		{ 
-			_pos.x + x - _size.x / 2 + marginX/2,
-			_pos.y + y - _size.y / 2 + marginY/2
-		},
-		size, 
-		color);
+	Utils::DrawDot(hdc, {
+		_pos.x + x - _scrinSize.x / 2,
+		_pos.y + y - _scrinSize.y / 2
+	}, size, color);
 }
