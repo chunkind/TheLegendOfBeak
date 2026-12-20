@@ -114,29 +114,6 @@ Tilemap* ResMgr::CreateTilemap(const wstring& key)
 	return tm;
 }
 
-void ResMgr::SaveTilemap(const wstring& key, const wstring& path)
-{
-	Tilemap* tilemap = GetTilemap(key);
-
-	fs::path fullPath = _resourcePath / path;
-	tilemap->SaveFile(fullPath);
-}
-
-Tilemap* ResMgr::LoadTilemap(const wstring& key, const wstring& path)
-{
-	Tilemap* tilemap = nullptr;
-
-	if (_tilemaps.find(key) == _tilemaps.end())
-		_tilemaps[key] = new Tilemap();
-
-	tilemap = _tilemaps[key];
-
-	fs::path fullPath = _resourcePath / path;
-	tilemap->LoadFile(fullPath);
-
-	return tilemap;
-}
-
 Sound* ResMgr::LoadSound(const wstring& key, const wstring& path)
 {
 	if (Sound* cached = GetSound(key))

@@ -200,7 +200,6 @@ namespace GameResources
 
 	void LoadTextures()
 	{
-		GET(ResMgr)->LoadTexture(L"Tile", L"Sprite\\Map\\Common\\Tile.bmp", RGB(255, 0, 255));
 		GET(ResMgr)->LoadTexture(L"Arrow", L"Sprite\\Item\\Weapons\\Arrow.bmp", RGB(255, 0, 255));
 
 		GET(ResMgr)->LoadTexture(L"PlayerHariIdle", L"Sprite\\Player\\Hari\\hari_idle_a.bmp");
@@ -236,8 +235,6 @@ namespace GameResources
 
 	void LoadSprites()
 	{
-		GET(ResMgr)->CreateSprite(L"TileO", GET(ResMgr)->GetTexture(L"Tile"), 0, 0, 32, 32);
-		GET(ResMgr)->CreateSprite(L"TileX", GET(ResMgr)->GetTexture(L"Tile"), 32, 0, 32, 32);
 		GET(ResMgr)->CreateSprite(L"HpBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 0, 32 * 4, 32);
 		GET(ResMgr)->CreateSprite(L"MpBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 1, 32 * 4, 32);
 		GET(ResMgr)->CreateSprite(L"MoneyBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 2, 32 * 4, 32);

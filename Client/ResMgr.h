@@ -30,8 +30,6 @@ public:
 
 	Tilemap* GetTilemap(const wstring& key) { return Find(_tilemaps, key); }
 	Tilemap* CreateTilemap(const wstring& key);
-	void SaveTilemap(const wstring& key, const wstring& path);
-	Tilemap* LoadTilemap(const wstring& key, const wstring& path);
 
 	Sound* GetSound(const wstring& key) { return Find(_sounds, key); }
 	Sound* LoadSound(const wstring& key, const wstring& path);

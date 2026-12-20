@@ -20,7 +20,7 @@
 | 11 | 이발관 | [Barber](Sprite/Map/Barber/) | [배치표](Data/Placements/Barber/) | [충돌](Tilemap/Barber/) |
 | 12~20 | 이웃집 9채 | [Neighbors](Sprite/Map/Neighbors/) | [배치표](Data/Placements/Neighbors/) | [충돌](Tilemap/Neighbors/) |
 
-[공용 타일](Sprite/Map/Common/Tile.bmp)은 충돌 표시용입니다. 나무와 건물은 장소별 시트에서 찾습니다. 주민의 시작 위치는 해당 맵의 배치표 또는 `Maps.txt`의 `resident` 행에서 찾을 수 있습니다.
+[공용 타일](Sprite/Map/Common/Tile.bmp)은 구형 충돌 표시용으로 보관합니다. 현재 P키 그리드는 클라이언트가 직접 그립니다. 나무와 건물은 장소별 시트에서 찾습니다. 주민의 시작 위치는 해당 맵의 배치표 또는 `Maps.txt`의 `resident` 행에서 찾을 수 있습니다.
 
 ## 인물과 화면
 

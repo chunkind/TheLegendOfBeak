@@ -12,8 +12,6 @@ public:
 	Tilemap();
 	virtual ~Tilemap();
 
-	virtual void LoadFile(const wstring& path);
-
 	Vec2Int GetMapSize() { return _mapSize; }
 	int32 GetTileSize() { return _tileSize; }
 	Tile* GetTileAt(Vec2Int pos);

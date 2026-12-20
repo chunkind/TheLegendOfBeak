@@ -1,7 +1,5 @@
 ﻿#include "pch.h"
 #include "Tilemap.h"
-#include <iostream>
-#include <fstream>
 
 Tilemap::Tilemap()
 {
@@ -10,57 +8,6 @@ Tilemap::Tilemap()
 
 Tilemap::~Tilemap()
 {
-
-}
-
-void Tilemap::LoadFile(const wstring& path)
-{
-	if (false)
-	{
-		FILE* file = nullptr;
-
-		::_wfopen_s(&file, path.c_str(), L"rb");
-		assert(file);
-
-		::fread(&_mapSize.x, sizeof(_mapSize.x), 1, file);
-		::fread(&_mapSize.y, sizeof(_mapSize.y), 1, file);
-
-		for (int32 y = 0; y < _mapSize.y; y++)
-		{
-			for (int32 x = 0; x < _mapSize.x; x++)
-			{
-				int32 value = -1;
-				::fread(&value, sizeof(value), 1, file);
-				_tiles[y][x].value = value;
-			}
-		}
-
-		::fclose(file);
-		return;
-	}
-
-	{
-		wifstream ifs;
-
-		ifs.open(path);
-
-		ifs >> _mapSize.x >> _mapSize.y;
-
-		SetMapSize(_mapSize);
-
-		for (int32 y = 0; y < _mapSize.y; y++)
-		{
-			wstring line;
-			ifs >> line;
-
-			for (int32 x = 0; x < _mapSize.x; x++)
-			{
-				_tiles[y][x].value = line[x] - L'0';
-			}
-		}
-
-		ifs.close();
-	}
 
 }
 

@@ -13,9 +13,6 @@ public:
 	Tilemap();
 	virtual ~Tilemap() override;
 
-	virtual void LoadFile(const wstring& path) override;
-	virtual void SaveFile(const wstring& path) override;
-
 	Vec2Int GetMapSize() { return _mapSize; }
 	int32 GetTileSize() { return _tileSize; }
 	Tile* GetTileAt(Vec2Int pos);
