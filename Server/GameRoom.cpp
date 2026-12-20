@@ -888,7 +888,7 @@ void GameRoom::Broadcast(SendBufferRef& sendBuffer, GameSessionRef except)
 
 PlayerRef GameRoom::FindClosestPlayer(Vec2Int pos)
 {
-	float best = FLT_MAX;
+	int32 best = INT32_MAX;
 	PlayerRef ret = nullptr;
 
 	for (auto& item : _players)
@@ -897,7 +897,7 @@ PlayerRef GameRoom::FindClosestPlayer(Vec2Int pos)
 		if (player)
 		{
 			Vec2Int dir = pos - player->GetCellPos();
-			float dist = dir.LengthSquared();
+			const int32 dist = dir.LengthSquared();
 			if (dist < best)
 			{
 				best = dist;
@@ -985,7 +985,7 @@ bool GameRoom::FindPath(Vec2Int src, Vec2Int dest, vector<Vec2Int>& path, int32 
 
 	if (found == false)
 	{
-		float bestScore = FLT_MAX;
+		int32 bestScore = INT32_MAX;
 
 		for (auto& item : best)
 		{
