@@ -1,34 +1,226 @@
 #pragma once
 
-#include <stdexcept>
+#include <array>
 #include <string>
-#include <windows.h>
+#include <vector>
 
 namespace VillageMap
 {
 	constexpr int CellSize = 32;
 	constexpr int Width = 100;
 	constexpr int Height = 100;
-	constexpr wchar_t CollisionFile[] = L"Tilemap\\Tilemap_01.txt";
-	constexpr int MerchantX = 17;
-	constexpr int MerchantY = 20;
+	using Id = unsigned;
+	constexpr Id Neuti95Id = 3;
+	constexpr Id HeroHomeId = 4;
+	constexpr int HomeWidth = 19;
+	constexpr int HomeHeight = 12;
+	constexpr Id SchoolFirstId = 5;
+	constexpr Id SchoolSecondId = 6;
+	constexpr Id EunhaMarketId = 7;
+	constexpr Id ArcadeId = 8;
+	constexpr Id NorthForestId = 9;
+	constexpr Id StationeryId = 10, BarberId = 11;
+	constexpr Id FirstNeighborHome = 12, LastNeighborHome = 20;
+	constexpr int NorthForestWidth = 48;
+	constexpr int NorthForestHeight = 32;
+	constexpr int ShopWidth = 19;
+	constexpr int ShopHeight = 12;
+	constexpr int SchoolWidth = 43;
+	constexpr int SchoolHeight = 22;
+	constexpr bool IsSchool(Id id) { return id == SchoolFirstId || id == SchoolSecondId; }
+	constexpr bool IsNeighborHome(Id id) { return id >= FirstNeighborHome && id <= LastNeighborHome; }
+	constexpr bool IsShopInterior(Id id) { return id == EunhaMarketId || id == ArcadeId || id == StationeryId || id == BarberId; }
+	constexpr bool IsInterior(Id id) { return id == HeroHomeId || IsSchool(id) || IsShopInterior(id) || IsNeighborHome(id); }
 
-	// The client and server executables are built at different depths in the checkout.
-	inline std::wstring ResourceRoot()
+	// Door animation on both maps. Cross only after the last opening frame.
+	constexpr unsigned DoorOpenMs = 330;
+	constexpr unsigned DoorCrossMs = DoorOpenMs + 90;
+	constexpr unsigned DoorCloseMs = DoorCrossMs + 180;
+	constexpr unsigned DoorEndMs = DoorCloseMs + 300;
+	constexpr int BedX = 2;
+	constexpr int BedY = 8;
+
+	inline bool IsHomeLanding(Id map, int x, int y)
 	{
-		wchar_t module[32768];
-		const auto length = ::GetModuleFileNameW(nullptr, module, _countof(module));
-		if (length == 0 || length >= _countof(module))
-			throw std::runtime_error("Cannot locate the game executable");
+		return (map == Neuti95Id && x == 20 && y == 30) ||
+			(map == HeroHomeId && x == HomeWidth / 2 && y == HomeHeight - 2);
+	}
 
-		std::wstring dir(module, length);
-		for (auto sep = dir.rfind(L'\\'); sep != std::wstring::npos; sep = dir.rfind(L'\\'))
+	inline bool IsBedside(Id map, int x, int y)
+	{
+		return map == HeroHomeId && x == BedX + 2 && (y == BedY || y == BedY + 1);
+	}
+
+	// The editor and pathfinder share a fixed grid. Only the playable rectangle is stored.
+	constexpr int Columns(Id id)
+	{
+		if (id == NorthForestId) return NorthForestWidth;
+		if (IsShopInterior(id)) return ShopWidth;
+		return (id == HeroHomeId || IsNeighborHome(id)) ? HomeWidth : IsSchool(id) ? SchoolWidth : Width;
+	}
+	constexpr int Rows(Id id)
+	{
+		if (id == NorthForestId) return NorthForestHeight;
+		if (IsShopInterior(id)) return ShopHeight;
+		return (id == HeroHomeId || IsNeighborHome(id)) ? HomeHeight : IsSchool(id) ? SchoolHeight : Height;
+	}
+
+	// The indoor clerk stands behind two rows of counter furniture.
+	constexpr int MerchantOffset(Id id) { return id == EunhaMarketId ? 3 : 1; }
+	constexpr int CounterRadius(Id id) { return id == EunhaMarketId ? 1 : 0; }
+	constexpr bool ValidMerchant(Id id, int x, int y)
+	{
+		return x >= CounterRadius(id) && x < Columns(id) - CounterRadius(id) &&
+			y >= 0 && y < Rows(id) - MerchantOffset(id);
+	}
+
+	using Grid = std::array<std::string, Height>;
+
+	struct Rect
+	{
+		int left, top, right, bottom;
+		bool Contains(int x, int y) const
 		{
-			dir.resize(sep);
-			const auto resources = dir + L"\\Resources\\";
-			if (::GetFileAttributesW((resources + CollisionFile).c_str()) != INVALID_FILE_ATTRIBUTES)
-				return resources;
+			return left <= x && x <= right && top <= y && y <= bottom;
 		}
-		throw std::runtime_error("Cannot locate Resources/Tilemap/Tilemap_01.txt");
+	};
+
+	struct Layer
+	{
+		std::string kind;
+		std::wstring name;
+	};
+
+	// IDs are shared with the dialogue table. Columns 0..6 are town residents in neuti95_cast.
+	constexpr unsigned FirstSchoolResident = 19;
+	constexpr unsigned SchoolResidentCount = 16;
+	constexpr unsigned GicheolId = 9; // Keep his town row for the portrait and dialogue.
+	constexpr unsigned ArcadeOwnerId = FirstSchoolResident + SchoolResidentCount;
+	constexpr unsigned FirstNeighborResident = ArcadeOwnerId + 1;
+	constexpr unsigned NeighborCount = LastNeighborHome - FirstNeighborHome + 1 + 2; // Homes and two shops.
+	constexpr int ArcadeSeatX = 4, ArcadeSeatY = 5;
+	constexpr int ArcadeOwnerX = 14, ArcadeOwnerY = 3;
+	constexpr int ArcadeAisleY = 6;
+	constexpr int ArcadePrice = 100;
+	constexpr int ArcadePrize = 200;
+	constexpr int ArcadeGoal = 3;
+
+	// The stool in front of each cabinet marks its only playable cell.
+	constexpr bool IsArcadeMachine(Id map, int x, int y)
+	{
+		if (map != ArcadeId)
+			return false;
+		if (y == ArcadeAisleY)
+			return x >= 2 && x <= 10 && x % 2 == 0 && x != ArcadeSeatX;
+		return y == 10 && (x == 3 || x == 5 || x == 13 || x == 15);
+	}
+
+	constexpr int FirstSchoolColumn = 7;
+	constexpr int TeacherColumns = 5;
+	constexpr int SchoolColumns = TeacherColumns + 7;
+	constexpr int FirstNeighborColumn = FirstSchoolColumn + SchoolColumns;
+	struct IndoorResident
+	{
+		unsigned id;
+		int column, x, y, endX, endY;
+		int stepMs, pauseMs;
+	};
+
+	struct MapInfo
+	{
+		Id id = 0;
+		std::wstring name, background, collision;
+		int monsters = 0;
+		int merchantX = -1, merchantY = -1;
+		std::vector<Layer> layers;
+		std::vector<IndoorResident> indoorResidents;
+		std::vector<Rect> safeZones, noSpawn;
+		Grid grid;
+
+		int MerchantEventY() const { return merchantY + MerchantOffset(id); }
+		bool AtCounter(int x, int y) const
+		{
+			return merchantX >= 0 && y == MerchantEventY() &&
+				x >= merchantX - CounterRadius(id) && x <= merchantX + CounterRadius(id);
+		}
+	};
+
+	// A portal consumes one directional step from the source cell.
+	struct Portal
+	{
+		Id from;
+		int x, y;
+		char direction;
+		Id to;
+		int destX, destY;
+	};
+
+	inline bool IsHomeDoor(const Portal& p)
+	{
+		return IsHomeLanding(p.from, p.x, p.y) && IsHomeLanding(p.to, p.destX, p.destY) &&
+			((p.from == Neuti95Id && p.to == HeroHomeId && p.direction == 'U') ||
+			 (p.from == HeroHomeId && p.to == Neuti95Id && p.direction == 'D'));
+	}
+
+	struct Catalog
+	{
+		std::vector<MapInfo> maps;
+		Id startMap = 0;
+		int spawnX = 0, spawnY = 0;
+		std::vector<Portal> portals;
+	};
+
+	std::wstring ResourceRoot();
+	std::wstring PlacementFile(const std::wstring& layer);
+	const Catalog& Data();
+	bool HasMap(Id id);
+	const MapInfo& Map(Id id);
+	void ValidateClientAssets();
+	const Portal* FindPortal(Id id, int x, int y, int toX, int toY);
+	bool IsPortalCell(Id id, int x, int y);
+	bool IsSharedLanding(Id id, int x, int y);
+
+	inline bool IsExit(Id id, int x, int y, int toX, int toY)
+	{
+		return FindPortal(id, x, y, toX, toY) != nullptr;
+	}
+
+	template<typename TilemapType>
+	void LoadMap(TilemapType& tiles, Id id)
+	{
+		const auto& rows = Map(id).grid;
+		tiles.SetMapSize({ Width, Height });
+		tiles.SetTileSize(CellSize);
+		auto& grid = tiles.GetTiles();
+		for (int y = 0; y < Height; ++y)
+			for (int x = 0; x < Width; ++x)
+				grid[y][x].value = rows[y][x] - '0';
+	}
+
+	// Editor operations validate both sides of every link before publishing changes.
+	void SaveSettings(Id id, const std::wstring& name, int monsters, int merchantX, int merchantY,
+		bool setStart, int spawnX, int spawnY);
+	std::vector<Portal> ReadPortals();
+	void SavePortals(const std::vector<Portal>& portals);
+	std::wstring CollisionPath(Id id);
+	void ReloadGrid(Id id);
+	void SaveGrid(Id id, const Grid& rows);
+
+	template<typename TilemapType>
+	void ReloadMap(TilemapType& tiles, Id id)
+	{
+		ReloadGrid(id);
+		LoadMap(tiles, id);
+	}
+
+	template<typename TilemapType>
+	void SaveMap(TilemapType& tiles, Id id)
+	{
+		Grid rows;
+		const auto& grid = tiles.GetTiles();
+		for (int y = 0; y < Height; ++y)
+			for (int x = 0; x < Width; ++x)
+				rows[y] += grid.at(y).at(x).value == 0 ? '0' : '1';
+		SaveGrid(id, rows);
 	}
 }
