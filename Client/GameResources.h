@@ -6,6 +6,7 @@ class Scene;
 class Actor;
 class SpriteActor;
 class PlacementShadows;
+class MapFloor;
 
 // Game resource registration (textures, sprites, flipbooks, sounds).
 // ResMgr only loads/caches; what the game uses is decided here.
@@ -19,7 +20,13 @@ namespace GameResources
 	Vec2 OffsetPosition(Vec2 origin, VillageMap::PlacementOffset offset);
 	SpriteActor* CreatePlacementCopy(VillageMap::Id map, SpriteActor& source, Vec2 origin,
 		VillageMap::PlacementOffset shift, PlacementShadows* shadows);
-	PlacementShadows* AddMap(Scene& scene, VillageMap::Id map, PropIndex* editor = nullptr);
+	struct MapLayers
+	{
+		MapFloor* floor = nullptr;
+		PlacementShadows* shadows = nullptr;
+	};
+	MapLayers AddMap(Scene& scene, VillageMap::Id map, PropIndex* editor = nullptr,
+		const VillageMap::FloorTiles* draft = nullptr);
 
 	// Textures
 	void LoadTextures();

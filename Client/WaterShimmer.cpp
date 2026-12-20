@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "WaterShimmer.h"
+#include "MapFloor.h"
 #include "SceneMgr.h"
 #include "Sprite.h"
 #include "TimeMgr.h"
@@ -58,23 +59,26 @@ namespace
 
 	// Use the water palette as a mask at load time. Check the entire swept footprint,
 	// so ripples cannot touch reeds, lotuses, banks or bridges baked into older maps.
-	bool IsOpenWater(const BYTE* p, int stride, int bpp)
+	bool IsOpenWater(int cx, int cy, const auto& pixelAt)
 	{
+		const BYTE* p = pixelAt(cx, cy);
 		const bool river = p[2] == 77 && p[1] == 187 && p[0] == 194;
 		const bool deep = p[2] == 38 && p[1] == 159 && p[0] == 167;
 		if (!river && !deep) return false;
 		for (int y = -MarginY; y < MarginY; ++y)
 		{
-			const BYTE* q = p + y * stride - MarginX * bpp;
-			for (int x = -MarginX; x < MarginX; ++x, q += bpp)
+			for (int x = -MarginX; x < MarginX; ++x)
+			{
+				const BYTE* q = pixelAt(cx + x, cy + y);
 				if (q[1] < 150 || q[0] < 156 || q[1] - q[2] < 25 || abs(q[0] - q[1]) > 24)
 					return false;
+			}
 		}
 		return true;
 	}
 }
 
-WaterShimmer::WaterShimmer(Sprite& ground)
+WaterShimmer::WaterShimmer(Sprite& ground, MapFloor* floor)
 {
 	SetLayer(LAYER_BACKGROUND);
 	
@@ -91,6 +95,33 @@ WaterShimmer::WaterShimmer(Sprite& ground)
 	const BYTE* first = static_cast<const BYTE*>(bmp.bmBits);
 	if (stride < 0) first += (bmp.bmHeight - 1) * bmp.bmWidthBytes;
 
+	// Resolve overrides once when the map opens. A ripple may span several different tiles.
+	constexpr int cell = VillageMap::CellSize;
+	const int columns = bmp.bmWidth / cell;
+	std::vector<int> sources;
+	const DWORD* clean = nullptr;
+	if (floor)
+	{
+		sources.resize(columns * (bmp.bmHeight / cell), -1);
+		for (const auto& [dest, source] : floor->Tiles()) sources[dest] = source;
+		const auto& pixels = floor->CleanTerrain();
+		if (!pixels.empty()) clean = pixels.data();
+	}
+	auto pixelAt = [&](int x, int y) -> const BYTE*
+	{
+		if (!sources.empty())
+		{
+			const int src = sources[y / cell * columns + x / cell];
+			if (src >= 0)
+			{
+				x = src % columns * cell + x % cell;
+				y = src / columns * cell + y % cell;
+				if (clean) return reinterpret_cast<const BYTE*>(clean + y * bmp.bmWidth + x);
+			}
+		}
+		return first + y * stride + x * bpp;
+	};
+
 	// Jittered world-space positions stay fixed across pans and map changes.
 	std::mt19937 rng(0x53EDu);
 	for (int row = MarginY; row < bmp.bmHeight - MarginY; row += 14)
@@ -98,7 +129,7 @@ WaterShimmer::WaterShimmer(Sprite& ground)
 	{
 		const int x = col + int(rng() % 22), y = row + int(rng() % 14);
 		if (x > bmp.bmWidth - MarginX || y > bmp.bmHeight - MarginY) continue;
-		if (!IsOpenWater(first + y * stride + x * bpp, stride, bpp)) continue;
+		if (!IsOpenWater(x, y, pixelAt)) continue;
 		const int style = int(rng() % 10);
 		const int strip = style < 5 ? 0 : style < 9 ? 1 : 2;
 		const float speed = (strip == 0 ? 0.30f : 0.48f) + float(rng() % 35) * 0.01f;

@@ -36,6 +36,13 @@ namespace
 		::SelectObject(hdc, ::GetStockObject(NULL_PEN));
 	}
 
+	// Five equal slots across the 200px panel, leaving a 2px or 3px gap.
+	constexpr RECT PanelSlot(unsigned index, int top, int height)
+	{
+		const int x = 588 + 81 * int(index) / 2;
+		return { x, top, x + 38, top + height };
+	}
+
 	const wchar_t* Direction(char dir)
 	{
 		switch (dir)
@@ -57,10 +64,13 @@ std::vector<MapEditScene::Button> MapEditScene::Buttons(bool menu) const
 	const bool portals = _mode == Mode::Portals;
 	const bool ordering = _mode == Mode::Order;
 	const bool positioning = _mode == Mode::Position;
+	const bool flooring = _mode == Mode::Floor;
 	const auto& history = portals ? _linkHistory : ordering ? draft.orderHistory :
-		positioning ? draft.positionHistory : draft.history;
-	const bool readOnly = (ordering && draft.orderLoadFailed) || (positioning && draft.positionLoadFailed);
-	const auto saveLabel = portals ? L"포탈 저장" : ordering ? L"순서 저장" : positioning ? L"위치 저장" : L"충돌 저장";
+		positioning ? draft.positionHistory : flooring ? draft.floorHistory : draft.history;
+	const bool readOnly = (ordering && draft.orderLoadFailed) || (positioning && draft.positionLoadFailed) ||
+		(flooring && draft.floorLoadFailed);
+	const auto saveLabel = portals ? L"포탈 저장" : ordering ? L"순서 저장" : positioning ? L"위치 저장" :
+		flooring ? L"바닥 저장" : L"충돌 저장";
 	std::vector<Button> buttons = {
 		{ Action::MapList, {138, 9, 292, 43}, map.name, 0, _menu },
 	};
@@ -72,7 +82,8 @@ std::vector<MapEditScene::Button> MapEditScene::Buttons(bool menu) const
 		{
 			const auto& item = world.maps[i];
 			const auto it = _maps.find(item.id);
-			const bool dirty = it != _maps.end() && (it->second.dirty || it->second.orderDirty || it->second.positionDirty);
+			const bool dirty = it != _maps.end() &&
+				(it->second.dirty || it->second.orderDirty || it->second.positionDirty || it->second.floorDirty);
 			buttons.push_back({Action::PickMap, {138,y,352,y+34},
 				std::format(L"{:02}    {}{}", item.id, item.name, dirty ? L"  *" : L""), item.id, item.id == _mapId});
 		}
@@ -93,13 +104,29 @@ std::vector<MapEditScene::Button> MapEditScene::Buttons(bool menu) const
 		{ Action::Redo, {454, 9, 496, 43}, L"", 0, false, !history.redo.empty() },
 		{ Action::Reload, {526, 9, 644, 43}, _confirmReload ? L"변경 버리기" : L"불러오기" },
 		{ Action::Save, {652, 9, 788, 43}, saveLabel, 0, false, !readOnly },
-		{ Action::Collision, {588,304,635,340}, draft.dirty ? L"충돌*" : L"충돌", 0, _mode == Mode::Collision },
-		{ Action::Portals, {639,304,686,340}, _portalsDirty ? L"포탈*" : L"포탈", 0, portals },
-		{ Action::Order, {690,304,737,340}, draft.orderDirty ? L"순서*" : L"순서", 0, ordering },
-		{ Action::Position, {741,304,788,340}, draft.positionDirty ? L"위치*" : L"위치", 0, positioning },
+		{ Action::Collision, PanelSlot(0, 304, 36), draft.dirty ? L"충돌*" : L"충돌", 0, _mode == Mode::Collision },
+		{ Action::Portals, PanelSlot(1, 304, 36), _portalsDirty ? L"포탈*" : L"포탈", 0, portals },
+		{ Action::Order, PanelSlot(2, 304, 36), draft.orderDirty ? L"순서*" : L"순서", 0, ordering },
+		{ Action::Position, PanelSlot(3, 304, 36), draft.positionDirty ? L"위치*" : L"위치", 0, positioning },
+		{ Action::Floor, PanelSlot(4, 304, 36), draft.floorDirty ? L"바닥*" : L"바닥", 0, flooring },
 		{ Action::Pan, {588,514,692,550}, L"화면 이동", 0, _pan },
 		{ Action::Grid, {696,514,788,550}, L"격자", 0, _grid },
 	});
+	if (flooring)
+	{
+		const auto samples = FloorSamples();
+		for (unsigned i = 0; i < samples.size(); ++i)
+		{
+			const bool active = !_pan && _floorTool == FloorTool::Paint && draft.floorBrush == samples[i];
+			buttons.push_back({ Action::FloorSample, PanelSlot(i, 375, 38), L"", i, active, !readOnly });
+		}
+		buttons.insert(buttons.end(), {
+			{ Action::Overlay, {688,421,788,459}, L"충돌 표시", 0, _overlay },
+			{ Action::FloorPick, {588,467,686,498}, L"타일 추출", 0, !_pan && _floorTool == FloorTool::Pick, !readOnly },
+			{ Action::FloorReset, {690,467,788,498}, L"원본 복원", 0, !_pan && _floorTool == FloorTool::Reset, !readOnly },
+		});
+		return buttons;
+	}
 	if (ordering)
 	{
 		const int order = _selected ? _selected->GetDrawOrder() : 0;
@@ -250,7 +277,31 @@ void MapEditScene::DrawPanel(HDC hdc)
 	DrawMiniMap(hdc);
 	const auto& draft = _maps.at(_mapId);
 	const bool positioning = _mode == Mode::Position;
-	if (_mode == Mode::Order || positioning)
+	const bool flooring = _mode == Mode::Floor;
+	std::array<int, 5> samples{};
+	if (flooring)
+	{
+		samples = FloorSamples();
+		Label(hdc, _font, {588,344,668,373}, L"바닥 타일", Text, DT_LEFT);
+		if (draft.floorLoadFailed)
+			Label(hdc, _small, {668,344,788,373}, L"바닥 파일 읽기 오류", Coral, DT_RIGHT);
+		else
+			Label(hdc, _small, {668,344,788,373}, std::format(L"변경 {}칸", draft.floorTiles.size()),
+				draft.floorDirty ? Gold : Muted, DT_RIGHT);
+
+		Box(hdc, {588,418,684,462}, Top, 8);
+		const int source = draft.floorBrush;
+		if (source >= 0)
+		{
+			const int w = VillageMap::Columns(_mapId);
+			DrawFloorSample(hdc, 594, 424, source);
+			const auto tool = _pan ? L"이동" : _floorTool == FloorTool::Pick ? L"추출" :
+				_floorTool == FloorTool::Reset ? L"복원" : L"칠하기";
+			Label(hdc, _small, {627,419,683,440}, tool, Mint);
+			Label(hdc, _small, {627,438,683,459}, std::format(L"{}, {}", source % w, source / w), Text);
+		}
+	}
+	else if (_mode == Mode::Order || positioning)
 	{
 		const int y = positioning ? 415 : 422;
 		const int bottom = positioning ? 463 : 456;
@@ -296,11 +347,27 @@ void MapEditScene::DrawPanel(HDC hdc)
 	}
 	Box(hdc, {588,505,788,506}, Border);
 
+	std::optional<Action> hovered;
+	unsigned hoveredSample = 0;
 	auto drawButton = [&](const Button& b) {
 		auto r = b.rect;
 		const auto a = b.action;
 		const bool hover = b.enabled && ::PtInRect(&r, mouse) && (!_menu || a == Action::PickMap || a == Action::OpenFile || a == Action::Previous || a == Action::Next);
-		const bool modeTab = a == Action::Collision || a == Action::Portals || a == Action::Order || a == Action::Position;
+		if (hover) hovered = a;
+		if (a == Action::FloorSample)
+		{
+			Box(hdc, r, !b.enabled ? Dim : b.selected ? Mint : hover ? Gold : Border, 6);
+			if (b.selected && b.enabled)
+			{
+				::InflateRect(&r, -2, -2);
+				Box(hdc, r, Top);
+			}
+			if (hover) hoveredSample = b.value;
+			DrawFloorSample(hdc, b.rect.left + 3, b.rect.top + 3, samples[b.value]);
+			return;
+		}
+		const bool modeTab = a == Action::Collision || a == Action::Portals || a == Action::Order ||
+			a == Action::Position || a == Action::Floor;
 		const bool primary = (a == Action::Save && b.enabled) || (modeTab && b.selected);
 		const bool danger = (a == Action::DeleteProp && b.enabled) || (a == Action::Erase && b.selected) || (a == Action::Reload && _confirmReload)
 			|| (a == Action::Brush && b.selected && b.value == 2);
@@ -376,7 +443,7 @@ void MapEditScene::DrawPanel(HDC hdc)
 			r.left += 20;
 		}
 		if (a == Action::PickMap) r.left += 12;
-		Label(hdc, primary ? _bold : _font, r, b.label, fg, a == Action::PickMap ? DT_LEFT : DT_CENTER);
+		Label(hdc, modeTab ? _small : primary ? _bold : _font, r, b.label, fg, a == Action::PickMap ? DT_LEFT : DT_CENTER);
 	};
 
 	// Keep the toolbar visible but inactive behind the map list.
@@ -398,17 +465,30 @@ void MapEditScene::DrawPanel(HDC hdc)
 	else if (_paletteOpen)
 		hint = _paletteTab == DeletedTab ? L"클릭하여 삭제한 원본 복원   ·   좌우 방향키로 페이지 이동   ·   Esc 닫기" :
 			L"배치할 그림을 선택하세요.    좌우 방향키로 페이지 이동   ·   Esc 닫기";
-	else if (mouse.y >= 304 && mouse.y < 340 && mouse.x >= 741 && mouse.x < 788)
+	else if (hovered == Action::Position)
 		hint = L"B 위치 편집   ·   A 추가   ·   Ctrl+D 복제   ·   Del 삭제   ·   R 원위치";
+	else if (hovered == Action::Floor)
+		hint = L"T 바닥 편집   ·   1~5 타일 선택   ·   우클릭 추출   ·   R 원본 복원";
+	else if (hovered == Action::FloorSample)
+	{
+		const int source = samples[hoveredSample], w = VillageMap::Columns(_mapId);
+		hint = std::format(L"타일 {}   ·   원본 ({}, {})   ·   클릭하거나 숫자 {}로 선택한 뒤 지도에 드래그하세요.",
+			hoveredSample + 1, source % w, source / w, hoveredSample + 1);
+	}
+	else if (hovered == Action::FloorPick)
+		hint = L"지도에서 원하는 바닥 한 칸을 클릭하면 그 타일로 칠할 수 있습니다.";
+	else if (hovered == Action::FloorReset)
+		hint = L"R 원본 복원   ·   드래그한 칸만 원래 바닥으로 되돌립니다.   ·   Esc 칠하기";
 	else if (::PtInRect(&Mini, mouse))
 		hint = L"미니맵을 클릭하거나 드래그해서 원하는 위치로 이동하세요.";
 	else if (mouse.y >= 9 && mouse.y < 43 && mouse.x >= 408 && mouse.x < 496)
 		hint = mouse.x < 452 ? L"실행 취소   Ctrl + Z" : L"다시 실행   Ctrl + Y";
-	else if (hint.empty() && ((_mode == Mode::Order && draft.orderLoadFailed) || (positioning && draft.positionLoadFailed)))
+	else if (hint.empty() && ((_mode == Mode::Order && draft.orderLoadFailed) ||
+		(positioning && draft.positionLoadFailed) || (flooring && draft.floorLoadFailed)))
 	{
 		hintColor = Coral;
-		hint = positioning ? L"위치 파일을 읽지 못했습니다. 파일을 확인하고 불러오기를 누르세요." :
-			L"순서 파일을 읽지 못했습니다. 파일을 확인하고 불러오기를 누르세요.";
+		hint = std::format(L"{} 파일을 읽지 못했습니다. 파일을 확인하고 불러오기를 누르세요.",
+			flooring ? L"바닥" : positioning ? L"위치" : L"순서");
 	}
 	else if (hint.empty() && _source)
 		hint = std::format(L"{} ({}, {}) {}   →   도착 칸을 선택하세요. 맵을 바꿔도 출발 칸은 유지됩니다.",
@@ -417,6 +497,19 @@ void MapEditScene::DrawPanel(HDC hdc)
 	{
 		hintColor = Muted;
 		if (_pan) hint = L"지도를 드래그하세요. 화면 이동 버튼을 한 번 더 누르면 편집으로 돌아갑니다.";
+		else if (flooring)
+		{
+			if (_drag == Drag::Paint)
+				hint = L"마우스를 놓으면 한 번의 작업으로 기록됩니다.   ·   Esc 드래그 취소";
+			else if (GET(InputMgr)->GetButton(KeyType::SpaceBar))
+				hint = L"바닥만 표시 중   ·   우클릭으로 타일 추출   ·   스페이스바를 놓으면 건물과 소품이 다시 보입니다.";
+			else if (_floorTool == FloorTool::Pick)
+				hint = L"가져올 바닥 타일을 클릭하세요.   ·   Esc 칠하기";
+			else if (_floorTool == FloorTool::Reset)
+				hint = L"클릭 또는 드래그로 원래 바닥 복원   ·   Esc 칠하기   ·   Ctrl+Z 실행 취소";
+			else
+				hint = L"1~5 선택   ·   우클릭 추출   ·   드래그 칠하기   ·   Space 바닥만 보기   ·   R 복원   ·   S 저장";
+		}
 		else if (positioning)
 		{
 			if (_placing)
@@ -445,7 +538,7 @@ void MapEditScene::DrawPanel(HDC hdc)
 		else if (_mode == Mode::Portals) hint = L"방향을 고르고 출발 칸과 도착 칸을 클릭하세요. 우클릭으로 삭제하거나 취소합니다.";
 		else hint = L"칸을 클릭하거나 드래그해 통행을 설정하세요. 마우스 가운데 버튼으로 지도를 움직입니다.";
 		for (const auto& p : _portals)
-			if (!positioning && _mode != Mode::Order && p.from == _mapId && p.x == cell.x && p.y == cell.y)
+			if (!positioning && !flooring && _mode != Mode::Order && p.from == _mapId && p.x == cell.x && p.y == cell.y)
 			{
 				hint = std::format(L"{}   ({}, {})   {}   →   {}   ({}, {})", map.name, p.x, p.y, Direction(p.direction),
 					VillageMap::Map(p.to).name, p.destX, p.destY);

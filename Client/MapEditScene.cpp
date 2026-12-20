@@ -1,6 +1,7 @@
 ﻿#include "pch.h"
 #include "MapEditScene.h"
 #include "MapEditCanvas.h"
+#include "MapFloor.h"
 #include "MapSettingsDialog.h"
 #include "SpriteActor.h"
 #include "ResMgr.h"
@@ -71,6 +72,15 @@ void MapEditScene::ShowMap(Id id)
 		VillageMap::LoadMap(draft.tiles, id);
 		try
 		{
+			draft.savedFloor = VillageMap::ReadFloorTiles(id);
+			draft.floorTiles = draft.savedFloor;
+		}
+		catch (const std::exception&)
+		{
+			draft.floorLoadFailed = true;
+		}
+		try
+		{
 			draft.savedOrders = VillageMap::ReadDrawOrders(id);
 			draft.orders = draft.savedOrders;
 		}
@@ -106,7 +116,11 @@ void MapEditScene::ShowMap(Id id)
 	_mapId = id;
 	_nextPortal = 0;
 	GET(SceneMgr)->SetCameraPos({ GWinSizeX / 2.f, GWinSizeY / 2.f });
-	_shadows = GameResources::AddMap(*this, id, &_propKeys);
+	if (first) draft.floorBrush = FloorSamples().front();
+	_floorTool = FloorTool::Paint;
+	const auto layers = GameResources::AddMap(*this, id, &_propKeys, &draft.floorTiles);
+	_floor = layers.floor;
+	_shadows = layers.shadows;
 	_preview = new SpriteActor();
 	_preview->SetPivot({ 32, 48 });
 	_preview->SetAlpha(true);
@@ -194,10 +208,10 @@ Vec2Int MapEditScene::CursorCell() const
 
 bool MapEditScene::HasEdits() const
 {
-	if (_portalsDirty || !_stroke.cells.empty()) return true;
+	if (_portalsDirty || !_stroke.cells.empty() || !_stroke.floorCells.empty()) return true;
 	if (_drag == Drag::Prop && _dragOffset != _dragStart) return true;
 	return std::any_of(_maps.begin(), _maps.end(), [](const auto& entry) {
-		return entry.second.dirty || entry.second.orderDirty || entry.second.positionDirty;
+		return entry.second.dirty || entry.second.floorDirty || entry.second.orderDirty || entry.second.positionDirty;
 	});
 }
 
@@ -412,6 +426,7 @@ void MapEditScene::Undo(bool redo)
 {
 	auto& draft = _maps.at(_mapId);
 	auto& history = _mode == Mode::Portals ? _linkHistory :
+		_mode == Mode::Floor ? draft.floorHistory :
 		_mode == Mode::Order ? draft.orderHistory :
 		_mode == Mode::Position ? draft.positionHistory : draft.history;
 	auto& from = redo ? history.redo : history.undo;
@@ -437,6 +452,8 @@ void MapEditScene::Undo(bool redo)
 		SelectProp(change.prop);
 		if (_mode == Mode::Position) RevealSelection();
 	}
+	else if (_mode == Mode::Floor)
+		SwapFloorStroke(change);
 	else if (_mode == Mode::Portals)
 		_portals.swap(change.links);
 	else
@@ -451,6 +468,11 @@ void MapEditScene::Undo(bool redo)
 
 void MapEditScene::PaintCell(Vec2Int cell)
 {
+	if (_mode == Mode::Floor)
+	{
+		PaintFloor(cell);
+		return;
+	}
 	auto& draft = _maps.at(_mapId);
 	Tile* tile = draft.tiles.GetTileAt(cell);
 	if (!tile || tile->value == _paintValue) return;
@@ -491,7 +513,11 @@ RECT MapEditScene::MiniBounds() const
 void MapEditScene::DragMouse()
 {
 	const auto mouse = Mouse();
-	if (mouse.x < 0 || mouse.y < 0) return;
+	if (mouse.x < 0 || mouse.y < 0)
+	{
+		_previous = { -1, -1 };
+		return;
+	}
 	if (_drag == Drag::Mini)
 	{
 		const auto bounds = MiniBounds();
@@ -550,7 +576,14 @@ void MapEditScene::FinishPropDrag(bool cancel)
 
 void MapEditScene::FinishDrag()
 {
-	if (!_stroke.cells.empty())
+	if (!_stroke.floorCells.empty())
+	{
+		auto& draft = _maps.at(_mapId);
+		draft.floorHistory.Push(std::move(_stroke));
+		_stroke = {};
+		draft.floorDirty = draft.floorTiles != draft.savedFloor;
+	}
+	else if (!_stroke.cells.empty())
 	{
 		_maps.at(_mapId).history.Push(std::move(_stroke));
 		_stroke = {};
@@ -648,6 +681,7 @@ void MapEditScene::SaveOrReload(bool reload)
 {
 	auto& draft = _maps.at(_mapId);
 	bool& dirty = _mode == Mode::Portals ? _portalsDirty :
+		_mode == Mode::Floor ? draft.floorDirty :
 		_mode == Mode::Order ? draft.orderDirty :
 		_mode == Mode::Position ? draft.positionDirty : draft.dirty;
 	if (reload && (dirty || _source) && !_confirmReload)
@@ -657,6 +691,11 @@ void MapEditScene::SaveOrReload(bool reload)
 		return;
 	}
 	_confirmReload = false;
+	if (_mode == Mode::Floor)
+	{
+		SaveOrReloadFloor(reload);
+		return;
+	}
 	if (_mode == Mode::Order)
 	{
 		SaveOrReloadOrders(reload);
@@ -707,6 +746,7 @@ void MapEditScene::CancelTool()
 	_placing = nullptr;
 	_paletteOpen = false;
 	_previewCell = { -1, -1 };
+	_floorTool = FloorTool::Paint;
 	_pan = _erase = _menu = _confirmReload = false;
 	_message.clear();
 }
@@ -761,13 +801,25 @@ void MapEditScene::Activate(Action action, unsigned value)
 		break;
 	case Action::Undo: case Action::Redo: Undo(action == Action::Redo); break;
 	case Action::Reload: case Action::Save: SaveOrReload(action == Action::Reload); break;
-	case Action::Collision: case Action::Portals: case Action::Order: case Action::Position:
+	case Action::Collision: case Action::Portals: case Action::Order: case Action::Position: case Action::Floor:
 	{
 		auto* selection = _selected;
 		CancelTool();
-		_mode = action == Action::Order ? Mode::Order : action == Action::Position ? Mode::Position :
+		_mode = action == Action::Floor ? Mode::Floor : action == Action::Order ? Mode::Order : action == Action::Position ? Mode::Position :
 			action == Action::Portals ? Mode::Portals : Mode::Collision;
 		if (_mode == Mode::Order || _mode == Mode::Position) _selected = selection;
+		break;
+	}
+	case Action::FloorSample:
+		_pan = false;
+		_floorTool = FloorTool::Paint;
+		_maps.at(_mapId).floorBrush = FloorSamples().at(value);
+		break;
+	case Action::FloorPick: case Action::FloorReset:
+	{
+		_pan = false;
+		const auto tool = action == Action::FloorPick ? FloorTool::Pick : FloorTool::Reset;
+		_floorTool = _floorTool == tool ? FloorTool::Paint : tool;
 		break;
 	}
 	case Action::OpenPalette:
@@ -838,6 +890,14 @@ void MapEditScene::HandleInput()
 	}
 	if (_drag != Drag::None)
 	{
+		if (_mode == Mode::Floor && _drag == Drag::Paint && down(KeyType::Esc))
+		{
+			SwapFloorStroke(_stroke);
+			_stroke = {};
+			FinishDrag();
+			_message = L"바닥 편집을 취소했습니다.";
+			return;
+		}
 		if (_drag == Drag::Prop && (down(KeyType::Esc) || down(KeyType::RightMouse)))
 		{
 			FinishPropDrag(true);
@@ -925,6 +985,16 @@ void MapEditScene::HandleInput()
 			_previewCell = cell;
 			if (left && !_selected) _message = L"건물이나 소품의 그림을 클릭하세요.";
 		}
+		else if (_mode == Mode::Floor)
+		{
+			if (_maps.at(_mapId).floorLoadFailed || !_floor) return;
+			if (!left || _floorTool == FloorTool::Pick)
+			{
+				PickFloor(cell);
+				return;
+			}
+			_drag = Drag::Paint;
+		}
 		else if (_mode == Mode::Portals)
 			EditPortal(cell, !left || _erase);
 		else if (left)
@@ -946,6 +1016,13 @@ void MapEditScene::HandleInput()
 	else if (down(KeyType::M)) Activate(Action::OpenFile);
 	else if (down(KeyType::P)) Activate(_mode == Mode::Portals ? Action::Collision : Action::Portals);
 	else if (down(KeyType::O)) Activate(_mode == Mode::Order ? Action::Collision : Action::Order);
+	else if (down(KeyType::T)) Activate(_mode == Mode::Floor ? Action::Collision : Action::Floor);
+	else if (_mode == Mode::Floor && down(KeyType::R)) Activate(Action::FloorReset);
+	else if (_mode == Mode::Floor && down(KeyType::KEY_1)) Activate(Action::FloorSample, 0);
+	else if (_mode == Mode::Floor && down(KeyType::KEY_2)) Activate(Action::FloorSample, 1);
+	else if (_mode == Mode::Floor && down(KeyType::KEY_3)) Activate(Action::FloorSample, 2);
+	else if (_mode == Mode::Floor && down(KeyType::KEY_4)) Activate(Action::FloorSample, 3);
+	else if (_mode == Mode::Floor && down(KeyType::KEY_5)) Activate(Action::FloorSample, 4);
 	else if (down(KeyType::B)) Activate(_mode == Mode::Position ? Action::Collision : Action::Position);
 	else if (_mode == Mode::Position && down(KeyType::A)) Activate(Action::OpenPalette);
 	else if (_mode == Mode::Position && !_placing && down(static_cast<KeyType>(VK_DELETE))) Activate(Action::DeleteProp);
@@ -1033,10 +1110,27 @@ void MapEditScene::Render(HDC hdc)
 		_preview->SetPos({ _pos.x + (_previewCell.x + 0.5f) * Cell,
 			_pos.y + (_previewCell.y + 0.5f) * Cell + 0.25f });
 	}
-	Super::Render(hdc);
+	if (_mode == Mode::Floor)
+	{
+		// Match the playable backdrop, especially through transparent cells along room edges.
+		if (VillageMap::IsInterior(_mapId))
+		{
+			const auto old = ::SetDCBrushColor(hdc, RGB(34, 30, 40));
+			::FillRect(hdc, &View, static_cast<HBRUSH>(::GetStockObject(DC_BRUSH)));
+			::SetDCBrushColor(hdc, old);
+		}
+		::IntersectClipRect(hdc, int(_pos.x), int(_pos.y), int(_pos.x) + VillageMap::Columns(_mapId) * Cell,
+			int(_pos.y) + VillageMap::Rows(_mapId) * Cell);
+	}
+	if (_mode == Mode::Floor && _floor && GET(InputMgr)->GetButton(KeyType::SpaceBar))
+		_floor->DrawVisible(hdc, true);
+	else
+		Super::Render(hdc);
+	const bool overlayMode = _mode == Mode::Position || _mode == Mode::Floor;
 	MapEditCanvas::Paint(hdc, _maps.at(_mapId).tiles, _mapId, _portals, _source ? &*_source : nullptr,
-		cell, _pos, _mode == Mode::Portals, _grid, orderMode || (_mode == Mode::Position && !_overlay),
-		_mode == Mode::Position && _overlay);
+		cell, _pos, _mode == Mode::Portals, _grid, orderMode || (overlayMode && !_overlay),
+		overlayMode && _overlay);
+	if (_mode == Mode::Floor) DrawFloorCursor(hdc, cell);
 	if (!_paletteOpen)
 	{
 		if (_placing) DrawPlacementPreview(hdc, cell);

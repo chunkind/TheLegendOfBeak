@@ -2,12 +2,13 @@
 #include "Actor.h"
 
 class Sprite;
+class MapFloor;
 
 // One background actor owns the visible reflections for the entire map.
 class WaterShimmer final : public Actor
 {
 public:
-	explicit WaterShimmer(Sprite& ground);
+	WaterShimmer(Sprite& ground, MapFloor* floor);
 	~WaterShimmer() override;
 	void Tick() override;
 	void Render(HDC dc) override;

@@ -292,6 +292,9 @@
     <ClInclude Include="PlacementShadows.h">
       <Filter>src\03. Objects</Filter>
     </ClInclude>
+    <ClInclude Include="MapFloor.h">
+      <Filter>src\03. Objects</Filter>
+    </ClInclude>
     <ClInclude Include="StoreNcp.h">
       <Filter>src\03. Objects\Creature\Npc</Filter>
     </ClInclude>
@@ -447,6 +450,9 @@
     <ClCompile Include="MapEditProps.cpp">
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>
+    <ClCompile Include="MapEditFloor.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
     <ClCompile Include="MapEditCanvas.cpp">
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>
@@ -505,6 +511,9 @@
       <Filter>src\03. Objects</Filter>
     </ClCompile>
     <ClCompile Include="PlacementShadows.cpp">
+      <Filter>src\03. Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="MapFloor.cpp">
       <Filter>src\03. Objects</Filter>
     </ClCompile>
     <ClCompile Include="StoreNcp.cpp">

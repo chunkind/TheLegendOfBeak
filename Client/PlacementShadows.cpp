@@ -1,36 +1,14 @@
 ﻿#include "pch.h"
 #include "PlacementShadows.h"
+#include "MapFloor.h"
 #include "SceneMgr.h"
 #include "Sprite.h"
 #include "SpriteActor.h"
 #include <algorithm>
 #include <fstream>
-#include <wincodec.h>
-#include <wrl/client.h>
-
-#pragma comment(lib, "windowscodecs.lib")
 
 namespace
 {
-	// Core has initialized COM. Decode existing terrain layers only for a map with a moved shadow.
-	bool ReadLayer(const std::wstring& path, Vec2Int size, std::vector<DWORD>& pixels)
-	{
-		using Microsoft::WRL::ComPtr;
-		ComPtr<IWICImagingFactory> factory;
-		ComPtr<IWICBitmapDecoder> decoder;
-		ComPtr<IWICBitmapFrameDecode> frame;
-		ComPtr<IWICFormatConverter> converter;
-		UINT width = 0, height = 0;
-		if (FAILED(::CoCreateInstance(CLSID_WICImagingFactory, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&factory))) ||
-			FAILED(factory->CreateDecoderFromFilename(path.c_str(), nullptr, GENERIC_READ, WICDecodeMetadataCacheOnDemand, &decoder)) ||
-			FAILED(decoder->GetFrame(0, &frame)) || FAILED(frame->GetSize(&width, &height)) ||
-			width != UINT(size.x) || height != UINT(size.y) || FAILED(factory->CreateFormatConverter(&converter)) ||
-			FAILED(converter->Initialize(frame.Get(), GUID_WICPixelFormat32bppPBGRA, WICBitmapDitherTypeNone,
-				nullptr, 0, WICBitmapPaletteTypeCustom))) return false;
-		pixels.resize(size_t(width) * height);
-		return SUCCEEDED(converter->CopyPixels(nullptr, width * 4, UINT(pixels.size() * 4), reinterpret_cast<BYTE*>(pixels.data())));
-	}
-
 	// Leave wires, crossings and other details in the flattened game terrain intact.
 	bool MatchesShadow(DWORD base, DWORD shade, DWORD terrain)
 	{
@@ -44,7 +22,8 @@ namespace
 	}
 }
 
-PlacementShadows::PlacementShadows(VillageMap::Id map, Sprite& ground) : _ground(ground)
+PlacementShadows::PlacementShadows(VillageMap::Id map, Sprite& ground, MapFloor* floor)
+	: _ground(ground), _floor(floor)
 {
 	SetLayer(LAYER_BACKGROUND);
 	const auto& config = VillageMap::Map(map);
@@ -103,9 +82,10 @@ void PlacementShadows::Prepare()
 	if (::GetObjectW(::GetCurrentObject(_ground.GetDC(), OBJ_BITMAP), sizeof(terrain), &terrain) != sizeof(terrain)
 		|| !terrain.dsBm.bmBits || terrain.dsBm.bmBitsPixel != 32 || terrain.dsBm.bmWidth != size.x ||
 		terrain.dsBm.bmHeight != size.y) return;
-	std::vector<DWORD> base, shadows;
-	if (!ReadLayer(_folder + L"terrain_base.png", size, base) ||
-		!ReadLayer(_folder + L"terrain_shadows.png", size, shadows))
+	std::vector<DWORD> localBase, shadows;
+	const auto& base = _floor ? _floor->CleanTerrain() : localBase;
+	if ((_floor ? base.empty() : !MapFloor::ReadLayer(_folder + L"terrain_base.png", size, localBase)) ||
+		!MapFloor::ReadLayer(_folder + L"terrain_shadows.png", size, shadows))
 	{
 		::OutputDebugStringW(L"Unable to load placement shadow layers.\n");
 		return;
@@ -174,12 +154,36 @@ void PlacementShadows::Render(HDC dc)
 				{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA });
 	};
 
-	// Clear all moved or deleted originals before drawing any replacement shadows.
+	// A painted cell is already clean. Restore stationary shadows on those cells only,
+	// and remove moved originals only where the baked terrain is still visible.
+	constexpr int cell = VillageMap::CellSize;
+	const int width = _ground.GetSize().x / cell;
 	for (const auto& p : _patches)
 	{
 		const auto pos = p.owner->GetPos();
-		if (p.owner->IsPlacementHidden() || pos.x != _pos.x + p.origin.x || pos.y != _pos.y + p.origin.y)
-			draw(p, 0, 0, false);
+		const bool moved = p.owner->IsPlacementHidden() ||
+			pos.x != _pos.x + p.origin.x || pos.y != _pos.y + p.origin.y;
+		if (!_floor || _floor->Tiles().empty())
+		{
+			if (moved) draw(p, 0, 0, false);
+			continue;
+		}
+		if (left + p.area.right <= 0 || left + p.area.left >= GWinSizeX ||
+			top + p.area.bottom <= 0 || top + p.area.top >= GWinSizeY) continue;
+		for (int y = p.area.top / cell; y * cell < p.area.bottom; ++y)
+		for (int x = p.area.left / cell; x * cell < p.area.right; ++x)
+		{
+			if (_floor->Tiles().contains(y * width + x) == moved) continue;
+			if (!_prepared) Prepare();
+			if (!_atlas) continue;
+			const RECT tile{ x * cell, y * cell, (x + 1) * cell, (y + 1) * cell };
+			RECT r;
+			if (!::IntersectRect(&r, &p.area, &tile)) continue;
+			const int w = r.right - r.left, h = r.bottom - r.top;
+			const int v = p.v + r.top - p.area.top + (moved ? 0 : p.area.bottom - p.area.top);
+			::AlphaBlend(dc, left + r.left, top + r.top, w, h, _atlas, p.u + r.left - p.area.left, v, w, h,
+				{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA });
+		}
 	}
 	for (const auto& p : _patches)
 	{

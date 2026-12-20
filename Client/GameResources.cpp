@@ -8,6 +8,7 @@
 #include "HomeDoor.h"
 #include "WaterShimmer.h"
 #include "PlacementShadows.h"
+#include "MapFloor.h"
 #include "Texture.h"
 #include <algorithm>
 #include <fstream>
@@ -70,7 +71,7 @@ namespace GameResources
 		return prop;
 	}
 
-	PlacementShadows* AddMap(Scene& scene, VillageMap::Id map, PropIndex* editor)
+	MapLayers AddMap(Scene& scene, VillageMap::Id map, PropIndex* editor, const VillageMap::FloorTiles* draft)
 	{
 		const auto& config = VillageMap::Map(map);
 		const auto prefix = std::format(L"Map_{}_", map);
@@ -86,18 +87,13 @@ namespace GameResources
 			scene.AddActor(actor);
 			return actor->GetSprite();
 		};
-		const bool homeDoor = !editor && map == VillageMap::HeroHomeId;
-		// The editor uses the original flattened doorway. Use a separate cache key
-		// for the playable floor with the old angled door removed.
+		// Both the editor and the game keep the animated doorway out of the floor tiles.
+		const bool homeDoor = map == VillageMap::HeroHomeId;
 		auto* ground = homeDoor
 			? addLayer(L"HeroHomeDoorBase", L"hero_home_door_base_a.bmp", LAYER_BACKGROUND)
 			: addLayer(prefix + L"Ground", config.background, LAYER_BACKGROUND);
-		if (homeDoor)
-			scene.AddActor(new HomeDoor(HomeDoor::Kind::Inside, { 304.f, 336.f }));
-		// Draw on top of the water but below piers, bridges and all characters.
-		if (!editor && ground && !VillageMap::IsInterior(map))
-			scene.AddActor(new WaterShimmer(*ground));
 
+		VillageMap::FloorTiles tiles;
 		VillageMap::DrawOrders orders;
 		VillageMap::PlacementLayout layout;
 		struct Template { SpriteActor* prop; Vec2 origin; };
@@ -110,14 +106,27 @@ namespace GameResources
 				// A broken optional file should not prevent entering a playable map.
 				::OutputDebugStringA(error.what());
 			}
+			try { tiles = VillageMap::ReadFloorTiles(map); }
+			catch (const std::exception& error) { ::OutputDebugStringA(error.what()); }
 			try { layout = VillageMap::ReadPlacementLayout(map); }
 			catch (const std::exception& error) { ::OutputDebugStringA(error.what()); }
 		}
+		// Keep ripples, animated doors, shadows and props above the new floor.
+		MapFloor* floor = nullptr;
+		if (ground && (draft || !tiles.empty()))
+		{
+			floor = new MapFloor(map, *ground, std::move(tiles), draft);
+			scene.AddActor(floor);
+		}
+		if (!editor && ground && !VillageMap::IsInterior(map))
+			scene.AddActor(new WaterShimmer(*ground, floor));
+		if (homeDoor)
+			scene.AddActor(new HomeDoor(HomeDoor::Kind::Inside, { 304.f, 336.f }));
 		PlacementShadows* shadows = nullptr;
-		if (ground && (editor || !layout.offsets.empty() || !layout.removed.empty() || !layout.added.empty())
+		if (ground && (floor || !layout.offsets.empty() || !layout.removed.empty() || !layout.added.empty())
 			&& (map == VillageMap::Neuti95Id || map == VillageMap::NorthForestId))
 		{
-			shadows = new PlacementShadows(map, *ground);
+			shadows = new PlacementShadows(map, *ground, floor);
 			scene.AddActor(shadows);
 		}
 		auto applyOverrides = [&](SpriteActor* prop, const VillageMap::DrawOrderKey& key)
@@ -293,7 +302,7 @@ namespace GameResources
 				addLayer(prefix + L"Foreground_" + art.name, art.name + L".bmp",
 					LAYER_FOREGROUND);
 		}
-		return shadows;
+		return { floor, shadows };
 	}
 
 	void LoadTextures()

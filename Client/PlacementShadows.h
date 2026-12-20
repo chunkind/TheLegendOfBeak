@@ -5,13 +5,14 @@
 #include <tuple>
 
 class Sprite;
+class MapFloor;
 class SpriteActor;
 
 // The shipped terrain already contains shadows. Reuse each original patch for added instances.
 class PlacementShadows final : public Actor
 {
 public:
-	PlacementShadows(VillageMap::Id map, Sprite& ground);
+	PlacementShadows(VillageMap::Id map, Sprite& ground, MapFloor* floor);
 	~PlacementShadows() override;
 	void Bind(SpriteActor& prop, const std::wstring& sheet, int u, int v);
 	void BindCopy(SpriteActor& copy, SpriteActor& source);
@@ -28,6 +29,7 @@ private:
 	};
 	void Prepare();
 	Sprite& _ground;
+	MapFloor* _floor;
 	std::wstring _folder;
 	std::map<std::tuple<std::wstring, int, int>, RECT> _bounds;
 	std::vector<Patch> _patches;

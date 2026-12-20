@@ -30,6 +30,7 @@ private:
 	struct Change
 	{
 		std::vector<Vec2Int> cells;
+		std::vector<std::pair<int, int>> floorCells;
 		std::vector<Portal> links;
 		VillageMap::DrawOrderKey prop;
 		int order = 0;
@@ -48,6 +49,10 @@ private:
 		Vec2 scroll = {};
 		History history;
 		bool dirty = false;
+		VillageMap::FloorTiles floorTiles, savedFloor;
+		History floorHistory;
+		int floorBrush = 0;
+		bool floorDirty = false, floorLoadFailed = false;
 		VillageMap::DrawOrders orders, savedOrders;
 		History orderHistory;
 		bool orderDirty = false, orderLoadFailed = false;
@@ -56,12 +61,14 @@ private:
 		bool positionDirty = false, positionLoadFailed = false;
 	};
 
-	enum class Mode { Collision, Portals, Order, Position };
+	enum class Mode { Collision, Portals, Order, Position, Floor };
+	enum class FloorTool { Paint, Pick, Reset };
 	enum class Action
 	{
 		MainMenu, MapList, PickMap, Previous, Next, OpenFile, Settings, Undo, Redo, Reload, Save,
 		Collision, Portals, Order, Position, Lower, AutoOrder, Raise, Preview, Nudge, ResetPosition, Overlay,
 		OpenPalette, Duplicate, DeleteProp, CancelPlacement,
+		Floor, FloorSample, FloorPick, FloorReset,
 		Brush, Direction, Pair, Erase, Focus, Cancel, Spawn, Merchant, Pan, Grid
 	};
 	struct Button
@@ -86,6 +93,13 @@ private:
 	void DragMouse();
 	void FinishDrag();
 	void PaintCell(Vec2Int cell);
+	std::array<int, 5> FloorSamples() const;
+	void DrawFloorSample(HDC dc, int x, int y, int source) const;
+	void DrawFloorCursor(HDC dc, Vec2Int cell) const;
+	void PickFloor(Vec2Int cell);
+	void PaintFloor(Vec2Int cell);
+	void SwapFloorStroke(Change& stroke);
+	void SaveOrReloadFloor(bool reload);
 	void EditPortal(Vec2Int cell, bool remove);
 	void ApplyPlacements();
 	void BuildPalette();
@@ -142,6 +156,8 @@ private:
 	size_t _originalCount = 0;
 	std::map<PropKey, SpriteActor*> _originals, _copies;
 	PlacementShadows* _shadows = nullptr;
+	MapFloor* _floor = nullptr;
+	FloorTool _floorTool = FloorTool::Paint;
 	std::vector<SpriteActor*> _palette;
 	int _palettePage = 0, _paletteTab = 0;
 	bool _paletteOpen = false;
