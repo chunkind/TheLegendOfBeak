@@ -521,7 +521,7 @@ namespace VillageMap
 			file << sheet << ' ' << key.second;
 		}
 
-		void SavePlacementOverrides(Id id, const std::string& name, const std::string& text)
+		void SaveMapOverrides(Id id, const std::string& name, const std::string& text)
 		{
 			const auto folder = ResourceRoot() + L"Data\\" + Wide(name);
 			if (!::CreateDirectoryW(folder.c_str(), nullptr) && ::GetLastError() != ERROR_ALREADY_EXISTS)
@@ -726,6 +726,45 @@ namespace VillageMap
 		data.spawnY = pending.spawnY;
 	}
 
+	FloorTiles ReadFloorTiles(Id id)
+	{
+		const auto file = "FloorTiles\\" + std::to_string(id) + ".txt";
+		const int width = Columns(id), height = Rows(id);
+		FloorTiles tiles;
+		ReadLines(file, ReadText(file, true), [&](std::istringstream& row)
+		{
+			int x, y, sx, sy;
+			if (!(row >> x) || !std::isspace(row.peek()) || !(row >> y) || !std::isspace(row.peek()) ||
+				!(row >> sx) || !std::isspace(row.peek()) || !(row >> sy))
+				throw std::runtime_error("Expected x y sourceX sourceY");
+			if (x < 0 || x >= width || y < 0 || y >= height || sx < 0 || sx >= width || sy < 0 || sy >= height)
+				throw std::runtime_error("Floor tile outside map bounds");
+			if (!tiles.emplace(y * width + x, sy * width + sx).second)
+				throw std::runtime_error("Duplicate floor tile destination");
+		});
+		// Check duplicate destinations before dropping unchanged cells.
+		for (auto it = tiles.begin(); it != tiles.end(); )
+			if (it->first == it->second) it = tiles.erase(it);
+			else ++it;
+		return tiles;
+	}
+
+	void SaveFloorTiles(Id id, const FloorTiles& tiles)
+	{
+		const int width = Columns(id), count = width * Rows(id);
+		std::ostringstream file;
+		file << "# x y sourceX sourceY (zero-based cells in the original background)\n";
+		for (const auto& entry : tiles)
+		{
+			const int dest = entry.first, source = entry.second;
+			if (dest < 0 || dest >= count || source < 0 || source >= count)
+				throw std::runtime_error("Floor tile outside map bounds");
+			if (dest == source) continue;
+			file << dest % width << ' ' << dest / width << ' ' << source % width << ' ' << source / width << '\n';
+		}
+		SaveMapOverrides(id, "FloorTiles", file.str());
+	}
+
 	DrawOrders ReadDrawOrders(Id id)
 	{
 		const auto file = "DrawOrder\\" + std::to_string(id) + ".txt";
@@ -760,7 +799,7 @@ namespace VillageMap
 			WritePlacementKey(file, entry.first);
 			file << ' ' << order << '\n';
 		}
-		SavePlacementOverrides(id, "DrawOrder", file.str());
+		SaveMapOverrides(id, "DrawOrder", file.str());
 	}
 
 	PlacementLayout ReadPlacementLayout(Id id)
@@ -856,7 +895,7 @@ namespace VillageMap
 			WritePlacementKey(file, entry.first);
 			file << ' ' << offset.x << ' ' << offset.y << '\n';
 		}
-		SavePlacementOverrides(id, "PlacementOffsets", file.str());
+		SaveMapOverrides(id, "PlacementOffsets", file.str());
 	}
 
 	PlacementOffset BedOffset()

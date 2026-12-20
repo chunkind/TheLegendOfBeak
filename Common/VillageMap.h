@@ -208,6 +208,11 @@ namespace VillageMap
 				grid[y][x].value = rows[y][x] - '0';
 	}
 
+	// Destination and source indices are y * Columns(id) + x in the same original background.
+	using FloorTiles = std::map<int, int>;
+	FloorTiles ReadFloorTiles(Id id);
+	void SaveFloorTiles(Id id, const FloorTiles& tiles);
+
 	// Optional visual overrides are keyed by sheet and zero-based placement index.
 	using DrawOrderKey = std::pair<std::wstring, unsigned>;
 	using DrawOrders = std::map<DrawOrderKey, int>;
