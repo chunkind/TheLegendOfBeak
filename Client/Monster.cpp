@@ -5,8 +5,6 @@
 #include "Flipbook.h"
 #include "SceneMgr.h"
 #include "GameScene.h"
-#include "Player.h"
-#include "HitEffect.h"
 #include "Sprite.h"
 #include <algorithm>
 
@@ -184,23 +182,8 @@ void Monster::PlayHurt()
 void Monster::TickSkill()
 {
 	const FlipbookInfo& peck = _peck[info.dir()]->GetInfo();
-	const float impact = peck.frameEnds[3]; // Start of the fifth frame
-	const float previous = _peckTime;
+	// The server checks the front cell at impact and sends the victim's HP.
 	_peckTime += DT;
-	if (previous < impact && _peckTime >= impact)
-	{
-		GameScene* scene = GET(SceneMgr)->GetGameScene();
-		if (scene)
-		{
-			const Vec2Int cell = GetFrontCellPos();
-			if (Player* target = dynamic_cast<Player*>(scene->GetCreatureAt(cell)))
-			{
-				scene->SpawnObject<HitEffect>(cell);
-				target->OnDamaged(this);
-			}
-		}
-	}
-
 	if (_peckTime >= peck.duration)
 	{
 		_peckTime = 0.f;

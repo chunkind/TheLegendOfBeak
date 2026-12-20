@@ -2,6 +2,7 @@
 #include "Actor.h"
 
 class Flipbook;
+struct FlipbookInfo;
 
 class FlipbookActor : public Actor
 {
@@ -21,6 +22,7 @@ public:
 
 protected:
 	virtual void TickAnimation();
+	virtual void RenderFrame(HDC dc, const FlipbookInfo& clip, int32 frame, int x, int y) const;
 	void SetClipTime(float elapsed);
 
 	Flipbook* _flipbook = nullptr;

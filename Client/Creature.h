@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "GameObject.h"
+#include "../Common/PlayerStats.h"
 
 class Flipbook;
 class Collider;
@@ -9,9 +10,9 @@ class BoxCollider;
 struct Stat
 {
 	int32 hp = 100;
-	int32 mp = 100;
+	int32 mp = PlayerStats::Base.maxMp;
 	int32 maxHp = 100;
-	int32 maxMp = 100;
+	int32 maxMp = PlayerStats::Base.maxMp;
 	int32 attack = 10;
 	int32 defence = 0;
 	float speed = 0;
@@ -36,6 +37,15 @@ public:
 	virtual void UpdateAnimation() override {}
 
 	virtual void OnDamaged(Creature* attacker);
+
+	void RecoverHp(int32 amount)
+	{
+		if (amount <= 0 || info.hp() <= 0 || info.state() == DEAD || info.hp() >= info.maxhp())
+			return;
+
+		info.set_hp(info.hp() + (std::min)(amount, info.maxhp() - info.hp()));
+		_stat.hp = info.hp();
+	}
 
 	bool IsDead() { return _stat.hp <= 0; }
 

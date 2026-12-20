@@ -1,6 +1,9 @@
 #pragma once
 #include "Projectile.h"
 
+class GameScene;
+class Player;
+
 class Arrow : public Projectile
 {
 	using Super = Projectile;
@@ -18,11 +21,12 @@ public:
 
 	virtual void UpdateAnimation() override;
 
-public:
-	void SetHit(bool hit) { _hit = hit; }
+	static void Launch(GameScene& scene, Player& shooter);
+	static void ShowSkillShot(GameScene& scene, Player& shooter, Dir dir, int range);
 
-protected:
+private:
+	uint64 _shooterId = 0;
+	int _visualCells = -1; // -1 is a normal arrow. Skill shots never request damage.
 	Flipbook* _flipbookMove[4] = {};
-	bool _hit = false;
 };
 

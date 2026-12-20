@@ -2,9 +2,12 @@
 
 #include "FlipbookActor.h"
 #include "Creature.h"
+#include <deque>
 
 class Flipbook;
+class Texture;
 class Collider;
+class GameScene;
 class BoxCollider;
 
 class Player : public Creature
@@ -16,7 +19,9 @@ public:
 
 	virtual void BeginPlay() override;
 	virtual void Tick() override;
-	virtual void Render(HDC hdc) override;
+	void Render(HDC hdc) override;
+	void RenderOverlay(HDC hdc) override;
+	void RenderPortrait(HDC dc, int centerX, int bottom) const;
 
 protected:
 	virtual void TickIdle() override;
@@ -25,11 +30,33 @@ protected:
 
 	virtual void UpdateAnimation() override;
 	virtual void TickAnimation() override;
+	void RenderFrame(HDC dc, const FlipbookInfo& clip, int32 frame, int x, int y) const override;
 	virtual bool TryMove();
 
 public:
-	void SetWeaponType(WeaponType weaponType) { _weaponType = weaponType; }
-	WeaponType GetWeaponType() { return _weaponType; }
+	void PlaySkill(GameScene& scene, const Protocol::S_SkillCast& cast);
+	void SyncCombatStats();
+	void ApplyLevelStats(uint32 level);
+	void ApplyRemoteMove(const Protocol::ObjectInfo& update);
+	// The equipped item is the sole source of attack style, including after a map transfer.
+	bool UsesBow() const { return info.weapon() == Protocol::GEAR_BOW; }
+	WeaponType GetWeaponType() const
+	{
+		return UsesBow() ? WeaponType::OBJECT_WEAPON_TYPE_BOW : WeaponType::OBJECT_WEAPON_TYPE_SWORD;
+	}
+
+private:
+	ULONGLONG _healUntil = 0;
+	ULONGLONG _dodgeUntil = 0;
+	Texture* _gearAtlas = nullptr;
+	struct RemoteStep
+	{
+		Vec2 target;
+		Dir facing;
+	};
+	std::deque<RemoteStep> _remoteSteps;
+	float _remoteDelay = 0.f;
+	void AdvanceRemoteWalk(float dt);
 
 protected:
 	Flipbook* _flipbookIdle[4] = {};
@@ -39,6 +66,5 @@ protected:
 	Flipbook* _flipbookStaff[4] = {};
 
 	float _walkDistance = 0.f;
-	WeaponType _weaponType = WeaponType::OBJECT_WEAPON_TYPE_SWORD;
 };
 

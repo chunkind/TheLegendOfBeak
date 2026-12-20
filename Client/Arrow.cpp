@@ -4,7 +4,7 @@
 #include "ResMgr.h"
 #include "SceneMgr.h"
 #include "GameScene.h"
-#include "Creature.h"
+#include "Player.h"
 #include "HitEffect.h"
 #include "TilemapActor.h"
 #include "FlipbookActor.h"
@@ -23,6 +23,21 @@ Arrow::Arrow()
 Arrow::~Arrow()
 {
 
+}
+
+void Arrow::Launch(GameScene& scene, Player& shooter)
+{
+	auto* arrow = scene.SpawnObject<Arrow>(shooter.GetCellPos());
+	arrow->_shooterId = shooter.info.objectid();
+	arrow->SetDir(shooter.info.dir());
+}
+
+void Arrow::ShowSkillShot(GameScene& scene, Player& shooter, Dir dir, int range)
+{
+	auto* arrow = scene.SpawnObject<Arrow>(shooter.GetCellPos());
+	arrow->_shooterId = shooter.info.objectid();
+	arrow->_visualCells = range;
+	arrow->SetDir(dir);
 }
 
 void Arrow::BeginPlay()
@@ -66,28 +81,33 @@ void Arrow::TickIdle()
 	if (scene == nullptr)
 		return;
 
-	Vec2Int deltaXY[4] = { {0, -1}, {0, 1}, {-1, 0}, {1, 0} };
-	Vec2Int nextPos = GetCellPos() + deltaXY[info.dir()];
-
+	if (_visualCells == 0)
+	{
+		scene->RemoveActor(this);
+		return;
+	}
+	if (_visualCells > 0) --_visualCells;
+	const Vec2Int nextPos = GetFrontCellPos();
 	if (CanGo(nextPos))
 	{
 		SetCellPos(nextPos);
 		SetState(MOVE);
+		return;
 	}
-	else
-	{
-		// 벽 충돌: 크리처가 있으면 공격 후 제거, 없으면 바로 제거
-		Creature* creature = scene->GetCreatureAt(nextPos);
-		if (creature && creature->info.objecttype() != Protocol::OBJECT_TYPE_PLAYER)
-		{
-			// Arrows are the player's attack, so they use the golden effect.
-			if (HitEffect* effect = scene->SpawnObject<HitEffect>(nextPos))
-				effect->SetPunchStyle();
-			GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Attack(creature));
-		}
 
-		scene->RemoveActor(this);
+	// Resolve the first occupied cell at impact. Every client animates the shot,
+	// but only the shooter may request damage, even after changing weapons.
+	Creature* creature = scene->GetCreatureAt(nextPos);
+	if (creature && creature->info.hp() > 0 && creature->info.objectid() != _shooterId)
+	{
+		const uint64 localId = GET(SceneMgr)->GetMyPlayerId();
+		// The local victim gets the flash from the confirmed S_Attack.
+		if (creature->info.objectid() != localId)
+			scene->SpawnObject<HitEffect>(nextPos)->SetPunchStyle();
+		if (_visualCells < 0 && _shooterId != 0 && _shooterId == localId)
+			GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Attack(creature));
 	}
+	scene->RemoveActor(this);
 }
 
 void Arrow::TickMove()

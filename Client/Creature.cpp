@@ -49,6 +49,7 @@ void Creature::OnDamaged(Creature* attacker)
 	int32 hp = info.hp();
 	int32 afterHp = max(0, hp - damage);
 	info.set_hp(afterHp);
+	_stat.hp = afterHp;
 	if (afterHp == 0)
 	{
 		_dirtyFlag = true;

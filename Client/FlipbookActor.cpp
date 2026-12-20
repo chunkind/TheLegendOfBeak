@@ -74,7 +74,13 @@ void FlipbookActor::Render(HDC hdc)
 	const int32 w = info.size.x, h = info.size.y;
 	const int32 x = (int32)_pos.x - w / 2 - ((int32)cameraPos.x - GWinSizeX / 2);
 	const int32 y = (int32)_pos.y - h + GPixcelHeight / 2 - ((int32)cameraPos.y - GWinSizeY / 2);
-	const int32 sx = (info.start + _idx) * w, sy = info.line * h;
+	RenderFrame(hdc, info, _idx, x, y);
+}
+
+void FlipbookActor::RenderFrame(HDC hdc, const FlipbookInfo& info, int32 frame, int x, int y) const
+{
+	const int32 w = info.size.x, h = info.size.y;
+	const int32 sx = (info.start + frame) * w, sy = info.line * h;
 	HDC source = info.texture->GetDC();
 
 	if (info.useAlpha)

@@ -15,6 +15,7 @@ struct FlipbookInfo
 	bool loop = true;
 	bool useAlpha = false;
 	vector<float> frameEnds; // Optional cumulative end times in seconds.
+	int32 layerStart = -1; // Optional first column in a synchronized overlay atlas.
 };
 
 class Flipbook : public Res
@@ -24,7 +25,7 @@ public:
 	virtual ~Flipbook();
 
 	void SetInfo(const FlipbookInfo& info) { _info = info; }
-	const FlipbookInfo& GetInfo() { return _info; }
+	const FlipbookInfo& GetInfo() const { return _info; }
 
 private:
 	FlipbookInfo _info;

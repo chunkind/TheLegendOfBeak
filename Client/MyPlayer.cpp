@@ -16,6 +16,8 @@ MyPlayer::MyPlayer()
 {
 	CameraComponent* camera = new CameraComponent();
 	AddComponent(camera);
+	for (int i = 1; i < Skills::Count; ++i)
+		_skillRanks[i] = Skills::InitialRank(static_cast<Skills::Id>(i));
 }
 
 MyPlayer::~MyPlayer()
@@ -31,47 +33,94 @@ void MyPlayer::BeginPlay()
 
 void MyPlayer::Tick()
 {
+	// TryMove only polls input at cell boundaries. Keep a brief tap during a step.
+	if (info.state() == MOVE && GET(InputMgr)->GetButtonDown(KeyType::SpaceBar))
+		_queuedTalk = true;
+	// Preserve a queued skill until the end of the current step, never across a modal or portal.
+	if (GET(InputMgr)->IsCaptured() || !CanUseQuickSlots())
+		_queuedSkill = Skills::None;
 	Super::Tick();
+	if (info.state() != MOVE)
+	{
+		_queuedTalk = false;
+		_queuedSkill = Skills::None;
+	}
 
 	// The punch was interrupted (event, death...) before it landed.
 	if (info.state() != SKILL)
 		_punchPending = false;
-
-	if (info.state() == Protocol::OBJECT_STATE_TYPE_DEAD || info.hp() <= 0) {
-		SendBufferRef send = ClientPacketHandler::Make_C_RemoveObject();
-		GET(NetMgr)->RegisterPacket(send);
-	}
 }
 
-void MyPlayer::Render(HDC hdc)
+void MyPlayer::ApplyServerPosition(Vec2Int pos)
 {
-	//Super::Render(hdc);
+	// The two school staircases share coordinates, even though the map changed.
+	_stopAtLanding = _waitingForTransfer && VillageMap::IsSharedLanding(info.map_id(), pos.x, pos.y);
+	_waitingForTransfer = false;
+	_queuedTalk = false;
+	_keyPressed = false;
+	_punchPending = false;
+	_queuedSkill = Skills::None;
+	SetCellPos(pos, true);
+	SetState(IDLE);
+	_dirtyFlag = false;
+	// Snap the camera before the first draw of the destination.
+	Actor::Tick();
+}
 
-	if (_flipbook == nullptr)
+void MyPlayer::RecoverMp(int32 amount)
+{
+	if (amount <= 0 || info.hp() <= 0 || info.state() == DEAD || _stat.mp >= _stat.maxMp)
 		return;
 
-	const FlipbookInfo& info = _flipbook->GetInfo();
-	Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
+	_stat.mp += (std::min)(amount, _stat.maxMp - _stat.mp);
+}
 
-	BLENDFUNCTION bf = {};                    // 전부 0으로 초기화
-	bf.BlendOp = AC_SRC_OVER;                 // 합성 방식: 원본을 대상 위에 올린다 (이 값만 허용됨)
-	bf.BlendFlags = 0;                        // 예약된 값, 항상 0
-	bf.SourceConstantAlpha = 255;          // 이미지 전체에 곱하는 투명도 (0~255)
-	bf.AlphaFormat = AC_SRC_ALPHA;            // 이미지 자체의 픽셀별 알파 채널을 사용한다
+void MyPlayer::SyncSkills(const Protocol::S_SkillState& state)
+{
+	if (state.ranks_size() != Skills::Count || state.remaining_ms_size() != Skills::Count)
+		return;
+	const auto now = ::GetTickCount64();
+	for (int i = 1; i < Skills::Count; ++i)
+	{
+		const auto id = static_cast<Skills::Id>(i);
+		_skillRanks[i] = (std::min)(state.ranks(i), uint32(Skills::MaxRank(id)));
+		_skillReady[i] = now + (std::min)(state.remaining_ms(i), uint32(Skills::CooldownMs(id)));
+	}
+	_skillPoints = (std::max)(0, state.points());
+	_stat.mp = std::clamp(state.mp(), 0, _stat.maxMp);
+}
 
-	::SetStretchBltMode(hdc, COLORONCOLOR);	  // 이미지를 축소하거나 확대해서 그릴 때 픽셀을 어떻게 처리할지 정하는 설정입니다. COLORONCOLOR는 그 방식 중 하나입니다.
+int MyPlayer::CooldownMs(Skills::Id id) const
+{
+	const auto now = ::GetTickCount64();
+	return _skillReady[id] > now ? int(_skillReady[id] - now) : 0;
+}
 
-	::AlphaBlend(hdc,
-		(int32)_pos.x - info.size.x / 2 - ((int32)cameraPos.x - GWinSizeX / 2),
-		(int32)_pos.y - info.size.y + GPixcelHeight / 2 - ((int32)cameraPos.y - GWinSizeY / 2),
-		info.size.x,
-		info.size.y,
-		info.texture->GetDC(),
-		(info.start + _idx) * info.size.x,
-		info.line * info.size.y,
-		info.size.x,
-		info.size.y,
-		bf);
+void MyPlayer::QueueSkill(Skills::Id id)
+{
+	if (CanUseQuickSlots() && info.state() != SKILL && SkillRank(id) > 0 &&
+		Skills::Compatible(id, info.weapon()) && _stat.mp >= Skills::Mana(id) &&
+		!CooldownMs(id) && (id != Skills::Heal || info.hp() < info.maxhp()))
+		_queuedSkill = id;
+}
+
+bool MyPlayer::CanUpgrade(Skills::Id id) const
+{
+	return CanUseQuickSlots() && SkillPoints() > 0 && SkillRank(id) < Skills::MaxRank(id);
+}
+
+void MyPlayer::UpgradeSkill(Skills::Id id)
+{
+	if (CanUpgrade(id)) RequestSkill(id, true);
+}
+
+void MyPlayer::RequestSkill(Skills::Id id, bool upgrade)
+{
+	Protocol::C_Skill request;
+	request.set_skill(id);
+	request.set_upgrade(upgrade);
+	request.set_dir(info.dir());
+	GET(NetMgr)->RegisterPacket(ClientPacketHandler::MakeSendBuffer(request, C_Skill));
 }
 
 void MyPlayer::TickInput()
@@ -83,6 +132,7 @@ void MyPlayer::TickInput()
 		return;
 	}
 
+	const Dir previousDir = info.dir();
 	_keyPressed = true;
 
 	if (GET(InputMgr)->GetButton(KeyType::W))
@@ -106,17 +156,6 @@ void MyPlayer::TickInput()
 		_keyPressed = false;
 	}
 
-	if (GET(InputMgr)->GetButtonDown(KeyType::KEY_1))
-	{
-		SetWeaponType(WeaponType::OBJECT_WEAPON_TYPE_SWORD);
-		GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_ObjectWeaponChange(info.objectid(), WeaponType::OBJECT_WEAPON_TYPE_SWORD));
-	}
-	else if (GET(InputMgr)->GetButtonDown(KeyType::KEY_2))
-	{
-		SetWeaponType(WeaponType::OBJECT_WEAPON_TYPE_BOW);
-		GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_ObjectWeaponChange(info.objectid(), WeaponType::OBJECT_WEAPON_TYPE_BOW));
-	}
-
 	// 디버그 모드
 	if (GET(InputMgr)->GetButtonUp(KeyType::P)) {
 		scene->ToggleDebugger();
@@ -136,40 +175,52 @@ void MyPlayer::TickInput()
 		
 	}
 
-	if (GET(InputMgr)->GetButtonDown(KeyType::SpaceBar))
+	const bool space = GET(InputMgr)->GetButtonDown(KeyType::SpaceBar);
+	if (space || _queuedTalk)
 	{
-		// 이벤트인지 확인
-		EventTrigger* event = scene->GetEventAt(GetCellPos());
-		if (event != nullptr) {
-			// 이벤트
-			vector<Actor*> events = scene->_actors[LAYER_EVENT];
-			for (int i = 0; i < events.size(); i++)
-			{
-				EventTrigger* event = static_cast<EventTrigger*>(events[i]);
-				Vec2 pos = event->GetPos();
-				int posCellPosX = pos.x / 32;
-				int posCellPosY = pos.y / 32;
-				Vec2Int myPos = GetCellPos();
-				if (posCellPosX == myPos.x && posCellPosY == myPos.y) {
-					event->StartEvent();
-					this->SetState(EVENT);
-					event->SetOpener(this);
-				}
-			}
+		_queuedTalk = false;
+		if (scene->TryInteract(*this))
+		{
+			_keyPressed = false;
+			_dirtyFlag = false;
 			return;
 		}
+	}
 
-		if (_weaponType == WeaponType::OBJECT_WEAPON_TYPE_SWORD)
+	// Only Space can start a conversation. Quick attacks use the same impact and arrow logic.
+	const auto skill = _queuedSkill;
+	_queuedSkill = Skills::None;
+	if (!space && skill > Skills::Basic)
+	{
+		// Send the facing at the cell boundary. Only the server resolves the hit.
+		RequestSkill(skill, false);
+		if (Skills::Range(skill) > 0)
 		{
-			// The hit is sent from TickSkill when the punch animation reaches its impact frame.
+			_punchPending = false;
 			SetState(SKILL);
-			_punchPending = true;
 		}
-		else if (_weaponType == WeaponType::OBJECT_WEAPON_TYPE_BOW)
+		return;
+	}
+	if (space || skill == Skills::Basic)
+	{
+		if (!UsesBow())
 		{
-			Creature* target = scene->GetCreatureAt(GetLineCellPos());
+			// A stationary SKILL announces the swing even when the front cell is empty.
 			SetState(SKILL);
-			GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Attack_Arrow(target));
+			GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move(GetCellPos()));
+			_punchPending = true; // Only the impact frame may send damage.
+		}
+		else
+		{
+			// The arrow packet refers to the shooter's current cell and facing.
+			if (previousDir != info.dir())
+			{
+				SetState(IDLE);
+				GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move(GetCellPos()));
+			}
+			SetState(SKILL);
+			Arrow::Launch(*scene, *this);
+			GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Attack_Arrow());
 		}
 		
 	}
@@ -177,7 +228,35 @@ void MyPlayer::TickInput()
 
 bool MyPlayer::TryMove()
 {
+	if (_waitingForTransfer)
+		return false;
+
+	const auto from = GetCellPos();
+	auto* input = GET(InputMgr);
+	const bool interact = input->GetButtonDown(KeyType::SpaceBar);
+	if (info.resting() || (interact && VillageMap::IsBedside(info.map_id(), from.x, from.y)))
+	{
+		// A same-cell request asks the server to take or release the bed.
+		SetState(IDLE);
+		if (interact || input->GetButtonDown(KeyType::W) || input->GetButtonDown(KeyType::A) ||
+			input->GetButtonDown(KeyType::S) || input->GetButtonDown(KeyType::D))
+		{
+			_waitingForTransfer = true;
+			GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move(from, !info.resting()));
+			_dirtyFlag = false;
+		}
+		return false;
+	}
+
+	const Dir arrivalDir = info.dir();
 	TickInput();
+	if (_stopAtLanding)
+	{
+		// Holding the key across a transfer must not send us straight back.
+		_stopAtLanding = _keyPressed && info.dir() == arrivalDir;
+		if (_stopAtLanding)
+			return false;
+	}
 	if (info.state() != IDLE && info.state() != MOVE)
 		return false;
 
@@ -188,6 +267,15 @@ bool MyPlayer::TryMove()
 	}
 
 	const Vec2Int nextPos = GetFrontCellPos();
+	if (VillageMap::IsExit(info.map_id(), from.x, from.y, nextPos.x, nextPos.y))
+	{
+		// The server resolves the portal destination and checks occupancy.
+		SetState(IDLE);
+		_waitingForTransfer = true;
+		GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move(nextPos));
+		_dirtyFlag = false;
+		return false;
+	}
 	if (CanGo(nextPos))
 	{
 		SetCellPos(nextPos);
@@ -200,7 +288,7 @@ bool MyPlayer::TryMove()
 
 	if (_dirtyFlag)
 	{
-		GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move());
+		GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move(GetCellPos()));
 		_dirtyFlag = false;
 	}
 
@@ -214,6 +302,24 @@ void MyPlayer::TickIdle()
 
 void MyPlayer::TickSkill()
 {
+	// Pressing a direction key cancels the attack right away and starts walking.
+	// Only a new key press counts, so attacking while holding a direction key still works.
+	InputMgr* input = GET(InputMgr);
+	if (input->GetButtonDown(KeyType::W) || input->GetButtonDown(KeyType::A) ||
+		input->GetButtonDown(KeyType::S) || input->GetButtonDown(KeyType::D))
+	{
+		_punchPending = false; // A punch canceled before it lands does no damage.
+		SetState(IDLE);
+		TryMove();
+		// A brief direction tap can cancel without producing a movement packet.
+		if (info.state() == IDLE && _dirtyFlag)
+		{
+			GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move(GetCellPos()));
+			_dirtyFlag = false;
+		}
+		return;
+	}
+
 	// Frame 3 of the punch sheet is where the fist lands (hit flash).
 	constexpr int32 PUNCH_IMPACT_FRAME = 3;
 
@@ -225,14 +331,13 @@ void MyPlayer::TickSkill()
 		if (GameScene* scene = GET(SceneMgr)->GetGameScene())
 		{
 			const Vec2Int frontPos = GetFrontCellPos();
-			if (scene->GetCreatureAt(frontPos))
+			if (Creature* target = scene->GetCreatureAt(frontPos))
 			{
 				// Golden punch effect at the hit cell (the monster's own hit effect stays red).
 				if (HitEffect* effect = scene->SpawnObject<HitEffect>(frontPos))
 					effect->SetPunchStyle();
 
-				if (GameObject* target = scene->GetGameObjectAt(frontPos))
-					GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Attack(target));
+				GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Attack(target));
 			}
 		}
 	}

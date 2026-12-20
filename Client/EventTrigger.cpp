@@ -110,7 +110,11 @@ void EventTrigger::Render(HDC hdc)
 			::SetTextAlign(hdc, previousAlign);
 		}
 
-		Utils::DrawText(hdc, { 40, boxTop + 42 }, L"안녕하세요. 상점입니다.", true, 20, RGB(55, 30, 21));
+		const bool market = info.map_id() == VillageMap::EunhaMarketId;
+		Utils::DrawText(hdc, { 40, boxTop + 42 },
+			market ? L"어서 와, 하리야. 오늘은 뭘 찾니?" : L"안녕하세요. 상점입니다.", true, 20, RGB(55, 30, 21));
+		if (market)
+			Utils::DrawText(hdc, { GWinSizeX - 248.f, boxTop + 136.f }, L"Space   물건 보기", true, 16, RGB(78, 42, 27));
 
 	}
 	else
