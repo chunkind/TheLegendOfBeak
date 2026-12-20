@@ -18,6 +18,12 @@ message S_EnterGame
 	uint64 accountId = 2;
 }
 
+// Random, local profile identifier. No client-supplied level or ranks.
+message C_EnterGame
+{
+	bytes profile_id = 1;
+}
+
 message InventoryItem
 {
 	ITEM_TYPE item_type = 1;
@@ -28,6 +34,9 @@ message S_MyPlayer
 {
 	ObjectInfo info = 1;
 	repeated InventoryItem inventory = 2;
+	uint32 experience = 3;
+	bool revived = 4; // Full respawn snapshot, even when the room is unchanged.
+	uint32 experience_lost = 5; // Amount already deducted from experience on this revival.
 }
 
 message S_AddObject
@@ -63,6 +72,7 @@ message C_Attack
 message S_Attack
 {
 	ObjectInfo info = 1;
+	bool monster_hit = 2;
 }
 
 message C_Attack_Arrow
@@ -98,10 +108,176 @@ message S_UseItem
 	repeated InventoryItem inventory = 3;
 }
 
+// Public healing event. The inventory in S_UseItem stays private.
+message S_PlayerHeal
+{
+	uint64 objectId = 1;
+	int32 amount = 2;
+}
+
 message S_Buy
 {
 	bool success = 1;
 	ITEM_TYPE itemType = 2;
 	int32 money = 3;
 	repeated InventoryItem inventory = 4;
+}
+
+message S_BedHeal
+{
+	int32 amount = 1;
+}
+
+// Placement row identifies a town resident. A zero duration means standing still.
+message ResidentStep
+{
+	uint32 id = 1;
+	int32 x = 2;
+	int32 y = 3;
+	int32 to_x = 4;
+	int32 to_y = 5;
+	DIR_TYPE dir = 6;
+	uint32 duration_ms = 7;
+	uint32 elapsed_ms = 8;
+}
+
+message S_ResidentSteps
+{
+	uint32 map_id = 1;
+	repeated ResidentStep steps = 2;
+}
+
+// The server owns a moving resident's pause. Dialogue text stays local.
+message C_ResidentTalk
+{
+	uint32 resident_id = 1;
+	bool close = 2;
+}
+
+message S_ResidentTalk
+{
+	uint32 resident_id = 1;
+	bool active = 2;
+	bool busy = 3;
+}
+
+// The front and back of the same door share a timeline, including late joins.
+message S_HomeDoor
+{
+	uint32 elapsed_ms = 1;
+}
+
+enum ArcadeHand
+{
+	ARCADE_NONE = 0;
+	ARCADE_SCISSORS = 1;
+	ARCADE_ROCK = 2;
+	ARCADE_PAPER = 3;
+}
+
+// request_id identifies the match. Each throw (including a draw) advances round.
+message C_ArcadePlay
+{
+	uint64 request_id = 1;
+	uint32 round = 2;
+	ArcadeHand hand = 3;
+}
+
+message S_ArcadePlay
+{
+	uint64 request_id = 1;
+	bool success = 2;
+	int32 money = 3;
+	uint32 round = 4;
+	ArcadeHand cpu_hand = 5;
+	uint32 wins = 6;
+	uint32 losses = 7;
+	int32 reward = 8;
+}
+
+// Private totals after a monster kill. Applying an update twice never doubles the reward.
+message S_MonsterReward
+{
+	uint64 player_id = 1;
+	uint32 experience = 2;
+	int32 money = 3;
+}
+
+// Other players need the new combat stats, but not the killer's money or XP.
+message S_LevelUp
+{
+	uint64 player_id = 1;
+	uint32 level = 2;
+}
+
+// Change only one slot. GEAR_NONE explicitly clears the selected slot.
+message C_Equip
+{
+	oneof slot
+	{
+		GearItem weapon = 1;
+		GearItem armor = 2;
+	}
+}
+
+message S_Equipment
+{
+	uint64 player_id = 1;
+	GearItem weapon = 2;
+	GearItem armor = 3;
+	int32 attack = 4;
+	int32 defence = 5;
+}
+
+// The server selects any targets from the caster's position and direction.
+message C_Skill
+{
+	uint32 skill = 1;
+	bool upgrade = 2;
+	DIR_TYPE dir = 3;
+}
+
+// Private. Both arrays use Skills::Id indices, including the unused index zero.
+message S_SkillState
+{
+	int32 mp = 1;
+	repeated uint32 ranks = 2;
+	repeated uint32 remaining_ms = 3;
+	int32 points = 4;
+	bool save_unavailable = 5;
+}
+
+// Server file only. Cooldowns here are absolute UTC deadlines, never process ticks.
+message SkillProgress
+{
+	uint32 version = 1;
+	uint32 experience = 2;
+	repeated uint32 ranks = 3;
+	repeated uint64 ready_at_ms = 4;
+
+	// Version 2. Presence distinguishes a saved zero balance and unequipped
+	// slots from a legacy profile or an incomplete write.
+	optional int32 money = 5;
+	repeated InventoryItem inventory = 6;
+	optional GearItem weapon = 7;
+	optional GearItem armor = 8;
+
+	// Version 3. Last standing cell confirmed by the server.
+	optional uint32 map_id = 9;
+	optional int32 pos_x = 10;
+	optional int32 pos_y = 11;
+	optional DIR_TYPE dir = 12;
+
+	// Version 4. Store current values, including zero MP. Maxima come from the level.
+	optional int32 hp = 13;
+	optional int32 mp = 14;
+}
+
+// Public animation only. Damage and healing use the normal combat events.
+message S_SkillCast
+{
+	uint64 player_id = 1;
+	uint32 skill = 2;
+	DIR_TYPE dir = 3;
+	uint32 duration_ms = 4;
 }

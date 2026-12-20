@@ -10,6 +10,15 @@ message BuffData
 	repeated uint64 victims = 3;
 }
 
+enum GearItem
+{
+	GEAR_NONE = 0;
+	GEAR_GLOVES = 1;
+	GEAR_BOW = 2;
+	GEAR_DENIM = 3;
+	GEAR_CATCHER = 4;
+}
+
 message ObjectInfo
 {
 	uint64 objectId = 1;
@@ -24,6 +33,10 @@ message ObjectInfo
 	int32 posX = 10;
 	int32 posY = 11;
 	int32 money = 12;
+	uint32 map_id = 13;
+	bool resting = 14;
+	GearItem weapon = 15;
+	GearItem armor = 16;
 }
 
 message AttackInfo

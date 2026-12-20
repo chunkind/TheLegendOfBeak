@@ -37,6 +37,7 @@ enum
 {
 	S_TEST = 1,
 	S_EnterGame = 2,
+	C_EnterGame = 3,
 
 	S_MyPlayer = 4,
 	S_AddObject = 5,
@@ -60,5 +61,20 @@ enum
 	S_Buy = 19,
 
 	C_UseItem = 20,
-	S_UseItem = 21
+	S_UseItem = 21,
+	S_PlayerHeal = 22,
+	S_BedHeal = 23,
+	S_ResidentSteps = 24,
+	C_ResidentTalk = 25,
+	S_ResidentTalk = 26,
+	S_HomeDoor = 27,
+	C_ArcadePlay = 28,
+	S_ArcadePlay = 29,
+	S_MonsterReward = 30,
+	S_LevelUp = 31,
+	C_Equip = 32,
+	S_Equipment = 33,
+	C_Skill = 34,
+	S_SkillState = 35,
+	S_SkillCast = 36
 };

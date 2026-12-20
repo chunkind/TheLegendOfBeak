@@ -51,6 +51,10 @@ PROTOBUF_CONSTEXPR ObjectInfo::ObjectInfo(
   , /*decltype(_impl_.posx_)*/0
   , /*decltype(_impl_.posy_)*/0
   , /*decltype(_impl_.money_)*/0
+  , /*decltype(_impl_.map_id_)*/0u
+  , /*decltype(_impl_.resting_)*/false
+  , /*decltype(_impl_.weapon_)*/0
+  , /*decltype(_impl_.armor_)*/0
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct ObjectInfoDefaultTypeInternal {
   PROTOBUF_CONSTEXPR ObjectInfoDefaultTypeInternal()
@@ -94,7 +98,7 @@ struct AttackArrowInfoDefaultTypeInternal {
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 AttackArrowInfoDefaultTypeInternal _AttackArrowInfo_default_instance_;
 }  // namespace Protocol
 static ::_pb::Metadata file_level_metadata_Struct_2eproto[4];
-static constexpr ::_pb::EnumDescriptor const** file_level_enum_descriptors_Struct_2eproto = nullptr;
+static const ::_pb::EnumDescriptor* file_level_enum_descriptors_Struct_2eproto[1];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_Struct_2eproto = nullptr;
 
 const uint32_t TableStruct_Struct_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -125,6 +129,10 @@ const uint32_t TableStruct_Struct_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(p
   PROTOBUF_FIELD_OFFSET(::Protocol::ObjectInfo, _impl_.posx_),
   PROTOBUF_FIELD_OFFSET(::Protocol::ObjectInfo, _impl_.posy_),
   PROTOBUF_FIELD_OFFSET(::Protocol::ObjectInfo, _impl_.money_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::ObjectInfo, _impl_.map_id_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::ObjectInfo, _impl_.resting_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::ObjectInfo, _impl_.weapon_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::ObjectInfo, _impl_.armor_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::AttackInfo, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -148,8 +156,8 @@ const uint32_t TableStruct_Struct_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(p
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::Protocol::BuffData)},
   { 9, -1, -1, sizeof(::Protocol::ObjectInfo)},
-  { 27, -1, -1, sizeof(::Protocol::AttackInfo)},
-  { 36, -1, -1, sizeof(::Protocol::AttackArrowInfo)},
+  { 31, -1, -1, sizeof(::Protocol::AttackInfo)},
+  { 40, -1, -1, sizeof(::Protocol::AttackArrowInfo)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -162,25 +170,30 @@ static const ::_pb::Message* const file_default_instances[] = {
 const char descriptor_table_protodef_Struct_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\014Struct.proto\022\010Protocol\032\nEnum.proto\"\?\n\010"
   "BuffData\022\016\n\006buffId\030\001 \001(\004\022\022\n\nremainTime\030\002"
-  " \001(\002\022\017\n\007victims\030\003 \003(\004\"\213\002\n\nObjectInfo\022\020\n\010"
+  " \001(\002\022\017\n\007victims\030\003 \003(\004\"\363\002\n\nObjectInfo\022\020\n\010"
   "objectId\030\001 \001(\004\022)\n\nobjectType\030\002 \001(\0162\025.Pro"
   "tocol.OBJECT_TYPE\022*\n\005state\030\003 \001(\0162\033.Proto"
   "col.OBJECT_STATE_TYPE\022\037\n\003dir\030\004 \001(\0162\022.Pro"
   "tocol.DIR_TYPE\022\014\n\004name\030\005 \001(\t\022\n\n\002hp\030\006 \001(\005"
   "\022\r\n\005maxHp\030\007 \001(\005\022\016\n\006attack\030\010 \001(\005\022\017\n\007defen"
   "ce\030\t \001(\005\022\014\n\004posX\030\n \001(\005\022\014\n\004posY\030\013 \001(\005\022\r\n\005"
-  "money\030\014 \001(\005\"@\n\nAttackInfo\022\020\n\010objectId\030\001 "
-  "\001(\004\022\020\n\010targetId\030\002 \001(\004\022\016\n\006damege\030\003 \001(\005\"V\n"
-  "\017AttackArrowInfo\022\020\n\010objectId\030\001 \001(\004\022\020\n\010ta"
-  "rgetId\030\002 \001(\004\022\016\n\006damege\030\003 \001(\005\022\017\n\007hitFlag\030"
-  "\004 \001(\010b\006proto3"
+  "money\030\014 \001(\005\022\016\n\006map_id\030\r \001(\r\022\017\n\007resting\030\016"
+  " \001(\010\022\"\n\006weapon\030\017 \001(\0162\022.Protocol.GearItem"
+  "\022!\n\005armor\030\020 \001(\0162\022.Protocol.GearItem\"@\n\nA"
+  "ttackInfo\022\020\n\010objectId\030\001 \001(\004\022\020\n\010targetId\030"
+  "\002 \001(\004\022\016\n\006damege\030\003 \001(\005\"V\n\017AttackArrowInfo"
+  "\022\020\n\010objectId\030\001 \001(\004\022\020\n\010targetId\030\002 \001(\004\022\016\n\006"
+  "damege\030\003 \001(\005\022\017\n\007hitFlag\030\004 \001(\010*Z\n\010GearIte"
+  "m\022\r\n\tGEAR_NONE\020\000\022\017\n\013GEAR_GLOVES\020\001\022\014\n\010GEA"
+  "R_BOW\020\002\022\016\n\nGEAR_DENIM\020\003\022\020\n\014GEAR_CATCHER\020"
+  "\004b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_Struct_2eproto_deps[1] = {
   &::descriptor_table_Enum_2eproto,
 };
 static ::_pbi::once_flag descriptor_table_Struct_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_Struct_2eproto = {
-    false, false, 533, descriptor_table_protodef_Struct_2eproto,
+    false, false, 729, descriptor_table_protodef_Struct_2eproto,
     "Struct.proto",
     &descriptor_table_Struct_2eproto_once, descriptor_table_Struct_2eproto_deps, 1, 4,
     schemas, file_default_instances, TableStruct_Struct_2eproto::offsets,
@@ -194,6 +207,23 @@ PROTOBUF_ATTRIBUTE_WEAK const ::_pbi::DescriptorTable* descriptor_table_Struct_2
 // Force running AddDescriptors() at dynamic initialization time.
 PROTOBUF_ATTRIBUTE_INIT_PRIORITY2 static ::_pbi::AddDescriptorsRunner dynamic_init_dummy_Struct_2eproto(&descriptor_table_Struct_2eproto);
 namespace Protocol {
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* GearItem_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_Struct_2eproto);
+  return file_level_enum_descriptors_Struct_2eproto[0];
+}
+bool GearItem_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+      return true;
+    default:
+      return false;
+  }
+}
+
 
 // ===================================================================
 
@@ -488,6 +518,10 @@ ObjectInfo::ObjectInfo(const ObjectInfo& from)
     , decltype(_impl_.posx_){}
     , decltype(_impl_.posy_){}
     , decltype(_impl_.money_){}
+    , decltype(_impl_.map_id_){}
+    , decltype(_impl_.resting_){}
+    , decltype(_impl_.weapon_){}
+    , decltype(_impl_.armor_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
@@ -500,8 +534,8 @@ ObjectInfo::ObjectInfo(const ObjectInfo& from)
       _this->GetArenaForAllocation());
   }
   ::memcpy(&_impl_.objectid_, &from._impl_.objectid_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.money_) -
-    reinterpret_cast<char*>(&_impl_.objectid_)) + sizeof(_impl_.money_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.armor_) -
+    reinterpret_cast<char*>(&_impl_.objectid_)) + sizeof(_impl_.armor_));
   // @@protoc_insertion_point(copy_constructor:Protocol.ObjectInfo)
 }
 
@@ -522,6 +556,10 @@ inline void ObjectInfo::SharedCtor(
     , decltype(_impl_.posx_){0}
     , decltype(_impl_.posy_){0}
     , decltype(_impl_.money_){0}
+    , decltype(_impl_.map_id_){0u}
+    , decltype(_impl_.resting_){false}
+    , decltype(_impl_.weapon_){0}
+    , decltype(_impl_.armor_){0}
     , /*decltype(_impl_._cached_size_)*/{}
   };
   _impl_.name_.InitDefault();
@@ -556,8 +594,8 @@ void ObjectInfo::Clear() {
 
   _impl_.name_.ClearToEmpty();
   ::memset(&_impl_.objectid_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&_impl_.money_) -
-      reinterpret_cast<char*>(&_impl_.objectid_)) + sizeof(_impl_.money_));
+      reinterpret_cast<char*>(&_impl_.armor_) -
+      reinterpret_cast<char*>(&_impl_.objectid_)) + sizeof(_impl_.armor_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -665,6 +703,40 @@ const char* ObjectInfo::_InternalParse(const char* ptr, ::_pbi::ParseContext* ct
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 96)) {
           _impl_.money_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
           CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 map_id = 13;
+      case 13:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 104)) {
+          _impl_.map_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool resting = 14;
+      case 14:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 112)) {
+          _impl_.resting_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .Protocol.GearItem weapon = 15;
+      case 15:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 120)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_weapon(static_cast<::Protocol::GearItem>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // .Protocol.GearItem armor = 16;
+      case 16:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 128)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_armor(static_cast<::Protocol::GearItem>(val));
         } else
           goto handle_unusual;
         continue;
@@ -776,6 +848,32 @@ uint8_t* ObjectInfo::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteInt32ToArray(12, this->_internal_money(), target);
   }
 
+  // uint32 map_id = 13;
+  if (this->_internal_map_id() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(13, this->_internal_map_id(), target);
+  }
+
+  // bool resting = 14;
+  if (this->_internal_resting() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(14, this->_internal_resting(), target);
+  }
+
+  // .Protocol.GearItem weapon = 15;
+  if (this->_internal_weapon() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      15, this->_internal_weapon(), target);
+  }
+
+  // .Protocol.GearItem armor = 16;
+  if (this->_internal_armor() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      16, this->_internal_armor(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -857,6 +955,28 @@ size_t ObjectInfo::ByteSizeLong() const {
     total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_money());
   }
 
+  // uint32 map_id = 13;
+  if (this->_internal_map_id() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_map_id());
+  }
+
+  // bool resting = 14;
+  if (this->_internal_resting() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // .Protocol.GearItem weapon = 15;
+  if (this->_internal_weapon() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_weapon());
+  }
+
+  // .Protocol.GearItem armor = 16;
+  if (this->_internal_armor() != 0) {
+    total_size += 2 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_armor());
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -911,6 +1031,18 @@ void ObjectInfo::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PRO
   if (from._internal_money() != 0) {
     _this->_internal_set_money(from._internal_money());
   }
+  if (from._internal_map_id() != 0) {
+    _this->_internal_set_map_id(from._internal_map_id());
+  }
+  if (from._internal_resting() != 0) {
+    _this->_internal_set_resting(from._internal_resting());
+  }
+  if (from._internal_weapon() != 0) {
+    _this->_internal_set_weapon(from._internal_weapon());
+  }
+  if (from._internal_armor() != 0) {
+    _this->_internal_set_armor(from._internal_armor());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -935,8 +1067,8 @@ void ObjectInfo::InternalSwap(ObjectInfo* other) {
       &other->_impl_.name_, rhs_arena
   );
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(ObjectInfo, _impl_.money_)
-      + sizeof(ObjectInfo::_impl_.money_)
+      PROTOBUF_FIELD_OFFSET(ObjectInfo, _impl_.armor_)
+      + sizeof(ObjectInfo::_impl_.armor_)
       - PROTOBUF_FIELD_OFFSET(ObjectInfo, _impl_.objectid_)>(
           reinterpret_cast<char*>(&_impl_.objectid_),
           reinterpret_cast<char*>(&other->_impl_.objectid_));
