@@ -1,13 +1,21 @@
 ﻿#include "pch.h"
 #include "Video.h"
 #include "Core.h"
-#include <algorithm>
-#include <string>
-#include <format>
 
-Video::Video()
+namespace
 {
+	bool Mci(const wstring& command, wchar_t* reply = nullptr, UINT length = 0)
+	{
+		const MCIERROR error = ::mciSendStringW(command.c_str(), reply, length, nullptr);
+		if (!error)
+			return true;
 
+		// The intro is optional. A missing codec should never block the main menu.
+		wchar_t detail[256]{};
+		::mciGetErrorStringW(error, detail, _countof(detail));
+		::OutputDebugStringW(std::format(L"MCI {} ({}) {}\n", command, error, detail).c_str());
+		return false;
+	}
 }
 
 Video::~Video()
@@ -18,116 +26,92 @@ Video::~Video()
 bool Video::Load(fs::path fullPath)
 {
 	Stop();
-	_isEnd = false;
-	_alias.clear();
 	_parent = GET(Core)->GetHwnd();
-	::GetClientRect(_parent, &_rc);
-
-	// 1) 영상을 띄울 자식 창
-	_videoWnd = ::CreateWindow(L"STATIC", NULL, WS_CHILD | WS_VISIBLE | SS_BLACKRECT,
-		0, 0, _rc.right, _rc.bottom, _parent, NULL, ::GetModuleHandle(NULL), NULL);
-
-	if (!_videoWnd)
-	{
-		_isEnd = true;
-		return false;
-	}
-
 	_fullPath = fullPath;
-	const wstring alias = Utils::GetFileName(fullPath);
-
-	// 2) 파일 열기 (alias = 이 영상을 부를 이름)
-	wstring cmd1 = std::format(L"open \"{}\" type mpegvideo alias {}", fullPath.wstring(), alias);
-	MCIERROR err1 = ::mciSendString(cmd1.c_str(), NULL, 0, NULL);
-	if (err1)
-	{
-		CheckMci(err1, L"open");
-		Stop();
+	const auto alias = Utils::GetFileName(fullPath);
+	if (!Mci(std::format(L"open \"{}\" type mpegvideo alias {}", fullPath.wstring(), alias)))
 		return false;
-	}
+
 	_alias = alias;
+	_rc = {};
+	_videoWnd = ::CreateWindowW(L"STATIC", nullptr, WS_CHILD | WS_VISIBLE | WS_DISABLED | SS_BLACKRECT,
+		0, 0, 1, 1, _parent, nullptr, ::GetModuleHandleW(nullptr), nullptr);
 
-	// 3) 자식 창에 출력 + 크기 맞추기
-	wstring cmd2 = std::format(L"window {} handle {}", _alias, (UINT_PTR)_videoWnd);
-	MCIERROR err2 = ::mciSendString(cmd2.c_str(), NULL, 0, NULL);
-	if (err2)
+	wchar_t source[64]{}, length[32]{};
+	int x, y;
+	if (!_videoWnd || !Mci(std::format(L"window {} handle {}", _alias, (UINT_PTR)_videoWnd)) ||
+		!Mci(L"where " + _alias + L" source", source, _countof(source)) ||
+		swscanf_s(source, L"%d %d %d %d", &x, &y, &_width, &_height) != 4 || _width <= 0 || _height <= 0 ||
+		!Mci(L"set " + _alias + L" time format milliseconds") ||
+		!Mci(L"status " + _alias + L" length", length, _countof(length)) || !FitWindow())
 	{
-		CheckMci(err2, L"window");
 		Stop();
 		return false;
 	}
-
-	WCHAR buf[64] = {};
-	::mciSendString(std::format(L"where {} source", _alias).c_str(), buf, 64, NULL);   // "0 0 1920 1080"
-	int32 x=0, y=0, vw=0, vh=0;
-	swscanf_s(buf, L"%d %d %d %d", &x, &y, &vw, &vh);
-
-	int32 left = 0, top = 0, w = _rc.right, h = _rc.bottom;
-	if (vw > 0 && vh > 0)
-	{
-		float scale = min((float)_rc.right / vw, (float)_rc.bottom / vh);  // 넘치지 않는 쪽 기준
-		w = (int32)(vw * scale);
-		h = (int32)(vh * scale);
-		left = (_rc.right - w) / 2;   // 가운데 정렬
-		top = (_rc.bottom - h) / 2;
-	}
-
-	::mciSendString(std::format(L"put {} destination at {} {} {} {}", _alias, left, top, w, h).c_str(), NULL, 0, NULL);
-
+	_lengthMs = wcstoul(length, nullptr, 10);
+	_isEnd = false;
 	return true;
 }
 
-void Video::Play(bool loop)
+bool Video::FitWindow()
+{
+	RECT client;
+	if (!::GetClientRect(_parent, &client))
+		return false;
+	if (::IsRectEmpty(&client) || ::EqualRect(&client, &_rc))
+		return true;
+
+	const int cx = client.right, cy = client.bottom;
+	int w = cx, h = ::MulDiv(cx, _height, _width);
+	if (h > cy)
+	{
+		h = cy;
+		w = ::MulDiv(cy, _width, _height);
+	}
+	if (w <= 0 || h <= 0)
+		return true;
+	if (!::MoveWindow(_videoWnd, 0, 0, cx, cy, TRUE))
+		return false;
+
+	// Recompute letterboxing when the parent is resized or toggles fullscreen.
+	_rc = client;
+	return Mci(std::format(L"put {} destination at {} {} {} {}", _alias, (cx - w) / 2, (cy - h) / 2, w, h));
+}
+
+void Video::Play()
 {
 	if (_isPlay || _isEnd)
 		return;
-
-	// 4) 재생
-	MCIERROR err = ::mciSendString(std::format(L"play {}", _alias).c_str(), NULL, 0, NULL);
-	if (err)
+	if (!Mci(L"play " + _alias))
 	{
-		CheckMci(err, L"play");
 		Stop();
 		return;
 	}
-
 	_isPlay = true;
+	_deadline = ::GetTickCount64() + _lengthMs + 2000; // Escape a stalled decoder.
 }
 
-void Video::Stop(bool reset)
+void Video::Stop()
 {
-	if (_isEnd)
-		return;
-
-	// 끝났거나 스킵할 때: 정리
 	if (!_alias.empty())
-		::mciSendString(std::format(L"close {}", _alias).c_str(), NULL, 0, NULL);
-
+	{
+		Mci(L"close " + _alias);
+		_alias.clear();
+	}
 	if (_videoWnd && ::IsChild(_parent, _videoWnd))
 		::DestroyWindow(_videoWnd);
-
 	_videoWnd = nullptr;
 	_isPlay = false;
-
 	_isEnd = true;
 }
 
 void Video::CheckEnd()
 {
-	// 매 프레임 (Update): 끝났는지 확인
-	WCHAR mode[32] = {};
-	// playing, stopped, paused, seeking
-	::mciSendString(std::format(L"status {} mode", _alias).c_str(), mode, 32, NULL);
-	bool checkEnd = (wcscmp(mode, L"stopped") == 0);
-	if (checkEnd)
+	if (!_isPlay)
+		return;
+
+	wchar_t mode[32]{};
+	if (!FitWindow() || !Mci(L"status " + _alias + L" mode", mode, _countof(mode)) ||
+		wcscmp(mode, L"stopped") == 0 || ::GetTickCount64() >= _deadline)
 		Stop();
-}
-
-
-void Video::CheckMci(MCIERROR err, const WCHAR* what)
-{
-	if (err == 0) return;
-	WCHAR msg[256] = {};
-	::mciGetErrorString(err, msg, 256);
-	::MessageBox(NULL, std::format(L"{}\n코드 {}: {}", what, err, msg).c_str(), L"MCI 에러", MB_OK);
 }

@@ -1,60 +1,33 @@
 ﻿#include "pch.h"
 #include "VideoScene.h"
-#include "Core.h"
 #include "ResMgr.h"
 #include "Video.h"
-#include "TimeMgr.h"
 #include "SceneMgr.h"
 #include "InputMgr.h"
 
-VideoScene::VideoScene()
-{
-	
-}
-
-VideoScene::~VideoScene()
-{
-	
-}
-
 void VideoScene::Init()
 {
-	Video* video = GET(ResMgr)->LoadVideo(L"", L"C:\\git\\TheLegendOfBeak\\Resources\\Media\\intro.wmv");
-
-	_currentVideo = video;
-
-
+	auto* resources = GET(ResMgr);
+	const auto path = resources->GetResourcePath() / L"Media" / L"intro.wmv";
+	_currentVideo = resources->LoadVideo(L"intro", path.wstring());
 }
 
 void VideoScene::Update()
 {
-	// Update
-	_waitTime += DT;
-	if (_waitTime < 1.5f)   // 0.5초 동안은 대기
-		return;
-
-	if (_currentVideo->IsPlay() == false)
-		_currentVideo->Play();
-	if (_currentVideo->IsEnd() == false)
-		_currentVideo->CheckEnd();
-
-	// 신 전환
-	if (_currentVideo->IsEnd())
+	if (_currentVideo && !_currentVideo->IsEnd())
 	{
-		GET(SceneMgr)->ChangeScene(SceneType::MenuScene);
-		return;
+		auto* input = GET(InputMgr);
+		if (input->GetButtonDown(KeyType::Enter) || input->GetButtonDown(KeyType::SpaceBar) ||
+			input->GetButtonDown(KeyType::Esc) || input->GetButtonDown(KeyType::LeftMouse))
+			_currentVideo->Stop();
+		else if (!_currentVideo->IsPlay())
+			_currentVideo->Play();
+		else
+			_currentVideo->CheckEnd();
+
+		if (!_currentVideo->IsEnd())
+			return;
 	}
 
-	if (GET(InputMgr)->GetButtonDown(KeyType::Enter))
-	{
-		_currentVideo->Stop();
-		GET(SceneMgr)->ChangeScene(SceneType::MenuScene);
-		return;
-	}
+	GET(SceneMgr)->ChangeScene(SceneType::MenuScene);
 }
-
-void VideoScene::Render(HDC hdc)
-{
-	
-}
-

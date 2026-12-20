@@ -1,26 +1,23 @@
 ﻿#pragma once
-
 #include "Scene.h"
 
-class Sprite;
-
-class MenuScene :public Scene
+class MenuScene : public Scene
 {
-	using Super = Scene;
-
 public:
-	MenuScene();
-	virtual ~MenuScene() override;
-
-	virtual void Init() override;
-	virtual void Update() override;
-	virtual void Render(HDC hdc) override;
+	~MenuScene() override;
+	void Init() override;
+	void Update() override;
+	void Render(HDC hdc) override;
+	HCURSOR Pointer() const { return _pointer; }
 
 private:
-	Sprite* _background = nullptr;
-	float _boxPosX = 0;
-	float _boxPosY = 0;
-	bool _keyPress = false;
-	int32 _selMenuNumber = 0;
-	int32 _menuNumbers[2] = { GWinSizeY / 2 + 140 , GWinSizeY / 2 + 140  + 45};
+	POINT Mouse() const;
+	HDC _landscape = nullptr;
+	HBITMAP _backdrop = nullptr;
+	HFONT _font = nullptr;
+	HCURSOR _pointer = nullptr;
+	POINT _lastMouse{};
+	int _selected = 0;
+	int _pressed = -1;
+	float _seconds = 0;
 };

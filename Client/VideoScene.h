@@ -1,5 +1,4 @@
 ﻿#pragma once
-
 #include "Scene.h"
 
 class Video;
@@ -7,15 +6,10 @@ class Video;
 class VideoScene : public Scene
 {
 public:
-	VideoScene();
-	virtual ~VideoScene() override;
-
-	virtual void Init() override;
-	virtual void Update() override;
-	virtual void Render(HDC hdc) override;
+	void Init() override;
+	void Update() override;
+	void Render(HDC) override {} // MCI paints its own child window.
 
 private:
-	Video* _currentVideo;
-	float _waitTime = 0.f;
+	Video* _currentVideo = nullptr;
 };
-

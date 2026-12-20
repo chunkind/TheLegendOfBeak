@@ -1,37 +1,34 @@
 ﻿#pragma once
-
 #include "Res.h"
 
 class Video : public Res
 {
 public:
-	Video();
-	virtual ~Video() override;
+	~Video() override;
 
 	bool Load(fs::path fullPath);
-	void Play(bool loop = false);
-	void Stop(bool reset = false);
+	void Play();
+	void Stop();
 	void CheckEnd();
 
-	bool IsPlay() { return _isPlay; }
-	bool IsEnd() { return _isEnd; }
-
-	wstring getFullPath() { return _fullPath.c_str(); }
-	wstring GetAlias() { return _alias; }
-
-	static void CheckMci(MCIERROR err, const WCHAR* what);
-	
-private:
-	virtual void LoadFile(const wstring& path) {}
-	virtual void SaveFile(const wstring& path) {}
+	bool IsPlay() const { return _isPlay; }
+	bool IsEnd() const { return _isEnd; }
+	wstring getFullPath() const { return _fullPath.wstring(); }
+	wstring GetAlias() const { return _alias; }
 
 private:
-	fs::path _fullPath; // 영상 파일 전체 경로
-	wstring  _alias; // MCI에서 부를 이름 (ResMgr 키를 그대로)
-	HWND     _videoWnd = nullptr; // 영상용 자식 창
-	HWND	 _parent = nullptr;
-	RECT	 _rc = {};
-	bool	 _isEnd = false;
-	bool	 _isPlay = false;
+	void LoadFile(const wstring& path) override {}
+	void SaveFile(const wstring& path) override {}
+	bool FitWindow();
+
+	fs::path _fullPath;
+	wstring _alias;
+	HWND _videoWnd = nullptr;
+	HWND _parent = nullptr;
+	RECT _rc{};
+	int _width = 0, _height = 0;
+	DWORD _lengthMs = 0;
+	ULONGLONG _deadline = 0;
+	bool _isEnd = true;
+	bool _isPlay = false;
 };
-
