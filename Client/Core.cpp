@@ -4,6 +4,7 @@
 #include "InputMgr.h"
 #include "SceneMgr.h"
 #include "GameScene.h"
+#include "MyPlayer.h"
 #include "ResMgr.h"
 #include "SoundMgr.h"
 #include "NetMgr.h"
@@ -122,13 +123,21 @@ void Core::Render()
 		GameScene* game = GET(SceneMgr)->GetGameScene();
 		if (game && game->IsDebuggerVisible())
 		{
+			const auto drawDebugLine = [this](int y, const wstring& text)
+			{
+				::TextOut(hdcBack, 180, y, text.c_str(), static_cast<int32>(text.size()));
+			};
+
 			const POINT mouse = GET(InputMgr)->GetMousePos();
-			const wstring position = std::format(L"Mouse({0}, {1})", mouse.x, mouse.y);
-			const wstring timing = std::format(L"FPS({0}), DT({1})", GET(TimeMgr)->GetFps(), DT);
-			const wstring objects = std::format(L"ObjectCount: {}", game->GetActorCount());
-			::TextOut(hdcBack, 180, 10, position.c_str(), static_cast<int32>(position.size()));
-			::TextOut(hdcBack, 180, 30, timing.c_str(), static_cast<int32>(timing.size()));
-			::TextOut(hdcBack, 180, 50, objects.c_str(), static_cast<int32>(objects.size()));
+			drawDebugLine(10, std::format(L"Mouse({}, {})", mouse.x, mouse.y));
+			drawDebugLine(30, std::format(L"FPS({}), DT({})", GET(TimeMgr)->GetFps(), DT));
+			drawDebugLine(50, std::format(L"ObjectCount: {}", game->GetActorCount()));
+			drawDebugLine(70, std::format(L"Map: {}", VillageMap::Map(game->GetMapId()).name));
+			if (auto* player = GET(SceneMgr)->GetMyPlayer())
+			{
+				const auto cell = player->GetCellPos();
+				drawDebugLine(90, std::format(L"Player Cell: ({}, {})", cell.x, cell.y));
+			}
 		}
 
 		// The black window background fills the margins when the window is resized.
