@@ -13,6 +13,7 @@ public:
 	virtual ~MiniMap() override;
 
 	virtual void BeginPlay() override;
+	void RefreshTerrain();
 	virtual void Render(HDC hdc) override;
 
 	virtual void SetSize(Vec2Int pos) override;

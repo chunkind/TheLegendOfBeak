@@ -106,6 +106,9 @@
     <ClInclude Include="targetver.h">
       <Filter>src\99. Headers\Andromeda</Filter>
     </ClInclude>
+    <ClInclude Include="..\Common\VillageMap.h">
+      <Filter>src\99. Headers</Filter>
+    </ClInclude>
     <ClInclude Include="pch.h">
       <Filter>src\99. Headers</Filter>
     </ClInclude>
@@ -125,6 +128,15 @@
       <Filter>src\02. Scene</Filter>
     </ClInclude>
     <ClInclude Include="GameScene.h">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="TownResident.h">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="HomeDoor.h">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="ResidentDialogue.h">
       <Filter>src\02. Scene\Game</Filter>
     </ClInclude>
     <ClInclude Include="EditScene.h">
@@ -226,6 +238,12 @@
     <ClInclude Include="MapEditScene.h">
       <Filter>src\02. Scene\Game</Filter>
     </ClInclude>
+    <ClInclude Include="MapSettingsDialog.h">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="MapEditCanvas.h">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClInclude>
     <ClInclude Include="Tree.h">
       <Filter>src\03. Objects\Env</Filter>
     </ClInclude>
@@ -239,6 +257,12 @@
       <Filter>src\04. Resources\Video</Filter>
     </ClInclude>
     <ClInclude Include="MiniMap.h">
+      <Filter>src\06. UI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="GameMenuUI.h">
+      <Filter>src\06. UI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="ArcadeRps.h">
       <Filter>src\06. UI\Game</Filter>
     </ClInclude>
     <ClInclude Include="Creature.h">
@@ -271,6 +295,9 @@
     <ClInclude Include="SpriteActor.h">
       <Filter>src\03. Objects</Filter>
     </ClInclude>
+    <ClInclude Include="WaterShimmer.h">
+      <Filter>src\03. Objects</Filter>
+    </ClInclude>
     <ClInclude Include="StoreNcp.h">
       <Filter>src\03. Objects\Creature\Npc</Filter>
     </ClInclude>
@@ -281,6 +308,12 @@
       <Filter>src\03. Objects\Event</Filter>
     </ClInclude>
     <ClInclude Include="Inven.h">
+      <Filter>src\06. UI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="QuickSlots.h">
+      <Filter>src\06. UI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerPage.h">
       <Filter>src\06. UI\Game</Filter>
     </ClInclude>
     <ClInclude Include="TopPanel.h">
@@ -300,6 +333,9 @@
     <ClCompile Include="Client.cpp">
       <Filter>src\00. Main</Filter>
     </ClCompile>
+    <ClCompile Include="..\Common\VillageMap.cpp">
+      <Filter>src\99. Headers</Filter>
+    </ClCompile>
     <ClCompile Include="pch.cpp">
       <Filter>src\99. Headers</Filter>
     </ClCompile>
@@ -310,6 +346,15 @@
       <Filter>src\02. Scene</Filter>
     </ClCompile>
     <ClCompile Include="GameScene.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="TownResident.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="HomeDoor.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="ResidentDialogue.cpp">
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>
     <ClCompile Include="EditScene.cpp">
@@ -408,6 +453,15 @@
     <ClCompile Include="MapEditScene.cpp">
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>
+    <ClCompile Include="MapSettingsDialog.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="MapEditPanel.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="MapEditCanvas.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
     <ClCompile Include="Tree.cpp">
       <Filter>src\03. Objects\Env</Filter>
     </ClCompile>
@@ -421,6 +475,15 @@
       <Filter>src\04. Resources\Video</Filter>
     </ClCompile>
     <ClCompile Include="MiniMap.cpp">
+      <Filter>src\06. UI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="GameMenuUI.cpp">
+      <Filter>src\06. UI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="CharacterInfoUI.cpp">
+      <Filter>src\06. UI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="ArcadeRps.cpp">
       <Filter>src\06. UI\Game</Filter>
     </ClCompile>
     <ClCompile Include="Creature.cpp">
@@ -453,6 +516,9 @@
     <ClCompile Include="SpriteActor.cpp">
       <Filter>src\03. Objects</Filter>
     </ClCompile>
+    <ClCompile Include="WaterShimmer.cpp">
+      <Filter>src\03. Objects</Filter>
+    </ClCompile>
     <ClCompile Include="StoreNcp.cpp">
       <Filter>src\03. Objects\Creature\Npc</Filter>
     </ClCompile>
@@ -463,6 +529,12 @@
       <Filter>src\03. Objects\Event</Filter>
     </ClCompile>
     <ClCompile Include="Inven.cpp">
+      <Filter>src\06. UI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="QuickSlots.cpp">
+      <Filter>src\06. UI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="SkillUI.cpp">
       <Filter>src\06. UI\Game</Filter>
     </ClCompile>
     <ClCompile Include="TopPanel.cpp">

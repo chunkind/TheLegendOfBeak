@@ -4,8 +4,6 @@
 #include "ResMgr.h"
 #include "Sprite.h"
 #include "SceneMgr.h"
-#include "InputMgr.h"
-
 
 TilemapActor::TilemapActor()
 {
@@ -19,14 +17,6 @@ TilemapActor::~TilemapActor()
 void TilemapActor::BeginPlay()
 {
 	Super::BeginPlay();
-}
-
-void TilemapActor::Tick()
-{
-	Super::Tick();
-
-	if (GET(SceneMgr)->GetSceneType() == SceneType::MapEditScene)
-		TickPicking();
 }
 
 void TilemapActor::Render(HDC hdc)
@@ -103,42 +93,6 @@ void TilemapActor::Render(HDC hdc)
 				break;
 			}
 		}
-	}
-
-}
-
-void TilemapActor::TickPicking()
-{
-	if (GET(InputMgr)->GetButtonDown(KeyType::LeftMouse))
-	{
-		Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
-		int32 screenX = cameraPos.x - GWinSizeX / 2;
-		int32 screenY = cameraPos.y - GWinSizeY / 2;
-
-		POINT mousePos = GET(InputMgr)->GetMousePos();
-		int32 posX = mousePos.x + screenX - static_cast<int32>(_pos.x);
-		int32 posY = mousePos.y + screenY - static_cast<int32>(_pos.y);
-		if (posX < 0 || posY < 0)
-			return;
-
-		int32 x = posX / _tilemap->GetTileSize();
-		int32 y = posY / _tilemap->GetTileSize();
-
-		Tile* tile = _tilemap->GetTileAt({ x, y });
-		if (tile)
-		{
-			if (tile->value == 0)
-			{
-				tile->value = 1;
-			}
-			else
-			{
-				tile->value = 0;
-			}
-			
-		}
-
-
 	}
 
 }

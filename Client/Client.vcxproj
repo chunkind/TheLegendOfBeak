@@ -158,6 +158,9 @@
     <ClInclude Include="Defines.h" />
     <ClInclude Include="EventTrigger.h" />
     <ClInclude Include="GameScene.h" />
+    <ClInclude Include="TownResident.h" />
+    <ClInclude Include="HomeDoor.h" />
+    <ClInclude Include="ResidentDialogue.h" />
     <ClInclude Include="EditScene.h" />
     <ClInclude Include="Enum.pb.h" />
     <ClInclude Include="Enums.h" />
@@ -169,9 +172,15 @@
     <ClInclude Include="GameObject.h" />
     <ClInclude Include="HitEffect.h" />
     <ClInclude Include="Inven.h" />
+    <ClInclude Include="QuickSlots.h" />
+    <ClInclude Include="PlayerPage.h" />
     <ClInclude Include="MapEditScene.h" />
+    <ClInclude Include="MapSettingsDialog.h" />
+    <ClInclude Include="MapEditCanvas.h" />
     <ClInclude Include="MenuScene.h" />
     <ClInclude Include="MiniMap.h" />
+    <ClInclude Include="GameMenuUI.h" />
+    <ClInclude Include="ArcadeRps.h" />
     <ClInclude Include="MsgBox.h" />
     <ClInclude Include="RectBar.h" />
     <ClInclude Include="ShopUI.h" />
@@ -181,6 +190,7 @@
     <ClInclude Include="NetMgr.h" />
     <ClInclude Include="ObjMgr.h" />
     <ClInclude Include="Panel.h" />
+    <ClInclude Include="..\Common\VillageMap.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Projectile.h" />
@@ -197,6 +207,7 @@
     <ClInclude Include="SphereCollider.h" />
     <ClInclude Include="Sprite.h" />
     <ClInclude Include="SpriteActor.h" />
+    <ClInclude Include="WaterShimmer.h" />
     <ClInclude Include="StoreNcp.h" />
     <ClInclude Include="Struct.pb.h" />
     <ClInclude Include="targetver.h" />
@@ -226,6 +237,9 @@
     <ClCompile Include="Creature.cpp" />
     <ClCompile Include="EventTrigger.cpp" />
     <ClCompile Include="GameScene.cpp" />
+    <ClCompile Include="TownResident.cpp" />
+    <ClCompile Include="HomeDoor.cpp" />
+    <ClCompile Include="ResidentDialogue.cpp" />
     <ClCompile Include="EditScene.cpp" />
     <ClCompile Include="Enum.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
@@ -238,9 +252,17 @@
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="HitEffect.cpp" />
     <ClCompile Include="Inven.cpp" />
+    <ClCompile Include="QuickSlots.cpp" />
+    <ClCompile Include="SkillUI.cpp" />
     <ClCompile Include="MapEditScene.cpp" />
+    <ClCompile Include="MapSettingsDialog.cpp" />
+    <ClCompile Include="MapEditPanel.cpp" />
+    <ClCompile Include="MapEditCanvas.cpp" />
     <ClCompile Include="MenuScene.cpp" />
     <ClCompile Include="MiniMap.cpp" />
+    <ClCompile Include="GameMenuUI.cpp" />
+    <ClCompile Include="CharacterInfoUI.cpp" />
+    <ClCompile Include="ArcadeRps.cpp" />
     <ClCompile Include="MsgBox.cpp" />
     <ClCompile Include="RectBar.cpp" />
     <ClCompile Include="ShopUI.cpp" />
@@ -250,6 +272,9 @@
     <ClCompile Include="NetMgr.cpp" />
     <ClCompile Include="ObjMgr.cpp" />
     <ClCompile Include="Panel.cpp" />
+    <ClCompile Include="..\Common\VillageMap.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
@@ -273,6 +298,7 @@
     <ClCompile Include="SphereCollider.cpp" />
     <ClCompile Include="Sprite.cpp" />
     <ClCompile Include="SpriteActor.cpp" />
+    <ClCompile Include="WaterShimmer.cpp" />
     <ClCompile Include="StoreNcp.cpp" />
     <ClCompile Include="Struct.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>

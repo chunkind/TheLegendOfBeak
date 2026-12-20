@@ -19,10 +19,7 @@ public:
 	virtual ~TilemapActor();
 
 	virtual void BeginPlay();
-	virtual void Tick();
 	virtual void Render(HDC hdc);
-
-	void TickPicking();
 
 	void SetTilemap(Tilemap* tilemap) { _tilemap = tilemap; }
 	Tilemap* GetTilemap() { return _tilemap; }

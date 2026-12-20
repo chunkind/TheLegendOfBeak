@@ -1,4 +1,5 @@
 ﻿#pragma once
+#include "../Common/VillageMap.h"
 
 class Scene;
 
@@ -7,8 +8,7 @@ class Scene;
 namespace GameResources
 {
 	void LoadAll();
-	void AddVillageObjects(Scene& scene, LAYER_TYPE layer);
-	void LoadVillage();
+	void AddMap(Scene& scene, LAYER_TYPE propLayer, VillageMap::Id map);
 
 	// Textures
 	void LoadTextures();

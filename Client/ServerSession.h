@@ -1,9 +1,13 @@
 #pragma once
 #include "ClientPacketHandler.h"
+#include "../Common/SaveFile.h"
 
 class ServerSession : public PacketSession
 {
 public:
+	void EnterGame();
+	const std::wstring& BindingsPath() const { return _bindingsPath; }
+
 	~ServerSession()
 	{
 		//cout << "~ServerSession" << endl;
@@ -28,4 +32,10 @@ public:
 	{
 		//cout << "Disconnected" << endl;
 	}
+
+private:
+	std::string OpenProfile();
+	SaveFile::Lease _profileLease;
+	std::wstring _bindingsPath;
+	bool _entered = false;
 };

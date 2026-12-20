@@ -125,3 +125,51 @@ void UI::DrawItemIcon(HDC dc, Protocol::ITEM_TYPE type, int x, int y, int scale)
 
 	DrawSprite(dc, icon, x, y, scale);
 }
+
+// Draws a translucent dark wedge over the slot icon. The wedge starts at 12 o'clock and shrinks
+// clockwise as the cooldown runs out. ratio: remaining cooldown, 1.0 (just used) -> 0.0 (ready).
+void UI::DrawCooldownShade(HDC hdc, int x, int y, float ratio)
+{
+	constexpr int SLOT_SIZE = 32;
+	ratio = std::clamp(ratio, 0.f, 1.f);
+	if (ratio <= 0.f)
+		return;
+
+	constexpr float PI = 3.14159265f;
+	constexpr float RADIUS = SLOT_SIZE * 1.0f; // larger than the half diagonal, so the corners are covered
+	constexpr int STEPS = 24;
+	const float cx = x + SLOT_SIZE * 0.5f;
+	const float cy = y + SLOT_SIZE * 0.5f;
+	const float startAngle = (1.f - ratio) * 2.f * PI;
+	const float endAngle = 2.f * PI;
+
+	POINT points[STEPS + 2];
+	points[0] = { static_cast<LONG>(cx), static_cast<LONG>(cy) };
+	for (int i = 0; i <= STEPS; ++i)
+	{
+		const float angle = startAngle + (endAngle - startAngle) * i / STEPS;
+		points[i + 1] = { static_cast<LONG>(cx + RADIUS * ::sinf(angle)),
+						  static_cast<LONG>(cy - RADIUS * ::cosf(angle)) };
+	}
+
+	HRGN wedge = ::CreatePolygonRgn(points, STEPS + 2, WINDING);
+	HDC srcDc = ::CreateCompatibleDC(hdc);
+	HBITMAP srcBmp = ::CreateCompatibleBitmap(hdc, 1, 1);
+	if (wedge && srcDc && srcBmp)
+	{
+		HGDIOBJ oldBmp = ::SelectObject(srcDc, srcBmp);
+		::SetPixel(srcDc, 0, 0, RGB(0, 0, 0));
+
+		const int saved = ::SaveDC(hdc);
+		::IntersectClipRect(hdc, x, y, x + SLOT_SIZE, y + SLOT_SIZE);
+		::ExtSelectClipRgn(hdc, wedge, RGN_AND);
+		const BLENDFUNCTION blend = { AC_SRC_OVER, 0, 130, 0 };
+		::AlphaBlend(hdc, x, y, SLOT_SIZE, SLOT_SIZE, srcDc, 0, 0, 1, 1, blend);
+		::RestoreDC(hdc, saved);
+
+		::SelectObject(srcDc, oldBmp);
+	}
+	if (srcBmp) ::DeleteObject(srcBmp);
+	if (srcDc) ::DeleteDC(srcDc);
+	if (wedge) ::DeleteObject(wedge);
+}

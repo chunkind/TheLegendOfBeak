@@ -12,6 +12,9 @@ enum class KeyType
 	SpaceBar = VK_SPACE,
 	Enter = VK_RETURN,
 	Esc = VK_ESCAPE,
+	Tab = VK_TAB,
+
+	Semicolon = VK_OEM_1,
 
 	KEY_1 = '1',
 	KEY_2 = '2',
@@ -89,16 +92,19 @@ public:
 	// 맨 처음 눌렀다가 땔 때
 	bool GetButtonUp(KeyType key) { return GetState(key) == KeyState::Up; }
 
-	bool IsMouseInViewport() const { return _mouseInViewport; }
+	bool IsCaptured() const { return _captured; }
+	void SetCaptured(bool captured) { _captured = captured; }
+	bool IsMouseInViewport() const { return !_captured && _mouseInViewport; }
 	POINT GetMousePos() const { return _mousePos; }
 
 private:
-	KeyState GetState(KeyType key) { return _states[static_cast<uint8>(key)]; }
+	KeyState GetState(KeyType key) { return _captured ? KeyState::None : _states[static_cast<uint8>(key)]; }
 
 private:
 	HWND _hwnd = 0;
 	vector<KeyState> _states;
 	POINT _mousePos = {};
 	bool _mouseInViewport = false;
+	bool _captured = false;
 };
 

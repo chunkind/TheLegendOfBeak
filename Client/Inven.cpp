@@ -31,53 +31,6 @@ namespace
 				 panel.top + ORIGIN_Y + (index / COLUMNS) * STRIDE };
 	}
 
-	// Draws a translucent dark wedge over the slot icon. The wedge starts at 12 o'clock and shrinks
-	// clockwise as the cooldown runs out. ratio: remaining cooldown, 1.0 (just used) -> 0.0 (ready).
-	void DrawCooldownShade(HDC hdc, int x, int y, float ratio)
-	{
-		ratio = std::clamp(ratio, 0.f, 1.f);
-		if (ratio <= 0.f)
-			return;
-
-		constexpr float PI = 3.14159265f;
-		constexpr float RADIUS = SLOT_SIZE * 1.0f; // larger than the half diagonal, so the corners are covered
-		constexpr int STEPS = 24;
-		const float cx = x + SLOT_SIZE * 0.5f;
-		const float cy = y + SLOT_SIZE * 0.5f;
-		const float startAngle = (1.f - ratio) * 2.f * PI;
-		const float endAngle = 2.f * PI;
-
-		POINT points[STEPS + 2];
-		points[0] = { static_cast<LONG>(cx), static_cast<LONG>(cy) };
-		for (int i = 0; i <= STEPS; ++i)
-		{
-			const float angle = startAngle + (endAngle - startAngle) * i / STEPS;
-			points[i + 1] = { static_cast<LONG>(cx + RADIUS * ::sinf(angle)),
-							  static_cast<LONG>(cy - RADIUS * ::cosf(angle)) };
-		}
-
-		HRGN wedge = ::CreatePolygonRgn(points, STEPS + 2, WINDING);
-		HDC srcDc = ::CreateCompatibleDC(hdc);
-		HBITMAP srcBmp = ::CreateCompatibleBitmap(hdc, 1, 1);
-		if (wedge && srcDc && srcBmp)
-		{
-			HGDIOBJ oldBmp = ::SelectObject(srcDc, srcBmp);
-			::SetPixel(srcDc, 0, 0, RGB(0, 0, 0));
-
-			const int saved = ::SaveDC(hdc);
-			::IntersectClipRect(hdc, x, y, x + SLOT_SIZE, y + SLOT_SIZE);
-			::ExtSelectClipRgn(hdc, wedge, RGN_AND);
-			const BLENDFUNCTION blend = { AC_SRC_OVER, 0, 130, 0 };
-			::AlphaBlend(hdc, x, y, SLOT_SIZE, SLOT_SIZE, srcDc, 0, 0, 1, 1, blend);
-			::RestoreDC(hdc, saved);
-
-			::SelectObject(srcDc, oldBmp);
-		}
-		if (srcBmp) ::DeleteObject(srcBmp);
-		if (srcDc) ::DeleteDC(srcDc);
-		if (wedge) ::DeleteObject(wedge);
-	}
-
 	// Returns -1 if the point is not on a slot.
 	int HitTestSlot(const RECT& panel, POINT mouse)
 	{
@@ -113,15 +66,31 @@ void Inven::BeginPlay()
 	_isClick = false;
 }
 
+int Inven::HoveredSlot()
+{
+	if (!IsVisible() || !IsMouseInRect()) return -1;
+	return HitTestSlot(GetRect(), GET(InputMgr)->GetMousePos());
+}
+
 void Inven::Tick()
 {
 	Super::Tick();
 
-	if (!IsVisible() || !GET(InputMgr)->GetButtonDown(KeyType::RightMouse))
-		return;
-	if (!IsMouseInRect())
-		return;
+	// A press on an occupied cell drags the item, not the window.
+	auto* input = GET(InputMgr);
+	if (input->GetButtonDown(KeyType::LeftMouse))
+	{
+		auto* player = GET(SceneMgr)->GetMyPlayer();
+		const int slot = HoveredSlot();
+		if (player && slot >= 0 && slot < player->GetInventory().size())
+			_isClick = false;
+	}
+	if (input->GetButtonDown(KeyType::RightMouse))
+		UseItem(HoveredSlot());
+}
 
+void Inven::UseItem(int slot)
+{
 	// Do not use items while the shop is open.
 	if (GameScene* scene = GET(SceneMgr)->GetGameScene())
 	{
@@ -131,10 +100,9 @@ void Inven::Tick()
 	}
 
 	MyPlayer* player = GET(SceneMgr)->GetMyPlayer();
-	if (player == nullptr || player->info.hp() <= 0)
+	if (!player || !player->CanUseQuickSlots())
 		return;
 
-	const int slot = HitTestSlot(GetRect(), GET(InputMgr)->GetMousePos());
 	if (slot < 0 || slot >= player->GetInventory().size())
 		return;
 
@@ -147,6 +115,14 @@ void Inven::Tick()
 
 	// The server validates and consumes the item, then replies with S_UseItem.
 	GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_UseItem(static_cast<uint32>(slot)));
+}
+
+void Inven::RenderCooldown(HDC dc, Protocol::ITEM_TYPE item, int x, int y) const
+{
+	const auto cooldown = _useReadyTick.find(item);
+	const auto now = ::GetTickCount64();
+	if (cooldown != _useReadyTick.end() && cooldown->second > now)
+		DrawCooldownShade(dc, x, y, float(cooldown->second - now) / USE_ITEM_COOLDOWN_MS);
 }
 
 void Inven::Render(HDC hdc)
@@ -165,13 +141,7 @@ void Inven::Render(HDC hdc)
 			const int y = slotPos.y;
 			DrawItemIcon(hdc, item.item_type(), x, y);
 
-			// Cooldown shade on top of the icon.
-			const auto cooldown = _useReadyTick.find(item.item_type());
-			if (cooldown != _useReadyTick.end() && cooldown->second > ::GetTickCount64())
-			{
-				const float remain = static_cast<float>(cooldown->second - ::GetTickCount64());
-				DrawCooldownShade(hdc, x, y, remain / USE_ITEM_COOLDOWN_MS);
-			}
+			RenderCooldown(hdc, item.item_type(), x, y);
 
 			const wstring count = std::to_wstring(item.count());
 			const int width = 5 + 7 * static_cast<int>(count.size());

@@ -15,6 +15,9 @@ public:
 
 public:
 	void DefaultSetting();
+	int HoveredSlot();
+	void UseItem(int slot);
+	void RenderCooldown(HDC dc, Protocol::ITEM_TYPE item, int x, int y) const;
 
 public:
 	virtual void SetPos(Vec2 pos) override;

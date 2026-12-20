@@ -7,6 +7,8 @@
 #include "Sprite.h"
 #include "Actor.h"
 #include "SpriteActor.h"
+#include "TownResident.h"
+#include "HomeDoor.h"
 #include "Player.h"
 #include "UI.h"
 #include "TilemapActor.h"
@@ -44,8 +46,6 @@ void GameScene::PreLoad(HWND hwnd)
 
 	GET(SoundMgr)->Init(hwnd);
 
-	//GET(SceneMgr)->ChangeScene(SceneType::MenuScene);
-
 	GET(NetMgr)->Init();
 }
 
@@ -57,72 +57,54 @@ void GameScene::Init()
 	GameResources::LoadAll();
 
 	// 씬에 오브잭트 추가
-	LoadMap();
-	LoadTilemap();
+	LoadMap(VillageMap::Data().startMap);
 	LoadUI();
-
-	//SpawnObjectAtRandomPos<MyPlayer>();
-	//SpawnObjectAtRandomPos<Monster>();
-	//SpawnObject<Monster>(Vec2Int{7, 7});
-
-	//Test
-	//SpawnObject<Tree>(Vec2Int{ 32*7,32*8 });
-	/*{
-		Sprite* sprite = GET(ResMgr)->GetSprite(L"Tree01");
-
-		SpriteActor* tree = new SpriteActor();
-		tree->SetSprite(sprite);
-		tree->SetLayer(LAYER_TILE);
-		const Vec2Int size = sprite->GetSize();
-		tree->SetPos(Vec2(32 * 10, 32 * 6));
-
-		AddActor(tree);
-	}*/
-	
-
-	// 돌아다니는 NCP
-	//{
-	//	StoreNcp* ncp = new StoreNcp();
-	//	ncp->BeginPlay();
-	//	ncp->SetPatrol({
-	//		Vec2Int{ 10, 10 }, Vec2Int{ 16, 10 }, Vec2Int{ 16, 12 }, Vec2Int{ 22, 12 },
-	//		Vec2Int{ 22, 10 }, Vec2Int{ 28, 10 }, Vec2Int{ 28, 16 }, Vec2Int{ 22, 16 },
-	//		Vec2Int{ 22, 18 }, Vec2Int{ 16, 18 }, Vec2Int{ 16, 16 }, Vec2Int{ 10, 16 }
-	//		});
-	//	ncp->SetDir(Dir::DIR_TYPE_DOWN);
-	//	//ncp->SetCellPos(Vec2Int{ 100, 100 });
-	//	AddActor(ncp);
-	//}
-
-	// 상점 NCP
-	{
-		StoreNcp* ncp = new StoreNcp();
-		ncp->BeginPlay();
-		ncp->SetDir(Dir::DIR_TYPE_DOWN);
-		ncp->SetCellPos(Vec2Int{ VillageMap::MerchantX, VillageMap::MerchantY }, true);
-		ncp->SetState(IDLE);
-		AddActor(ncp);
-	}
-
-	// 이벤트 셋팅
-	/*{
-		Sprite* sprite = GET(ResMgr)->GetSprite(L"MsgBox");
-		Event* event = new Event();
-		event->SetPos({17, 21});
-		event->SetSprite(sprite);
-		
-		AddActor(event);
-	}*/
 
 	// BeginPlay 실행
 	Super::Init();
 }
 
+MyPlayer* GameScene::QuickSlotPlayer() const
+{
+	auto* player = GET(SceneMgr)->GetMyPlayer();
+	if (!player || !player->CanUseQuickSlots() || _menu.IsOpen() || _dialogue.HasSpeaker() || _arcade.IsOpen())
+		return nullptr;
+	return player;
+}
+
 void GameScene::Update()
 {
-	Super::Update();
+	// Consume the closing key for the full frame as well. Esc must not also open the menu.
+	auto action = GameMenuUI::Action::Consume;
+	if (_arcade.IsOpen())
+	{
+		auto* player = GET(SceneMgr)->GetMyPlayer();
+		if (!player || player->info.hp() <= 0 || player->info.state() != IDLE ||
+			!ArcadeRps::CanPlay(_mapId, player->GetCellPos()))
+			_arcade.Close();
+		else
+			_arcade.Update();
+	}
+	else if (_dialogue.HasSpeaker())
+		_dialogue.Update();
+	else
+		action = _menu.Update();
+	if (action == GameMenuUI::Action::MainMenu)
+	{
+		GET(SceneMgr)->ChangeScene(SceneType::MenuScene);
+		return;
+	}
+	if (action == GameMenuUI::Action::Quit)
+	{
+		::PostMessageW(GET(Core)->GetHwnd(), WM_CLOSE, 0, 0);
+		return;
+	}
 
-	float deltaTime = DT;
+	// Keep the world and the connection live while a modal owns input.
+	GET(InputMgr)->SetCaptured(action == GameMenuUI::Action::Consume);
+	_quickSlots.Update(action == GameMenuUI::Action::Pass ? QuickSlotPlayer() : nullptr);
+	Super::Update();
+	GET(InputMgr)->SetCaptured(false);
 
 	TickMonsterSpawn();
 
@@ -131,10 +113,329 @@ void GameScene::Update()
 
 void GameScene::Render(HDC hdc)
 {
+	if (VillageMap::IsInterior(_mapId))
+	{
+		const RECT screen{ 0, 0, GWinSizeX, GWinSizeY };
+		const COLORREF previous = ::SetDCBrushColor(hdc, RGB(34, 30, 40));
+		::FillRect(hdc, &screen, (HBRUSH)::GetStockObject(DC_BRUSH));
+		::SetDCBrushColor(hdc, previous);
+	}
+
 	RenderWorld(hdc);
+	if (_arcade.IsOpen())
+	{
+		_arcade.Render(hdc);
+		if (auto* money = dynamic_cast<RectBar*>(GetUIByName("MnBar")); money && money->IsVisible())
+			money->RenderBalance(hdc, _arcade.DisplayedMoney());
+		return;
+	}
 	if (isDebugger)
 		RenderDebugger(hdc);
+
+	if (_mapId == VillageMap::HeroHomeId)
+		RenderBedHint(hdc);
+	else if (!_door || !_door->IsMoving())
+		RenderTravelHint(hdc);
+	RenderMonsterReward(hdc);
+	auto* owner = QuickSlotPlayer();
+	if (owner) _quickSlots.Render(hdc, *owner);
 	RenderUI(hdc);
+	if (owner) _quickSlots.RenderDrag(hdc, *owner);
+	RenderInteraction(hdc);
+	_menu.Render(hdc);
+	if (_progressUnavailable || _quickSlots.SaveUnavailable())
+	{
+		const auto text = !_progressUnavailable ? L"퀵슬롯 저장 불가" :
+			_quickSlots.SaveUnavailable() ? L"자동 저장 불가" : L"캐릭터 저장 불가";
+		Utils::DrawRectAlpha(hdc, { 98.f, 158.f }, 144, 26, RGB(34,30,40), 222);
+		const auto align = ::SetTextAlign(hdc, TA_CENTER | TA_TOP);
+		Utils::DrawText(hdc, { 98.f, 149.f }, text, true, 15, RGB(255,190,148));
+		::SetTextAlign(hdc, align);
+	}
+}
+
+GameScene::Interaction GameScene::NearbyInteraction(MyPlayer& player)
+{
+	const auto here = player.GetCellPos();
+	if (ArcadeRps::CanPlay(_mapId, here))
+		return { nullptr, nullptr, { here.x, here.y - 1 }, true };
+	const auto& map = VillageMap::Map(_mapId);
+	const Vec2Int counter{ map.merchantX, map.merchantY };
+	// All customer positions address the same server event. Face across the counter.
+	if (map.AtCounter(here.x, here.y))
+	{
+		if (auto* shop = GetEventAt({ map.merchantX, map.MerchantEventY() }))
+			return { nullptr, shop, { here.x, map.merchantY } };
+	}
+	if (_residents.empty())
+		return {};
+
+	Interaction best;
+	int bestScore = 3;
+	const auto front = player.GetFrontCellPos();
+	auto consider = [&](Interaction candidate) {
+		const int dx = abs(candidate.cell.x - here.x), dy = abs(candidate.cell.y - here.y);
+		if ((std::max)(dx, dy) != 1)
+			return;
+		const int score = front == candidate.cell ? 0 : dx + dy;
+		if (score < bestScore)
+		{
+			best = candidate;
+			bestScore = score;
+		}
+	};
+	for (const auto& entry : _residents)
+	{
+		auto* r = entry.second;
+		if (r->GetId() == VillageMap::ArcadeOwnerId)
+		{
+			// Speak across the counter from any of the three cells in front of the clerk.
+			if (here.y == VillageMap::ArcadeAisleY && abs(here.x - VillageMap::ArcadeOwnerX) <= 1)
+				return { r, nullptr, { here.x, VillageMap::ArcadeOwnerY } };
+		}
+		else if (r->CanTalk())
+			consider({ r, nullptr, r->TalkCell(here) });
+	}
+	if (map.merchantX >= 0)
+	{
+		if (auto* shop = GetEventAt({ map.merchantX, map.MerchantEventY() }))
+			consider({ nullptr, shop, counter });
+	}
+	return best;
+}
+
+bool GameScene::TryInteract(MyPlayer& player)
+{
+	if (_menu.IsOpen() || _dialogue.HasSpeaker() || _arcade.IsOpen())
+		return true;
+	const auto target = NearbyInteraction(player);
+	if (!target.resident && !target.shop && !target.machine)
+		return false;
+
+	// Report a turn as an idle step, never as an attack or a shop event.
+	const auto dir = player.GetLookAtDir(target.cell);
+	const bool update = dir != player.info.dir() || player.info.state() == MOVE;
+	player.SetDir(dir);
+	player.SetState(IDLE);
+	if (update)
+		GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move(player.GetCellPos()));
+
+	if (target.machine)
+		_arcade.Open();
+	else if (target.shop)
+	{
+		target.shop->SetOpener(&player);
+		target.shop->StartEvent();
+		player.SetState(EVENT);
+	}
+	else
+		_dialogue.Start(*target.resident);
+	return true;
+}
+
+void GameScene::RenderInteraction(HDC dc)
+{
+	if ((_residents.empty() && !VillageMap::IsShopInterior(_mapId)) || _menu.IsOpen())
+		return;
+	auto* player = GET(SceneMgr)->GetMyPlayer();
+	if (!player || player->info.hp() <= 0 || (player->info.state() != IDLE && player->info.state() != MOVE))
+		return;
+
+	Interaction nearby;
+	if (!_dialogue.HasSpeaker())
+		nearby = NearbyInteraction(*player);
+	if (nearby.machine)
+		ArcadeRps::RenderHint(dc);
+	else
+		_dialogue.Render(dc, nearby.resident, nearby.shop != nullptr);
+}
+
+void GameScene::Handle_S_SkillState(const Protocol::S_SkillState& pkt, const std::wstring& bindingsPath)
+{
+	auto* player = GET(SceneMgr)->GetMyPlayer();
+	if (!player || pkt.ranks_size() != Skills::Count || pkt.remaining_ms_size() != Skills::Count)
+		return;
+
+	player->SyncSkills(pkt);
+	_progressUnavailable = pkt.save_unavailable();
+	// Validate saved bindings against confirmed ranks once, never against the
+	// defaults at spawn or on every cast, purchase or map transfer.
+	if (!_bindingsLoaded)
+	{
+		_quickSlots.LoadBindings(_progressUnavailable ? std::wstring{} : bindingsPath, *player);
+		_bindingsLoaded = true;
+	}
+}
+
+void GameScene::Handle_S_MonsterReward(const Protocol::S_MonsterReward& pkt)
+{
+	auto* player = GET(SceneMgr)->GetMyPlayer();
+	if (!player || player->info.objectid() != pkt.player_id() ||
+		pkt.experience() < player->GetExperience() || pkt.money() < player->info.money())
+		return;
+
+	const uint32 experience = pkt.experience() - player->GetExperience();
+	const int32 money = pkt.money() - player->info.money();
+	if (!experience && !money)
+		return;
+
+	const auto previousLevel = player->GetLevel();
+	player->SetExperience(pkt.experience());
+	player->info.set_money(pkt.money());
+
+	// Combine rapid kills into one short notice. Only the server changes the totals.
+	const auto now = ::GetTickCount64();
+	if (now >= _rewardUntil)
+	{
+		_rewardExperience = 0;
+		_rewardMoney = 0;
+		_rewardLevel = 0;
+		_levelsGained = 0;
+	}
+	_rewardExperience += experience;
+	_rewardMoney += money;
+	if (player->GetLevel() > previousLevel)
+	{
+		_levelsGained += player->GetLevel() - previousLevel;
+		_rewardLevel = player->GetLevel();
+	}
+	_rewardUntil = now + (_rewardLevel ? 2400 : 1800);
+}
+
+void GameScene::RenderMonsterReward(HDC hdc)
+{
+	if (::GetTickCount64() >= _rewardUntil)
+		return;
+
+	constexpr float center = GWinSizeX / 2.f;
+	const auto align = ::SetTextAlign(hdc, TA_CENTER | TA_TOP);
+	const float rewardY = _rewardLevel ? 75.f : 21.f;
+	if (_rewardLevel)
+	{
+		Utils::DrawRectAlpha(hdc, { center, 59.f }, 364, 86, RGB(34, 30, 40), 235);
+		Utils::DrawRectBorder(hdc, { center, 59.f }, 364, 86, RGB(235, 184, 95));
+		Utils::DrawText(hdc, { center, 20.f }, std::format(L"레벨 업!   Lv.{}", _rewardLevel),
+			true, 19, RGB(255, 222, 129));
+		const auto gain = PlayerStats::PerLevel;
+		Utils::DrawText(hdc, { center - 138, 49.f }, std::format(L"체력 +{}", gain.maxHp * _levelsGained),
+			true, 15, RGB(255, 161, 145));
+		Utils::DrawText(hdc, { center - 58, 49.f }, std::format(L"마나 +{}", gain.maxMp * _levelsGained),
+			true, 15, RGB(144, 199, 255));
+		Utils::DrawText(hdc, { center + 21, 49.f }, std::format(L"공격력 +{}", gain.attack * _levelsGained),
+			true, 15, RGB(255, 234, 193));
+		Utils::DrawText(hdc, { center + 119, 49.f }, std::format(L"스킬 포인트 +{}", _levelsGained),
+			true, 15, RGB(132, 227, 210));
+	}
+	else
+		Utils::DrawRectAlpha(hdc, { center, 32.f }, 192, 32, RGB(34, 30, 40), 224);
+	Utils::DrawText(hdc, { center - 36, rewardY }, std::format(L"경험치 +{}", _rewardExperience),
+		true, 16, RGB(172, 238, 182));
+	Utils::DrawText(hdc, { center + 52, rewardY }, std::format(L"+{}원", _rewardMoney),
+		true, 16, RGB(255, 215, 104));
+	::SetTextAlign(hdc, align);
+}
+
+void GameScene::RenderBedHint(HDC hdc)
+{
+	if (::GetTickCount64() < _reviveUntil)
+	{
+		constexpr float x = GWinSizeX / 2.f;
+		const auto align = ::SetTextAlign(hdc, TA_CENTER | TA_TOP);
+		const int width = _reviveExperienceLost ? 252 : 196;
+		Utils::DrawRectAlpha(hdc, { x, 32.f }, width, 32, RGB(34, 30, 40), 235);
+		Utils::DrawRectBorder(hdc, { x, 32.f }, width, 32, RGB(235, 184, 95));
+		const float labelX = _reviveExperienceLost ? x - 44.f : x;
+		Utils::DrawText(hdc, { labelX, 21.f }, L"집에서 부활했어요", true, 16, RGB(255, 234, 193));
+		if (_reviveExperienceLost)
+			Utils::DrawText(hdc, { x + 70.f, 21.f }, std::format(L"경험치 -{}", _reviveExperienceLost),
+				true, 16, RGB(255, 161, 145));
+		::SetTextAlign(hdc, align);
+	}
+
+	auto* player = GET(SceneMgr)->GetMyPlayer();
+	if (!player || player->info.state() != IDLE)
+		return;
+
+	const auto& info = player->info;
+	const bool resting = info.resting();
+	if (!resting && !VillageMap::IsBedside(info.map_id(), info.posx(), info.posy()))
+		return;
+
+	constexpr float center = GWinSizeX / 2.f;
+	const float top = resting ? GWinSizeY - 35.f : QuickSlots::HintY - 10.f;
+	constexpr COLORREF cream = RGB(255, 234, 193);
+	const auto oldAlign = ::SetTextAlign(hdc, TA_CENTER | TA_TOP);
+	if (!resting && GetCreatureAt({ VillageMap::BedX, VillageMap::BedY }))
+		Utils::DrawText(hdc, { center, top }, L"다른 사람이 쉬고 있어요", true, 16, cream);
+	else
+	{
+		if (resting)
+		{
+			const auto& stat = player->GetStat();
+			const bool full = info.hp() >= info.maxhp() && stat.mp >= stat.maxMp;
+			Utils::DrawText(hdc, { center - 205, top }, full ? L"회복 완료" : L"회복 중",
+				true, 16, RGB(166, 222, 161));
+			Utils::DrawText(hdc, { center - 94, top }, std::format(L"체력  {} / {}", info.hp(), info.maxhp()),
+				true, 16, RGB(255, 161, 145));
+			Utils::DrawText(hdc, { center + 32, top }, std::format(L"마나  {} / {}", stat.mp, stat.maxMp),
+				true, 16, RGB(144, 199, 255));
+		}
+		const float keyX = resting ? center + 142 : center - 46;
+		Utils::DrawRectColored(hdc, { keyX, top + 10 }, 60, 24, cream);
+		Utils::DrawText(hdc, { keyX, top + 1 }, L"Space", true, 15, RGB(57, 35, 29));
+		Utils::DrawText(hdc, { keyX + (resting ? 70 : 84), top }, resting ? L"일어나기" : L"침대에 눕기", true, 16, cream);
+	}
+	::SetTextAlign(hdc, oldAlign);
+}
+
+void GameScene::RenderTravelHint(HDC hdc)
+{
+	auto* player = GET(SceneMgr)->GetMyPlayer();
+	if (!player || player->info.state() != IDLE || _dialogue.HasSpeaker() || _menu.IsOpen())
+		return;
+
+	const auto pos = player->GetCellPos();
+	for (const auto& p : VillageMap::Data().portals)
+	{
+		if (p.from != _mapId || p.x != pos.x || p.y != pos.y ||
+			(p.from != VillageMap::Neuti95Id && p.to != VillageMap::Neuti95Id && !VillageMap::IsSchool(p.from)))
+			continue;
+		const wchar_t key = p.direction == 'U' ? L'W' : p.direction == 'D' ? L'S' : p.direction == 'L' ? L'A' : L'D';
+		wstring action;
+		if (p.to == VillageMap::HeroHomeId)
+			action = L"집에 들어가기";
+		else if (p.to == VillageMap::EunhaMarketId)
+			action = L"은하슈퍼 들어가기";
+		else if (p.to == VillageMap::ArcadeId)
+			action = L"오락실 들어가기";
+		else if (p.to == VillageMap::StationeryId || p.to == VillageMap::BarberId || VillageMap::IsNeighborHome(p.to))
+			action = std::format(L"{} 들어가기", VillageMap::Map(p.to).name);
+		else if ((VillageMap::IsShopInterior(p.from) || VillageMap::IsNeighborHome(p.from)) && p.to == VillageMap::Neuti95Id)
+			action = L"마을로 나가기";
+		else if (p.from == VillageMap::Neuti95Id && p.to == VillageMap::SchoolFirstId)
+			action = L"학교에 들어가기";
+		else if (p.from == VillageMap::SchoolFirstId && p.to == VillageMap::SchoolSecondId)
+			action = L"2층으로 올라가기";
+		else if (p.from == VillageMap::SchoolSecondId && p.to == VillageMap::SchoolFirstId)
+			action = L"1층으로 내려가기";
+		else if (p.from == VillageMap::SchoolFirstId && p.to == VillageMap::Neuti95Id)
+			action = L"운동장으로 나가기";
+		else
+			action = std::format(L"{}로 이동", VillageMap::Map(p.to).name);
+
+		// At the south edge the camera stops before the player does.
+		const bool nearBottom = VillageMap::IsSchool(_mapId) || _mapId == VillageMap::NorthForestId;
+		float hintY = nearBottom ? GWinSizeY * 0.75f : float(QuickSlots::HintY);
+		if (_mapId == VillageMap::Neuti95Id && NearbyInteraction(*player).resident)
+			hintY -= 42.f;
+		const auto text = std::format(L"[{}]  {}", key, action);
+		const auto align = ::SetTextAlign(hdc, TA_CENTER | TA_TOP);
+		const int hintWidth = VillageMap::IsNeighborHome(p.to) ? 256 : 216;
+		Utils::DrawRectAlpha(hdc, { GWinSizeX / 2.f, hintY }, hintWidth, 34, RGB(34, 30, 40), 220);
+		Utils::DrawText(hdc, { GWinSizeX / 2.f, hintY - 11.f }, text, true, 16, RGB(255, 234, 193));
+		::SetTextAlign(hdc, align);
+		return;
+	}
 }
 
 void GameScene::RenderDebugger(HDC hdc) {
@@ -229,6 +530,10 @@ bool GameScene::AddActor(Actor* actor)
 
 	if (dynamic_cast<Monster*>(actor))
 		++_monsterCount;
+	if (auto* door = dynamic_cast<HomeDoor*>(actor); door && !door->IsGate())
+		_door = door;
+	if (auto* resident = dynamic_cast<TownResident*>(actor))
+		_residents[resident->GetId()] = resident;
 	return true;
 }
 
@@ -239,10 +544,19 @@ bool GameScene::RemoveActor(Actor* actor)
 
 	if (dynamic_cast<Monster*>(actor))
 		--_monsterCount;
+	if (actor == _dialogue.Speaker() || actor == GET(SceneMgr)->GetMyPlayer())
+		_dialogue.Close();
+	if (auto* resident = dynamic_cast<TownResident*>(actor))
+		_residents.erase(resident->GetId());
+	if (actor == _door)
+		_door = nullptr;
 	if (actor == _tilemapActor)
 		_tilemapActor = nullptr;
 	if (actor == GET(SceneMgr)->GetMyPlayer())
+	{
+		_arcade.Close();
 		GET(SceneMgr)->SetMyPlayer(nullptr);
+	}
 
 	for (Actor* entry : _actors[LAYER_EVENT])
 	{
@@ -253,29 +567,85 @@ bool GameScene::RemoveActor(Actor* actor)
 	return true;
 }
 
-void GameScene::LoadMap()
+void GameScene::SyncHomeDoor(uint32 elapsedMs)
 {
-	auto* ground = new SpriteActor();
-	ground->SetSprite(GET(ResMgr)->GetSprite(L"Stage01"));
-	ground->SetCenterPos(false);
-	ground->SetLayer(LAYER_BACKGROUND);
-	AddActor(ground);
-	GameResources::AddVillageObjects(*this, LAYER_OBJECT);
+	if (_door && elapsedMs < VillageMap::DoorEndMs)
+		_door->Sync(elapsedMs);
 }
 
-void GameScene::LoadTilemap()
+void GameScene::Handle_S_ResidentSteps(const Protocol::S_ResidentSteps& pkt)
 {
-	TilemapActor* actor = new TilemapActor();
-	actor->SetLayer(LAYER_BACKGROUND);
-	AddActor(actor);
-
-	_tilemapActor = actor;
+	if (_mapId != pkt.map_id())
+		return;
+	for (const auto& step : pkt.steps())
 	{
-		auto* tm = GET(ResMgr)->LoadTilemap(L"Tilemap_01", VillageMap::CollisionFile);
-		tm->SetTileSize(VillageMap::CellSize);
+		auto it = _residents.find(step.id());
+		if (it != _residents.end())
+			it->second->Apply(step);
+	}
+}
 
+void GameScene::LoadMap(VillageMap::Id map, bool revived, uint32 experienceLost)
+{
+	// A revival includes a fresh room snapshot, even for a defeat at home.
+	if (!revived && _tilemapActor && _mapId == map)
+		return;
+
+	// Carry the open pose across the map change even when the next snapshot
+	// arrives in a later network tick.
+	const bool crossing = !revived && _door && _door->IsMoving();
+	_dialogue.Close();
+	_arcade.Close();
+	// A transfer keeps the local player, HUD and tilemap. All other actors belong to the old room.
+	auto* tm = GET(ResMgr)->CreateTilemap(L"ActiveMap");
+	VillageMap::LoadMap(*tm, map);
+	if (_tilemapActor)
+	{
+		if (auto* shop = dynamic_cast<ShopUI*>(GetUIByName("ShopUI")); shop && shop->IsOpen())
+			shop->Close();
+		if (revived)
+		{
+			// Network dispatch precedes the current frame's outgoing inputs.
+			GET(NetMgr)->DiscardPendingActions();
+			_menu.Dismiss();
+			if (auto* bag = GetUIByName("Inven")) bag->SetVisible(false);
+			_quickSlots.Update(nullptr);
+			_rewardUntil = 0;
+		}
+		auto* local = GET(SceneMgr)->GetMyPlayer();
+		for (const auto layer : _actors)
+		{
+			for (auto* actor : layer)
+			{
+				if (actor == local || actor == _tilemapActor)
+					continue;
+				RemoveActor(actor);
+			}
+		}
+		if (auto* miniMap = dynamic_cast<MiniMap*>(GetUIByName("MiniMap")))
+			miniMap->RefreshTerrain();
+	}
+	else
+	{
+		_tilemapActor = new TilemapActor();
+		_tilemapActor->SetLayer(LAYER_BACKGROUND);
 		_tilemapActor->SetTilemap(tm);
 		_tilemapActor->SetShowDebug(false);
+		AddActor(_tilemapActor);
+	}
+
+	_mapId = map;
+	_reviveUntil = revived ? ::GetTickCount64() + 2400 : 0;
+	_reviveExperienceLost = experienceLost;
+	GameResources::AddMap(*this, LAYER_OBJECT, map);
+	if (crossing)
+		SyncHomeDoor(VillageMap::DoorCrossMs);
+	const auto& config = VillageMap::Map(map);
+	if (config.merchantX >= 0 && config.merchantY >= 0)
+	{
+		auto* merchant = SpawnObject<StoreNcp>({ config.merchantX, config.merchantY });
+		merchant->SetDir(DIR_DOWN);
+		merchant->SetState(IDLE);
 	}
 }
 
@@ -313,13 +683,19 @@ void GameScene::LoadUI()
 	mnBar->SetVisible(true);
 	mnBar->SetPos(Vec2(32 * 3, 32 * 3));
 
+	RectBar* experienceBar = new RectBar();
+	experienceBar->SetUIName("ExperienceBar");
+	experienceBar->SetSprite(GET(ResMgr)->GetSprite(L"ExperienceBar"));
+	experienceBar->SetVisible(true);
+	experienceBar->SetPos({ 104.f, 128.f });
+
 	//minimap
 	MiniMap* miniMap = new MiniMap();
 	miniMap->SetUIName("MiniMap");
 	miniMap->SetSize({ 150, 150 });
 	miniMap->SetSprite(miniMapSprite);
-	miniMap->SetVisible(GET(ResMgr)->GetTilemap(L"Tilemap_01") != nullptr);
-	miniMap->SetPos({ screenWidth - 32.f - miniMap->GetSize().x * 0.5f, 100.f });
+	miniMap->SetVisible(GET(ResMgr)->GetTilemap(L"ActiveMap") != nullptr);
+	miniMap->SetPos({ screenWidth - 32.f - miniMap->GetSize().x * 0.5f, 92.f });
 	miniMap->BeginPlay();
 
 	// 상점 (처음엔 숨김, EventTrigger가 연다)
@@ -331,7 +707,7 @@ void GameScene::LoadUI()
 	Sprite* invenSprite = GET(ResMgr)->GetSprite(L"Inven");
 	Inven* inven = new Inven();
 	const Vec2Int panelSize = invenSprite->GetSize();
-	inven->SetPos({ GWinSizeX - 32.f - panelSize.x * 0.5f, 12.f + panelSize.y * 0.5f });
+	inven->SetPos({ GWinSizeX - 32.f - panelSize.x * 0.5f, 56.f + panelSize.y * 0.5f });
 	inven->SetSprite(invenSprite);
 	inven->SetSize(panelSize);
 	inven->SetUIName("Inven");
@@ -340,10 +716,13 @@ void GameScene::LoadUI()
 	AddUI(hpBar);
 	AddUI(mpBar);
 	AddUI(mnBar);
+	AddUI(experienceBar);
 	AddUI(miniMap);
 	// Foreground windows draw after the HUD and minimap.
 	AddUI(shopUI);
 	AddUI(inven);
+	_menu.Bind(miniMap, inven, shopUI, _quickSlots);
+	_quickSlots.Bind(*inven, *shopUI);
 }
 
 void GameScene::Handle_S_AddObject(Protocol::S_AddObject& pkt)
@@ -354,7 +733,7 @@ void GameScene::Handle_S_AddObject(Protocol::S_AddObject& pkt)
 	for (int32 i = 0; i < size; i++)
 	{
 		const Protocol::ObjectInfo& info = pkt.objects(i);
-		if (myPlayerId == info.objectid())
+		if (myPlayerId == info.objectid() || info.map_id() != _mapId)
 			continue;
 
 		if (info.objecttype() == Protocol::OBJECT_TYPE_PLAYER)
@@ -364,6 +743,7 @@ void GameScene::Handle_S_AddObject(Protocol::S_AddObject& pkt)
 			player->SetState(info.state());
 			player->SetName(info.name());
 			player->info = info;
+			player->SyncCombatStats();
 		}
 		else if (info.objecttype() == Protocol::OBJECT_TYPE_MONSTER)
 		{
@@ -383,9 +763,9 @@ void GameScene::Handle_S_AddObject(Protocol::S_AddObject& pkt)
 			event->SetSprite(sprite);
 
 			// 상점 목록 (일단 하드코딩)
-			event->SetShop(L"포션 상점", {
-				{ Protocol::ITEM_TYPE_HP_POTION, L"HP 포션", 50, L"HP를 50 회복합니다." },
-				{ Protocol::ITEM_TYPE_MP_POTION, L"MP 포션", 50, L"MP를 50 회복합니다." },
+			event->SetShop(_mapId == VillageMap::EunhaMarketId ? L"은하슈퍼" : L"포션 상점", {
+				{ Protocol::ITEM_TYPE_HP_POTION, L"HP 포션", 50, L"HP를 30 회복합니다." },
+				{ Protocol::ITEM_TYPE_MP_POTION, L"MP 포션", 50, L"MP를 30 회복합니다." },
 			});
 
 			//AddActor(event);
@@ -584,9 +964,16 @@ bool GameScene::CanGo(Vec2Int cellPos)
 	if (tile == nullptr)
 		return false;
 
-	// 몬스터 충돌?
-	if (GetCreatureAt(cellPos) != nullptr)
-		return false;
+	for (const auto& entry : _residents)
+		if (entry.second->Blocks(cellPos))
+			return false;
+
+	// Keep entrances and stairs accessible even with a player on the landing.
+	if (auto* occupant = GetCreatureAt(cellPos))
+	{
+		if (!VillageMap::IsSharedLanding(_mapId, cellPos.x, cellPos.y) || !dynamic_cast<Player*>(occupant))
+			return false;
+	}
 
 	// 못가는 지역
 	for (Actor* actor : _actors[LAYER_OBJECT_BLOCK])

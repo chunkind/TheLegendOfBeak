@@ -2,6 +2,12 @@
 #include "framework.h"
 #include "Client.h"
 #include "Core.h"
+#include "MapEditScene.h"
+#include "MenuScene.h"
+#include "SceneMgr.h"
+#include <shellapi.h>
+
+#pragma comment(lib, "shell32.lib")
 
 HINSTANCE hInst;
 HWND g_hWnd;
@@ -25,6 +31,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     _In_ LPWSTR    lpCmdLine,
     _In_ int       nCmdShow)
 {
+    // Keep the compositor from resampling pixel art at fractional desktop DPI.
+    ::SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
     OnDebugMode(false); // 디버그용 콘솔
     
     // 1) 윈도우 창 정보 등록
@@ -34,7 +42,20 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     if (!InitInstance(hInstance, nCmdShow))
         return FALSE;
 
-    GET(Core)->Init(g_hWnd);
+    try
+    {
+        VillageMap::ValidateClientAssets();
+        int count = 0;
+        LPWSTR* args = ::CommandLineToArgvW(::GetCommandLineW(), &count);
+        const bool mapEdit = args && count > 1 && std::wstring_view(args[1]) == L"--mapedit";
+        ::LocalFree(args);
+        GET(Core)->Init(g_hWnd, mapEdit);
+    }
+    catch (const std::exception& error)
+    {
+        ::MessageBoxA(g_hWnd, error.what(), "Map initialization failed", MB_OK | MB_ICONERROR);
+        return 1;
+    }
 
     MSG msg = {};
     uint64 prevTick = 0;
@@ -94,7 +115,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
     hInst = hInstance;
 
     RECT windowRect = { 0, 0, GWinSizeX, GWinSizeY };
-    ::AdjustWindowRect(&windowRect, WS_OVERLAPPEDWINDOW, false);
+    ::AdjustWindowRectExForDpi(&windowRect, WS_OVERLAPPEDWINDOW, false, 0, ::GetDpiForSystem());
 
     g_hWnd = ::CreateWindowW(L"key", GAME_TITLE.c_str(), WS_OVERLAPPEDWINDOW,
         CW_USEDEFAULT, 0, windowRect.right - windowRect.left, windowRect.bottom - windowRect.top, nullptr, nullptr, hInstance, nullptr);
@@ -163,13 +184,43 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
         ::EndPaint(hWnd, &ps);
     }
     break;
+    case WM_SYSKEYDOWN:
+        // Windows can deliver F10 as a system key. Leave Alt shortcuts intact.
+        if (wParam != VK_F10 || (lParam & (1L << 29)))
+            return ::DefWindowProc(hWnd, message, wParam, lParam);
+        [[fallthrough]];
     case WM_KEYDOWN:
+        if (wParam == VK_F10 && GET(SceneMgr)->GetSceneType() == SceneType::GameScene)
+        {
+            if ((lParam & (1L << 30)) == 0)
+                GET(Core)->ToggleIntegerScale();
+            return 0;
+        }
         if (wParam != VK_F11)
             return ::DefWindowProc(hWnd, message, wParam, lParam);
 
         if ((lParam & (1L << 30)) == 0) // Ignore keyboard auto-repeat.
             ToggleFullscreen(hWnd);
         return 0;
+    case WM_SETCURSOR:
+        if (LOWORD(lParam) == HTCLIENT)
+        {
+            auto* menu = dynamic_cast<MenuScene*>(GET(SceneMgr)->GetCurrentScene());
+            if (menu && menu->Pointer())
+            {
+                ::SetCursor(menu->Pointer());
+                return TRUE;
+            }
+        }
+        return ::DefWindowProc(hWnd, message, wParam, lParam);
+    case WM_CLOSE:
+        if (auto* editor = dynamic_cast<MapEditScene*>(GET(SceneMgr)->GetCurrentScene()))
+        {
+            if (editor->HasEdits() && ::MessageBoxW(hWnd, L"저장하지 않은 변경을 버리고 닫으시겠습니까?",
+                L"맵 편집기", MB_YESNO | MB_DEFBUTTON2 | MB_ICONWARNING) != IDYES)
+                return 0;
+        }
+        return ::DefWindowProc(hWnd, message, wParam, lParam);
     case WM_DESTROY:
         ::PostQuitMessage(0);
         break;

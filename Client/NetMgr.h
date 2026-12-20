@@ -11,6 +11,7 @@ public:
 	void Clear();
 	void Update();
 	void SyncToServer();
+	void DiscardPendingActions() { _sendQueue = {}; }
 
 	ServerSessionRef CreateSession();
 	void RegisterPacket(SendBufferRef sendBuffer);

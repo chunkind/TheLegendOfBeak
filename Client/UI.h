@@ -30,10 +30,11 @@ public:
 	void SetSprite(Sprite* sprite) { _sprite = sprite; }
 	Sprite* GetSprite() { return _sprite; }
 
-protected:
+	static void DrawCooldownShade(HDC dc, int x, int y, float ratio);
 	static void DrawSprite(HDC dc, const wchar_t* key, int x, int y, int scale = 1);
 	static void DrawItemIcon(HDC dc, Protocol::ITEM_TYPE type, int x, int y, int scale = 1);
 
+protected:
 	bool	_visible = false;
 	string	_uiName = "";
 	Vec2	_pos = { 0, 0 };

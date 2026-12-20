@@ -4,6 +4,7 @@
 #include "Flipbook.h"
 #include "Texture.h"
 #include "SceneMgr.h"
+#include "GameScene.h"
 #include "ResMgr.h"
 #include "TimeMgr.h"
 
@@ -14,15 +15,21 @@ namespace
 
 StoreNcp::StoreNcp()
 {
-	_flipbookIdle[DIR_UP] = GET(ResMgr)->GetFlipbook(L"FB_StoreNcpIdleUp");
-	_flipbookIdle[DIR_DOWN] = GET(ResMgr)->GetFlipbook(L"FB_StoreNcpIdleDown");
-	_flipbookIdle[DIR_LEFT] = GET(ResMgr)->GetFlipbook(L"FB_StoreNcpIdleLeft");
-	_flipbookIdle[DIR_RIGHT] = GET(ResMgr)->GetFlipbook(L"FB_StoreNcpIdleRight");
-
-	_flipbookMove[DIR_UP] = GET(ResMgr)->GetFlipbook(L"FB_StoreNcpMoveUp");
-	_flipbookMove[DIR_DOWN] = GET(ResMgr)->GetFlipbook(L"FB_StoreNcpMoveDown");
-	_flipbookMove[DIR_LEFT] = GET(ResMgr)->GetFlipbook(L"FB_StoreNcpMoveLeft");
-	_flipbookMove[DIR_RIGHT] = GET(ResMgr)->GetFlipbook(L"FB_StoreNcpMoveRight");
+	auto* scene = GET(SceneMgr)->GetGameScene();
+	const bool neuti = scene && (scene->GetMapId() == VillageMap::Neuti95Id ||
+		scene->GetMapId() == VillageMap::EunhaMarketId);
+	if (neuti)
+		_alpha = 255;
+	const wstring prefix = neuti ? L"FB_NeutiShop" : L"FB_StoreNcp";
+	auto load = [&](Dir dir, const wchar_t* name)
+	{
+		_flipbookIdle[dir] = GET(ResMgr)->GetFlipbook(prefix + L"Idle" + name);
+		_flipbookMove[dir] = GET(ResMgr)->GetFlipbook(prefix + L"Move" + name);
+	};
+	load(DIR_UP, L"Up");
+	load(DIR_DOWN, L"Down");
+	load(DIR_LEFT, L"Left");
+	load(DIR_RIGHT, L"Right");
 }
 
 StoreNcp::~StoreNcp()

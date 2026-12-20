@@ -4,6 +4,9 @@
 #include "Flipbook.h"
 #include "Scene.h"
 #include "SpriteActor.h"
+#include "TownResident.h"
+#include "HomeDoor.h"
+#include "WaterShimmer.h"
 #include "Texture.h"
 #include <algorithm>
 #include <fstream>
@@ -26,7 +29,6 @@ namespace GameResources
 	// so calling this more than once is safe.
 	void LoadAll()
 	{
-		LoadVillage();
 		LoadTextures();
 		LoadSprites();
 
@@ -46,19 +48,36 @@ namespace GameResources
 		GET(ResMgr)->LoadSound(L"Attack", L"Sound\\Sword.wav");
 	}
 
-	void LoadVillage()
+	void AddMap(Scene& scene, LAYER_TYPE layer, VillageMap::Id map)
 	{
+		const auto& config = VillageMap::Map(map);
+		const auto prefix = std::format(L"Map_{}_", map);
 		auto* resources = GET(ResMgr);
-		auto* ground = resources->LoadTexture(L"Stage01", L"Sprite\\Map\\main01.bmp");
-		resources->CreateSprite(L"Stage01", ground);
-	}
+		auto addLayer = [&](const wstring& key, const wstring& file, LAYER_TYPE target)
+		{
+			auto* texture = resources->LoadTexture(key, L"Sprite\\Map\\" + file);
+			auto* actor = new SpriteActor();
+			actor->SetSprite(resources->CreateSprite(key, texture));
+			actor->SetCenterPos(false);
+			actor->SetAlpha(VillageMap::IsInterior(map));
+			actor->SetLayer(target);
+			scene.AddActor(actor);
+			return actor->GetSprite();
+		};
+		const bool homeDoor = layer == LAYER_OBJECT && map == VillageMap::HeroHomeId;
+		// The editor uses the original flattened doorway. Use a separate cache key
+		// for the playable floor with the old angled door removed.
+		auto* ground = homeDoor
+			? addLayer(L"HeroHomeDoorBase", L"hero_home_door_base_a.bmp", LAYER_BACKGROUND)
+			: addLayer(prefix + L"Ground", config.background, LAYER_BACKGROUND);
+		if (homeDoor)
+			scene.AddActor(new HomeDoor(HomeDoor::Kind::Inside, { 304.f, 336.f }));
+		// Draw on top of the water but below piers, bridges and all characters.
+		if (layer == LAYER_OBJECT && ground && !VillageMap::IsInterior(map))
+			scene.AddActor(new WaterShimmer(*ground));
 
-	void AddVillageObjects(Scene& scene, LAYER_TYPE layer)
-	{
-		auto* resources = GET(ResMgr);
-		const auto folder = resources->GetResourcePath() / L"Sprite\\Map";
 		vector<SpriteActor*> props;
-		auto place = [&](Sprite* sprite, float cellX, int cellY, Vec2Int pivot, bool alpha = false)
+		auto place = [&](Sprite* sprite, float cellX, int cellY, Vec2Int pivot, bool alpha)
 		{
 			auto* prop = new SpriteActor();
 			prop->SetSprite(sprite);
@@ -69,66 +88,123 @@ namespace GameResources
 			props.push_back(prop);
 		};
 
-		// Village objects share the same atlas format. The anchor row controls depth.
-		auto loadAtlas = [&](const wstring& name, const wstring& textureKey, const wstring& spritePrefix)
+		// The order in Maps.txt breaks ties between props anchored on the same row.
+		for (const auto& art : config.layers)
 		{
-			std::ifstream placements{ folder / (name + L".txt") };
-			if (!placements)
-				return;
+			if (art.kind == "foreground")
+				continue;
 
-			auto* sheet = resources->LoadTexture(textureKey, L"Sprite\\Map\\" + name + L".bmp");
+			const auto key = prefix + L"Props_" + art.name;
+			std::ifstream placements(VillageMap::PlacementFile(art.name).c_str());
+			if (!placements)
+				continue;
+
+			auto* sheet = resources->LoadTexture(key, L"Sprite\\Map\\" + art.name + L".bmp");
 			const auto size = sheet->GetSize();
-			// Map cell, atlas rectangle and pivot relative to its top left.
-			// Border trees can have their trunks outside the visible map.
+			if (art.kind == "lanterns")
+			{
+				constexpr int frameWidth = 40;
+				int x, y, frame;
+				while (placements >> x >> y >> frame)
+				{
+					if (x < 0 || x >= VillageMap::Width || y < 0 || y >= VillageMap::Height || frame < 0 || frame >= size.x / frameWidth)
+						continue;
+
+					auto* sprite = resources->CreateSprite(std::format(L"{}_Lamp_{}", key, frame),
+						sheet, frame * frameWidth, 0, frameWidth, size.y);
+					place(sprite, static_cast<float>(x), y, { frameWidth / 2, size.y - GPixcelHeight / 2 }, false);
+				}
+				continue;
+			}
+
+			// Atlas rectangles can have pivots outside the visible map (border trees).
 			float cellX;
 			int cellY, x, y, w, h, pivotX, pivotY;
+			const bool residents = map == VillageMap::Neuti95Id && art.name == L"neuti95_people";
+			uint32 placement = 0;
 			while (placements >> cellX >> cellY >> x >> y >> w >> h >> pivotX >> pivotY)
 			{
+				const uint32 id = placement++;
 				if (x < 0 || y < 0 || w <= 0 || h <= 0 || x > size.x - w || y > size.y - h)
 					continue;
 
-				auto* sprite = resources->CreateSprite(std::format(L"{}_{}_{}", spritePrefix, x, y), sheet, x, y, w, h);
-				place(sprite, cellX, cellY, { pivotX, pivotY }, true);
-			}
-		};
-
-		// Decks sort behind the first walkable row. Rails and posts use their own rows.
-		loadAtlas(L"main01_bridges", L"VillageBridges", L"VillageBridge");
-		loadAtlas(L"main01_dock", L"VillageDock", L"VillageDock");
-
-		// Place walls before lamps and other props on the same row.
-		loadAtlas(L"main01_walls", L"VillageWalls", L"VillageWall");
-
-		if (std::ifstream lamps{ folder / L"main01_lanterns.txt" })
-		{
-			auto* sheet = resources->LoadTexture(L"VillageLanterns", L"Sprite\\Map\\main01_lanterns.bmp");
-			constexpr int frameWidth = 40;
-			const auto size = sheet->GetSize();
-			int x, y, frame;
-			while (lamps >> x >> y >> frame)
-			{
-				if (x < 0 || x >= GMapWidth || y < 0 || y >= GMapHeight || frame < 0 || frame >= size.x / frameWidth)
+				const bool town = layer == LAYER_OBJECT && map == VillageMap::Neuti95Id;
+				const Vec2 anchor{ (cellX + 0.5f) * GPixcelWidth, (cellY + 0.5f) * GPixcelHeight };
+				if (town && art.name == L"neuti95_props" && cellX == 20 && cellY == 33 && w == 96 && h == 64)
+				{
+					props.push_back(new HomeDoor(HomeDoor::Kind::Gate, anchor));
 					continue;
+				}
 
-				auto* sprite = resources->CreateSprite(std::format(L"VillageLantern_{}", frame),
-					sheet, frame * frameWidth, 0, frameWidth, size.y);
-				place(sprite, static_cast<float>(x), y, { frameWidth / 2, size.y - GPixcelHeight / 2 });
+				// Use the same portrait in the map editor. The original column identifies the pose.
+				if (residents && id < VillageMap::FirstSchoolResident && x / 32 < VillageMap::FirstSchoolColumn)
+				{
+					if (id == VillageMap::GicheolId && VillageMap::HasMap(VillageMap::ArcadeId))
+						continue;
+					auto* resident = new TownResident(id, x / 32, { static_cast<int>(cellX), cellY }, { pivotX, pivotY });
+					resident->SetLayer(layer);
+					props.push_back(resident);
+					continue;
+				}
+
+				// The sleeper reuses the pillow and quilt from the bed sprite.
+				const auto spriteKey = map == VillageMap::HeroHomeId && art.name == L"hero_home_bed"
+					? L"HeroHomeBed" : std::format(L"{}_{}_{}_{}_{}", key, x, y, w, h);
+				auto* sprite = resources->CreateSprite(spriteKey, sheet, x, y, w, h);
+				place(sprite, cellX, cellY, { pivotX, pivotY }, true);
+				// Same sort anchor as the house so its door stays behind every closer actor.
+				if (town && art.name == L"neuti95_buildings" && cellX == 20 && cellY == 28)
+					props.push_back(new HomeDoor(HomeDoor::Kind::Outside, anchor));
 			}
 		}
 
-		loadAtlas(L"main01_buildings", L"VillageBuildings", L"VillageBuilding");
-		loadAtlas(L"main01_wells_jars", L"VillageWellsAndJars", L"VillageWellJar");
-		loadAtlas(L"main01_jumak_furniture", L"VillageJumakFurniture", L"VillageFurniture");
-		loadAtlas(L"main01_jumak_stove", L"VillageJumakStove", L"VillageStove");
-		loadAtlas(L"main01_rocks_shrubs", L"VillageRocksAndShrubs", L"VillageRockShrub");
-		loadAtlas(L"main01_trees", L"VillageTrees", L"VillageTree");
+		// In the editor the residents stay on their starting cells. In play the server sends steps.
+		for (const auto& person : config.indoorResidents)
+		{
+			auto* resident = new TownResident(person.id, person.column, { person.x, person.y }, { 16, 48 });
+			resident->SetLayer(layer);
+			props.push_back(resident);
+		}
 
-		// The map editor draws props below its grid in insertion order.
+		// Keep the booth behind its counter and place the boy on top of the racing stool.
+		if (map == VillageMap::ArcadeId)
+		{
+			resources->LoadTexture(L"ArcadeRps", L"Sprite\\UI\\ui_rps_a.bmp");
+			for (const auto* cue : { L"RpsStart", L"RpsRoll", L"RpsWin", L"RpsDraw", L"RpsLose" })
+				resources->LoadSound(cue, std::format(L"Sound\\{}.wav", cue));
+
+			auto* owner = resources->CreateSprite(L"ArcadeOwner",
+				resources->LoadTexture(L"ArcadeOwner", L"Sprite\\Map\\arcade_owner.bmp"));
+			auto* boy = resources->CreateSprite(L"ArcadeBoy",
+				resources->LoadTexture(L"ArcadeBoy", L"Sprite\\Map\\arcade_boy.bmp"));
+			auto* cast = resources->LoadTexture(L"NeutiCast", L"Sprite\\Map\\neuti95_cast.bmp");
+			auto* portrait = resources->CreateSprite(L"ArcadeBoyPortrait", cast,
+				VillageMap::GicheolId * 32, 0, 32, 64);
+
+			auto* clerk = new TownResident(VillageMap::ArcadeOwnerId,
+				{ VillageMap::ArcadeOwnerX, VillageMap::ArcadeOwnerY }, { 16, 48 }, owner, owner);
+			auto* gamer = new TownResident(VillageMap::GicheolId,
+				{ VillageMap::ArcadeSeatX, VillageMap::ArcadeSeatY }, { 16, 69 }, boy, portrait);
+			for (auto* person : { clerk, gamer })
+			{
+				person->SetLayer(layer);
+				props.push_back(person);
+			}
+		}
+
+		// The map editor draws the entire scene below its collision grid.
 		std::stable_sort(props.begin(), props.end(), [](Actor* a, Actor* b) {
 			return a->GetPos().y < b->GetPos().y;
 		});
 		for (auto* prop : props)
 			scene.AddActor(prop);
+
+		for (const auto& art : config.layers)
+		{
+			if (art.kind == "foreground")
+				addLayer(prefix + L"Foreground_" + art.name, art.name + L".bmp",
+					layer == LAYER_BACKGROUND ? LAYER_BACKGROUND : LAYER_FOREGROUND);
+		}
 	}
 
 	void LoadTextures()
@@ -148,10 +224,12 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"PlayerHariWalk", L"Sprite\\Player\\hari_walk_a.bmp");
 		GET(ResMgr)->LoadTexture(L"PlayerHariPunch", L"Sprite\\Player\\hari_punch_a.bmp");
 		GET(ResMgr)->LoadTexture(L"PlayerHariBow", L"Sprite\\Player\\hari_bow_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerHariGear", L"Sprite\\Player\\hari_gear_a.bmp");
 
 
 		GET(ResMgr)->LoadTexture(L"StoreNcpIdle", L"Sprite\\Player\\lady001_idle.bmp");
 		GET(ResMgr)->LoadTexture(L"StoreNcpMove", L"Sprite\\Player\\lady001_move.bmp");
+		GET(ResMgr)->LoadTexture(L"NeutiShop", L"Sprite\\Map\\neuti95_shop.bmp");
 		for (const wchar_t* motion : { L"idle", L"move", L"peck", L"hurt", L"death" })
 		{
 			const wstring key = wstring(L"chicken_") + motion;
@@ -169,6 +247,9 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"Inven", L"Sprite\\UI\\ui_inven_a.bmp");
 		GET(ResMgr)->LoadTexture(L"InvenHeader", L"Sprite\\UI\\ui_inven_header_a.bmp");
 		GET(ResMgr)->LoadTexture(L"Items", L"Sprite\\UI\\ui_items_a.bmp");
+		GET(ResMgr)->LoadTexture(L"QuickAttacks", L"Sprite\\UI\\ui_quick_attacks_a.bmp");
+		GET(ResMgr)->LoadTexture(L"SkillIcons", L"Sprite\\UI\\ui_skills_a.bmp");
+		GET(ResMgr)->LoadTexture(L"Equipment", L"Sprite\\UI\\ui_equipment_a.bmp");
 		GET(ResMgr)->LoadTexture(L"Shop", L"Sprite\\UI\\ui_shop_a.bmp");
 		GET(ResMgr)->LoadTexture(L"ShopParts", L"Sprite\\UI\\ui_shop_parts_a.bmp");
 		GET(ResMgr)->LoadTexture(L"MonsterUI", L"Sprite\\UI\\ui_monster_a.bmp");
@@ -190,6 +271,8 @@ namespace GameResources
 		GET(ResMgr)->CreateSprite(L"HpBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 0, 32 * 4, 32);
 		GET(ResMgr)->CreateSprite(L"MpBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 1, 32 * 4, 32);
 		GET(ResMgr)->CreateSprite(L"MoneyBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 2, 32 * 4, 32);
+		// Reuse the parchment counter without its coin.
+		GET(ResMgr)->CreateSprite(L"ExperienceBar", GET(ResMgr)->GetTexture(L"RectBar"), 20, 64, 104, 32);
 		GET(ResMgr)->CreateSprite(L"MiniMap", GET(ResMgr)->GetTexture(L"MiniMap"), 0, 0, 32 * 8, 32 * 8);
 		GET(ResMgr)->CreateSprite(L"MsgBox", GET(ResMgr)->GetTexture(L"MsgBox"));
 		GET(ResMgr)->CreateSprite(L"Inven", GET(ResMgr)->GetTexture(L"Inven"));
@@ -212,6 +295,21 @@ namespace GameResources
 		GET(ResMgr)->CreateSprite(L"ShopBuyDisabled", shopParts, 288, 72, 144, 44);
 		GET(ResMgr)->CreateSprite(L"ShopCoin", shopParts, 0, 118, 24, 24);
 
+		auto* skills = GET(ResMgr)->GetTexture(L"SkillIcons");
+		constexpr const wchar_t* icons[]{ L"SkillHeal", L"SkillPunch", L"SkillShot", L"SkillDodge", L"SkillLock" };
+		for (int i = 0; i < std::size(icons); ++i)
+			GET(ResMgr)->CreateSprite(icons[i], skills, i * 32, 0, 32, 32);
+
+		auto* attacks = GET(ResMgr)->GetTexture(L"QuickAttacks");
+		GET(ResMgr)->CreateSprite(L"QuickFist", attacks, 0, 0, 32, 32);
+		GET(ResMgr)->CreateSprite(L"QuickGloves", attacks, 32, 0, 32, 32);
+		GET(ResMgr)->CreateSprite(L"QuickBow", attacks, 64, 0, 32, 32);
+		auto* gear = GET(ResMgr)->GetTexture(L"Equipment");
+		GET(ResMgr)->CreateSprite(L"GearGloves", gear, 0, 0, 32, 32);
+		GET(ResMgr)->CreateSprite(L"GearBow", gear, 32, 0, 32, 32);
+		GET(ResMgr)->CreateSprite(L"GearDenim", gear, 64, 0, 32, 32);
+		GET(ResMgr)->CreateSprite(L"GearCatcher", gear, 96, 0, 32, 32);
+
 		auto* monsterUI = GET(ResMgr)->GetTexture(L"MonsterUI");
 		GET(ResMgr)->CreateSprite(L"MonsterHpTrack", monsterUI, 4, 2, 40, 5);
 		GET(ResMgr)->CreateSprite(L"MonsterHpFill", monsterUI, 5, 10, 38, 3);
@@ -230,44 +328,45 @@ namespace GameResources
 
 	void LoadPlayer()
 	{
-		const Vec2Int size = { 32 * 2, 32 * 2 };
+		// The Hari sheets store per-pixel alpha for both local and remote players.
+		// Each item's four rows contain idle, walk, punch and bow frames in that order.
+		int32 column = 0;
+		auto load = [&column](const wstring& prefix, const wstring& texture, int32 lastFrame, bool loop)
+		{
+			FlipbookInfo clip;
+			clip.texture = GET(ResMgr)->GetTexture(texture);
+			clip.size = { 64, 64 };
+			clip.end = lastFrame;
+			clip.layerStart = column;
+			column += lastFrame + 1;
+			clip.duration = 0.8f;
+			clip.loop = loop;
+			clip.useAlpha = true;
+			for (const wchar_t* direction : { L"Up", L"Down", L"Left", L"Right" })
+			{
+				clip.name = prefix + direction;
+				GET(ResMgr)->CreateFlipbook(clip.name)->SetInfo(clip);
+				++clip.line;
+			}
+		};
 
-		// IDLE
-		CreateFlipbook(L"FB_IdleUp",      L"PlayerHariIdle",  size, 0, 4, 0, 0.8f);
-		CreateFlipbook(L"FB_IdleDown",    L"PlayerHariIdle",  size, 0, 4, 1, 0.8f);
-		CreateFlipbook(L"FB_IdleLeft",    L"PlayerHariIdle",  size, 0, 4, 2, 0.8f);
-		CreateFlipbook(L"FB_IdleRight",   L"PlayerHariIdle",  size, 0, 4, 3, 0.8f);
-		// MOVE
-		CreateFlipbook(L"FB_MoveUp",      L"PlayerHariWalk",  size, 0, 7, 0, 0.8f);
-		CreateFlipbook(L"FB_MoveDown",    L"PlayerHariWalk",  size, 0, 7, 1, 0.8f);
-		CreateFlipbook(L"FB_MoveLeft",    L"PlayerHariWalk",  size, 0, 7, 2, 0.8f);
-		CreateFlipbook(L"FB_MoveRight",   L"PlayerHariWalk",  size, 0, 7, 3, 0.8f);
-		// SKILL
-		CreateFlipbook(L"FB_AttackUp",    L"PlayerHariPunch", size, 0, 6, 0, 0.8f, false);
-		CreateFlipbook(L"FB_AttackDown",  L"PlayerHariPunch", size, 0, 6, 1, 0.8f, false);
-		CreateFlipbook(L"FB_AttackLeft",  L"PlayerHariPunch", size, 0, 6, 2, 0.8f, false);
-		CreateFlipbook(L"FB_AttackRight", L"PlayerHariPunch", size, 0, 6, 3, 0.8f, false);
-		// BOW
-		CreateFlipbook(L"FB_BowUp",       L"PlayerHariBow",   size, 0, 6, 0, 0.8f, false);
-		CreateFlipbook(L"FB_BowDown",     L"PlayerHariBow",   size, 0, 6, 1, 0.8f, false);
-		CreateFlipbook(L"FB_BowLeft",     L"PlayerHariBow",   size, 0, 6, 2, 0.8f, false);
-		CreateFlipbook(L"FB_BowRight",    L"PlayerHariBow",   size, 0, 6, 3, 0.8f, false);
+		load(L"FB_Idle",   L"PlayerHariIdle",  4, true);
+		load(L"FB_Move",   L"PlayerHariWalk",  7, true);
+		load(L"FB_Attack", L"PlayerHariPunch", 6, false);
+		load(L"FB_Bow",    L"PlayerHariBow",   6, false);
 	}
 
 	void LoadNpc()
 	{
-		const Vec2Int size = { 64, 64 };
-
-		// IDLE
-		CreateFlipbook(L"FB_StoreNcpIdleUp",    L"StoreNcpIdle", size, 0, 6, 0, 0.5f);
-		CreateFlipbook(L"FB_StoreNcpIdleDown",  L"StoreNcpIdle", size, 0, 6, 1, 0.5f);
-		CreateFlipbook(L"FB_StoreNcpIdleLeft",  L"StoreNcpIdle", size, 0, 6, 2, 0.5f);
-		CreateFlipbook(L"FB_StoreNcpIdleRight", L"StoreNcpIdle", size, 0, 6, 3, 0.5f);
-		// MOVE
-		CreateFlipbook(L"FB_StoreNcpMoveUp",    L"StoreNcpMove", size, 0, 6, 0, 0.5f);
-		CreateFlipbook(L"FB_StoreNcpMoveDown",  L"StoreNcpMove", size, 0, 6, 1, 0.5f);
-		CreateFlipbook(L"FB_StoreNcpMoveLeft",  L"StoreNcpMove", size, 0, 6, 2, 0.5f);
-		CreateFlipbook(L"FB_StoreNcpMoveRight", L"StoreNcpMove", size, 0, 6, 3, 0.5f);
+		const wchar_t* directions[] = { L"Up", L"Down", L"Left", L"Right" };
+		for (int row = 0; row < 4; ++row)
+		{
+			const auto dir = directions[row];
+			CreateFlipbook(std::format(L"FB_StoreNcpIdle{}", dir), L"StoreNcpIdle", { 64, 64 }, 0, 6, row, 0.5f);
+			CreateFlipbook(std::format(L"FB_StoreNcpMove{}", dir), L"StoreNcpMove", { 64, 64 }, 0, 6, row, 0.5f);
+			CreateFlipbook(std::format(L"FB_NeutiShopIdle{}", dir), L"NeutiShop", { 32, 64 }, 0, 11, row, 2.4f);
+			CreateFlipbook(std::format(L"FB_NeutiShopMove{}", dir), L"NeutiShop", { 32, 64 }, 0, 3, row + 4, 0.7f);
+		}
 	}
 
 	void LoadMonster()

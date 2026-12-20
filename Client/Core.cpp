@@ -8,6 +8,7 @@
 #include "SoundMgr.h"
 #include "NetMgr.h"
 #include <objbase.h>
+#include <algorithm>
 
 Core::Core()
 {
@@ -21,7 +22,7 @@ Core::~Core()
 	::CoUninitialize();
 }
 
-void Core::Init(HWND hwnd)
+void Core::Init(HWND hwnd, bool mapEdit)
 {
 #ifdef _DEBUG
 	// Report after static managers have also been destroyed.
@@ -41,12 +42,7 @@ void Core::Init(HWND hwnd)
 	GET(SceneMgr)->Init();
 	GET(ResMgr)->Init(hwnd, VillageMap::ResourceRoot());
 
-	//GET(SoundMgr)->Init(hwnd);
-
-	//GET(SceneMgr)->ChangeScene(SceneType::VideoScene);
-	GET(SceneMgr)->ChangeScene(SceneType::GameScene);
-
-	//GET(NetMgr)->Init();
+	GET(SceneMgr)->ChangeScene(mapEdit ? SceneType::MapEditScene : SceneType::VideoScene);
 }
 
 void Core::Shutdown()
@@ -56,16 +52,21 @@ void Core::Shutdown()
 	GET(ResMgr)->Clear();
 }
 
-static RECT GetGameViewport(HWND hwnd)
+static RECT GetGameViewport(HWND hwnd, bool integerScale)
 {
 	RECT client = {};
 	if (::IsIconic(hwnd) || !::GetClientRect(hwnd, &client) || ::IsRectEmpty(&client))
 		return {};
 
-	// Fit the game inside the client area, rounding only the scaled dimension.
 	int width = client.right;
 	int height = client.bottom;
-	if (width * GWinSizeY > height * GWinSizeX)
+	const int scale = (std::min)(width / GWinSizeX, height / GWinSizeY);
+	if (integerScale && scale >= 1)
+	{
+		width = GWinSizeX * scale;
+		height = GWinSizeY * scale;
+	}
+	else if (width * GWinSizeY > height * GWinSizeX)
 		width = ::MulDiv(height, GWinSizeX, GWinSizeY);
 	else
 		height = ::MulDiv(width, GWinSizeY, GWinSizeX);
@@ -78,10 +79,31 @@ static RECT GetGameViewport(HWND hwnd)
 void Core::Update()
 {
 	GET(TimeMgr)->Update();
-	_viewport = GetGameViewport(_hwnd);
-	GET(InputMgr)->Update(_viewport);
-	GET(SceneMgr)->Update();
-	//GET(NetMgr)->Update();
+	auto* scenes = GET(SceneMgr);
+	const auto scene = scenes->GetSceneType();
+	const bool integerScale = _integerScale && scene == SceneType::GameScene;
+	auto viewport = GetGameViewport(_hwnd, integerScale);
+	GET(InputMgr)->Update(viewport);
+	scenes->Update();
+
+	// Both scene transitions and the settings menu can change scaling this frame.
+	const bool renderIntegerScale = _integerScale && scenes->GetSceneType() == SceneType::GameScene;
+	if (integerScale != renderIntegerScale)
+		viewport = GetGameViewport(_hwnd, renderIntegerScale);
+
+	if (::EqualRect(&_viewport, &viewport))
+		return;
+	_viewport = viewport;
+	if (::IsRectEmpty(&_viewport))
+		return;
+
+	// Scene switches and F10 can expose margins even without a window resize.
+	RECT client = {};
+	::GetClientRect(_hwnd, &client);
+	HDC dc = ::GetDC(_hwnd);
+	::ExcludeClipRect(dc, viewport.left, viewport.top, viewport.right, viewport.bottom);
+	::FillRect(dc, &client, reinterpret_cast<HBRUSH>(::GetStockObject(BLACK_BRUSH)));
+	::ReleaseDC(_hwnd, dc);
 }
 
 void Core::Render()
@@ -98,13 +120,13 @@ void Core::Render()
 	if (currScene != SceneType::VideoScene)
 	{
 		GameScene* game = GET(SceneMgr)->GetGameScene();
-		if (!game || game->IsDebuggerVisible())
+		if (game && game->IsDebuggerVisible())
 		{
 			const POINT mouse = GET(InputMgr)->GetMousePos();
 			const wstring position = std::format(L"Mouse({0}, {1})", mouse.x, mouse.y);
 			const wstring timing = std::format(L"FPS({0}), DT({1})", GET(TimeMgr)->GetFps(), DT);
-			::TextOut(hdcBack, game ? 180 : 20, 10, position.c_str(), static_cast<int32>(position.size()));
-			::TextOut(hdcBack, game ? 180 : 550, game ? 30 : 10, timing.c_str(), static_cast<int32>(timing.size()));
+			::TextOut(hdcBack, 180, 10, position.c_str(), static_cast<int32>(position.size()));
+			::TextOut(hdcBack, 180, 30, timing.c_str(), static_cast<int32>(timing.size()));
 		}
 
 		// The black window background fills the margins when the window is resized.

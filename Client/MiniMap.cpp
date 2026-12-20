@@ -26,7 +26,7 @@ MiniMap::~MiniMap()
 void MiniMap::BeginPlay()
 {
 	// 타일맵 가져오기
-	_tm = GET(ResMgr)->GetTilemap(L"Tilemap_01");
+	_tm = GET(ResMgr)->GetTilemap(L"ActiveMap");
 	if (_tm == nullptr)
 		return;
 
@@ -59,6 +59,15 @@ void MiniMap::BeginPlay()
 		return;
 	}
 
+	RefreshTerrain();
+}
+
+void MiniMap::RefreshTerrain()
+{
+	if (!_terrainDC || !_tm)
+		return;
+
+	const Vec2Int mapSize = _tm->GetMapSize();
 	// 2. 메모리 DC에 타일 색칠
 	for (int32 y = 0; y < mapSize.y; y++)
 	{
@@ -78,7 +87,11 @@ void MiniMap::BeginPlay()
 
 void MiniMap::Render(HDC hdc)
 {
-	if (_sprite == nullptr)
+	// Skip interiors without changing the player's minimap preference.
+	GameScene* curScene = GET(SceneMgr)->GetGameScene();
+	if (!curScene || VillageMap::IsInterior(curScene->GetMapId()))
+		return;
+	if (_sprite == nullptr || _tm == nullptr)
 		return;
 
 	// 32bit BMP(premultiplied alpha)의 알파 채널로 투명 처리 + 전체 반투명
@@ -102,59 +115,51 @@ void MiniMap::Render(HDC hdc)
 		_sprite->GetSize().y,
 		bf);
 
-	// 지형: 미리 그려둔 비트맵을 미니맵 스크린 크기로 늘려서 복사
+	// Crop away the padding in the shared 100 x 100 grid. Use the same
+	// centered projection for the terrain and every marker.
+	const auto id = curScene->GetMapId();
+	const Vec2Int mapSize{ VillageMap::Columns(id), VillageMap::Rows(id) };
+	const float scale = (std::min)(float(_scrinSize.x) / mapSize.x, float(_scrinSize.y) / mapSize.y);
+	const int width = int(mapSize.x * scale + 0.5f), height = int(mapSize.y * scale + 0.5f);
+	const int padX = (_scrinSize.x - width) / 2, padY = (_scrinSize.y - height) / 2;
 	if (_terrainDC != nullptr)
 	{
-		Vec2Int mapSize = _tm->GetMapSize();
-		int32 marginX = _size.x - _scrinSize.x;
-		int32 marginY = _size.y - _scrinSize.y;
-
-		::StretchBlt(hdc,
-			(int32)_pos.x - _size.x / 2 + marginX / 2,
-			(int32)_pos.y - _size.y / 2 + marginY / 2,
-			_scrinSize.x,
-			_scrinSize.y,
+		const int left = int(_pos.x) - _scrinSize.x / 2, top = int(_pos.y) - _scrinSize.y / 2;
+		if (padX || padY)
+		{
+			const RECT panel{ left, top, left + _scrinSize.x, top + _scrinSize.y };
+			const auto previous = ::SetDCBrushColor(hdc, RGB(60, 55, 50));
+			::FillRect(hdc, &panel, static_cast<HBRUSH>(::GetStockObject(DC_BRUSH)));
+			::SetDCBrushColor(hdc, previous);
+		}
+		::StretchBlt(hdc, left + padX, top + padY, width, height,
 			_terrainDC,
 			0, 0,
 			mapSize.x, mapSize.y,
 			SRCCOPY);
 	}
 
-	// 오브잭트 얻어오기
-	GameScene* curScene = (GameScene*)GET(SceneMgr)->GetCurrentScene();
-	if (curScene != nullptr)
+
+	MyPlayer* myPlayer = GET(SceneMgr)->GetMyPlayer();
+	const int32 tileSize = _tm->GetTileSize();
+	auto drawMarker = [&](Actor* obj, int32 size, COLORREF color)
 	{
-		const float tileSize = static_cast<float>(_tm->GetTileSize());
-		const float mapCellX = static_cast<float>(_tm->GetMapSize().x);
-		const float mapCellY = static_cast<float>(_tm->GetMapSize().y);
+		const Vec2 pos = obj->GetPos();
+		const float x = pos.x / tileSize;
+		const float y = pos.y / tileSize;
+		if (x < 0 || x >= mapSize.x || y < 0 || y >= mapSize.y)
+			return;
 
-		// 셀 1칸이 미니맵에서 몇 px인지
-		float ratioX = _scrinSize.x / mapCellX;
-		float ratioY = _scrinSize.y / mapCellY;
+		PrintDot(hdc, padX + int(x * scale), padY + int(y * scale), size, color);
+	};
 
-		MyPlayer* myPlayer = GET(SceneMgr)->GetMyPlayer();
-
-		const vector<Actor*>& actors = curScene->_actors[LAYER_OBJECT];
-		for (int32 i = 0; i < actors.size(); i++) {
-			Actor* obj = actors[i];
-
-			// 나는 다른 점에 가려지지 않게 루프 끝나고 따로 그림
-			if (obj == myPlayer || dynamic_cast<SpriteActor*>(obj))
-				continue;
-
-			int32 px = (int32)(obj->GetPos().x / tileSize * ratioX);
-			int32 py = (int32)(obj->GetPos().y / tileSize * ratioY);
-			PrintDot(hdc, px, py, 4, RGB(80, 160, 255));
-		}
-
-		// 내 플레이어: 노란색, 맨 위에
-		if (myPlayer != nullptr)
-		{
-			int32 px = (int32)(myPlayer->GetPos().x / tileSize * ratioX);
-			int32 py = (int32)(myPlayer->GetPos().y / tileSize * ratioY);
-			PrintDot(hdc, px, py, 6, RGB(255, 220, 0));
-		}
+	for (Actor* obj : curScene->_actors[LAYER_OBJECT])
+	{
+		if (obj && obj != myPlayer && !dynamic_cast<SpriteActor*>(obj))
+			drawMarker(obj, 4, RGB(80, 160, 255));
 	}
+	if (myPlayer)
+		drawMarker(myPlayer, 6, RGB(255, 220, 0));
 }
 
 void MiniMap::SetSize(Vec2Int pos)

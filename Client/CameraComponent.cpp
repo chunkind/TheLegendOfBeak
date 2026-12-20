@@ -2,6 +2,7 @@
 #include "CameraComponent.h"
 #include "Actor.h"
 #include "SceneMgr.h"
+#include "GameScene.h"
 
 CameraComponent::CameraComponent()
 {
@@ -36,14 +37,21 @@ void CameraComponent::TickComponent()
     Vec2 pos = _owner->GetPos();
 
     // 맵 전체 픽셀 크기 (타일 수 x 타일 픽셀 크기)
-    float mapFullWidth = GMapWidth * GPixcelWidth;
-    float mapFullHeight = GMapHeight * GPixcelHeight;
+    const auto* scene = GET(SceneMgr)->GetGameScene();
+    const auto map = scene ? scene->GetMapId() : 0;
+    const float mapFullWidth = VillageMap::Columns(map) * GPixcelWidth;
+    const float mapFullHeight = VillageMap::Rows(map) * GPixcelHeight;
 
     // 카메라 클램프: 화면 밖으로 맵이 벗어나지 않도록 제한
     // 최소값 = 화면 절반 (좌상단이 맵 원점 밖으로 안 나감)
     // 최대값 = 맵 크기 - 화면 절반 (우하단이 맵 끝 밖으로 안 나감)
-    pos.x = ::clamp(pos.x, (float)(GWinSizeX / 2), mapFullWidth - GWinSizeX / 2);
-    pos.y = ::clamp(pos.y, (float)(GWinSizeY / 2), mapFullHeight - GWinSizeY / 2);
+    // Center a room smaller than the viewport without scaling it.
+    auto center = [](float position, float extent, float view)
+    {
+        return extent <= view ? extent / 2.f : ::clamp(position, view / 2.f, extent - view / 2.f);
+    };
+    pos.x = center(pos.x, mapFullWidth, GWinSizeX);
+    pos.y = center(pos.y, mapFullHeight, GWinSizeY);
 
     GET(SceneMgr)->SetCameraPos(pos);
 }

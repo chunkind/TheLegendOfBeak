@@ -44,9 +44,9 @@ void Panel::Tick()
 		}
 	}
 
-	if (GET(InputMgr)->GetButtonUp(KeyType::LeftMouse)) {
+	// Esc can hide the inventory before it receives a mouse-up event.
+	if (!GET(InputMgr)->GetButtonDown(KeyType::LeftMouse) && !GET(InputMgr)->GetButton(KeyType::LeftMouse))
 		_isClick = false;
-	}
 
 	if (_isClick)
 	{

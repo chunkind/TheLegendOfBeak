@@ -16,16 +16,16 @@ public:
 	static void Handle_S_Move(ServerSessionRef session, BYTE* buffer, int32 len);
 	static void Handle_S_Attack(ServerSessionRef session, BYTE* buffer, int32 len);
 	static void Handle_S_Attack_Arrow(ServerSessionRef session, BYTE* buffer, int32 len);
-	static void Handle_S_ObjectWeaponChange(ServerSessionRef session, BYTE* buffer, int32 len);
 	static void Handle_S_Buy(ServerSessionRef session, BYTE* buffer, int32 len);
 	static void Handle_S_UseItem(ServerSessionRef session, BYTE* buffer, int32 len);
+	static void Handle_S_PlayerHeal(ServerSessionRef session, BYTE* buffer, int32 len);
+	static void Handle_S_BedHeal(ServerSessionRef session, BYTE* buffer, int32 len);
+	static void Handle_S_ResidentSteps(ServerSessionRef session, BYTE* buffer, int32 len);
 
 	// 보내기
-	static SendBufferRef Make_C_Move();
+	static SendBufferRef Make_C_Move(Vec2Int destination, bool resting = false);
 	static SendBufferRef Make_C_Attack(GameObject* target);
-	static SendBufferRef Make_C_RemoveObject();
-	static SendBufferRef Make_C_Attack_Arrow(GameObject* target);
-	static SendBufferRef Make_C_ObjectWeaponChange(uint64 objectId, Protocol::OBJECT_WEAPON_TYPE type);
+	static SendBufferRef Make_C_Attack_Arrow();
 	static SendBufferRef Make_C_Buy(Protocol::ITEM_TYPE itemType);
 	static SendBufferRef Make_C_UseItem(uint32 slotIndex);
 
