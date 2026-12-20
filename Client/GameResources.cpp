@@ -55,7 +55,7 @@ namespace GameResources
 		auto* resources = GET(ResMgr);
 		auto addLayer = [&](const wstring& key, const wstring& file, LAYER_TYPE target)
 		{
-			auto* texture = resources->LoadTexture(key, L"Sprite\\Map\\" + file);
+			auto* texture = resources->LoadTexture(key, config.SpritePath(file));
 			auto* actor = new SpriteActor();
 			actor->SetSprite(resources->CreateSprite(key, texture));
 			actor->SetCenterPos(false);
@@ -95,11 +95,11 @@ namespace GameResources
 				continue;
 
 			const auto key = prefix + L"Props_" + art.name;
-			std::ifstream placements(VillageMap::PlacementFile(art.name).c_str());
+			std::ifstream placements(config.PlacementFile(art.name).c_str());
 			if (!placements)
 				continue;
 
-			auto* sheet = resources->LoadTexture(key, L"Sprite\\Map\\" + art.name + L".bmp");
+			auto* sheet = resources->LoadTexture(key, config.SpritePath(art.name + L".bmp"));
 			const auto size = sheet->GetSize();
 			if (art.kind == "lanterns")
 			{
@@ -174,10 +174,10 @@ namespace GameResources
 				resources->LoadSound(cue, std::format(L"Sound\\{}.wav", cue));
 
 			auto* owner = resources->CreateSprite(L"ArcadeOwner",
-				resources->LoadTexture(L"ArcadeOwner", L"Sprite\\Map\\arcade_owner.bmp"));
+				resources->LoadTexture(L"ArcadeOwner", VillageMap::Art::ArcadeOwner));
 			auto* boy = resources->CreateSprite(L"ArcadeBoy",
-				resources->LoadTexture(L"ArcadeBoy", L"Sprite\\Map\\arcade_boy.bmp"));
-			auto* cast = resources->LoadTexture(L"NeutiCast", L"Sprite\\Map\\neuti95_cast.bmp");
+				resources->LoadTexture(L"ArcadeBoy", VillageMap::Art::ArcadeBoy));
+			auto* cast = resources->LoadTexture(L"NeutiCast", VillageMap::Art::Town);
 			auto* portrait = resources->CreateSprite(L"ArcadeBoyPortrait", cast,
 				VillageMap::GicheolId * 32, 0, 32, 64);
 
@@ -227,9 +227,9 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"PlayerHariGear", L"Sprite\\Player\\hari_gear_a.bmp");
 
 
-		GET(ResMgr)->LoadTexture(L"StoreNcpIdle", L"Sprite\\Player\\lady001_idle.bmp");
-		GET(ResMgr)->LoadTexture(L"StoreNcpMove", L"Sprite\\Player\\lady001_move.bmp");
-		GET(ResMgr)->LoadTexture(L"NeutiShop", L"Sprite\\Map\\neuti95_shop.bmp");
+		GET(ResMgr)->LoadTexture(L"StoreNcpIdle", L"Sprite\\NPC\\Jungha\\lady001_idle.bmp");
+		GET(ResMgr)->LoadTexture(L"StoreNcpMove", L"Sprite\\NPC\\Jungha\\lady001_move.bmp");
+		GET(ResMgr)->LoadTexture(L"NeutiShop", VillageMap::Art::Shop);
 		for (const wchar_t* motion : { L"idle", L"move", L"peck", L"hurt", L"death" })
 		{
 			const wstring key = wstring(L"chicken_") + motion;

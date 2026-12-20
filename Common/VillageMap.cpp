@@ -127,7 +127,7 @@ namespace VillageMap
 
 		Grid ReadGrid(const MapInfo& map)
 		{
-			std::ifstream input((ResourceRoot() + L"Tilemap\\" + map.collision).c_str());
+			std::ifstream input((ResourceRoot() + map.CollisionPath()).c_str());
 			int width, height;
 			if (!(input >> width >> height) || width != Columns(map.id) || height != Rows(map.id))
 				throw std::runtime_error("Unexpected collision dimensions for map " + std::to_string(map.id));
@@ -171,11 +171,22 @@ namespace VillageMap
 					map.name = Wide(name);
 					map.background = FileName(background, ".bmp");
 					map.collision = FileName(collision, ".txt");
+					// The optional last field groups all three resource types by location.
+					if (!row.eof())
+					{
+						row >> std::ws;
+						if (!row.eof() && row.peek() != '#')
+						{
+							std::string folder;
+							row >> folder;
+							map.folder = FileName(folder, "") + L"\\";
+						}
+					}
 					for (const auto& previous : data.maps)
 					{
 						if (map.id == previous.id)
 							throw std::runtime_error("Duplicate map ID " + std::to_string(id));
-						if (::_wcsicmp(map.collision.c_str(), previous.collision.c_str()) == 0)
+						if (::_wcsicmp(map.CollisionPath().c_str(), previous.CollisionPath().c_str()) == 0)
 							throw std::runtime_error("Each map must have its own collision file");
 					}
 					map.grid = ReadGrid(map);
@@ -490,9 +501,9 @@ namespace VillageMap
 		return root;
 	}
 
-	std::wstring PlacementFile(const std::wstring& layer)
+	std::wstring MapInfo::PlacementFile(const std::wstring& layer) const
 	{
-		return ResourceRoot() + L"Data\\Placements\\" + layer + L".txt";
+		return ResourceRoot() + L"Data\\Placements\\" + folder + layer + L".txt";
 	}
 
 	const Catalog& Data() { return Storage(); }
@@ -507,16 +518,14 @@ namespace VillageMap
 
 	const MapInfo& Map(Id id) { return Lookup(Storage(), id); }
 
-	std::wstring CollisionPath(Id id) { return L"Tilemap\\" + Map(id).collision; }
-
 	void ValidateClientAssets()
 	{
-		const auto folder = ResourceRoot() + L"Sprite\\Map\\";
+		const auto root = ResourceRoot();
 		for (const auto& map : Data().maps)
 		{
 			auto bitmap = [&](const std::wstring& file, bool fullSize)
 			{
-				std::ifstream input((folder + file).c_str(), std::ios::binary);
+				std::ifstream input((root + file).c_str(), std::ios::binary);
 				BITMAPFILEHEADER header{};
 				BITMAPINFOHEADER info{};
 				input.read(reinterpret_cast<char*>(&header), sizeof(header));
@@ -525,34 +534,34 @@ namespace VillageMap
 					(info.biHeight != Rows(map.id) * CellSize && info.biHeight != -Rows(map.id) * CellSize))))
 					throw std::runtime_error("Missing or invalid map bitmap for map " + std::to_string(map.id));
 			};
-			bitmap(map.background, true);
+			bitmap(map.SpritePath(map.background), true);
 			if (map.id == Neuti95Id || !map.indoorResidents.empty())
-				bitmap(L"neuti95_shadows.bmp", false);
+				bitmap(Art::Shadows, false);
 			if (!map.indoorResidents.empty())
-				bitmap(IsSchool(map.id) ? L"school_people.bmp" : L"neighbors_cast.bmp", false);
+				bitmap(IsSchool(map.id) ? Art::School : Art::Neighbors, false);
 			if (map.id == Neuti95Id || map.id == EunhaMarketId)
-				bitmap(L"neuti95_shop.bmp", false);
+				bitmap(Art::Shop, false);
 			if (map.id == ArcadeId)
 			{
-				bitmap(L"arcade_owner.bmp", false);
-				bitmap(L"arcade_boy.bmp", false);
-				bitmap(L"neuti95_cast.bmp", false);
+				bitmap(Art::ArcadeOwner, false);
+				bitmap(Art::ArcadeBoy, false);
+				bitmap(Art::Town, false);
 			}
 			if (map.id == Neuti95Id)
 			{
-				bitmap(L"neuti95_cast.bmp", false);
-				bitmap(L"hero_door_outer.bmp", false);
-				bitmap(L"hero_gate.bmp", false);
+				bitmap(Art::Town, false);
+				bitmap(Art::Door(L"hero_door_outer"), false);
+				bitmap(Art::Door(L"hero_gate"), false);
 			}
 			if (map.id == HeroHomeId)
 			{
-				bitmap(L"hero_home_door_base_a.bmp", true);
-				bitmap(L"hero_door_inner.bmp", false);
+				bitmap(map.SpritePath(L"hero_home_door_base_a.bmp"), true);
+				bitmap(Art::Door(L"hero_door_inner"), false);
 			}
 			for (const auto& layer : map.layers)
 			{
-				bitmap(layer.name + L".bmp", layer.kind == "foreground");
-				if (layer.kind != "foreground" && !std::ifstream(PlacementFile(layer.name).c_str()))
+				bitmap(map.SpritePath(layer.name + L".bmp"), layer.kind == "foreground");
+				if (layer.kind != "foreground" && !std::ifstream(map.PlacementFile(layer.name).c_str()))
 					throw std::runtime_error("Missing object placements for map " + std::to_string(map.id));
 			}
 		}
@@ -676,7 +685,7 @@ namespace VillageMap
 		file << Columns(id) << '\n' << Rows(id) << '\n';
 		for (int y = 0; y < Rows(id); ++y)
 			file << rows[y].substr(0, Columns(id)) << '\n';
-		ReplaceFileContents(ResourceRoot() + CollisionPath(id), file.str());
+		ReplaceFileContents(ResourceRoot() + map.CollisionPath(), file.str());
 		Lookup(Storage(), id).grid = rows;
 	}
 }

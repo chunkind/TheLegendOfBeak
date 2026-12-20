@@ -126,16 +126,34 @@ namespace VillageMap
 		int stepMs, pauseMs;
 	};
 
+	// Shared sheets can be used in several maps, independent of the active map folder.
+	namespace Art
+	{
+		constexpr auto Town = L"Sprite\\NPC\\Neuti95\\neuti95_cast.bmp";
+		constexpr auto Shadows = L"Sprite\\NPC\\Neuti95\\neuti95_shadows.bmp";
+		constexpr auto Shop = L"Sprite\\NPC\\Neuti95\\neuti95_shop.bmp";
+		constexpr auto School = L"Sprite\\NPC\\School\\school_people.bmp";
+		constexpr auto Neighbors = L"Sprite\\NPC\\Neighbors\\neighbors_cast.bmp";
+		constexpr auto ArcadeOwner = L"Sprite\\NPC\\Arcade\\arcade_owner.bmp";
+		constexpr auto ArcadeBoy = L"Sprite\\NPC\\Arcade\\arcade_boy.bmp";
+		inline std::wstring Door(const std::wstring& sheet) { return L"Sprite\\Map\\HeroHome\\" + sheet + L".bmp"; }
+	}
+
 	struct MapInfo
 	{
 		Id id = 0;
 		std::wstring name, background, collision;
+		std::wstring folder; // Empty for a flat layout, otherwise a validated folder plus '\\'.
 		int monsters = 0;
 		int merchantX = -1, merchantY = -1;
 		std::vector<Layer> layers;
 		std::vector<IndoorResident> indoorResidents;
 		std::vector<Rect> safeZones, noSpawn;
 		Grid grid;
+
+		std::wstring SpritePath(const std::wstring& file) const { return L"Sprite\\Map\\" + folder + file; }
+		std::wstring CollisionPath() const { return L"Tilemap\\" + folder + collision; }
+		std::wstring PlacementFile(const std::wstring& layer) const;
 
 		int MerchantEventY() const { return merchantY + MerchantOffset(id); }
 		bool AtCounter(int x, int y) const
@@ -171,7 +189,6 @@ namespace VillageMap
 	};
 
 	std::wstring ResourceRoot();
-	std::wstring PlacementFile(const std::wstring& layer);
 	const Catalog& Data();
 	bool HasMap(Id id);
 	const MapInfo& Map(Id id);
@@ -202,7 +219,6 @@ namespace VillageMap
 		bool setStart, int spawnX, int spawnY);
 	std::vector<Portal> ReadPortals();
 	void SavePortals(const std::vector<Portal>& portals);
-	std::wstring CollisionPath(Id id);
 	void ReloadGrid(Id id);
 	void SaveGrid(Id id, const Grid& rows);
 

@@ -96,7 +96,7 @@ void GameRoom::InitResidents()
 		return;
 	}
 
-	std::ifstream file(VillageMap::PlacementFile(L"neuti95_people").c_str());
+	std::ifstream file(_map.PlacementFile(L"neuti95_people").c_str());
 	int x, y, u, v, w, h, px, py;
 	vector<Vec2Int> homes;
 	while (file >> x >> y >> u >> v >> w >> h >> px >> py)

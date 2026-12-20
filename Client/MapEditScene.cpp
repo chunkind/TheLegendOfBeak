@@ -401,7 +401,7 @@ void MapEditScene::SaveOrReload(bool reload)
 		VillageMap::SaveMap(draft.tiles, _mapId);
 
 	dirty = false;
-	_message = _portalMode ? L"Portals.txt" : VillageMap::CollisionPath(_mapId);
+	_message = _portalMode ? L"Portals.txt" : VillageMap::Map(_mapId).CollisionPath();
 	_message += reload ? L" 불러오기 완료" : L" 저장 완료. 게임에 적용하려면 서버와 클라이언트를 다시 시작하세요.";
 }
 

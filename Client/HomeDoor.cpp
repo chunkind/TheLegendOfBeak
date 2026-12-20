@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "HomeDoor.h"
+#include "../Common/VillageMap.h"
 #include "GameScene.h"
 #include "Player.h"
 #include "ResMgr.h"
@@ -14,7 +15,7 @@ HomeDoor::HomeDoor(Kind kind, Vec2 anchor) : _kind(kind)
 	const int height = kind == Kind::Outside ? 96 : 64;
 	const wstring sheet = inside ? L"hero_door_inner" : IsGate() ? L"hero_gate" : L"hero_door_outer";
 	auto* res = GET(ResMgr);
-	auto* texture = res->LoadTexture(sheet, L"Sprite\\Map\\" + sheet + L".bmp");
+	auto* texture = res->LoadTexture(sheet, VillageMap::Art::Door(sheet));
 	for (int i = 0; i <= Last; ++i)
 		_frames[i] = res->CreateSprite(sheet + std::to_wstring(i), texture, i * width, 0, width, height);
 

@@ -2,8 +2,8 @@
 # start  mapID  x  y
 start 3 20 30
 
-# map  id  "name"  background.bmp  collision.txt  monsterCount
-map 1 "마을" main01.bmp Tilemap_01.txt 75
+# map  id  "name"  background.bmp  collision.txt  monsterCount  [folder]
+map 1 "마을" main01.bmp Tilemap_01.txt 75 Main01
 merchant 17 20
 # Layers are drawn in this order for equal anchor rows.
 layer atlas main01_bridges
@@ -31,25 +31,25 @@ no_spawn 34 38 43 50
 no_spawn 56 58 69 70
 no_spawn 80 56 91 66
 
-map 2 "숲" main02.bmp Tilemap_02.txt 25
+map 2 "숲" main02.bmp Tilemap_02.txt 25 Main02
 layer atlas main02_props
 no_spawn 94 88 99 91
 no_spawn 61 54 66 57
 
 # Neuti95. The town and the river crossings are safe.
-map 3 "느티마을" neuti95_ground.bmp Tilemap_Neuti95.txt 100
+map 3 "느티마을" neuti95_ground.bmp Tilemap_Neuti95.txt 100 Neuti95
 layer atlas neuti95_buildings
 layer atlas neuti95_nature
 layer atlas neuti95_props
 layer atlas neuti95_people
 safe 0 0 99 83
 
-map 4 "주인공의 집" hero_home_base_a.bmp Tilemap_HeroHome_Large.txt 0
+map 4 "주인공의 집" hero_home_base_a.bmp Tilemap_HeroHome_Large.txt 0 HeroHome
 layer atlas hero_home_furniture
 layer atlas hero_home_bed
 safe 0 0 18 11
 
-map 5 "느티국민학교 1층" School_1F_base_a.bmp Tilemap_School_1F.txt 0
+map 5 "느티국민학교 1층" School_1F_base_a.bmp Tilemap_School_1F.txt 0 School
 layer atlas school_1f
 safe 0 0 42 21
 # resident id sprite x y endX endY stepMs pauseMs
@@ -64,7 +64,7 @@ resident 24 15  24 15  26 15  410 2050
 resident 25 17  28 15  32 15  430 3200
 resident 26 12   8 16  13 16  375 1800
 
-map 6 "느티국민학교 2층" School_2F_base_a.bmp Tilemap_School_2F.txt 0
+map 6 "느티국민학교 2층" School_2F_base_a.bmp Tilemap_School_2F.txt 0 School
 layer atlas school_2f
 safe 0 0 42 21
 # 4-1, music room
@@ -78,17 +78,17 @@ resident 32 16  39  9  39 11  470 4200
 resident 33 18  26 15  24 15  425 2200
 resident 34 14  28 15  33 15  390 2750
 
-map 7 "은하슈퍼" Eunha_Market_base_a.bmp Tilemap_Eunha_Market.txt 0
+map 7 "은하슈퍼" Eunha_Market_base_a.bmp Tilemap_Eunha_Market.txt 0 Market
 merchant 13 3
 layer atlas eunha_market
 safe 0 0 18 11
 
-map 8 "오락실" Arcade_base_a.bmp Tilemap_Arcade.txt 0
+map 8 "오락실" Arcade_base_a.bmp Tilemap_Arcade.txt 0 Arcade
 layer atlas arcade_items
 safe 0 0 18 11
 
 # Footbridge and stepping stones sort below the player on both crossings.
-map 9 "북쪽 숲길" northforest_ground.bmp Tilemap_NorthForest.txt 7
+map 9 "북쪽 숲길" northforest_ground.bmp Tilemap_NorthForest.txt 7 NorthForest
 layer atlas northforest_objects
 # Keep the village approach, rest stop and both crossings clear.
 safe  0 26 47 31
@@ -104,57 +104,57 @@ no_spawn 28  6 34 11
 no_spawn 22 23 24 25
 no_spawn 32 23 47 25
 
-map 10 "문방구" Stationery_base_a.bmp Tilemap_Stationery.txt 0
+map 10 "문방구" Stationery_base_a.bmp Tilemap_Stationery.txt 0 Stationery
 layer atlas stationery_items
 resident 36 19 9 3 9 3 550 4000
 safe 0 0 18 11
 
-map 11 "이발관" Barber_base_a.bmp Tilemap_Barber.txt 0
+map 11 "이발관" Barber_base_a.bmp Tilemap_Barber.txt 0 Barber
 layer atlas barber_items
 resident 37 20 7 5 7 5 550 4000
 safe 0 0 18 11
 
-map 12 "순자네 집" Neighbor_Sewing_base_a.bmp Tilemap_Neighbor_Sewing.txt 0
+map 12 "순자네 집" Neighbor_Sewing_base_a.bmp Tilemap_Neighbor_Sewing.txt 0 Neighbors
 layer atlas neighbor_sewing
 resident 38 21 6 4 8 4 590 4600
 safe 0 0 18 11
 
-map 13 "꽃마당 집" Neighbor_Garden_base_a.bmp Tilemap_Neighbor_Garden.txt 0
+map 13 "꽃마당 집" Neighbor_Garden_base_a.bmp Tilemap_Neighbor_Garden.txt 0 Neighbors
 layer atlas neighbor_garden
 resident 39 22 12 5 12 7 630 5000
 safe 0 0 18 11
 
-map 14 "선희네 집" Neighbor_Music_base_a.bmp Tilemap_Neighbor_Music.txt 0
+map 14 "선희네 집" Neighbor_Music_base_a.bmp Tilemap_Neighbor_Music.txt 0 Neighbors
 layer atlas neighbor_music
 resident 40 23 8 4 11 4 510 5400
 safe 0 0 18 11
 
-map 15 "준호네 집" Neighbor_Nature_base_a.bmp Tilemap_Neighbor_Nature.txt 0
+map 15 "준호네 집" Neighbor_Nature_base_a.bmp Tilemap_Neighbor_Nature.txt 0 Neighbors
 layer atlas neighbor_nature
 resident 41 24 7 6 9 6 550 3800
 safe 0 0 18 11
 
-map 16 "바둑 할아버지 댁" Neighbor_Baduk_base_a.bmp Tilemap_Neighbor_Baduk.txt 0
+map 16 "바둑 할아버지 댁" Neighbor_Baduk_base_a.bmp Tilemap_Neighbor_Baduk.txt 0 Neighbors
 layer atlas neighbor_baduk
 resident 42 25 5 4 8 4 590 4200
 safe 0 0 18 11
 
-map 17 "사진사네 집" Neighbor_Photo_base_a.bmp Tilemap_Neighbor_Photo.txt 0
+map 17 "사진사네 집" Neighbor_Photo_base_a.bmp Tilemap_Neighbor_Photo.txt 0 Neighbors
 layer atlas neighbor_photo
 resident 43 26 11 4 13 4 630 4600
 safe 0 0 18 11
 
-map 18 "김씨네 집" Neighbor_Farm_base_a.bmp Tilemap_Neighbor_Farm.txt 0
+map 18 "김씨네 집" Neighbor_Farm_base_a.bmp Tilemap_Neighbor_Farm.txt 0 Neighbors
 layer atlas neighbor_farm
 resident 44 27 8 5 8 7 510 5000
 safe 0 0 18 11
 
-map 19 "미영이네 집" Neighbor_Paint_base_a.bmp Tilemap_Neighbor_Paint.txt 0
+map 19 "미영이네 집" Neighbor_Paint_base_a.bmp Tilemap_Neighbor_Paint.txt 0 Neighbors
 layer atlas neighbor_paint
 resident 45 28 10 4 13 4 550 5400
 safe 0 0 18 11
 
-map 20 "재현이네 집" Neighbor_River_base_a.bmp Tilemap_Neighbor_River.txt 0
+map 20 "재현이네 집" Neighbor_River_base_a.bmp Tilemap_Neighbor_River.txt 0 Neighbors
 layer atlas neighbor_river
 resident 46 29 6 5 6 7 590 3800
 safe 0 0 18 11

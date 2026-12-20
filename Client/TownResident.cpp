@@ -13,9 +13,9 @@ TownResident::TownResident(uint32 id, int column, Vec2Int home, Vec2Int pivot)
 	const int frameColumn = neighbor ? column - VillageMap::FirstNeighborColumn :
 		school ? column - VillageMap::FirstSchoolColumn : static_cast<int>(id);
 	const wstring key = neighbor ? L"NeighborsCast" : school ? L"SchoolPeople" : L"NeutiCast";
-	const auto* file = neighbor ? L"neighbors_cast.bmp" : school ? L"school_people.bmp" : L"neuti95_cast.bmp";
-	auto* sheet = res->LoadTexture(key, wstring(L"Sprite\\Map\\") + file);
-	auto* shadows = res->LoadTexture(L"NeutiShadows", L"Sprite\\Map\\neuti95_shadows.bmp");
+	const auto* file = neighbor ? VillageMap::Art::Neighbors : school ? VillageMap::Art::School : VillageMap::Art::Town;
+	auto* sheet = res->LoadTexture(key, file);
+	auto* shadows = res->LoadTexture(L"NeutiShadows", VillageMap::Art::Shadows);
 	_shadow.SetSprite(res->CreateSprite(_ball ? L"BallShadow" : L"ResidentShadow",
 		shadows, _ball ? 32 : 0, 0, 32, 32));
 	_shadow.SetPivot({ 16, 14 });
