@@ -125,8 +125,10 @@ void Core::Render()
 			const POINT mouse = GET(InputMgr)->GetMousePos();
 			const wstring position = std::format(L"Mouse({0}, {1})", mouse.x, mouse.y);
 			const wstring timing = std::format(L"FPS({0}), DT({1})", GET(TimeMgr)->GetFps(), DT);
+			const wstring objects = std::format(L"ObjectCount: {}", game->GetActorCount());
 			::TextOut(hdcBack, 180, 10, position.c_str(), static_cast<int32>(position.size()));
 			::TextOut(hdcBack, 180, 30, timing.c_str(), static_cast<int32>(timing.size()));
+			::TextOut(hdcBack, 180, 50, objects.c_str(), static_cast<int32>(objects.size()));
 		}
 
 		// The black window background fills the margins when the window is resized.

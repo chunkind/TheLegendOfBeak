@@ -122,6 +122,14 @@ bool Scene::RemoveActor(Actor* actor)
 	return true;
 }
 
+std::size_t Scene::GetActorCount() const
+{
+	std::size_t count = 0;
+	for (const auto& layer : _actors)
+		count += layer.size();
+	return count;
+}
+
 void Scene::AddUI(UI* ui)
 {
 	if (ui && !_removedUI.contains(ui) && std::find(_uis.begin(), _uis.end(), ui) == _uis.end())

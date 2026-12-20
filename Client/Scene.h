@@ -17,6 +17,7 @@ public:
 
 	virtual bool AddActor(Actor* actor);
 	virtual bool RemoveActor(Actor* actor);
+	std::size_t GetActorCount() const;
 
 	virtual void AddUI(UI* ui);
 	virtual vector<UI*> GetAllUI() { return _uis; }

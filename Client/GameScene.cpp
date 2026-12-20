@@ -437,11 +437,6 @@ void GameScene::RenderTravelHint(HDC hdc)
 }
 
 void GameScene::RenderDebugger(HDC hdc) {
-	// --- UI ---
-	int32 objCnt = 0;
-	wstring str = std::format(L"ObjectCount: {0}", objCnt);
-	::TextOut(hdc, 180, 50, str.c_str(), static_cast<int32>(str.size()));
-
 	// --- 카메라 오프셋 계산 ---
 	// cameraPos = 플레이어 위치 (화면 중심)
 	// offsetX/Y = 화면 좌상단의 월드 좌표
