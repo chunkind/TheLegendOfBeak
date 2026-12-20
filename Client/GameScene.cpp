@@ -27,6 +27,63 @@
 #include "Inven.h"
 #include "TopPanel.h"
 #include "Button.h"
+#include <map>
+
+// Reuse one font and two 32px color swatches for the lifetime of the overlay.
+struct GameScene::DebugGrid
+{
+	explicit DebugGrid(HDC target)
+	{
+		font = ::CreateFont(11, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
+			DEFAULT_CHARSET, 0, 0, 0, 0, L"Malgun Gothic");
+		colors = ::CreateCompatibleDC(target);
+		bitmap = ::CreateCompatibleBitmap(target, 2 * GPixcelWidth, GPixcelHeight);
+		if (!colors || !bitmap || !::SelectObject(colors, bitmap))
+			return;
+
+		RECT tile{ 0, 0, GPixcelWidth, GPixcelHeight };
+		const auto brush = static_cast<HBRUSH>(::GetStockObject(DC_BRUSH));
+		::SetDCBrushColor(colors, RGB(255, 0, 0));
+		::FillRect(colors, &tile, brush);
+		::OffsetRect(&tile, GPixcelWidth, 0);
+		::SetDCBrushColor(colors, RGB(0, 0, 255));
+		::FillRect(colors, &tile, brush);
+		ready = true;
+	}
+
+	~DebugGrid()
+	{
+		if (colors) ::DeleteDC(colors);
+		if (bitmap) ::DeleteObject(bitmap);
+		if (font) ::DeleteObject(font);
+	}
+
+	DebugGrid(const DebugGrid&) = delete;
+	DebugGrid& operator=(const DebugGrid&) = delete;
+
+	void DrawTile(HDC target, int x, int y, Vec2Int cell, bool canGo, bool event)
+	{
+		if (event || !canGo)
+		{
+			constexpr BLENDFUNCTION blend{ AC_SRC_OVER, 0, 100, 0 };
+			::AlphaBlend(target, x, y, GPixcelWidth, GPixcelHeight, colors,
+				event ? GPixcelWidth : 0, 0, GPixcelWidth, GPixcelHeight, blend);
+		}
+
+		auto [it, added] = labels.try_emplace(cell);
+		if (added)
+			it->second = std::format(L"({},{})", cell.x, cell.y);
+		const auto& text = it->second;
+		::SetTextColor(target, canGo ? RGB(0, 255, 0) : RGB(255, 255, 255));
+		::TextOut(target, x, y + 18, text.c_str(), static_cast<int>(text.size()));
+	}
+
+	HFONT font = nullptr;
+	HDC colors = nullptr;
+	HBITMAP bitmap = nullptr;
+	bool ready = false;
+	std::map<Vec2Int, std::wstring> labels;
+};
 
 GameScene::GameScene()
 {
@@ -457,66 +514,93 @@ std::optional<Vec2Int> GameScene::GetMouseCell() const
 	return Vec2Int{ world.x / GPixcelWidth, world.y / GPixcelHeight };
 }
 
-void GameScene::RenderDebugger(HDC hdc) {
+void GameScene::RenderDebugger(HDC hdc)
+{
+	if (!_debugGrid)
+		_debugGrid = std::make_unique<DebugGrid>(hdc);
+	if (!_debugGrid->ready)
+		return;
+
 	const auto [offsetX, offsetY] = CameraTopLeft();
+	const int startX = -(offsetX % GPixcelWidth);
+	const int startY = -(offsetY % GPixcelHeight);
+	const int firstX = (startX + offsetX) / GPixcelWidth;
+	const int firstY = (startY + offsetY) / GPixcelHeight;
 
-	const int32 screenWidth = GET(Core)->GetScreenWidth();
-	const int32 screenHeight = GET(Core)->GetScreenHeight();
+	// Only dynamic occupancy changes each frame. Terrain is already cached in ActiveMap.
+	struct Occupancy
+	{
+		Creature* creature = nullptr;
+		bool resident = false;
+		bool event = false;
+	};
+	constexpr int columns = (GWinSizeX + GPixcelWidth - 1) / GPixcelWidth + 1;
+	constexpr int rows = (GWinSizeY + GPixcelHeight - 1) / GPixcelHeight + 1;
+	Occupancy visible[rows][columns]{};
+	auto lookup = [&](Vec2Int cell) -> Occupancy*
+	{
+		if (cell.x < 0 || cell.y < 0 || cell.x < firstX || cell.x >= firstX + columns ||
+			cell.y < firstY || cell.y >= firstY + rows)
+			return nullptr;
+		return &visible[cell.y - firstY][cell.x - firstX];
+	};
 
-	// 카메라가 이동한 픽셀만큼 그리드를 밀어 월드 타일 경계에 맞춘다.
-	const int32 startX = -(offsetX % GPixcelWidth);
-	const int32 startY = -(offsetY % GPixcelHeight);
+	// Match GetCreatureAt's first occupant, excluding monsters moved to the effects layer.
+	for (Actor* actor : _actors[LAYER_OBJECT])
+	{
+		auto* creature = dynamic_cast<Creature*>(actor);
+		if (!creature)
+			continue;
+		if (auto* slot = lookup(creature->GetCellPos()); slot && !slot->creature)
+			slot->creature = creature;
+	}
+	for (const auto& [id, resident] : _residents)
+	{
+		if (const auto step = resident->ReservedCells())
+		{
+			if (auto* slot = lookup(step->first)) slot->resident = true;
+			if (auto* slot = lookup(step->second)) slot->resident = true;
+		}
+	}
+	for (Actor* actor : _actors[LAYER_EVENT])
+	{
+		auto* event = dynamic_cast<EventTrigger*>(actor);
+		if (!event)
+			continue;
+		if (auto* slot = lookup(event->GetCellPos()))
+			slot->event = true;
+	}
 
-	// 폰트를 루프 밖에서 1번만 생성 (CreateFont는 비용이 큼)
-	HFONT hFont = ::CreateFont(
-		11, 0, 0, 0, FW_BOLD, FALSE, FALSE, FALSE,
-		DEFAULT_CHARSET, 0, 0, 0, 0, L"Malgun Gothic"
-	);
-	HFONT oldFont = (HFONT)::SelectObject(hdc, hFont);
-	::SetBkMode(hdc, TRANSPARENT); // 텍스트 배경 투명
-
-	// --- 화면에 보이는 타일만 순회 ---
-	// x,y = 각 타일의 화면상 좌상단 픽셀 좌표
-	for (int32 y = startY; y < screenHeight; y += GPixcelHeight) {
-		for (int32 x = startX; x < screenWidth; x += GPixcelWidth) {
-			// 화면 픽셀 좌표 -> 월드 타일 인덱스 변환
-			const int32 tileX = (x + offsetX) / GPixcelWidth;
-			const int32 tileY = (y + offsetY) / GPixcelHeight;
-
-			// 해당 타일이 이동 가능한지 체크 (tile->value != 1이면 이동 가능)
-			const bool canGo = CanGo({ tileX, tileY });
-			const bool isEvent = GetEventAt({ tileX, tileY }) != nullptr;
-			if (isEvent || !canGo)
-			{
-				const Pos center{ static_cast<float>(x + GPixcelWidth / 2),
-					static_cast<float>(y + GPixcelHeight / 2) };
-				Utils::DrawRectAlpha(hdc, center, GPixcelWidth, GPixcelHeight,
-					isEvent ? RGB(0, 0, 255) : RGB(255, 0, 0), 100);
-			}
-
-			// 이동 가능 -> 연두색 글씨, 이동 불가 -> 흰색 글씨
-			::SetTextColor(hdc, canGo ? RGB(0, 255, 0) : RGB(255, 255, 255));
-			wstring tileStr = std::format(L"({0},{1})", tileX, tileY);
-			::TextOut(hdc, x, y + 18, tileStr.c_str(), static_cast<int32>(tileStr.size()));
+	const int saved = ::SaveDC(hdc);
+	if (!saved)
+		return;
+	if (_debugGrid->font)
+		::SelectObject(hdc, _debugGrid->font);
+	::SetBkMode(hdc, TRANSPARENT);
+	for (int y = startY, row = 0; y < GWinSizeY; y += GPixcelHeight, ++row)
+	{
+		for (int x = startX, col = 0; x < GWinSizeX; x += GPixcelWidth, ++col)
+		{
+			const Vec2Int cell{ firstX + col, firstY + row };
+			const auto& slot = visible[row][col];
+			const bool canGo = !slot.resident && CanEnterCell(cell, slot.creature);
+			_debugGrid->DrawTile(hdc, x, y, cell, canGo, slot.event);
 		}
 	}
 
-	// 폰트 및 텍스트 설정 복원
-	::SelectObject(hdc, oldFont);
-	::DeleteObject(hFont);
-	::SetBkMode(hdc, OPAQUE);
-	::SetTextColor(hdc, RGB(0, 0, 0));
-
-	// --- 그리드 선 (화면 영역만) ---
-	// 세로선
-	for (int32 x = startX; x < screenWidth; x += GPixcelWidth) {
-		Utils::DrawLineColored(hdc, { x, 0 }, { x, screenHeight }, RGB(0, 255, 0));
+	::SelectObject(hdc, ::GetStockObject(DC_PEN));
+	::SetDCPenColor(hdc, RGB(0, 255, 0));
+	for (int x = startX; x < GWinSizeX; x += GPixcelWidth)
+	{
+		::MoveToEx(hdc, x, 0, nullptr);
+		::LineTo(hdc, x, GWinSizeY);
 	}
-
-	// 가로선
-	for (int32 y = startY; y < screenHeight; y += GPixcelHeight) {
-		Utils::DrawLineColored(hdc, { 0, y }, { screenWidth, y }, RGB(0, 255, 0));
+	for (int y = startY; y < GWinSizeY; y += GPixcelHeight)
+	{
+		::MoveToEx(hdc, 0, y, nullptr);
+		::LineTo(hdc, GWinSizeX, y);
 	}
+	::RestoreDC(hdc, saved);
 }
 
 bool GameScene::AddActor(Actor* actor)
@@ -806,6 +890,17 @@ GameObject* GameScene::GetObject(uint64 id)
 
 bool GameScene::CanGo(Vec2Int cellPos)
 {
+	for (const auto& [id, resident] : _residents)
+	{
+		const auto step = resident->ReservedCells();
+		if (step && (cellPos == step->first || cellPos == step->second))
+			return false;
+	}
+	return CanEnterCell(cellPos, GetCreatureAt(cellPos));
+}
+
+bool GameScene::CanEnterCell(Vec2Int cellPos, Creature* occupant) const
+{
 	if (_tilemapActor == nullptr)
 		return false;
 
@@ -813,16 +908,12 @@ bool GameScene::CanGo(Vec2Int cellPos)
 	if (tm == nullptr)
 		return false;
 
-	Tile* tile = tm->GetTileAt(cellPos);
-	if (tile == nullptr)
+	const Tile* tile = tm->GetTileAt(cellPos);
+	if (!tile || tile->value == 1)
 		return false;
 
-	for (const auto& entry : _residents)
-		if (entry.second->Blocks(cellPos))
-			return false;
-
 	// Keep entrances and stairs accessible even with a player on the landing.
-	if (auto* occupant = GetCreatureAt(cellPos))
+	if (occupant)
 	{
 		if (!VillageMap::IsSharedLanding(_mapId, cellPos.x, cellPos.y) || !dynamic_cast<Player*>(occupant))
 			return false;
@@ -847,7 +938,7 @@ bool GameScene::CanGo(Vec2Int cellPos)
 		}
 	}
 
-	return tile->value != 1;
+	return true;
 }
 
 Vec2 GameScene::ConvertPos(Vec2Int cellPos)
@@ -872,10 +963,7 @@ Vec2 GameScene::ConvertPos(Vec2Int cellPos)
 
 void GameScene::ToggleDebugger()
 {
-	if (this->isDebugger) {
-		this->isDebugger = false;
-	}
-	else {
-		this->isDebugger = true;
-	}
+	isDebugger = !isDebugger;
+	if (!isDebugger)
+		_debugGrid.reset();
 }

@@ -1,5 +1,7 @@
 #pragma once
 #include "SpriteActor.h"
+#include <optional>
+#include <utility>
 
 // A resident is scenery for combat, but occupies cells while walking.
 class TownResident final : public SpriteActor
@@ -12,7 +14,7 @@ public:
 	void Render(HDC hdc) override;
 
 	uint32 GetId() const { return _id; }
-	bool Blocks(Vec2Int cell) const;
+	std::optional<std::pair<Vec2Int, Vec2Int>> ReservedCells() const;
 	bool CanTalk() const { return !_ball; }
 	bool IsSeated() const { return _seated; }
 	int BubbleHeight() const { return _pivot.y + 11; }

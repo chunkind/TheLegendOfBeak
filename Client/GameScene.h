@@ -5,6 +5,7 @@
 #include "ResidentDialogue.h"
 #include "ArcadeRps.h"
 #include "../Common/VillageMap.h"
+#include <memory>
 #include <optional>
 #include <type_traits>
 
@@ -77,6 +78,10 @@ public:
 	//class ShopUI* GetShopUI() { return _shopUI; }
 
 private:
+	struct DebugGrid;
+	std::unique_ptr<DebugGrid> _debugGrid;
+	bool CanEnterCell(Vec2Int cellPos, Creature* occupant) const;
+
 	void RenderBedHint(HDC hdc);
 	void RenderTravelHint(HDC hdc);
 	void RenderMonsterReward(HDC hdc);

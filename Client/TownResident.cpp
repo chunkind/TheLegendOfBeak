@@ -50,9 +50,11 @@ TownResident::TownResident(uint32 id, Vec2Int home, Vec2Int pivot, Sprite* pose,
 	SetPos({ (home.x + 0.5f) * VillageMap::CellSize, (home.y + 0.5f) * VillageMap::CellSize });
 }
 
-bool TownResident::Blocks(Vec2Int cell) const
+std::optional<std::pair<Vec2Int, Vec2Int>> TownResident::ReservedCells() const
 {
-	return !_ball && (cell == _from || cell == _to);
+	if (_ball)
+		return std::nullopt;
+	return std::pair{ _from, _to };
 }
 
 Vec2Int TownResident::TalkCell(Vec2Int from) const
