@@ -63,7 +63,6 @@ protected:
 	Flipbook* _flipbookMove[4] = {};
 	Flipbook* _flipbookAttack[4] = {};
 	Flipbook* _flipbookBow[4] = {};
-	Flipbook* _flipbookStaff[4] = {};
 
 	float _walkDistance = 0.f;
 };

@@ -50,11 +50,6 @@ Player::Player()
 	_flipbookBow[DIR_DOWN] = GET(ResMgr)->GetFlipbook(L"FB_BowDown");
 	_flipbookBow[DIR_LEFT] = GET(ResMgr)->GetFlipbook(L"FB_BowLeft");
 	_flipbookBow[DIR_RIGHT] = GET(ResMgr)->GetFlipbook(L"FB_BowRight");
-
-	_flipbookStaff[DIR_UP] = GET(ResMgr)->GetFlipbook(L"FB_StaffUp");
-	_flipbookStaff[DIR_DOWN] = GET(ResMgr)->GetFlipbook(L"FB_StaffDown");
-	_flipbookStaff[DIR_LEFT] = GET(ResMgr)->GetFlipbook(L"FB_StaffLeft");
-	_flipbookStaff[DIR_RIGHT] = GET(ResMgr)->GetFlipbook(L"FB_StaffRight");
 }
 
 Player::~Player()
