@@ -230,7 +230,7 @@ void MenuScene::Init()
 		OUT_DEFAULT_PRECIS, CLIP_DEFAULT_PRECIS, ANTIALIASED_QUALITY, DEFAULT_PITCH, L"Gungsuh");
 
 	// Resample the artwork once, then composite the two interactive choices at native game resolution.
-	auto* image = GET(ResMgr)->LoadTexture(L"MenuNight", L"Sprite\\UI\\UI_MenuNight.bmp");
+	auto* image = GET(ResMgr)->LoadTexture(L"MenuNight", L"Sprite\\UI\\Menu\\UI_MenuNight.bmp");
 	const auto size = image->GetSize();
 	_landscape = ::CreateCompatibleDC(image->GetDC());
 	_backdrop = ::CreateCompatibleBitmap(image->GetDC(), GWinSizeX, GWinSizeY);

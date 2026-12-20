@@ -44,8 +44,8 @@ namespace GameResources
 
 	void LoadSounds()
 	{
-		GET(ResMgr)->LoadSound(L"BGM", L"Sound\\BGM.wav");
-		GET(ResMgr)->LoadSound(L"Attack", L"Sound\\Sword.wav");
+		GET(ResMgr)->LoadSound(L"BGM", L"Sound\\Music\\BGM.wav");
+		GET(ResMgr)->LoadSound(L"Attack", L"Sound\\Combat\\Sword.wav");
 	}
 
 	void AddMap(Scene& scene, LAYER_TYPE layer, VillageMap::Id map)
@@ -169,9 +169,9 @@ namespace GameResources
 		// Keep the booth behind its counter and place the boy on top of the racing stool.
 		if (map == VillageMap::ArcadeId)
 		{
-			resources->LoadTexture(L"ArcadeRps", L"Sprite\\UI\\ui_rps_a.bmp");
+			resources->LoadTexture(L"ArcadeRps", L"Sprite\\UI\\Arcade\\ui_rps_a.bmp");
 			for (const auto* cue : { L"RpsStart", L"RpsRoll", L"RpsWin", L"RpsDraw", L"RpsLose" })
-				resources->LoadSound(cue, std::format(L"Sound\\{}.wav", cue));
+				resources->LoadSound(cue, std::format(L"Sound\\Arcade\\{}.wav", cue));
 
 			auto* owner = resources->CreateSprite(L"ArcadeOwner",
 				resources->LoadTexture(L"ArcadeOwner", VillageMap::Art::ArcadeOwner));
@@ -209,22 +209,22 @@ namespace GameResources
 
 	void LoadTextures()
 	{
-		GET(ResMgr)->LoadTexture(L"Tile", L"Sprite\\Map\\tile.bmp", RGB(255, 0, 255));
-		GET(ResMgr)->LoadTexture(L"Sword", L"Sprite\\Item\\Sword.bmp");
-		GET(ResMgr)->LoadTexture(L"Arrow", L"Sprite\\Item\\Arrow.bmp", RGB(255, 0, 255));
-		GET(ResMgr)->LoadTexture(L"Potion", L"Sprite\\UI\\Mp.bmp");
-		GET(ResMgr)->LoadTexture(L"Player", L"Sprite\\Player\\player.bmp", RGB(255, 0, 255));
+		GET(ResMgr)->LoadTexture(L"Tile", L"Sprite\\Map\\Common\\Tile.bmp", RGB(255, 0, 255));
+		GET(ResMgr)->LoadTexture(L"Sword", L"Sprite\\Item\\Weapons\\Sword.bmp");
+		GET(ResMgr)->LoadTexture(L"Arrow", L"Sprite\\Item\\Weapons\\Arrow.bmp", RGB(255, 0, 255));
+		GET(ResMgr)->LoadTexture(L"Potion", L"Sprite\\UI\\Inventory\\Mp.bmp");
+		GET(ResMgr)->LoadTexture(L"Player", L"Sprite\\Player\\Default\\player.bmp", RGB(255, 0, 255));
 
-		GET(ResMgr)->LoadTexture(L"PlayerLowenIdle", L"Sprite\\Player\\lowen_idle_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerLowenWalk", L"Sprite\\Player\\lowen_walk_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerLowenPunch", L"Sprite\\Player\\lowen_punch_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerLowenBow", L"Sprite\\Player\\lowen_bow_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerLowenIdle", L"Sprite\\Player\\Lowen\\lowen_idle_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerLowenWalk", L"Sprite\\Player\\Lowen\\lowen_walk_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerLowenPunch", L"Sprite\\Player\\Lowen\\lowen_punch_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerLowenBow", L"Sprite\\Player\\Lowen\\lowen_bow_a.bmp");
 
-		GET(ResMgr)->LoadTexture(L"PlayerHariIdle", L"Sprite\\Player\\hari_idle_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerHariWalk", L"Sprite\\Player\\hari_walk_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerHariPunch", L"Sprite\\Player\\hari_punch_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerHariBow", L"Sprite\\Player\\hari_bow_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerHariGear", L"Sprite\\Player\\hari_gear_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerHariIdle", L"Sprite\\Player\\Hari\\hari_idle_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerHariWalk", L"Sprite\\Player\\Hari\\hari_walk_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerHariPunch", L"Sprite\\Player\\Hari\\hari_punch_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerHariBow", L"Sprite\\Player\\Hari\\hari_bow_a.bmp");
+		GET(ResMgr)->LoadTexture(L"PlayerHariGear", L"Sprite\\Player\\Hari\\hari_gear_a.bmp");
 
 
 		GET(ResMgr)->LoadTexture(L"StoreNcpIdle", L"Sprite\\NPC\\Jungha\\lady001_idle.bmp");
@@ -233,29 +233,29 @@ namespace GameResources
 		for (const wchar_t* motion : { L"idle", L"move", L"peck", L"hurt", L"death" })
 		{
 			const wstring key = wstring(L"chicken_") + motion;
-			GET(ResMgr)->LoadTexture(key, L"Sprite\\Monster\\" + key + L"_a.bmp");
+			GET(ResMgr)->LoadTexture(key, L"Sprite\\Monster\\Chicken\\" + key + L"_a.bmp");
 		}
-		GET(ResMgr)->LoadTexture(L"MonsterHit", L"Sprite\\Effect\\MonsterHit.bmp", RGB(0, 0, 0));
-		GET(ResMgr)->LoadTexture(L"PunchHit", L"Sprite\\Effect\\PunchHit.bmp", RGB(0, 0, 0));
+		GET(ResMgr)->LoadTexture(L"MonsterHit", L"Sprite\\Effect\\Hit\\MonsterHit.bmp", RGB(0, 0, 0));
+		GET(ResMgr)->LoadTexture(L"PunchHit", L"Sprite\\Effect\\Hit\\PunchHit.bmp", RGB(0, 0, 0));
 		// UI
-		GET(ResMgr)->LoadTexture(L"Start", L"Sprite\\UI\\Start.bmp");
-		GET(ResMgr)->LoadTexture(L"Edit", L"Sprite\\UI\\Edit.bmp");
-		GET(ResMgr)->LoadTexture(L"Exit", L"Sprite\\UI\\Exit.bmp");
-		GET(ResMgr)->LoadTexture(L"RectBar", L"Sprite\\UI\\ui_hp_mp_bar_a.bmp");
-		GET(ResMgr)->LoadTexture(L"MiniMap", L"Sprite\\UI\\ui_minimap_a.bmp");
-		GET(ResMgr)->LoadTexture(L"MsgBox", L"Sprite\\UI\\ui_massage_box_a.bmp");
-		GET(ResMgr)->LoadTexture(L"Inven", L"Sprite\\UI\\ui_inven_a.bmp");
-		GET(ResMgr)->LoadTexture(L"InvenHeader", L"Sprite\\UI\\ui_inven_header_a.bmp");
-		GET(ResMgr)->LoadTexture(L"Items", L"Sprite\\UI\\ui_items_a.bmp");
-		GET(ResMgr)->LoadTexture(L"QuickAttacks", L"Sprite\\UI\\ui_quick_attacks_a.bmp");
-		GET(ResMgr)->LoadTexture(L"SkillIcons", L"Sprite\\UI\\ui_skills_a.bmp");
-		GET(ResMgr)->LoadTexture(L"Equipment", L"Sprite\\UI\\ui_equipment_a.bmp");
-		GET(ResMgr)->LoadTexture(L"Shop", L"Sprite\\UI\\ui_shop_a.bmp");
-		GET(ResMgr)->LoadTexture(L"ShopParts", L"Sprite\\UI\\ui_shop_parts_a.bmp");
-		GET(ResMgr)->LoadTexture(L"MonsterUI", L"Sprite\\UI\\ui_monster_a.bmp");
+		GET(ResMgr)->LoadTexture(L"Start", L"Sprite\\UI\\Menu\\Start.bmp");
+		GET(ResMgr)->LoadTexture(L"Edit", L"Sprite\\UI\\Menu\\Edit.bmp");
+		GET(ResMgr)->LoadTexture(L"Exit", L"Sprite\\UI\\Menu\\Exit.bmp");
+		GET(ResMgr)->LoadTexture(L"RectBar", L"Sprite\\UI\\HUD\\ui_hp_mp_bar_a.bmp");
+		GET(ResMgr)->LoadTexture(L"MiniMap", L"Sprite\\UI\\HUD\\ui_minimap_a.bmp");
+		GET(ResMgr)->LoadTexture(L"MsgBox", L"Sprite\\UI\\Dialogue\\ui_massage_box_a.bmp");
+		GET(ResMgr)->LoadTexture(L"Inven", L"Sprite\\UI\\Inventory\\ui_inven_a.bmp");
+		GET(ResMgr)->LoadTexture(L"InvenHeader", L"Sprite\\UI\\Inventory\\ui_inven_header_a.bmp");
+		GET(ResMgr)->LoadTexture(L"Items", L"Sprite\\UI\\Inventory\\ui_items_a.bmp");
+		GET(ResMgr)->LoadTexture(L"QuickAttacks", L"Sprite\\UI\\Skills\\ui_quick_attacks_a.bmp");
+		GET(ResMgr)->LoadTexture(L"SkillIcons", L"Sprite\\UI\\Skills\\ui_skills_a.bmp");
+		GET(ResMgr)->LoadTexture(L"Equipment", L"Sprite\\UI\\Equipment\\ui_equipment_a.bmp");
+		GET(ResMgr)->LoadTexture(L"Shop", L"Sprite\\UI\\Shop\\ui_shop_a.bmp");
+		GET(ResMgr)->LoadTexture(L"ShopParts", L"Sprite\\UI\\Shop\\ui_shop_parts_a.bmp");
+		GET(ResMgr)->LoadTexture(L"MonsterUI", L"Sprite\\UI\\HUD\\ui_monster_a.bmp");
 		//Building
-		GET(ResMgr)->LoadTexture(L"Tree", L"Sprite\\Map\\tree.bmp", RGB(255, 0, 255));
-		GET(ResMgr)->LoadTexture(L"Tree01", L"Sprite\\Map\\tree_01.bmp", RGB(255, 0, 255));
+		GET(ResMgr)->LoadTexture(L"Tree", L"Sprite\\Map\\Common\\tree.bmp", RGB(255, 0, 255));
+		GET(ResMgr)->LoadTexture(L"Tree01", L"Sprite\\Map\\Common\\tree_01.bmp", RGB(255, 0, 255));
 	}
 
 	void LoadSprites()
