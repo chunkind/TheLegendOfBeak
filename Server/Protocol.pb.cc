@@ -21,22 +21,6 @@ namespace _pb = ::PROTOBUF_NAMESPACE_ID;
 namespace _pbi = _pb::internal;
 
 namespace Protocol {
-PROTOBUF_CONSTEXPR S_TEST::S_TEST(
-    ::_pbi::ConstantInitialized): _impl_{
-    /*decltype(_impl_.buffs_)*/{}
-  , /*decltype(_impl_.id_)*/uint64_t{0u}
-  , /*decltype(_impl_.hp_)*/0u
-  , /*decltype(_impl_.attack_)*/0u
-  , /*decltype(_impl_._cached_size_)*/{}} {}
-struct S_TESTDefaultTypeInternal {
-  PROTOBUF_CONSTEXPR S_TESTDefaultTypeInternal()
-      : _instance(::_pbi::ConstantInitialized{}) {}
-  ~S_TESTDefaultTypeInternal() {}
-  union {
-    S_TEST _instance;
-  };
-};
-PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 S_TESTDefaultTypeInternal _S_TEST_default_instance_;
 PROTOBUF_CONSTEXPR S_EnterGame::S_EnterGame(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.accountid_)*/uint64_t{0u}
@@ -564,21 +548,11 @@ struct S_SkillCastDefaultTypeInternal {
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 S_SkillCastDefaultTypeInternal _S_SkillCast_default_instance_;
 }  // namespace Protocol
-static ::_pb::Metadata file_level_metadata_Protocol_2eproto[36];
+static ::_pb::Metadata file_level_metadata_Protocol_2eproto[35];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_Protocol_2eproto[1];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_Protocol_2eproto = nullptr;
 
 const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-  ~0u,  // no _has_bits_
-  PROTOBUF_FIELD_OFFSET(::Protocol::S_TEST, _internal_metadata_),
-  ~0u,  // no _extensions_
-  ~0u,  // no _oneof_case_
-  ~0u,  // no _weak_field_map_
-  ~0u,  // no _inlined_string_donated_
-  PROTOBUF_FIELD_OFFSET(::Protocol::S_TEST, _impl_.id_),
-  PROTOBUF_FIELD_OFFSET(::Protocol::S_TEST, _impl_.hp_),
-  PROTOBUF_FIELD_OFFSET(::Protocol::S_TEST, _impl_.attack_),
-  PROTOBUF_FIELD_OFFSET(::Protocol::S_TEST, _impl_.buffs_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::S_EnterGame, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -905,46 +879,44 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   PROTOBUF_FIELD_OFFSET(::Protocol::S_SkillCast, _impl_.duration_ms_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
-  { 0, -1, -1, sizeof(::Protocol::S_TEST)},
-  { 10, -1, -1, sizeof(::Protocol::S_EnterGame)},
-  { 18, -1, -1, sizeof(::Protocol::C_EnterGame)},
-  { 25, -1, -1, sizeof(::Protocol::InventoryItem)},
-  { 33, -1, -1, sizeof(::Protocol::S_MyPlayer)},
-  { 44, -1, -1, sizeof(::Protocol::S_AddObject)},
-  { 51, -1, -1, sizeof(::Protocol::S_RemoveObject)},
-  { 58, -1, -1, sizeof(::Protocol::C_RemoveObject)},
-  { 65, -1, -1, sizeof(::Protocol::C_Move)},
-  { 72, -1, -1, sizeof(::Protocol::S_Move)},
-  { 79, -1, -1, sizeof(::Protocol::C_Attack)},
-  { 86, -1, -1, sizeof(::Protocol::S_Attack)},
-  { 94, -1, -1, sizeof(::Protocol::C_Attack_Arrow)},
-  { 101, -1, -1, sizeof(::Protocol::S_Attack_Arrow)},
-  { 108, -1, -1, sizeof(::Protocol::A_ObjectWeaponChange)},
-  { 116, -1, -1, sizeof(::Protocol::C_Buy)},
-  { 123, -1, -1, sizeof(::Protocol::C_UseItem)},
-  { 130, -1, -1, sizeof(::Protocol::S_UseItem)},
-  { 139, -1, -1, sizeof(::Protocol::S_PlayerHeal)},
-  { 147, -1, -1, sizeof(::Protocol::S_Buy)},
-  { 157, -1, -1, sizeof(::Protocol::S_BedHeal)},
-  { 164, -1, -1, sizeof(::Protocol::ResidentStep)},
-  { 178, -1, -1, sizeof(::Protocol::S_ResidentSteps)},
-  { 186, -1, -1, sizeof(::Protocol::C_ResidentTalk)},
-  { 194, -1, -1, sizeof(::Protocol::S_ResidentTalk)},
-  { 203, -1, -1, sizeof(::Protocol::S_HomeDoor)},
-  { 210, -1, -1, sizeof(::Protocol::C_ArcadePlay)},
-  { 219, -1, -1, sizeof(::Protocol::S_ArcadePlay)},
-  { 233, -1, -1, sizeof(::Protocol::S_MonsterReward)},
-  { 242, -1, -1, sizeof(::Protocol::S_LevelUp)},
-  { 250, -1, -1, sizeof(::Protocol::C_Equip)},
-  { 259, -1, -1, sizeof(::Protocol::S_Equipment)},
-  { 270, -1, -1, sizeof(::Protocol::C_Skill)},
-  { 279, -1, -1, sizeof(::Protocol::S_SkillState)},
-  { 290, 310, -1, sizeof(::Protocol::SkillProgress)},
-  { 324, -1, -1, sizeof(::Protocol::S_SkillCast)},
+  { 0, -1, -1, sizeof(::Protocol::S_EnterGame)},
+  { 8, -1, -1, sizeof(::Protocol::C_EnterGame)},
+  { 15, -1, -1, sizeof(::Protocol::InventoryItem)},
+  { 23, -1, -1, sizeof(::Protocol::S_MyPlayer)},
+  { 34, -1, -1, sizeof(::Protocol::S_AddObject)},
+  { 41, -1, -1, sizeof(::Protocol::S_RemoveObject)},
+  { 48, -1, -1, sizeof(::Protocol::C_RemoveObject)},
+  { 55, -1, -1, sizeof(::Protocol::C_Move)},
+  { 62, -1, -1, sizeof(::Protocol::S_Move)},
+  { 69, -1, -1, sizeof(::Protocol::C_Attack)},
+  { 76, -1, -1, sizeof(::Protocol::S_Attack)},
+  { 84, -1, -1, sizeof(::Protocol::C_Attack_Arrow)},
+  { 91, -1, -1, sizeof(::Protocol::S_Attack_Arrow)},
+  { 98, -1, -1, sizeof(::Protocol::A_ObjectWeaponChange)},
+  { 106, -1, -1, sizeof(::Protocol::C_Buy)},
+  { 113, -1, -1, sizeof(::Protocol::C_UseItem)},
+  { 120, -1, -1, sizeof(::Protocol::S_UseItem)},
+  { 129, -1, -1, sizeof(::Protocol::S_PlayerHeal)},
+  { 137, -1, -1, sizeof(::Protocol::S_Buy)},
+  { 147, -1, -1, sizeof(::Protocol::S_BedHeal)},
+  { 154, -1, -1, sizeof(::Protocol::ResidentStep)},
+  { 168, -1, -1, sizeof(::Protocol::S_ResidentSteps)},
+  { 176, -1, -1, sizeof(::Protocol::C_ResidentTalk)},
+  { 184, -1, -1, sizeof(::Protocol::S_ResidentTalk)},
+  { 193, -1, -1, sizeof(::Protocol::S_HomeDoor)},
+  { 200, -1, -1, sizeof(::Protocol::C_ArcadePlay)},
+  { 209, -1, -1, sizeof(::Protocol::S_ArcadePlay)},
+  { 223, -1, -1, sizeof(::Protocol::S_MonsterReward)},
+  { 232, -1, -1, sizeof(::Protocol::S_LevelUp)},
+  { 240, -1, -1, sizeof(::Protocol::C_Equip)},
+  { 249, -1, -1, sizeof(::Protocol::S_Equipment)},
+  { 260, -1, -1, sizeof(::Protocol::C_Skill)},
+  { 269, -1, -1, sizeof(::Protocol::S_SkillState)},
+  { 280, 300, -1, sizeof(::Protocol::SkillProgress)},
+  { 314, -1, -1, sizeof(::Protocol::S_SkillCast)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
-  &::Protocol::_S_TEST_default_instance_._instance,
   &::Protocol::_S_EnterGame_default_instance_._instance,
   &::Protocol::_C_EnterGame_default_instance_._instance,
   &::Protocol::_InventoryItem_default_instance_._instance,
@@ -984,86 +956,84 @@ static const ::_pb::Message* const file_default_instances[] = {
 
 const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
   "\n\016Protocol.proto\022\010Protocol\032\nEnum.proto\032\014"
-  "Struct.proto\"S\n\006S_TEST\022\n\n\002id\030\001 \001(\004\022\n\n\002hp"
-  "\030\002 \001(\r\022\016\n\006attack\030\003 \001(\r\022!\n\005buffs\030\004 \003(\0132\022."
-  "Protocol.BuffData\"1\n\013S_EnterGame\022\017\n\007succ"
-  "ess\030\001 \001(\010\022\021\n\taccountId\030\002 \001(\004\"!\n\013C_EnterG"
-  "ame\022\022\n\nprofile_id\030\001 \001(\014\"F\n\rInventoryItem"
-  "\022&\n\titem_type\030\001 \001(\0162\023.Protocol.ITEM_TYPE"
-  "\022\r\n\005count\030\002 \001(\r\"\232\001\n\nS_MyPlayer\022\"\n\004info\030\001"
-  " \001(\0132\024.Protocol.ObjectInfo\022*\n\tinventory\030"
-  "\002 \003(\0132\027.Protocol.InventoryItem\022\022\n\nexperi"
-  "ence\030\003 \001(\r\022\017\n\007revived\030\004 \001(\010\022\027\n\017experienc"
-  "e_lost\030\005 \001(\r\"4\n\013S_AddObject\022%\n\007objects\030\001"
-  " \003(\0132\024.Protocol.ObjectInfo\"\035\n\016S_RemoveOb"
-  "ject\022\013\n\003ids\030\001 \003(\004\"\035\n\016C_RemoveObject\022\013\n\003i"
-  "ds\030\001 \003(\004\",\n\006C_Move\022\"\n\004info\030\001 \001(\0132\024.Proto"
-  "col.ObjectInfo\",\n\006S_Move\022\"\n\004info\030\001 \001(\0132\024"
-  ".Protocol.ObjectInfo\".\n\010C_Attack\022\"\n\004info"
-  "\030\001 \001(\0132\024.Protocol.AttackInfo\"C\n\010S_Attack"
-  "\022\"\n\004info\030\001 \001(\0132\024.Protocol.ObjectInfo\022\023\n\013"
-  "monster_hit\030\002 \001(\010\"9\n\016C_Attack_Arrow\022\'\n\004i"
-  "nfo\030\001 \001(\0132\031.Protocol.AttackArrowInfo\"9\n\016"
-  "S_Attack_Arrow\022\'\n\004info\030\001 \001(\0132\031.Protocol."
-  "AttackArrowInfo\"U\n\024A_ObjectWeaponChange\022"
-  "\020\n\010objectId\030\001 \001(\004\022+\n\005state\030\002 \001(\0162\034.Proto"
-  "col.OBJECT_WEAPON_TYPE\".\n\005C_Buy\022%\n\010itemT"
-  "ype\030\001 \001(\0162\023.Protocol.ITEM_TYPE\"\036\n\tC_UseI"
-  "tem\022\021\n\tslotIndex\030\001 \001(\r\"o\n\tS_UseItem\022\017\n\007s"
-  "uccess\030\001 \001(\010\022%\n\010itemType\030\002 \001(\0162\023.Protoco"
-  "l.ITEM_TYPE\022*\n\tinventory\030\003 \003(\0132\027.Protoco"
-  "l.InventoryItem\"0\n\014S_PlayerHeal\022\020\n\010objec"
-  "tId\030\001 \001(\004\022\016\n\006amount\030\002 \001(\005\"z\n\005S_Buy\022\017\n\007su"
-  "ccess\030\001 \001(\010\022%\n\010itemType\030\002 \001(\0162\023.Protocol"
-  ".ITEM_TYPE\022\r\n\005money\030\003 \001(\005\022*\n\tinventory\030\004"
-  " \003(\0132\027.Protocol.InventoryItem\"\033\n\tS_BedHe"
-  "al\022\016\n\006amount\030\001 \001(\005\"\226\001\n\014ResidentStep\022\n\n\002i"
-  "d\030\001 \001(\r\022\t\n\001x\030\002 \001(\005\022\t\n\001y\030\003 \001(\005\022\014\n\004to_x\030\004 "
-  "\001(\005\022\014\n\004to_y\030\005 \001(\005\022\037\n\003dir\030\006 \001(\0162\022.Protoco"
-  "l.DIR_TYPE\022\023\n\013duration_ms\030\007 \001(\r\022\022\n\nelaps"
-  "ed_ms\030\010 \001(\r\"H\n\017S_ResidentSteps\022\016\n\006map_id"
-  "\030\001 \001(\r\022%\n\005steps\030\002 \003(\0132\026.Protocol.Residen"
-  "tStep\"4\n\016C_ResidentTalk\022\023\n\013resident_id\030\001"
-  " \001(\r\022\r\n\005close\030\002 \001(\010\"C\n\016S_ResidentTalk\022\023\n"
-  "\013resident_id\030\001 \001(\r\022\016\n\006active\030\002 \001(\010\022\014\n\004bu"
-  "sy\030\003 \001(\010\" \n\nS_HomeDoor\022\022\n\nelapsed_ms\030\001 \001"
-  "(\r\"U\n\014C_ArcadePlay\022\022\n\nrequest_id\030\001 \001(\004\022\r"
-  "\n\005round\030\002 \001(\r\022\"\n\004hand\030\003 \001(\0162\024.Protocol.A"
-  "rcadeHand\"\247\001\n\014S_ArcadePlay\022\022\n\nrequest_id"
-  "\030\001 \001(\004\022\017\n\007success\030\002 \001(\010\022\r\n\005money\030\003 \001(\005\022\r"
-  "\n\005round\030\004 \001(\r\022&\n\010cpu_hand\030\005 \001(\0162\024.Protoc"
-  "ol.ArcadeHand\022\014\n\004wins\030\006 \001(\r\022\016\n\006losses\030\007 "
-  "\001(\r\022\016\n\006reward\030\010 \001(\005\"G\n\017S_MonsterReward\022\021"
-  "\n\tplayer_id\030\001 \001(\004\022\022\n\nexperience\030\002 \001(\r\022\r\n"
-  "\005money\030\003 \001(\005\"-\n\tS_LevelUp\022\021\n\tplayer_id\030\001"
-  " \001(\004\022\r\n\005level\030\002 \001(\r\"\\\n\007C_Equip\022$\n\006weapon"
-  "\030\001 \001(\0162\022.Protocol.GearItemH\000\022#\n\005armor\030\002 "
-  "\001(\0162\022.Protocol.GearItemH\000B\006\n\004slot\"\210\001\n\013S_"
-  "Equipment\022\021\n\tplayer_id\030\001 \001(\004\022\"\n\006weapon\030\002"
-  " \001(\0162\022.Protocol.GearItem\022!\n\005armor\030\003 \001(\0162"
-  "\022.Protocol.GearItem\022\016\n\006attack\030\004 \001(\005\022\017\n\007d"
-  "efence\030\005 \001(\005\"J\n\007C_Skill\022\r\n\005skill\030\001 \001(\r\022\017"
-  "\n\007upgrade\030\002 \001(\010\022\037\n\003dir\030\003 \001(\0162\022.Protocol."
-  "DIR_TYPE\"i\n\014S_SkillState\022\n\n\002mp\030\001 \001(\005\022\r\n\005"
-  "ranks\030\002 \003(\r\022\024\n\014remaining_ms\030\003 \003(\r\022\016\n\006poi"
-  "nts\030\004 \001(\005\022\030\n\020save_unavailable\030\005 \001(\010\"\302\003\n\r"
-  "SkillProgress\022\017\n\007version\030\001 \001(\r\022\022\n\nexperi"
-  "ence\030\002 \001(\r\022\r\n\005ranks\030\003 \003(\r\022\023\n\013ready_at_ms"
-  "\030\004 \003(\004\022\022\n\005money\030\005 \001(\005H\000\210\001\001\022*\n\tinventory\030"
-  "\006 \003(\0132\027.Protocol.InventoryItem\022\'\n\006weapon"
-  "\030\007 \001(\0162\022.Protocol.GearItemH\001\210\001\001\022&\n\005armor"
-  "\030\010 \001(\0162\022.Protocol.GearItemH\002\210\001\001\022\023\n\006map_i"
-  "d\030\t \001(\rH\003\210\001\001\022\022\n\005pos_x\030\n \001(\005H\004\210\001\001\022\022\n\005pos_"
-  "y\030\013 \001(\005H\005\210\001\001\022$\n\003dir\030\014 \001(\0162\022.Protocol.DIR"
-  "_TYPEH\006\210\001\001\022\017\n\002hp\030\r \001(\005H\007\210\001\001\022\017\n\002mp\030\016 \001(\005H"
-  "\010\210\001\001B\010\n\006_moneyB\t\n\007_weaponB\010\n\006_armorB\t\n\007_"
-  "map_idB\010\n\006_pos_xB\010\n\006_pos_yB\006\n\004_dirB\005\n\003_h"
-  "pB\005\n\003_mp\"e\n\013S_SkillCast\022\021\n\tplayer_id\030\001 \001"
-  "(\004\022\r\n\005skill\030\002 \001(\r\022\037\n\003dir\030\003 \001(\0162\022.Protoco"
-  "l.DIR_TYPE\022\023\n\013duration_ms\030\004 \001(\r*U\n\nArcad"
-  "eHand\022\017\n\013ARCADE_NONE\020\000\022\023\n\017ARCADE_SCISSOR"
-  "S\020\001\022\017\n\013ARCADE_ROCK\020\002\022\020\n\014ARCADE_PAPER\020\003b\006"
-  "proto3"
+  "Struct.proto\"1\n\013S_EnterGame\022\017\n\007success\030\001"
+  " \001(\010\022\021\n\taccountId\030\002 \001(\004\"!\n\013C_EnterGame\022\022"
+  "\n\nprofile_id\030\001 \001(\014\"F\n\rInventoryItem\022&\n\ti"
+  "tem_type\030\001 \001(\0162\023.Protocol.ITEM_TYPE\022\r\n\005c"
+  "ount\030\002 \001(\r\"\232\001\n\nS_MyPlayer\022\"\n\004info\030\001 \001(\0132"
+  "\024.Protocol.ObjectInfo\022*\n\tinventory\030\002 \003(\013"
+  "2\027.Protocol.InventoryItem\022\022\n\nexperience\030"
+  "\003 \001(\r\022\017\n\007revived\030\004 \001(\010\022\027\n\017experience_los"
+  "t\030\005 \001(\r\"4\n\013S_AddObject\022%\n\007objects\030\001 \003(\0132"
+  "\024.Protocol.ObjectInfo\"\035\n\016S_RemoveObject\022"
+  "\013\n\003ids\030\001 \003(\004\"\035\n\016C_RemoveObject\022\013\n\003ids\030\001 "
+  "\003(\004\",\n\006C_Move\022\"\n\004info\030\001 \001(\0132\024.Protocol.O"
+  "bjectInfo\",\n\006S_Move\022\"\n\004info\030\001 \001(\0132\024.Prot"
+  "ocol.ObjectInfo\".\n\010C_Attack\022\"\n\004info\030\001 \001("
+  "\0132\024.Protocol.AttackInfo\"C\n\010S_Attack\022\"\n\004i"
+  "nfo\030\001 \001(\0132\024.Protocol.ObjectInfo\022\023\n\013monst"
+  "er_hit\030\002 \001(\010\"9\n\016C_Attack_Arrow\022\'\n\004info\030\001"
+  " \001(\0132\031.Protocol.AttackArrowInfo\"9\n\016S_Att"
+  "ack_Arrow\022\'\n\004info\030\001 \001(\0132\031.Protocol.Attac"
+  "kArrowInfo\"U\n\024A_ObjectWeaponChange\022\020\n\010ob"
+  "jectId\030\001 \001(\004\022+\n\005state\030\002 \001(\0162\034.Protocol.O"
+  "BJECT_WEAPON_TYPE\".\n\005C_Buy\022%\n\010itemType\030\001"
+  " \001(\0162\023.Protocol.ITEM_TYPE\"\036\n\tC_UseItem\022\021"
+  "\n\tslotIndex\030\001 \001(\r\"o\n\tS_UseItem\022\017\n\007succes"
+  "s\030\001 \001(\010\022%\n\010itemType\030\002 \001(\0162\023.Protocol.ITE"
+  "M_TYPE\022*\n\tinventory\030\003 \003(\0132\027.Protocol.Inv"
+  "entoryItem\"0\n\014S_PlayerHeal\022\020\n\010objectId\030\001"
+  " \001(\004\022\016\n\006amount\030\002 \001(\005\"z\n\005S_Buy\022\017\n\007success"
+  "\030\001 \001(\010\022%\n\010itemType\030\002 \001(\0162\023.Protocol.ITEM"
+  "_TYPE\022\r\n\005money\030\003 \001(\005\022*\n\tinventory\030\004 \003(\0132"
+  "\027.Protocol.InventoryItem\"\033\n\tS_BedHeal\022\016\n"
+  "\006amount\030\001 \001(\005\"\226\001\n\014ResidentStep\022\n\n\002id\030\001 \001"
+  "(\r\022\t\n\001x\030\002 \001(\005\022\t\n\001y\030\003 \001(\005\022\014\n\004to_x\030\004 \001(\005\022\014"
+  "\n\004to_y\030\005 \001(\005\022\037\n\003dir\030\006 \001(\0162\022.Protocol.DIR"
+  "_TYPE\022\023\n\013duration_ms\030\007 \001(\r\022\022\n\nelapsed_ms"
+  "\030\010 \001(\r\"H\n\017S_ResidentSteps\022\016\n\006map_id\030\001 \001("
+  "\r\022%\n\005steps\030\002 \003(\0132\026.Protocol.ResidentStep"
+  "\"4\n\016C_ResidentTalk\022\023\n\013resident_id\030\001 \001(\r\022"
+  "\r\n\005close\030\002 \001(\010\"C\n\016S_ResidentTalk\022\023\n\013resi"
+  "dent_id\030\001 \001(\r\022\016\n\006active\030\002 \001(\010\022\014\n\004busy\030\003 "
+  "\001(\010\" \n\nS_HomeDoor\022\022\n\nelapsed_ms\030\001 \001(\r\"U\n"
+  "\014C_ArcadePlay\022\022\n\nrequest_id\030\001 \001(\004\022\r\n\005rou"
+  "nd\030\002 \001(\r\022\"\n\004hand\030\003 \001(\0162\024.Protocol.Arcade"
+  "Hand\"\247\001\n\014S_ArcadePlay\022\022\n\nrequest_id\030\001 \001("
+  "\004\022\017\n\007success\030\002 \001(\010\022\r\n\005money\030\003 \001(\005\022\r\n\005rou"
+  "nd\030\004 \001(\r\022&\n\010cpu_hand\030\005 \001(\0162\024.Protocol.Ar"
+  "cadeHand\022\014\n\004wins\030\006 \001(\r\022\016\n\006losses\030\007 \001(\r\022\016"
+  "\n\006reward\030\010 \001(\005\"G\n\017S_MonsterReward\022\021\n\tpla"
+  "yer_id\030\001 \001(\004\022\022\n\nexperience\030\002 \001(\r\022\r\n\005mone"
+  "y\030\003 \001(\005\"-\n\tS_LevelUp\022\021\n\tplayer_id\030\001 \001(\004\022"
+  "\r\n\005level\030\002 \001(\r\"\\\n\007C_Equip\022$\n\006weapon\030\001 \001("
+  "\0162\022.Protocol.GearItemH\000\022#\n\005armor\030\002 \001(\0162\022"
+  ".Protocol.GearItemH\000B\006\n\004slot\"\210\001\n\013S_Equip"
+  "ment\022\021\n\tplayer_id\030\001 \001(\004\022\"\n\006weapon\030\002 \001(\0162"
+  "\022.Protocol.GearItem\022!\n\005armor\030\003 \001(\0162\022.Pro"
+  "tocol.GearItem\022\016\n\006attack\030\004 \001(\005\022\017\n\007defenc"
+  "e\030\005 \001(\005\"J\n\007C_Skill\022\r\n\005skill\030\001 \001(\r\022\017\n\007upg"
+  "rade\030\002 \001(\010\022\037\n\003dir\030\003 \001(\0162\022.Protocol.DIR_T"
+  "YPE\"i\n\014S_SkillState\022\n\n\002mp\030\001 \001(\005\022\r\n\005ranks"
+  "\030\002 \003(\r\022\024\n\014remaining_ms\030\003 \003(\r\022\016\n\006points\030\004"
+  " \001(\005\022\030\n\020save_unavailable\030\005 \001(\010\"\302\003\n\rSkill"
+  "Progress\022\017\n\007version\030\001 \001(\r\022\022\n\nexperience\030"
+  "\002 \001(\r\022\r\n\005ranks\030\003 \003(\r\022\023\n\013ready_at_ms\030\004 \003("
+  "\004\022\022\n\005money\030\005 \001(\005H\000\210\001\001\022*\n\tinventory\030\006 \003(\013"
+  "2\027.Protocol.InventoryItem\022\'\n\006weapon\030\007 \001("
+  "\0162\022.Protocol.GearItemH\001\210\001\001\022&\n\005armor\030\010 \001("
+  "\0162\022.Protocol.GearItemH\002\210\001\001\022\023\n\006map_id\030\t \001"
+  "(\rH\003\210\001\001\022\022\n\005pos_x\030\n \001(\005H\004\210\001\001\022\022\n\005pos_y\030\013 \001"
+  "(\005H\005\210\001\001\022$\n\003dir\030\014 \001(\0162\022.Protocol.DIR_TYPE"
+  "H\006\210\001\001\022\017\n\002hp\030\r \001(\005H\007\210\001\001\022\017\n\002mp\030\016 \001(\005H\010\210\001\001B"
+  "\010\n\006_moneyB\t\n\007_weaponB\010\n\006_armorB\t\n\007_map_i"
+  "dB\010\n\006_pos_xB\010\n\006_pos_yB\006\n\004_dirB\005\n\003_hpB\005\n\003"
+  "_mp\"e\n\013S_SkillCast\022\021\n\tplayer_id\030\001 \001(\004\022\r\n"
+  "\005skill\030\002 \001(\r\022\037\n\003dir\030\003 \001(\0162\022.Protocol.DIR"
+  "_TYPE\022\023\n\013duration_ms\030\004 \001(\r*U\n\nArcadeHand"
+  "\022\017\n\013ARCADE_NONE\020\000\022\023\n\017ARCADE_SCISSORS\020\001\022\017"
+  "\n\013ARCADE_ROCK\020\002\022\020\n\014ARCADE_PAPER\020\003b\006proto"
+  "3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_Protocol_2eproto_deps[2] = {
   &::descriptor_table_Enum_2eproto,
@@ -1071,9 +1041,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_Protocol_2eproto_de
 };
 static ::_pbi::once_flag descriptor_table_Protocol_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_Protocol_2eproto = {
-    false, false, 3206, descriptor_table_protodef_Protocol_2eproto,
+    false, false, 3121, descriptor_table_protodef_Protocol_2eproto,
     "Protocol.proto",
-    &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 36,
+    &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 35,
     schemas, file_default_instances, TableStruct_Protocol_2eproto::offsets,
     file_level_metadata_Protocol_2eproto, file_level_enum_descriptors_Protocol_2eproto,
     file_level_service_descriptors_Protocol_2eproto,
@@ -1101,278 +1071,6 @@ bool ArcadeHand_IsValid(int value) {
   }
 }
 
-
-// ===================================================================
-
-class S_TEST::_Internal {
- public:
-};
-
-void S_TEST::clear_buffs() {
-  _impl_.buffs_.Clear();
-}
-S_TEST::S_TEST(::PROTOBUF_NAMESPACE_ID::Arena* arena,
-                         bool is_message_owned)
-  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
-  SharedCtor(arena, is_message_owned);
-  // @@protoc_insertion_point(arena_constructor:Protocol.S_TEST)
-}
-S_TEST::S_TEST(const S_TEST& from)
-  : ::PROTOBUF_NAMESPACE_ID::Message() {
-  S_TEST* const _this = this; (void)_this;
-  new (&_impl_) Impl_{
-      decltype(_impl_.buffs_){from._impl_.buffs_}
-    , decltype(_impl_.id_){}
-    , decltype(_impl_.hp_){}
-    , decltype(_impl_.attack_){}
-    , /*decltype(_impl_._cached_size_)*/{}};
-
-  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  ::memcpy(&_impl_.id_, &from._impl_.id_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.attack_) -
-    reinterpret_cast<char*>(&_impl_.id_)) + sizeof(_impl_.attack_));
-  // @@protoc_insertion_point(copy_constructor:Protocol.S_TEST)
-}
-
-inline void S_TEST::SharedCtor(
-    ::_pb::Arena* arena, bool is_message_owned) {
-  (void)arena;
-  (void)is_message_owned;
-  new (&_impl_) Impl_{
-      decltype(_impl_.buffs_){arena}
-    , decltype(_impl_.id_){uint64_t{0u}}
-    , decltype(_impl_.hp_){0u}
-    , decltype(_impl_.attack_){0u}
-    , /*decltype(_impl_._cached_size_)*/{}
-  };
-}
-
-S_TEST::~S_TEST() {
-  // @@protoc_insertion_point(destructor:Protocol.S_TEST)
-  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
-  (void)arena;
-    return;
-  }
-  SharedDtor();
-}
-
-inline void S_TEST::SharedDtor() {
-  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
-  _impl_.buffs_.~RepeatedPtrField();
-}
-
-void S_TEST::SetCachedSize(int size) const {
-  _impl_._cached_size_.Set(size);
-}
-
-void S_TEST::Clear() {
-// @@protoc_insertion_point(message_clear_start:Protocol.S_TEST)
-  uint32_t cached_has_bits = 0;
-  // Prevent compiler warnings about cached_has_bits being unused
-  (void) cached_has_bits;
-
-  _impl_.buffs_.Clear();
-  ::memset(&_impl_.id_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&_impl_.attack_) -
-      reinterpret_cast<char*>(&_impl_.id_)) + sizeof(_impl_.attack_));
-  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
-}
-
-const char* S_TEST::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
-#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
-  while (!ctx->Done(&ptr)) {
-    uint32_t tag;
-    ptr = ::_pbi::ReadTag(ptr, &tag);
-    switch (tag >> 3) {
-      // uint64 id = 1;
-      case 1:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
-          _impl_.id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
-          CHK_(ptr);
-        } else
-          goto handle_unusual;
-        continue;
-      // uint32 hp = 2;
-      case 2:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
-          _impl_.hp_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
-          CHK_(ptr);
-        } else
-          goto handle_unusual;
-        continue;
-      // uint32 attack = 3;
-      case 3:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
-          _impl_.attack_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
-          CHK_(ptr);
-        } else
-          goto handle_unusual;
-        continue;
-      // repeated .Protocol.BuffData buffs = 4;
-      case 4:
-        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 34)) {
-          ptr -= 1;
-          do {
-            ptr += 1;
-            ptr = ctx->ParseMessage(_internal_add_buffs(), ptr);
-            CHK_(ptr);
-            if (!ctx->DataAvailable(ptr)) break;
-          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<34>(ptr));
-        } else
-          goto handle_unusual;
-        continue;
-      default:
-        goto handle_unusual;
-    }  // switch
-  handle_unusual:
-    if ((tag == 0) || ((tag & 7) == 4)) {
-      CHK_(ptr);
-      ctx->SetLastTag(tag);
-      goto message_done;
-    }
-    ptr = UnknownFieldParse(
-        tag,
-        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
-        ptr, ctx);
-    CHK_(ptr != nullptr);
-  }  // while
-message_done:
-  return ptr;
-failure:
-  ptr = nullptr;
-  goto message_done;
-#undef CHK_
-}
-
-uint8_t* S_TEST::_InternalSerialize(
-    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
-  // @@protoc_insertion_point(serialize_to_array_start:Protocol.S_TEST)
-  uint32_t cached_has_bits = 0;
-  (void) cached_has_bits;
-
-  // uint64 id = 1;
-  if (this->_internal_id() != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(1, this->_internal_id(), target);
-  }
-
-  // uint32 hp = 2;
-  if (this->_internal_hp() != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_hp(), target);
-  }
-
-  // uint32 attack = 3;
-  if (this->_internal_attack() != 0) {
-    target = stream->EnsureSpace(target);
-    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(3, this->_internal_attack(), target);
-  }
-
-  // repeated .Protocol.BuffData buffs = 4;
-  for (unsigned i = 0,
-      n = static_cast<unsigned>(this->_internal_buffs_size()); i < n; i++) {
-    const auto& repfield = this->_internal_buffs(i);
-    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
-        InternalWriteMessage(4, repfield, repfield.GetCachedSize(), target, stream);
-  }
-
-  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
-    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
-        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
-  }
-  // @@protoc_insertion_point(serialize_to_array_end:Protocol.S_TEST)
-  return target;
-}
-
-size_t S_TEST::ByteSizeLong() const {
-// @@protoc_insertion_point(message_byte_size_start:Protocol.S_TEST)
-  size_t total_size = 0;
-
-  uint32_t cached_has_bits = 0;
-  // Prevent compiler warnings about cached_has_bits being unused
-  (void) cached_has_bits;
-
-  // repeated .Protocol.BuffData buffs = 4;
-  total_size += 1UL * this->_internal_buffs_size();
-  for (const auto& msg : this->_impl_.buffs_) {
-    total_size +=
-      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
-  }
-
-  // uint64 id = 1;
-  if (this->_internal_id() != 0) {
-    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_id());
-  }
-
-  // uint32 hp = 2;
-  if (this->_internal_hp() != 0) {
-    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_hp());
-  }
-
-  // uint32 attack = 3;
-  if (this->_internal_attack() != 0) {
-    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_attack());
-  }
-
-  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
-}
-
-const ::PROTOBUF_NAMESPACE_ID::Message::ClassData S_TEST::_class_data_ = {
-    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
-    S_TEST::MergeImpl
-};
-const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*S_TEST::GetClassData() const { return &_class_data_; }
-
-
-void S_TEST::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
-  auto* const _this = static_cast<S_TEST*>(&to_msg);
-  auto& from = static_cast<const S_TEST&>(from_msg);
-  // @@protoc_insertion_point(class_specific_merge_from_start:Protocol.S_TEST)
-  GOOGLE_DCHECK_NE(&from, _this);
-  uint32_t cached_has_bits = 0;
-  (void) cached_has_bits;
-
-  _this->_impl_.buffs_.MergeFrom(from._impl_.buffs_);
-  if (from._internal_id() != 0) {
-    _this->_internal_set_id(from._internal_id());
-  }
-  if (from._internal_hp() != 0) {
-    _this->_internal_set_hp(from._internal_hp());
-  }
-  if (from._internal_attack() != 0) {
-    _this->_internal_set_attack(from._internal_attack());
-  }
-  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-}
-
-void S_TEST::CopyFrom(const S_TEST& from) {
-// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.S_TEST)
-  if (&from == this) return;
-  Clear();
-  MergeFrom(from);
-}
-
-bool S_TEST::IsInitialized() const {
-  return true;
-}
-
-void S_TEST::InternalSwap(S_TEST* other) {
-  using std::swap;
-  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  _impl_.buffs_.InternalSwap(&other->_impl_.buffs_);
-  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(S_TEST, _impl_.attack_)
-      + sizeof(S_TEST::_impl_.attack_)
-      - PROTOBUF_FIELD_OFFSET(S_TEST, _impl_.id_)>(
-          reinterpret_cast<char*>(&_impl_.id_),
-          reinterpret_cast<char*>(&other->_impl_.id_));
-}
-
-::PROTOBUF_NAMESPACE_ID::Metadata S_TEST::GetMetadata() const {
-  return ::_pbi::AssignDescriptors(
-      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[0]);
-}
 
 // ===================================================================
 
@@ -1582,7 +1280,7 @@ void S_EnterGame::InternalSwap(S_EnterGame* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_EnterGame::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[1]);
+      file_level_metadata_Protocol_2eproto[0]);
 }
 
 // ===================================================================
@@ -1780,7 +1478,7 @@ void C_EnterGame::InternalSwap(C_EnterGame* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_EnterGame::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[2]);
+      file_level_metadata_Protocol_2eproto[1]);
 }
 
 // ===================================================================
@@ -1994,7 +1692,7 @@ void InventoryItem::InternalSwap(InventoryItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata InventoryItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[3]);
+      file_level_metadata_Protocol_2eproto[2]);
 }
 
 // ===================================================================
@@ -2310,7 +2008,7 @@ void S_MyPlayer::InternalSwap(S_MyPlayer* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_MyPlayer::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[4]);
+      file_level_metadata_Protocol_2eproto[3]);
 }
 
 // ===================================================================
@@ -2498,7 +2196,7 @@ void S_AddObject::InternalSwap(S_AddObject* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_AddObject::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[5]);
+      file_level_metadata_Protocol_2eproto[4]);
 }
 
 // ===================================================================
@@ -2691,7 +2389,7 @@ void S_RemoveObject::InternalSwap(S_RemoveObject* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_RemoveObject::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[6]);
+      file_level_metadata_Protocol_2eproto[5]);
 }
 
 // ===================================================================
@@ -2884,7 +2582,7 @@ void C_RemoveObject::InternalSwap(C_RemoveObject* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_RemoveObject::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[7]);
+      file_level_metadata_Protocol_2eproto[6]);
 }
 
 // ===================================================================
@@ -3083,7 +2781,7 @@ void C_Move::InternalSwap(C_Move* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Move::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[8]);
+      file_level_metadata_Protocol_2eproto[7]);
 }
 
 // ===================================================================
@@ -3282,7 +2980,7 @@ void S_Move::InternalSwap(S_Move* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Move::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[9]);
+      file_level_metadata_Protocol_2eproto[8]);
 }
 
 // ===================================================================
@@ -3481,7 +3179,7 @@ void C_Attack::InternalSwap(C_Attack* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Attack::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[10]);
+      file_level_metadata_Protocol_2eproto[9]);
 }
 
 // ===================================================================
@@ -3711,7 +3409,7 @@ void S_Attack::InternalSwap(S_Attack* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Attack::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[11]);
+      file_level_metadata_Protocol_2eproto[10]);
 }
 
 // ===================================================================
@@ -3910,7 +3608,7 @@ void C_Attack_Arrow::InternalSwap(C_Attack_Arrow* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Attack_Arrow::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[12]);
+      file_level_metadata_Protocol_2eproto[11]);
 }
 
 // ===================================================================
@@ -4109,7 +3807,7 @@ void S_Attack_Arrow::InternalSwap(S_Attack_Arrow* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Attack_Arrow::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[13]);
+      file_level_metadata_Protocol_2eproto[12]);
 }
 
 // ===================================================================
@@ -4323,7 +4021,7 @@ void A_ObjectWeaponChange::InternalSwap(A_ObjectWeaponChange* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata A_ObjectWeaponChange::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[14]);
+      file_level_metadata_Protocol_2eproto[13]);
 }
 
 // ===================================================================
@@ -4504,7 +4202,7 @@ void C_Buy::InternalSwap(C_Buy* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Buy::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[15]);
+      file_level_metadata_Protocol_2eproto[14]);
 }
 
 // ===================================================================
@@ -4682,7 +4380,7 @@ void C_UseItem::InternalSwap(C_UseItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_UseItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[16]);
+      file_level_metadata_Protocol_2eproto[15]);
 }
 
 // ===================================================================
@@ -4930,7 +4628,7 @@ void S_UseItem::InternalSwap(S_UseItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_UseItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[17]);
+      file_level_metadata_Protocol_2eproto[16]);
 }
 
 // ===================================================================
@@ -5141,7 +4839,7 @@ void S_PlayerHeal::InternalSwap(S_PlayerHeal* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_PlayerHeal::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[18]);
+      file_level_metadata_Protocol_2eproto[17]);
 }
 
 // ===================================================================
@@ -5413,7 +5111,7 @@ void S_Buy::InternalSwap(S_Buy* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Buy::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[19]);
+      file_level_metadata_Protocol_2eproto[18]);
 }
 
 // ===================================================================
@@ -5591,7 +5289,7 @@ void S_BedHeal::InternalSwap(S_BedHeal* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_BedHeal::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[20]);
+      file_level_metadata_Protocol_2eproto[19]);
 }
 
 // ===================================================================
@@ -5949,7 +5647,7 @@ void ResidentStep::InternalSwap(ResidentStep* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ResidentStep::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[21]);
+      file_level_metadata_Protocol_2eproto[20]);
 }
 
 // ===================================================================
@@ -6161,7 +5859,7 @@ void S_ResidentSteps::InternalSwap(S_ResidentSteps* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_ResidentSteps::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[22]);
+      file_level_metadata_Protocol_2eproto[21]);
 }
 
 // ===================================================================
@@ -6372,7 +6070,7 @@ void C_ResidentTalk::InternalSwap(C_ResidentTalk* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_ResidentTalk::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[23]);
+      file_level_metadata_Protocol_2eproto[22]);
 }
 
 // ===================================================================
@@ -6607,7 +6305,7 @@ void S_ResidentTalk::InternalSwap(S_ResidentTalk* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_ResidentTalk::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[24]);
+      file_level_metadata_Protocol_2eproto[23]);
 }
 
 // ===================================================================
@@ -6785,7 +6483,7 @@ void S_HomeDoor::InternalSwap(S_HomeDoor* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_HomeDoor::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[25]);
+      file_level_metadata_Protocol_2eproto[24]);
 }
 
 // ===================================================================
@@ -7023,7 +6721,7 @@ void C_ArcadePlay::InternalSwap(C_ArcadePlay* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_ArcadePlay::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[26]);
+      file_level_metadata_Protocol_2eproto[25]);
 }
 
 // ===================================================================
@@ -7381,7 +7079,7 @@ void S_ArcadePlay::InternalSwap(S_ArcadePlay* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_ArcadePlay::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[27]);
+      file_level_metadata_Protocol_2eproto[26]);
 }
 
 // ===================================================================
@@ -7616,7 +7314,7 @@ void S_MonsterReward::InternalSwap(S_MonsterReward* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_MonsterReward::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[28]);
+      file_level_metadata_Protocol_2eproto[27]);
 }
 
 // ===================================================================
@@ -7827,7 +7525,7 @@ void S_LevelUp::InternalSwap(S_LevelUp* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_LevelUp::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[29]);
+      file_level_metadata_Protocol_2eproto[28]);
 }
 
 // ===================================================================
@@ -8084,7 +7782,7 @@ void C_Equip::InternalSwap(C_Equip* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Equip::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[30]);
+      file_level_metadata_Protocol_2eproto[29]);
 }
 
 // ===================================================================
@@ -8373,7 +8071,7 @@ void S_Equipment::InternalSwap(S_Equipment* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Equipment::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[31]);
+      file_level_metadata_Protocol_2eproto[30]);
 }
 
 // ===================================================================
@@ -8611,7 +8309,7 @@ void C_Skill::InternalSwap(C_Skill* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Skill::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[32]);
+      file_level_metadata_Protocol_2eproto[31]);
 }
 
 // ===================================================================
@@ -8930,7 +8628,7 @@ void S_SkillState::InternalSwap(S_SkillState* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_SkillState::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[33]);
+      file_level_metadata_Protocol_2eproto[32]);
 }
 
 // ===================================================================
@@ -9538,7 +9236,7 @@ void SkillProgress::InternalSwap(SkillProgress* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SkillProgress::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[34]);
+      file_level_metadata_Protocol_2eproto[33]);
 }
 
 // ===================================================================
@@ -9800,16 +9498,12 @@ void S_SkillCast::InternalSwap(S_SkillCast* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_SkillCast::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[35]);
+      file_level_metadata_Protocol_2eproto[34]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
 }  // namespace Protocol
 PROTOBUF_NAMESPACE_OPEN
-template<> PROTOBUF_NOINLINE ::Protocol::S_TEST*
-Arena::CreateMaybeMessage< ::Protocol::S_TEST >(Arena* arena) {
-  return Arena::CreateMessageInternal< ::Protocol::S_TEST >(arena);
-}
 template<> PROTOBUF_NOINLINE ::Protocol::S_EnterGame*
 Arena::CreateMaybeMessage< ::Protocol::S_EnterGame >(Arena* arena) {
   return Arena::CreateMessageInternal< ::Protocol::S_EnterGame >(arena);

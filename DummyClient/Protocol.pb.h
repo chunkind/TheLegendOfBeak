@@ -147,9 +147,6 @@ extern S_SkillCastDefaultTypeInternal _S_SkillCast_default_instance_;
 class S_SkillState;
 struct S_SkillStateDefaultTypeInternal;
 extern S_SkillStateDefaultTypeInternal _S_SkillState_default_instance_;
-class S_TEST;
-struct S_TESTDefaultTypeInternal;
-extern S_TESTDefaultTypeInternal _S_TEST_default_instance_;
 class S_UseItem;
 struct S_UseItemDefaultTypeInternal;
 extern S_UseItemDefaultTypeInternal _S_UseItem_default_instance_;
@@ -191,7 +188,6 @@ template<> ::Protocol::S_ResidentSteps* Arena::CreateMaybeMessage<::Protocol::S_
 template<> ::Protocol::S_ResidentTalk* Arena::CreateMaybeMessage<::Protocol::S_ResidentTalk>(Arena*);
 template<> ::Protocol::S_SkillCast* Arena::CreateMaybeMessage<::Protocol::S_SkillCast>(Arena*);
 template<> ::Protocol::S_SkillState* Arena::CreateMaybeMessage<::Protocol::S_SkillState>(Arena*);
-template<> ::Protocol::S_TEST* Arena::CreateMaybeMessage<::Protocol::S_TEST>(Arena*);
 template<> ::Protocol::S_UseItem* Arena::CreateMaybeMessage<::Protocol::S_UseItem>(Arena*);
 template<> ::Protocol::SkillProgress* Arena::CreateMaybeMessage<::Protocol::SkillProgress>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
@@ -225,196 +221,6 @@ inline bool ArcadeHand_Parse(
     ArcadeHand_descriptor(), name, value);
 }
 // ===================================================================
-
-class S_TEST final :
-    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_TEST) */ {
- public:
-  inline S_TEST() : S_TEST(nullptr) {}
-  ~S_TEST() override;
-  explicit PROTOBUF_CONSTEXPR S_TEST(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
-
-  S_TEST(const S_TEST& from);
-  S_TEST(S_TEST&& from) noexcept
-    : S_TEST() {
-    *this = ::std::move(from);
-  }
-
-  inline S_TEST& operator=(const S_TEST& from) {
-    CopyFrom(from);
-    return *this;
-  }
-  inline S_TEST& operator=(S_TEST&& from) noexcept {
-    if (this == &from) return *this;
-    if (GetOwningArena() == from.GetOwningArena()
-  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
-        && GetOwningArena() != nullptr
-  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
-    ) {
-      InternalSwap(&from);
-    } else {
-      CopyFrom(from);
-    }
-    return *this;
-  }
-
-  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
-    return GetDescriptor();
-  }
-  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
-    return default_instance().GetMetadata().descriptor;
-  }
-  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
-    return default_instance().GetMetadata().reflection;
-  }
-  static const S_TEST& default_instance() {
-    return *internal_default_instance();
-  }
-  static inline const S_TEST* internal_default_instance() {
-    return reinterpret_cast<const S_TEST*>(
-               &_S_TEST_default_instance_);
-  }
-  static constexpr int kIndexInFileMessages =
-    0;
-
-  friend void swap(S_TEST& a, S_TEST& b) {
-    a.Swap(&b);
-  }
-  inline void Swap(S_TEST* other) {
-    if (other == this) return;
-  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() != nullptr &&
-        GetOwningArena() == other->GetOwningArena()) {
-   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
-    if (GetOwningArena() == other->GetOwningArena()) {
-  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
-      InternalSwap(other);
-    } else {
-      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
-    }
-  }
-  void UnsafeArenaSwap(S_TEST* other) {
-    if (other == this) return;
-    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
-    InternalSwap(other);
-  }
-
-  // implements Message ----------------------------------------------
-
-  S_TEST* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
-    return CreateMaybeMessage<S_TEST>(arena);
-  }
-  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
-  void CopyFrom(const S_TEST& from);
-  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
-  void MergeFrom( const S_TEST& from) {
-    S_TEST::MergeImpl(*this, from);
-  }
-  private:
-  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
-  public:
-  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
-  bool IsInitialized() const final;
-
-  size_t ByteSizeLong() const final;
-  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
-  uint8_t* _InternalSerialize(
-      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
-  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
-
-  private:
-  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
-  void SharedDtor();
-  void SetCachedSize(int size) const final;
-  void InternalSwap(S_TEST* other);
-
-  private:
-  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
-  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
-    return "Protocol.S_TEST";
-  }
-  protected:
-  explicit S_TEST(::PROTOBUF_NAMESPACE_ID::Arena* arena,
-                       bool is_message_owned = false);
-  public:
-
-  static const ClassData _class_data_;
-  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
-
-  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
-
-  // nested types ----------------------------------------------------
-
-  // accessors -------------------------------------------------------
-
-  enum : int {
-    kBuffsFieldNumber = 4,
-    kIdFieldNumber = 1,
-    kHpFieldNumber = 2,
-    kAttackFieldNumber = 3,
-  };
-  // repeated .Protocol.BuffData buffs = 4;
-  int buffs_size() const;
-  private:
-  int _internal_buffs_size() const;
-  public:
-  void clear_buffs();
-  ::Protocol::BuffData* mutable_buffs(int index);
-  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::BuffData >*
-      mutable_buffs();
-  private:
-  const ::Protocol::BuffData& _internal_buffs(int index) const;
-  ::Protocol::BuffData* _internal_add_buffs();
-  public:
-  const ::Protocol::BuffData& buffs(int index) const;
-  ::Protocol::BuffData* add_buffs();
-  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::BuffData >&
-      buffs() const;
-
-  // uint64 id = 1;
-  void clear_id();
-  uint64_t id() const;
-  void set_id(uint64_t value);
-  private:
-  uint64_t _internal_id() const;
-  void _internal_set_id(uint64_t value);
-  public:
-
-  // uint32 hp = 2;
-  void clear_hp();
-  uint32_t hp() const;
-  void set_hp(uint32_t value);
-  private:
-  uint32_t _internal_hp() const;
-  void _internal_set_hp(uint32_t value);
-  public:
-
-  // uint32 attack = 3;
-  void clear_attack();
-  uint32_t attack() const;
-  void set_attack(uint32_t value);
-  private:
-  uint32_t _internal_attack() const;
-  void _internal_set_attack(uint32_t value);
-  public:
-
-  // @@protoc_insertion_point(class_scope:Protocol.S_TEST)
- private:
-  class _Internal;
-
-  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
-  typedef void InternalArenaConstructable_;
-  typedef void DestructorSkippable_;
-  struct Impl_ {
-    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::BuffData > buffs_;
-    uint64_t id_;
-    uint32_t hp_;
-    uint32_t attack_;
-    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
-  };
-  union { Impl_ _impl_; };
-  friend struct ::TableStruct_Protocol_2eproto;
-};
-// -------------------------------------------------------------------
 
 class S_EnterGame final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_EnterGame) */ {
@@ -464,7 +270,7 @@ class S_EnterGame final :
                &_S_EnterGame_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    1;
+    0;
 
   friend void swap(S_EnterGame& a, S_EnterGame& b) {
     a.Swap(&b);
@@ -623,7 +429,7 @@ class C_EnterGame final :
                &_C_EnterGame_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    2;
+    1;
 
   friend void swap(C_EnterGame& a, C_EnterGame& b) {
     a.Swap(&b);
@@ -776,7 +582,7 @@ class InventoryItem final :
                &_InventoryItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    3;
+    2;
 
   friend void swap(InventoryItem& a, InventoryItem& b) {
     a.Swap(&b);
@@ -935,7 +741,7 @@ class S_MyPlayer final :
                &_S_MyPlayer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    3;
 
   friend void swap(S_MyPlayer& a, S_MyPlayer& b) {
     a.Swap(&b);
@@ -1145,7 +951,7 @@ class S_AddObject final :
                &_S_AddObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    4;
 
   friend void swap(S_AddObject& a, S_AddObject& b) {
     a.Swap(&b);
@@ -1302,7 +1108,7 @@ class S_RemoveObject final :
                &_S_RemoveObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    5;
 
   friend void swap(S_RemoveObject& a, S_RemoveObject& b) {
     a.Swap(&b);
@@ -1464,7 +1270,7 @@ class C_RemoveObject final :
                &_C_RemoveObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    6;
 
   friend void swap(C_RemoveObject& a, C_RemoveObject& b) {
     a.Swap(&b);
@@ -1626,7 +1432,7 @@ class C_Move final :
                &_C_Move_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    7;
 
   friend void swap(C_Move& a, C_Move& b) {
     a.Swap(&b);
@@ -1783,7 +1589,7 @@ class S_Move final :
                &_S_Move_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    8;
 
   friend void swap(S_Move& a, S_Move& b) {
     a.Swap(&b);
@@ -1940,7 +1746,7 @@ class C_Attack final :
                &_C_Attack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    9;
 
   friend void swap(C_Attack& a, C_Attack& b) {
     a.Swap(&b);
@@ -2097,7 +1903,7 @@ class S_Attack final :
                &_S_Attack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    10;
 
   friend void swap(S_Attack& a, S_Attack& b) {
     a.Swap(&b);
@@ -2265,7 +2071,7 @@ class C_Attack_Arrow final :
                &_C_Attack_Arrow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    11;
 
   friend void swap(C_Attack_Arrow& a, C_Attack_Arrow& b) {
     a.Swap(&b);
@@ -2422,7 +2228,7 @@ class S_Attack_Arrow final :
                &_S_Attack_Arrow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    12;
 
   friend void swap(S_Attack_Arrow& a, S_Attack_Arrow& b) {
     a.Swap(&b);
@@ -2579,7 +2385,7 @@ class A_ObjectWeaponChange final :
                &_A_ObjectWeaponChange_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    13;
 
   friend void swap(A_ObjectWeaponChange& a, A_ObjectWeaponChange& b) {
     a.Swap(&b);
@@ -2738,7 +2544,7 @@ class C_Buy final :
                &_C_Buy_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    14;
 
   friend void swap(C_Buy& a, C_Buy& b) {
     a.Swap(&b);
@@ -2886,7 +2692,7 @@ class C_UseItem final :
                &_C_UseItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    15;
 
   friend void swap(C_UseItem& a, C_UseItem& b) {
     a.Swap(&b);
@@ -3034,7 +2840,7 @@ class S_UseItem final :
                &_S_UseItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    16;
 
   friend void swap(S_UseItem& a, S_UseItem& b) {
     a.Swap(&b);
@@ -3213,7 +3019,7 @@ class S_PlayerHeal final :
                &_S_PlayerHeal_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    17;
 
   friend void swap(S_PlayerHeal& a, S_PlayerHeal& b) {
     a.Swap(&b);
@@ -3372,7 +3178,7 @@ class S_Buy final :
                &_S_Buy_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    18;
 
   friend void swap(S_Buy& a, S_Buy& b) {
     a.Swap(&b);
@@ -3562,7 +3368,7 @@ class S_BedHeal final :
                &_S_BedHeal_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    19;
 
   friend void swap(S_BedHeal& a, S_BedHeal& b) {
     a.Swap(&b);
@@ -3710,7 +3516,7 @@ class ResidentStep final :
                &_ResidentStep_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    20;
 
   friend void swap(ResidentStep& a, ResidentStep& b) {
     a.Swap(&b);
@@ -3935,7 +3741,7 @@ class S_ResidentSteps final :
                &_S_ResidentSteps_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    21;
 
   friend void swap(S_ResidentSteps& a, S_ResidentSteps& b) {
     a.Swap(&b);
@@ -4103,7 +3909,7 @@ class C_ResidentTalk final :
                &_C_ResidentTalk_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    22;
 
   friend void swap(C_ResidentTalk& a, C_ResidentTalk& b) {
     a.Swap(&b);
@@ -4262,7 +4068,7 @@ class S_ResidentTalk final :
                &_S_ResidentTalk_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    23;
 
   friend void swap(S_ResidentTalk& a, S_ResidentTalk& b) {
     a.Swap(&b);
@@ -4432,7 +4238,7 @@ class S_HomeDoor final :
                &_S_HomeDoor_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    24;
 
   friend void swap(S_HomeDoor& a, S_HomeDoor& b) {
     a.Swap(&b);
@@ -4580,7 +4386,7 @@ class C_ArcadePlay final :
                &_C_ArcadePlay_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    25;
 
   friend void swap(C_ArcadePlay& a, C_ArcadePlay& b) {
     a.Swap(&b);
@@ -4750,7 +4556,7 @@ class S_ArcadePlay final :
                &_S_ArcadePlay_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    26;
 
   friend void swap(S_ArcadePlay& a, S_ArcadePlay& b) {
     a.Swap(&b);
@@ -4975,7 +4781,7 @@ class S_MonsterReward final :
                &_S_MonsterReward_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    27;
 
   friend void swap(S_MonsterReward& a, S_MonsterReward& b) {
     a.Swap(&b);
@@ -5145,7 +4951,7 @@ class S_LevelUp final :
                &_S_LevelUp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    28;
 
   friend void swap(S_LevelUp& a, S_LevelUp& b) {
     a.Swap(&b);
@@ -5310,7 +5116,7 @@ class C_Equip final :
                &_C_Equip_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    29;
 
   friend void swap(C_Equip& a, C_Equip& b) {
     a.Swap(&b);
@@ -5490,7 +5296,7 @@ class S_Equipment final :
                &_S_Equipment_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    30;
 
   friend void swap(S_Equipment& a, S_Equipment& b) {
     a.Swap(&b);
@@ -5682,7 +5488,7 @@ class C_Skill final :
                &_C_Skill_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    31;
 
   friend void swap(C_Skill& a, C_Skill& b) {
     a.Swap(&b);
@@ -5852,7 +5658,7 @@ class S_SkillState final :
                &_S_SkillState_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    32;
 
   friend void swap(S_SkillState& a, S_SkillState& b) {
     a.Swap(&b);
@@ -6072,7 +5878,7 @@ class SkillProgress final :
                &_SkillProgress_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    33;
 
   friend void swap(SkillProgress& a, SkillProgress& b) {
     a.Swap(&b);
@@ -6437,7 +6243,7 @@ class S_SkillCast final :
                &_S_SkillCast_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    34;
 
   friend void swap(S_SkillCast& a, S_SkillCast& b) {
     a.Swap(&b);
@@ -6577,107 +6383,6 @@ class S_SkillCast final :
   #pragma GCC diagnostic push
   #pragma GCC diagnostic ignored "-Wstrict-aliasing"
 #endif  // __GNUC__
-// S_TEST
-
-// uint64 id = 1;
-inline void S_TEST::clear_id() {
-  _impl_.id_ = uint64_t{0u};
-}
-inline uint64_t S_TEST::_internal_id() const {
-  return _impl_.id_;
-}
-inline uint64_t S_TEST::id() const {
-  // @@protoc_insertion_point(field_get:Protocol.S_TEST.id)
-  return _internal_id();
-}
-inline void S_TEST::_internal_set_id(uint64_t value) {
-
-  _impl_.id_ = value;
-}
-inline void S_TEST::set_id(uint64_t value) {
-  _internal_set_id(value);
-  // @@protoc_insertion_point(field_set:Protocol.S_TEST.id)
-}
-
-// uint32 hp = 2;
-inline void S_TEST::clear_hp() {
-  _impl_.hp_ = 0u;
-}
-inline uint32_t S_TEST::_internal_hp() const {
-  return _impl_.hp_;
-}
-inline uint32_t S_TEST::hp() const {
-  // @@protoc_insertion_point(field_get:Protocol.S_TEST.hp)
-  return _internal_hp();
-}
-inline void S_TEST::_internal_set_hp(uint32_t value) {
-
-  _impl_.hp_ = value;
-}
-inline void S_TEST::set_hp(uint32_t value) {
-  _internal_set_hp(value);
-  // @@protoc_insertion_point(field_set:Protocol.S_TEST.hp)
-}
-
-// uint32 attack = 3;
-inline void S_TEST::clear_attack() {
-  _impl_.attack_ = 0u;
-}
-inline uint32_t S_TEST::_internal_attack() const {
-  return _impl_.attack_;
-}
-inline uint32_t S_TEST::attack() const {
-  // @@protoc_insertion_point(field_get:Protocol.S_TEST.attack)
-  return _internal_attack();
-}
-inline void S_TEST::_internal_set_attack(uint32_t value) {
-
-  _impl_.attack_ = value;
-}
-inline void S_TEST::set_attack(uint32_t value) {
-  _internal_set_attack(value);
-  // @@protoc_insertion_point(field_set:Protocol.S_TEST.attack)
-}
-
-// repeated .Protocol.BuffData buffs = 4;
-inline int S_TEST::_internal_buffs_size() const {
-  return _impl_.buffs_.size();
-}
-inline int S_TEST::buffs_size() const {
-  return _internal_buffs_size();
-}
-inline ::Protocol::BuffData* S_TEST::mutable_buffs(int index) {
-  // @@protoc_insertion_point(field_mutable:Protocol.S_TEST.buffs)
-  return _impl_.buffs_.Mutable(index);
-}
-inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::BuffData >*
-S_TEST::mutable_buffs() {
-  // @@protoc_insertion_point(field_mutable_list:Protocol.S_TEST.buffs)
-  return &_impl_.buffs_;
-}
-inline const ::Protocol::BuffData& S_TEST::_internal_buffs(int index) const {
-  return _impl_.buffs_.Get(index);
-}
-inline const ::Protocol::BuffData& S_TEST::buffs(int index) const {
-  // @@protoc_insertion_point(field_get:Protocol.S_TEST.buffs)
-  return _internal_buffs(index);
-}
-inline ::Protocol::BuffData* S_TEST::_internal_add_buffs() {
-  return _impl_.buffs_.Add();
-}
-inline ::Protocol::BuffData* S_TEST::add_buffs() {
-  ::Protocol::BuffData* _add = _internal_add_buffs();
-  // @@protoc_insertion_point(field_add:Protocol.S_TEST.buffs)
-  return _add;
-}
-inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::BuffData >&
-S_TEST::buffs() const {
-  // @@protoc_insertion_point(field_list:Protocol.S_TEST.buffs)
-  return _impl_.buffs_;
-}
-
-// -------------------------------------------------------------------
-
 // S_EnterGame
 
 // bool success = 1;
@@ -9680,8 +9385,6 @@ inline void S_SkillCast::set_duration_ms(uint32_t value) {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
-// -------------------------------------------------------------------
-
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

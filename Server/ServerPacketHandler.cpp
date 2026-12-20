@@ -187,34 +187,6 @@ void ServerPacketHandler::Handle_C_UseItem(GameSessionRef session, BYTE* buffer,
 
 /******** Server -> Client ********/
 
-SendBufferRef ServerPacketHandler::Make_S_TEST(uint64 id, uint32 hp, uint16 attack, vector<BuffData> buffs)
-{
-	Protocol::S_TEST pkt;
-
-	pkt.set_id(10);
-	pkt.set_hp(100);
-	pkt.set_attack(10);
-
-	{
-		Protocol::BuffData* data = pkt.add_buffs();
-		data->set_buffid(100);
-		data->set_remaintime(1.2f);
-		{
-			data->add_victims(10);
-		}
-	}
-	{
-		Protocol::BuffData* data = pkt.add_buffs();
-		data->set_buffid(200);
-		data->set_remaintime(2.2f);
-		{
-			data->add_victims(20);
-		}
-	}
-
-	return MakeSendBuffer(pkt, S_TEST);
-}
-
 SendBufferRef ServerPacketHandler::Make_S_EnterGame()
 {
 	Protocol::S_EnterGame pkt;
@@ -271,15 +243,6 @@ SendBufferRef ServerPacketHandler::Make_S_Attack(const Protocol::ObjectInfo& inf
 SendBufferRef ServerPacketHandler::Make_S_Attack_Arrow(const Protocol::S_Attack_Arrow& pkt)
 {
 	return MakeSendBuffer(pkt, S_Attack_Arrow);
-}
-
-SendBufferRef ServerPacketHandler::Make_S_ObjectWeaponChange(int32 objectId, Protocol::OBJECT_WEAPON_TYPE type)
-{
-	Protocol::A_ObjectWeaponChange pkt;
-	pkt.set_objectid(objectId);
-	pkt.set_state(type);
-
-	return MakeSendBuffer(pkt, S_ObjectWeaponChange);
 }
 
 SendBufferRef ServerPacketHandler::Make_S_Buy(bool success, Protocol::ITEM_TYPE itemType, const Player& player)

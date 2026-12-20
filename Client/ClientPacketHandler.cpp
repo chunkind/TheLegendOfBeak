@@ -5,7 +5,6 @@
 #include "GameScene.h"
 #include "MyPlayer.h"
 #include "SceneMgr.h"
-#include "ObjMgr.h"
 #include "GameObject.h"
 #include "HitEffect.h"
 #include "Scene.h"
@@ -150,28 +149,6 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 		break;
 	default:
 		break;
-	}
-}
-
-void ClientPacketHandler::Handle_S_TEST(ServerSessionRef session, BYTE* buffer, int32 len)
-{
-	PacketHeader* header = (PacketHeader*)buffer;
-	//uint16 id = header->id;
-	uint16 size = header->size;
-
-	Protocol::S_TEST pkt;
-	pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader));
-
-	uint64 id = pkt.id();
-	uint32 hp = pkt.hp();
-	uint16 attack = pkt.attack();
-
-	//cout << "ID: " << id << " HP : " << hp << " ATT : " << attack << endl;
-
-	for (int32 i = 0; i < pkt.buffs_size(); i++)
-	{
-		const Protocol::BuffData& data = pkt.buffs(i);
-		//cout << "BuffInfo : " << data.buffid() << " " << data.remaintime() << endl;
 	}
 }
 

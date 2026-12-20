@@ -35,7 +35,7 @@ using SendBufferRef = std::shared_ptr<class SendBuffer>;
 
 enum
 {
-	S_TEST = 1,
+	// IDs 1 and 17 are retired. Keep the remaining wire IDs stable.
 	S_EnterGame = 2,
 	C_EnterGame = 3,
 
@@ -55,7 +55,6 @@ enum
 	S_Attack_Arrow = 15,
 
 	C_ObjectWeaponChange = 16,
-	S_ObjectWeaponChange = 17,
 
 	C_Buy = 18,
 	S_Buy = 19,
