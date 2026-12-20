@@ -25,6 +25,8 @@ GameRoom::~GameRoom()
 void GameRoom::Init()
 {
 	VillageMap::LoadMap(_tilemap, _map.id);
+	if (_map.id == VillageMap::HeroHomeId)
+		VillageMap::BedOffset(); // Snapshot the movable bed with the room's collision data.
 	if (_map.id == VillageMap::Neuti95Id || !_map.indoorResidents.empty())
 		InitResidents();
 	InitMonsters();
@@ -148,7 +150,8 @@ void GameRoom::SpawnPlayer(GameSessionRef session, PlayerRef player)
 	if (room != GRooms.end())
 	{
 		auto& destination = *room->second;
-		const Vec2Int origin = defeated ? Vec2Int{ VillageMap::BedX + 2, VillageMap::BedY } : last.cell;
+		const auto bed = VillageMap::BedCell();
+		const Vec2Int origin = defeated ? Vec2Int{ bed.x + 2, bed.y } : last.cell;
 		if (destination.FindOpenCell(origin, spawn))
 		{
 			player->SetDir(defeated ? DIR_LEFT : last.facing);
@@ -175,12 +178,13 @@ bool GameRoom::FindOpenCell(Vec2Int origin, Vec2Int& result)
 	auto inside = [cols, rows](int x, int y) { return x >= 0 && x < cols && y >= 0 && y < rows; };
 	if (!inside(origin.x, origin.y)) return false;
 
+	const auto bed = VillageMap::BedCell();
 	// Break ties in favor of the second interaction tile. A sleeper, a
 	// returning player and a newly revived player must all be able to use it.
 	if (VillageMap::IsBedside(_map.id, origin.x, origin.y) &&
 		(!IsWalkable(origin) || GetGameObjectAt(origin)))
 	{
-		const Vec2Int other{ origin.x, origin.y == VillageMap::BedY ? origin.y + 1 : origin.y - 1 };
+		const Vec2Int other{ origin.x, origin.y == bed.y ? origin.y + 1 : origin.y - 1 };
 		if (IsWalkable(other) && !GetGameObjectAt(other))
 		{
 			result = other;
@@ -200,7 +204,7 @@ bool GameRoom::FindOpenCell(Vec2Int origin, Vec2Int& result)
 			for (int x : { origin.x - dx, origin.x + dx })
 			{
 				if (!inside(x, y)) continue;
-				if (_map.id == VillageMap::HeroHomeId && x == VillageMap::BedX && y == VillageMap::BedY)
+				if (_map.id == VillageMap::HeroHomeId && x == bed.x && y == bed.y)
 					continue;
 				const Vec2Int cell{ x, y };
 				if (IsWalkable(cell) && !GetGameObjectAt(cell))
@@ -339,7 +343,8 @@ void GameRoom::StartRest(PlayerRef player)
 	_nextBedHeal = ::GetTickCount64() + 1000;
 	_bedHealLeft = (std::max)(player->info.maxhp(), player->GetMaxMp());
 	player->info.set_resting(true);
-	player->SetCellPos({ VillageMap::BedX, VillageMap::BedY });
+	const auto bed = VillageMap::BedCell();
+	player->SetCellPos({ bed.x, bed.y });
 }
 
 bool GameRoom::ToggleBed(PlayerRef player)
@@ -356,7 +361,8 @@ bool GameRoom::ToggleBed(PlayerRef player)
 	}
 	else
 	{
-		if (_sleeper.lock() != player || pos.x != VillageMap::BedX || pos.y != VillageMap::BedY)
+		const auto bed = VillageMap::BedCell();
+		if (_sleeper.lock() != player || pos.x != bed.x || pos.y != bed.y)
 			return false;
 
 		// A player may have moved onto the bedside while the sleeper rested.

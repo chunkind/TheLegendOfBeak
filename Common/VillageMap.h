@@ -42,17 +42,6 @@ namespace VillageMap
 	constexpr int BedX = 2;
 	constexpr int BedY = 8;
 
-	inline bool IsHomeLanding(Id map, int x, int y)
-	{
-		return (map == Neuti95Id && x == 20 && y == 30) ||
-			(map == HeroHomeId && x == HomeWidth / 2 && y == HomeHeight - 2);
-	}
-
-	inline bool IsBedside(Id map, int x, int y)
-	{
-		return map == HeroHomeId && x == BedX + 2 && (y == BedY || y == BedY + 1);
-	}
-
 	// The editor and pathfinder share a fixed grid. Only the playable rectangle is stored.
 	constexpr int Columns(Id id)
 	{
@@ -177,9 +166,11 @@ namespace VillageMap
 
 	inline bool IsHomeDoor(const Portal& p)
 	{
-		return IsHomeLanding(p.from, p.x, p.y) && IsHomeLanding(p.to, p.destX, p.destY) &&
-			((p.from == Neuti95Id && p.to == HeroHomeId && p.direction == 'U') ||
-			 (p.from == HeroHomeId && p.to == Neuti95Id && p.direction == 'D'));
+		// Only the indoor threshold is fixed. The outdoor landing follows the edited portals.
+		const bool entering = p.from == Neuti95Id && p.to == HeroHomeId && p.direction == 'U';
+		const bool leaving = p.from == HeroHomeId && p.to == Neuti95Id && p.direction == 'D';
+		return (entering || leaving) && (entering ? p.destX : p.x) == HomeWidth / 2 &&
+			(entering ? p.destY : p.y) == HomeHeight - 2;
 	}
 
 	struct Catalog
@@ -222,6 +213,39 @@ namespace VillageMap
 	constexpr int MaxDrawOrder = 99;
 	DrawOrders ReadDrawOrders(Id id);
 	void SaveDrawOrders(Id id, const DrawOrders& orders);
+
+	// Delta from the original anchor in whole cells, preserving fractional anchors and sprite pivots.
+	struct PlacementOffset
+	{
+		int x = 0, y = 0;
+		constexpr bool operator==(const PlacementOffset& other) const { return x == other.x && y == other.y; }
+		constexpr bool operator!=(const PlacementOffset& other) const { return !(*this == other); }
+	};
+	using PlacementOffsets = std::map<DrawOrderKey, PlacementOffset>;
+	PlacementOffsets ReadPlacementOffsets(Id id);
+	void SavePlacementOffsets(Id id, const PlacementOffsets& offsets);
+
+	// Keep the 64x96 bed and both standing cells to its right inside the room.
+	constexpr bool ValidBedOffset(PlacementOffset offset)
+	{
+		return offset.x >= 1 - BedX && offset.x <= HomeWidth - 3 - BedX &&
+			offset.y >= 1 - BedY && offset.y <= HomeHeight - 2 - BedY;
+	}
+
+	struct BedPosition { int x, y; };
+	PlacementOffset BedOffset();
+	inline BedPosition BedCell()
+	{
+		const auto offset = BedOffset();
+		return { BedX + offset.x, BedY + offset.y };
+	}
+
+	inline bool IsBedside(Id map, int x, int y)
+	{
+		if (map != HeroHomeId) return false;
+		const auto bed = BedCell();
+		return x == bed.x + 2 && (y == bed.y || y == bed.y + 1);
+	}
 
 	// Editor operations validate both sides of every link before publishing changes.
 	void SaveSettings(Id id, const std::wstring& name, int monsters, int merchantX, int merchantY,

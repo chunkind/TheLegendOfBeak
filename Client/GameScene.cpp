@@ -495,7 +495,8 @@ void GameScene::RenderBedHint(HDC hdc)
 	const float top = resting ? GWinSizeY - 35.f : QuickSlots::HintY - 10.f;
 	constexpr COLORREF cream = RGB(255, 234, 193);
 	const auto oldAlign = ::SetTextAlign(hdc, TA_CENTER | TA_TOP);
-	if (!resting && GetCreatureAt({ VillageMap::BedX, VillageMap::BedY }))
+	const auto bed = VillageMap::BedCell();
+	if (!resting && GetCreatureAt({ bed.x, bed.y }))
 		Utils::DrawText(hdc, { center, top }, L"다른 사람이 쉬고 있어요", true, 16, cream);
 	else
 	{

@@ -501,6 +501,42 @@ namespace VillageMap
 				throw;
 			}
 		}
+
+		DrawOrderKey ReadPlacementKey(std::istringstream& row)
+		{
+			std::string sheet;
+			unsigned index;
+			row >> sheet >> std::ws;
+			if (row.peek() == '-' || !(row >> index) || !std::isspace(row.peek()))
+				throw std::runtime_error("Expected sheet and zero-based placement index");
+			return { FileName(sheet, ""), index };
+		}
+
+		void WritePlacementKey(std::ostream& file, const DrawOrderKey& key)
+		{
+			const auto sheet = EncodeName(key.first);
+			FileName(sheet, "");
+			if (sheet.front() == '#' || sheet.find(' ') != std::string::npos)
+				throw std::runtime_error("Invalid placement sheet name");
+			file << sheet << ' ' << key.second << ' ';
+		}
+
+		void SavePlacementOverrides(Id id, const std::string& name, const std::string& text)
+		{
+			const auto folder = ResourceRoot() + L"Data\\" + Wide(name);
+			if (!::CreateDirectoryW(folder.c_str(), nullptr) && ::GetLastError() != ERROR_ALREADY_EXISTS)
+				throw std::runtime_error("Cannot create Resources/Data/" + name);
+			ReplaceFileContents(folder + L"\\" + std::to_wstring(id) + L".txt", text);
+		}
+
+		void CheckPlacementOffset(Id id, const DrawOrderKey& key, PlacementOffset offset)
+		{
+			if (id == HeroHomeId && key.first == L"hero_home_bed" && key.second == 0 && !ValidBedOffset(offset))
+				throw std::runtime_error("Bed or bedside cells outside the room");
+			// Border trees can be anchored beyond the playable rectangle.
+			if (offset.x < -2 * Width || offset.x > 2 * Width || offset.y < -2 * Height || offset.y > 2 * Height)
+				throw std::runtime_error("Placement offset exceeds map limits");
+		}
 	}
 
 	std::wstring ResourceRoot()
@@ -647,14 +683,11 @@ namespace VillageMap
 		DrawOrders orders;
 		ReadLines(file, ReadText(file, true), [&](std::istringstream& row)
 		{
-			std::string sheet;
-			unsigned index;
+			const auto key = ReadPlacementKey(row);
 			int order;
-			row >> sheet >> std::ws;
-			if (row.peek() == '-' || !(row >> index) || !std::isspace(row.peek()) ||
-				!(row >> order) || order < -MaxDrawOrder || order > MaxDrawOrder)
+			if (!(row >> order) || order < -MaxDrawOrder || order > MaxDrawOrder)
 				throw std::runtime_error("Expected sheet placementIndex drawOrder (-99..99)");
-			if (!orders.emplace(DrawOrderKey{ FileName(sheet, ""), index }, order).second)
+			if (!orders.emplace(key, order).second)
 				throw std::runtime_error("Duplicate draw order for the same placement");
 		});
 		// Zero is automatic. Normalize it after checking for duplicate keys.
@@ -675,17 +708,66 @@ namespace VillageMap
 				continue;
 			if (order < -MaxDrawOrder || order > MaxDrawOrder)
 				throw std::runtime_error("Draw order must be between -99 and 99");
-			const auto sheet = EncodeName(entry.first.first);
-			FileName(sheet, "");
-			if (sheet.front() == '#' || sheet.find(' ') != std::string::npos)
-				throw std::runtime_error("Invalid draw order sheet name");
-			file << sheet << ' ' << entry.first.second << ' ' << order << '\n';
+			WritePlacementKey(file, entry.first);
+			file << order << '\n';
 		}
+		SavePlacementOverrides(id, "DrawOrder", file.str());
+	}
 
-		const auto folder = ResourceRoot() + L"Data\\DrawOrder";
-		if (!::CreateDirectoryW(folder.c_str(), nullptr) && ::GetLastError() != ERROR_ALREADY_EXISTS)
-			throw std::runtime_error("Cannot create Resources/Data/DrawOrder");
-		ReplaceFileContents(folder + L"\\" + std::to_wstring(id) + L".txt", file.str());
+	PlacementOffsets ReadPlacementOffsets(Id id)
+	{
+		const auto file = "PlacementOffsets\\" + std::to_string(id) + ".txt";
+		PlacementOffsets offsets;
+		ReadLines(file, ReadText(file, true), [&](std::istringstream& row)
+		{
+			const auto key = ReadPlacementKey(row);
+			PlacementOffset offset;
+			if (!(row >> offset.x) || !std::isspace(row.peek()) || !(row >> offset.y))
+				throw std::runtime_error("Expected sheet placementIndex dx dy in whole cells");
+			CheckPlacementOffset(id, key, offset);
+			if (!offsets.emplace(key, offset).second)
+				throw std::runtime_error("Duplicate offset for the same placement");
+		});
+		for (auto it = offsets.begin(); it != offsets.end(); )
+			if (it->second == PlacementOffset{}) it = offsets.erase(it);
+			else ++it;
+		return offsets;
+	}
+
+	void SavePlacementOffsets(Id id, const PlacementOffsets& offsets)
+	{
+		std::ostringstream file;
+		file << "# sheet placementIndex dx dy (zero-based index, offsets in cells from original placement)\n";
+		for (const auto& entry : offsets)
+		{
+			const auto offset = entry.second;
+			if (offset == PlacementOffset{})
+				continue;
+			CheckPlacementOffset(id, entry.first, offset);
+			WritePlacementKey(file, entry.first);
+			file << offset.x << ' ' << offset.y << '\n';
+		}
+		SavePlacementOverrides(id, "PlacementOffsets", file.str());
+	}
+
+	PlacementOffset BedOffset()
+	{
+		// Keep the sleeper, interaction hint and server position on the same anchor for the session.
+		static const auto offset = []() -> PlacementOffset
+		{
+			try
+			{
+				const auto offsets = ReadPlacementOffsets(HeroHomeId);
+				const auto it = offsets.find({ L"hero_home_bed", 0 });
+				if (it != offsets.end()) return it->second;
+			}
+			catch (const std::exception& error)
+			{
+				::OutputDebugStringA(error.what());
+			}
+			return {};
+		}();
+		return offset;
 	}
 
 	std::vector<Portal> ReadPortals()

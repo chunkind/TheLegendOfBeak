@@ -7,6 +7,7 @@
 #include "TownResident.h"
 #include "HomeDoor.h"
 #include "WaterShimmer.h"
+#include "PlacementShadows.h"
 #include "Texture.h"
 #include <algorithm>
 #include <fstream>
@@ -39,6 +40,25 @@ namespace GameResources
 		LoadEffect();
 	}
 
+	VillageMap::PlacementOffset ClampOffset(VillageMap::Id map, const SpriteActor& prop,
+		Vec2 origin, VillageMap::PlacementOffset offset)
+	{
+		// Some edge trees already extend outside the map. Preserve that much overhang, never more.
+		constexpr int cell = VillageMap::CellSize;
+		const RECT r = prop.GetBoundsAt(origin);
+		auto limit = [](int delta, int start, int end, int count)
+		{
+			return std::clamp(delta, -(std::max)(0, start / cell), (std::max)(0, count - (end + cell - 1) / cell));
+		};
+		return { limit(offset.x, r.left, r.right, VillageMap::Columns(map)),
+			limit(offset.y, r.top, r.bottom, VillageMap::Rows(map)) };
+	}
+
+	Vec2 OffsetPosition(Vec2 origin, VillageMap::PlacementOffset offset)
+	{
+		return { origin.x + offset.x * VillageMap::CellSize, origin.y + offset.y * VillageMap::CellSize };
+	}
+
 	void AddMap(Scene& scene, VillageMap::Id map, PropIndex* editor)
 	{
 		const auto& config = VillageMap::Map(map);
@@ -68,6 +88,7 @@ namespace GameResources
 			scene.AddActor(new WaterShimmer(*ground));
 
 		VillageMap::DrawOrders orders;
+		VillageMap::PlacementOffsets offsets;
 		if (!editor)
 		{
 			try { orders = VillageMap::ReadDrawOrders(map); }
@@ -76,16 +97,36 @@ namespace GameResources
 				// A broken optional file should not prevent entering a playable map.
 				::OutputDebugStringA(error.what());
 			}
+			try { offsets = VillageMap::ReadPlacementOffsets(map); }
+			catch (const std::exception& error) { ::OutputDebugStringA(error.what()); }
 		}
-		auto bindOrder = [&](SpriteActor* prop, const std::wstring& sheet, unsigned row)
+		PlacementShadows* shadows = nullptr;
+		if (ground && (editor || !offsets.empty()) && (map == VillageMap::Neuti95Id || map == VillageMap::NorthForestId))
 		{
+			shadows = new PlacementShadows(map, *ground);
+			scene.AddActor(shadows);
+		}
+		auto bindPlacement = [&](SpriteActor* prop, const std::wstring& sheet, unsigned row, int u, int v)
+		{
+			if (shadows) shadows->Bind(*prop, sheet, u, v);
 			if (editor)
-				editor->emplace(prop, VillageMap::DrawOrderKey{ sheet, row });
-			else if (!orders.empty())
 			{
+				editor->emplace(prop, VillageMap::DrawOrderKey{ sheet, row });
+				return;
+			}
+			if (!orders.empty())
 				if (auto it = orders.find({ sheet, row }); it != orders.end())
 					prop->SetDrawOrder(it->second);
+
+			VillageMap::PlacementOffset offset;
+			if (map == VillageMap::HeroHomeId && sheet == L"hero_home_bed" && row == 0)
+				offset = VillageMap::BedOffset();
+			else if (!offsets.empty())
+			{
+				if (auto it = offsets.find({ sheet, row }); it != offsets.end())
+					offset = ClampOffset(map, *prop, prop->GetPos(), it->second);
 			}
+			prop->SetPos(OffsetPosition(prop->GetPos(), offset));
 		};
 
 		vector<SpriteActor*> props;
@@ -128,7 +169,7 @@ namespace GameResources
 					auto* sprite = resources->CreateSprite(std::format(L"{}_Lamp_{}", key, frame),
 						sheet, frame * frameWidth, 0, frameWidth, size.y);
 					auto* lamp = place(sprite, static_cast<float>(x), y, { frameWidth / 2, size.y - GPixcelHeight / 2 }, false);
-					bindOrder(lamp, art.name, id);
+					bindPlacement(lamp, art.name, id, frame * frameWidth, 0);
 				}
 				continue;
 			}
@@ -148,7 +189,7 @@ namespace GameResources
 				if (town && art.name == L"neuti95_props" && cellX == 20 && cellY == 33 && w == 96 && h == 64)
 				{
 					auto* gate = new HomeDoor(HomeDoor::Kind::Gate, anchor);
-					bindOrder(gate, art.name, id);
+					bindPlacement(gate, art.name, id, x, y);
 					props.push_back(gate);
 					continue;
 				}
@@ -169,11 +210,11 @@ namespace GameResources
 					? L"HeroHomeBed" : std::format(L"{}_{}_{}_{}_{}", key, x, y, w, h);
 				auto* sprite = resources->CreateSprite(spriteKey, sheet, x, y, w, h);
 				auto* prop = place(sprite, cellX, cellY, { pivotX, pivotY }, true);
-				bindOrder(prop, art.name, id);
+				bindPlacement(prop, art.name, id, x, y);
 				// Same sort anchor as the house so its door stays behind every closer actor.
 				if (town && art.name == L"neuti95_buildings" && cellX == 20 && cellY == 28)
 				{
-					auto* door = new HomeDoor(HomeDoor::Kind::Outside, anchor);
+					auto* door = new HomeDoor(HomeDoor::Kind::Outside, prop->GetPos());
 					door->SetDrawOrder(prop->GetDrawOrder());
 					props.push_back(door);
 				}
@@ -214,10 +255,7 @@ namespace GameResources
 			}
 		}
 
-		// Preserve placement order for equal anchors in the editor and in play.
-		std::stable_sort(props.begin(), props.end(), [](Actor* a, Actor* b) {
-			return a->GetPos().y < b->GetPos().y;
-		});
+		// Scene sorts by priority and current Y. Keep original sheet order to break ties after a move.
 		for (auto* prop : props)
 			scene.AddActor(prop);
 
