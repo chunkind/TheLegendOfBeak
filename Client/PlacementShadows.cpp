@@ -78,6 +78,23 @@ void PlacementShadows::Bind(SpriteActor& prop, const std::wstring& sheet, int u,
 		_patches.push_back({ &prop, origin, clip, 0, 0 });
 }
 
+void PlacementShadows::BindCopy(SpriteActor& copy, SpriteActor& source)
+{
+	// Only originals own baked pixels. An index remains valid as the patch vector grows
+	// and always sees the atlas coordinates, even when Prepare runs after this call.
+	const auto it = std::find_if(_patches.begin(), _patches.end(),
+		[&source](const Patch& p) { return p.owner == &source; });
+	if (it != _patches.end())
+		_copies[&copy] = static_cast<std::size_t>(it - _patches.begin());
+	else
+		UnbindCopy(copy);
+}
+
+void PlacementShadows::UnbindCopy(SpriteActor& copy)
+{
+	_copies.erase(&copy);
+}
+
 void PlacementShadows::Prepare()
 {
 	_prepared = true;
@@ -146,20 +163,36 @@ void PlacementShadows::Render(HDC dc)
 	const auto camera = GET(SceneMgr)->GetCameraPos();
 	const int left = int(_pos.x) - int(camera.x) + GWinSizeX / 2;
 	const int top = int(_pos.y) - int(camera.y) + GWinSizeY / 2;
-	// Restore all old locations before drawing any new ones, even when two objects swap places.
-	for (int pass = 0; pass < 2; ++pass)
+	auto draw = [&](const Patch& p, int dx, int dy, bool shadow)
 	{
-		for (const auto& p : _patches)
-		{
-			const auto pos = p.owner->GetPos();
-			const int dx = int(pos.x - _pos.x - p.origin.x), dy = int(pos.y - _pos.y - p.origin.y);
-			if (!dx && !dy) continue;
-			const int x = left + p.area.left + pass * dx, y = top + p.area.top + pass * dy;
-			const int w = p.area.right - p.area.left, h = p.area.bottom - p.area.top;
-			if (x + w <= 0 || x >= GWinSizeX || y + h <= 0 || y >= GWinSizeY) continue;
-			if (!_prepared) Prepare();
-			if (!_atlas) return;
-			::AlphaBlend(dc, x, y, w, h, _atlas, p.u, p.v + pass * h, w, h, { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA });
-		}
+		const int x = left + p.area.left + dx, y = top + p.area.top + dy;
+		const int w = p.area.right - p.area.left, h = p.area.bottom - p.area.top;
+		if (x + w <= 0 || x >= GWinSizeX || y + h <= 0 || y >= GWinSizeY) return;
+		if (!_prepared) Prepare();
+		if (_atlas)
+			::AlphaBlend(dc, x, y, w, h, _atlas, p.u, p.v + (shadow ? h : 0), w, h,
+				{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA });
+	};
+
+	// Clear all moved or deleted originals before drawing any replacement shadows.
+	for (const auto& p : _patches)
+	{
+		const auto pos = p.owner->GetPos();
+		if (p.owner->IsPlacementHidden() || pos.x != _pos.x + p.origin.x || pos.y != _pos.y + p.origin.y)
+			draw(p, 0, 0, false);
+	}
+	for (const auto& p : _patches)
+	{
+		if (p.owner->IsPlacementHidden()) continue;
+		const auto pos = p.owner->GetPos();
+		const int dx = int(pos.x - _pos.x - p.origin.x), dy = int(pos.y - _pos.y - p.origin.y);
+		if (dx || dy) draw(p, dx, dy, true);
+	}
+	for (const auto& [copy, index] : _copies)
+	{
+		if (copy->IsPlacementHidden()) continue;
+		const auto& p = _patches[index];
+		const auto pos = copy->GetPos();
+		draw(p, int(pos.x - _pos.x - p.origin.x), int(pos.y - _pos.y - p.origin.y), true);
 	}
 }

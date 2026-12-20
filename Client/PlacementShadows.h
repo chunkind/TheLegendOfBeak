@@ -7,13 +7,15 @@
 class Sprite;
 class SpriteActor;
 
-// The shipped terrain already contains shadows. Only replace the parts whose owners moved.
+// The shipped terrain already contains shadows. Reuse each original patch for added instances.
 class PlacementShadows final : public Actor
 {
 public:
 	PlacementShadows(VillageMap::Id map, Sprite& ground);
 	~PlacementShadows() override;
 	void Bind(SpriteActor& prop, const std::wstring& sheet, int u, int v);
+	void BindCopy(SpriteActor& copy, SpriteActor& source);
+	void UnbindCopy(SpriteActor& copy);
 	void Render(HDC dc) override;
 
 private:
@@ -29,6 +31,7 @@ private:
 	std::wstring _folder;
 	std::map<std::tuple<std::wstring, int, int>, RECT> _bounds;
 	std::vector<Patch> _patches;
+	std::map<SpriteActor*, std::size_t> _copies;
 	bool _prepared = false;
 	HDC _atlas = nullptr;
 	HBITMAP _bitmap = nullptr;
