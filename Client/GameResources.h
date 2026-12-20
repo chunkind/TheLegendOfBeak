@@ -22,7 +22,4 @@ namespace GameResources
 	void LoadMonster();
 	void LoadProjectiles();
 	void LoadEffect();
-
-	// Sounds
-	void LoadSounds();
 }

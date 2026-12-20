@@ -24,7 +24,7 @@ namespace
 
 namespace GameResources
 {
-	// Load everything: textures -> sprites -> flipbooks -> sounds
+	// Load shared textures, sprites and flipbooks. AddMap loads map-specific assets.
 	// ResMgr returns the existing resource when a key is already registered,
 	// so calling this more than once is safe.
 	void LoadAll()
@@ -37,14 +37,6 @@ namespace GameResources
 		LoadMonster();
 		LoadProjectiles();
 		LoadEffect();
-
-		LoadSounds();
-	}
-
-	void LoadSounds()
-	{
-		GET(ResMgr)->LoadSound(L"BGM", L"Sound\\Music\\BGM.wav");
-		GET(ResMgr)->LoadSound(L"Attack", L"Sound\\Combat\\Sword.wav");
 	}
 
 	void AddMap(Scene& scene, LAYER_TYPE layer, VillageMap::Id map)
@@ -209,22 +201,13 @@ namespace GameResources
 	void LoadTextures()
 	{
 		GET(ResMgr)->LoadTexture(L"Tile", L"Sprite\\Map\\Common\\Tile.bmp", RGB(255, 0, 255));
-		GET(ResMgr)->LoadTexture(L"Sword", L"Sprite\\Item\\Weapons\\Sword.bmp");
 		GET(ResMgr)->LoadTexture(L"Arrow", L"Sprite\\Item\\Weapons\\Arrow.bmp", RGB(255, 0, 255));
-		GET(ResMgr)->LoadTexture(L"Potion", L"Sprite\\UI\\Inventory\\Mp.bmp");
-		GET(ResMgr)->LoadTexture(L"Player", L"Sprite\\Player\\Default\\player.bmp", RGB(255, 0, 255));
-
-		GET(ResMgr)->LoadTexture(L"PlayerLowenIdle", L"Sprite\\Player\\Lowen\\lowen_idle_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerLowenWalk", L"Sprite\\Player\\Lowen\\lowen_walk_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerLowenPunch", L"Sprite\\Player\\Lowen\\lowen_punch_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerLowenBow", L"Sprite\\Player\\Lowen\\lowen_bow_a.bmp");
 
 		GET(ResMgr)->LoadTexture(L"PlayerHariIdle", L"Sprite\\Player\\Hari\\hari_idle_a.bmp");
 		GET(ResMgr)->LoadTexture(L"PlayerHariWalk", L"Sprite\\Player\\Hari\\hari_walk_a.bmp");
 		GET(ResMgr)->LoadTexture(L"PlayerHariPunch", L"Sprite\\Player\\Hari\\hari_punch_a.bmp");
 		GET(ResMgr)->LoadTexture(L"PlayerHariBow", L"Sprite\\Player\\Hari\\hari_bow_a.bmp");
 		GET(ResMgr)->LoadTexture(L"PlayerHariGear", L"Sprite\\Player\\Hari\\hari_gear_a.bmp");
-
 
 		GET(ResMgr)->LoadTexture(L"StoreNcpIdle", L"Sprite\\NPC\\Jungha\\lady001_idle.bmp");
 		GET(ResMgr)->LoadTexture(L"StoreNcpMove", L"Sprite\\NPC\\Jungha\\lady001_move.bmp");
@@ -237,9 +220,6 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"MonsterHit", L"Sprite\\Effect\\Hit\\MonsterHit.bmp", RGB(0, 0, 0));
 		GET(ResMgr)->LoadTexture(L"PunchHit", L"Sprite\\Effect\\Hit\\PunchHit.bmp", RGB(0, 0, 0));
 		// UI
-		GET(ResMgr)->LoadTexture(L"Start", L"Sprite\\UI\\Menu\\Start.bmp");
-		GET(ResMgr)->LoadTexture(L"Edit", L"Sprite\\UI\\Menu\\Edit.bmp");
-		GET(ResMgr)->LoadTexture(L"Exit", L"Sprite\\UI\\Menu\\Exit.bmp");
 		GET(ResMgr)->LoadTexture(L"RectBar", L"Sprite\\UI\\HUD\\ui_hp_mp_bar_a.bmp");
 		GET(ResMgr)->LoadTexture(L"MiniMap", L"Sprite\\UI\\HUD\\ui_minimap_a.bmp");
 		GET(ResMgr)->LoadTexture(L"MsgBox", L"Sprite\\UI\\Dialogue\\ui_massage_box_a.bmp");
@@ -252,20 +232,12 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"Shop", L"Sprite\\UI\\Shop\\ui_shop_a.bmp");
 		GET(ResMgr)->LoadTexture(L"ShopParts", L"Sprite\\UI\\Shop\\ui_shop_parts_a.bmp");
 		GET(ResMgr)->LoadTexture(L"MonsterUI", L"Sprite\\UI\\HUD\\ui_monster_a.bmp");
-
-		GET(ResMgr)->LoadTexture(L"Tree01", L"Sprite\\Map\\Common\\tree_01.bmp", RGB(255, 0, 255));
 	}
 
 	void LoadSprites()
 	{
 		GET(ResMgr)->CreateSprite(L"TileO", GET(ResMgr)->GetTexture(L"Tile"), 0, 0, 32, 32);
 		GET(ResMgr)->CreateSprite(L"TileX", GET(ResMgr)->GetTexture(L"Tile"), 32, 0, 32, 32);
-		GET(ResMgr)->CreateSprite(L"Start_Off", GET(ResMgr)->GetTexture(L"Start"), 0, 0, 150, 150);
-		GET(ResMgr)->CreateSprite(L"Start_On", GET(ResMgr)->GetTexture(L"Start"), 150, 0, 150, 150);
-		GET(ResMgr)->CreateSprite(L"Edit_Off", GET(ResMgr)->GetTexture(L"Edit"), 0, 0, 150, 150);
-		GET(ResMgr)->CreateSprite(L"Edit_On", GET(ResMgr)->GetTexture(L"Edit"), 150, 0, 150, 150);
-		GET(ResMgr)->CreateSprite(L"Exit_Off", GET(ResMgr)->GetTexture(L"Exit"), 0, 0, 150, 150);
-		GET(ResMgr)->CreateSprite(L"Exit_On", GET(ResMgr)->GetTexture(L"Exit"), 150, 0, 150, 150);
 		GET(ResMgr)->CreateSprite(L"HpBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 0, 32 * 4, 32);
 		GET(ResMgr)->CreateSprite(L"MpBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 1, 32 * 4, 32);
 		GET(ResMgr)->CreateSprite(L"MoneyBar", GET(ResMgr)->GetTexture(L"RectBar"), 0, 32 * 2, 32 * 4, 32);
@@ -313,9 +285,6 @@ namespace GameResources
 		GET(ResMgr)->CreateSprite(L"MonsterHpFill", monsterUI, 5, 10, 38, 3);
 		GET(ResMgr)->CreateSprite(L"MonsterBossLeft", monsterUI, 4, 18, 11, 8);
 		GET(ResMgr)->CreateSprite(L"MonsterBossRight", monsterUI, 33, 18, 11, 8);
-
-		// 나무
-		GET(ResMgr)->CreateSprite(L"Tree01", GET(ResMgr)->GetTexture(L"Tree01"), 0, 0, 32 * 4, 32 * 4);
 	}
 
 	void LoadPlayer()
