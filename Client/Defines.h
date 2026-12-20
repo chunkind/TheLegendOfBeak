@@ -1,5 +1,10 @@
 ﻿#pragma once
 
+// The Windows CRT also defines SING as an alias for the math error code _SING.
+#ifdef SING
+#undef SING
+#endif
+
 #define SING(type) public:			\
 	static type* GetInst()			\
 	{								\
