@@ -20,22 +20,22 @@
 | 11 | 이발관 | [Barber](Sprite/Map/Barber/) | [배치표](Data/Placements/Barber/) | [충돌](Tilemap/Barber/) |
 | 12~20 | 이웃집 9채 | [Neighbors](Sprite/Map/Neighbors/) | [배치표](Data/Placements/Neighbors/) | [충돌](Tilemap/Neighbors/) |
 
-[공용 타일과 나무](Sprite/Map/Common/)는 여러 장소에서 함께 씁니다. 주민의 시작 위치는 해당 맵의 배치표 또는 `Maps.txt`의 `resident` 행에서 찾을 수 있습니다.
+[공용 타일](Sprite/Map/Common/Tile.bmp)은 충돌 표시용입니다. 나무와 건물은 장소별 시트에서 찾습니다. 주민의 시작 위치는 해당 맵의 배치표 또는 `Maps.txt`의 `resident` 행에서 찾을 수 있습니다.
 
 ## 인물과 화면
 
 | 분류 | 바로가기 |
 |---|---|
-| 플레이어 | [하리와 장비 외형](Sprite/Player/Hari/) · [로웬](Sprite/Player/Lowen/) · [장훈](Sprite/Player/Janghoon/) · [기본 캐릭터](Sprite/Player/Default/) |
-| 주민 | [느티마을과 은하슈퍼](Sprite/NPC/Neuti95/) · [학교](Sprite/NPC/School/) · [이웃집과 가게](Sprite/NPC/Neighbors/) · [오락실](Sprite/NPC/Arcade/) · [기타 NPC](Sprite/NPC/) |
-| 건물과 몬스터 | [포션 상점](Sprite/Building/PotionShop/) · [닭](Sprite/Monster/Chicken/) |
-| 아이템과 효과 | [무기](Sprite/Item/Weapons/) · [방어구](Sprite/Item/Armor/) · [소지품 아이콘](Sprite/Item/Inventory/) · [공격](Sprite/Effect/Attack/) · [타격](Sprite/Effect/Hit/) |
+| 플레이어 | [하리의 동작과 장비 외형](Sprite/Player/Hari/) |
+| 주민 | [느티마을과 은하슈퍼](Sprite/NPC/Neuti95/) · [학교](Sprite/NPC/School/) · [이웃집과 가게](Sprite/NPC/Neighbors/) · [오락실](Sprite/NPC/Arcade/) · [기존 마을 상인](Sprite/NPC/Jungha/) |
+| 몬스터 | [닭](Sprite/Monster/Chicken/) |
+| 아이템과 효과 | [화살](Sprite/Item/Weapons/Arrow.bmp) · [물약과 소지품 칸](Sprite/UI/Inventory/ui_items_a.bmp) · [타격](Sprite/Effect/Hit/) |
 | 기본 화면 | [메뉴](Sprite/UI/Menu/) · [체력·마나·미니맵](Sprite/UI/HUD/) · [대화](Sprite/UI/Dialogue/) |
 | 창과 미니게임 | [소지품](Sprite/UI/Inventory/) · [장비](Sprite/UI/Equipment/) · [스킬](Sprite/UI/Skills/) · [상점](Sprite/UI/Shop/) · [오락실](Sprite/UI/Arcade/) |
-| 소리와 영상 | [배경음악](Sound/Music/) · [전투](Sound/Combat/) · [오락실](Sound/Arcade/) · [영상](Media/) |
+| 소리와 영상 | [오락실 효과음](Sound/Arcade/) · [인트로 영상](Media/intro.wmv) |
 
 ## 추가 및 보관
 
-- [Sprite/](Sprite/)에는 `.aseprite`, `.png`, `.bmp`만 둡니다. [변환 방법](../Tools/README.md)을 따라 필요한 그림만 해당 폴더로 내보냅니다.
+- Aseprite 원본과 PNG는 아트 저장소의 `rpg/`에서 관리합니다. [변환 방법](../Tools/README.md)에 따라 게임과 편집기가 읽는 BMP만 [Sprite/](Sprite/)로 내보냅니다.
 - 배치표와 충돌 지도는 클라이언트와 서버가 함께 사용합니다. 새 맵을 추가하면 두 곳의 파일과 설정을 함께 갱신합니다.
-- [참고 이미지](Reference/)와 이전 [맵 그림](Sprite/Map/Legacy/), [충돌 지도](Tilemap/Archive/), [맵 데이터](Data/Legacy/), [영상](Media/Archive/)은 별도로 보관합니다.
+- 제외한 파일은 아트 저장소의 `Archive/TheLegendOfBeak/ResourceIndex.csv`에서 원래 경로로 검색합니다. `ArtPath` 열에 현재 원본 또는 보관본의 위치가 있습니다.

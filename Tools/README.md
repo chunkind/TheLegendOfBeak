@@ -10,14 +10,14 @@ PNG를 **알파 채널이 있는 32bit BMP**로 변환한다.
 
 ### 사용법
 
+게임용 이미지는 아트 저장소의 PNG를 입력으로 지정하고 [리소스 분류표](../Resources/README.md)에서 확인한 폴더로 BMP를 내보낸다.
+
 ```
 python Tools\png2bmp32.py 파일.png                        # 같은 폴더에 파일_a.bmp 생성
 python Tools\png2bmp32.py a.png b.png                     # 여러 개 한 번에
-python Tools\png2bmp32.py C:\git\ck_dot_art\rpg\ui\HUD    # 폴더 안의 *.png 전부
+python Tools\png2bmp32.py C:\git\ck_dot_art\rpg\ui\HUD -o Resources\Sprite\UI\HUD
 python Tools\png2bmp32.py a.png -o Resources\Sprite\UI\HUD    # 출력 폴더 지정
 python Tools\png2bmp32.py a.png -s ""                     # 접미사 제거 (이름.bmp)
-
-python Tools\png2bmp32.py Resources\Sprite\Building\PotionShop        # 폴더 안의 *.png 전부
 ```
 
 | 옵션 | 설명 |
