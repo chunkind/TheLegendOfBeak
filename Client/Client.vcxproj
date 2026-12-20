@@ -253,6 +253,7 @@
     <ClCompile Include="MapEditScene.cpp" />
     <ClCompile Include="MapSettingsDialog.cpp" />
     <ClCompile Include="MapEditPanel.cpp" />
+    <ClCompile Include="MapEditProps.cpp" />
     <ClCompile Include="MapEditCanvas.cpp" />
     <ClCompile Include="MenuScene.cpp" />
     <ClCompile Include="MiniMap.cpp" />

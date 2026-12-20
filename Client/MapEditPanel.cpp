@@ -2,9 +2,14 @@
 #include "MapEditScene.h"
 #include "MapEditCanvas.h"
 #include "SpriteActor.h"
+#include "InputMgr.h"
+#include "Sprite.h"
+#include <algorithm>
+#include <array>
 
 namespace
 {
+	constexpr int DeletedTab = 4;
 	constexpr COLORREF Panel = RGB(24, 36, 47), Top = RGB(18, 28, 38), Border = RGB(52, 70, 83);
 	constexpr COLORREF Text = RGB(237, 244, 247), Muted = RGB(159, 184, 196), Dim = RGB(100, 122, 134);
 	constexpr COLORREF Mint = RGB(102, 226, 195), Gold = RGB(255, 208, 114), Coral = RGB(255, 136, 112);
@@ -114,16 +119,34 @@ std::vector<MapEditScene::Button> MapEditScene::Buttons(bool menu) const
 		for (int i = 0; i < 4; ++i)
 		{
 			const int x = 588 + 51 * i;
-			buttons.push_back({ portals ? Action::Direction : Action::Nudge, {x,378,x+47,414}, L"",
-				unsigned(dirs[i]), portals && dirs[i] == _direction, portals || (_selected && !readOnly) });
+			const RECT bounds = portals ? RECT{ x,378,x+47,414 } : RECT{ x,381,x+47,411 };
+			buttons.push_back({ portals ? Action::Direction : Action::Nudge, bounds, L"",
+				unsigned(dirs[i]), portals && dirs[i] == _direction, portals || (_selected && !_placing && !readOnly) });
 		}
 	}
 	if (positioning)
 	{
-		const auto offset = _selected ? SelectedOffset() : VillageMap::PlacementOffset{};
+		const bool canAdd = !readOnly && !_palette.empty();
+		if (_placing)
+		{
+			buttons.insert(buttons.end(), {
+				{ Action::OpenPalette, {588,346,686,376}, L"다시 선택", 0, _paletteOpen, canAdd },
+				{ Action::CancelPlacement, {690,346,788,376}, L"배치 취소" },
+			});
+		}
+		else
+		{
+			const bool editable = !readOnly && _selected && CanEditProp();
+			buttons.insert(buttons.end(), {
+				{ Action::OpenPalette, {588,346,652,376}, L"추가", 0, _paletteOpen, canAdd },
+				{ Action::Duplicate, {656,346,720,376}, L"복제", 0, false, editable },
+				{ Action::DeleteProp, {724,346,788,376}, L"삭제", 0, false, editable },
+			});
+		}
+		const auto offset = _selected && !_placing ? SelectedOffset() : VillageMap::PlacementOffset{};
 		buttons.insert(buttons.end(), {
-			{ Action::ResetPosition, {588,464,678,498}, L"원위치", 0, false, !readOnly && (offset.x || offset.y) },
-			{ Action::Overlay, {682,464,788,498}, L"충돌 표시", 0, _overlay },
+			{ Action::ResetPosition, {588,468,678,498}, L"원위치", 0, false, !readOnly && (offset.x || offset.y) },
+			{ Action::Overlay, {682,468,788,498}, L"충돌 표시", 0, _overlay },
 		});
 		return buttons;
 	}
@@ -229,38 +252,41 @@ void MapEditScene::DrawPanel(HDC hdc)
 	const bool positioning = _mode == Mode::Position;
 	if (_mode == Mode::Order || positioning)
 	{
-		Label(hdc, _font, {588,344,685,378}, positioning ? L"기준점" : L"그리기 순서", Text, DT_LEFT);
-		Box(hdc, {588,422,788,456}, Top, 8);
+		const int y = positioning ? 415 : 422;
+		const int bottom = positioning ? 463 : 456;
+		const int line = positioning ? 439 : y;
+		Box(hdc, {588,y,788,bottom}, Top, 8);
+		if (!positioning) Label(hdc, _font, {588,344,685,378}, L"그리기 순서", Text, DT_LEFT);
 		if (positioning ? draft.positionLoadFailed : draft.orderLoadFailed)
 		{
-			Label(hdc, _small, {685,344,788,378}, L"저장 불가", Coral, DT_RIGHT);
-			Label(hdc, _small, {592,422,784,456}, positioning ? L"위치 파일 읽기 오류" : L"순서 파일 읽기 오류", Coral);
+			if (!positioning) Label(hdc, _small, {685,344,788,378}, L"저장 불가", Coral, DT_RIGHT);
+			Label(hdc, _small, {592,y,784,bottom}, positioning ? L"위치 파일 읽기 오류" : L"순서 파일 읽기 오류", Coral);
 		}
-		else if (_selected)
+		else if (auto* prop = positioning && _placing ? _placing : _selected)
 		{
 			if (positioning)
 			{
-				const auto anchor = _selected->GetPos() - _pos;
-				const auto value = std::format(L"X {}    Y {}", anchor.x / VillageMap::CellSize - 0.5f,
-					anchor.y / VillageMap::CellSize - 0.5f);
-				Label(hdc, _font, {638,344,788,378}, value, Gold, DT_RIGHT);
+				Label(hdc, _small, {596,y,643,line}, _placing ? L"배치 중" : L"기준점", _placing ? Mint : Muted, DT_LEFT);
+				const auto anchor = prop->GetPos() - _pos;
+				const auto value = _placing ? (cell.x < 0 ? L"칸을 선택하세요" : std::format(L"X {}    Y {}", cell.x, cell.y))
+					: std::format(L"X {}    Y {}", anchor.x / VillageMap::CellSize - 0.5f, anchor.y / VillageMap::CellSize - 0.5f);
+				Label(hdc, _small, {644,y,780,line}, value, Gold, DT_RIGHT);
 			}
 			else
 			{
-				const int order = _selected->GetDrawOrder();
+				const int order = prop->GetDrawOrder();
 				const auto value = order == 0 ? L"자동  0" :
 					std::format(L"하리 {}  {:+}", order > 0 ? L"위" : L"아래", order);
 				Label(hdc, _font, {685,344,788,378}, value, order ? Gold : Mint, DT_RIGHT);
 			}
-			const auto& [sheet, index] = _propKeys.at(_selected);
-			Label(hdc, _small, {596,422,729,456}, sheet, Text, DT_LEFT);
-			Label(hdc, _small, {730,422,780,456}, std::format(L"#{}", index + 1), Mint, DT_RIGHT);
+			const auto& [sheet, index] = _propKeys.at(prop);
+			const auto id = index >= VillageMap::AddedPlacementBase ?
+				std::format(L"+{}", index - VillageMap::AddedPlacementBase) : std::format(L"#{}", index + 1);
+			Label(hdc, _small, {596,line,729,bottom}, sheet, Text, DT_LEFT);
+			Label(hdc, _small, {730,line,780,bottom}, id, Mint, DT_RIGHT);
 		}
 		else
-		{
-			if (positioning) Label(hdc, _small, {660,344,788,378}, L"한 칸씩 이동", Muted, DT_RIGHT);
-			Label(hdc, _small, {592,422,784,456}, L"건물이나 소품을 선택하세요", Muted);
-		}
+			Label(hdc, _small, {592,y,784,bottom}, L"건물이나 소품을 선택하세요", Muted);
 	}
 	else
 	{
@@ -276,7 +302,7 @@ void MapEditScene::DrawPanel(HDC hdc)
 		const bool hover = b.enabled && ::PtInRect(&r, mouse) && (!_menu || a == Action::PickMap || a == Action::OpenFile || a == Action::Previous || a == Action::Next);
 		const bool modeTab = a == Action::Collision || a == Action::Portals || a == Action::Order || a == Action::Position;
 		const bool primary = (a == Action::Save && b.enabled) || (modeTab && b.selected);
-		const bool danger = (a == Action::Erase && b.selected) || (a == Action::Reload && _confirmReload)
+		const bool danger = (a == Action::DeleteProp && b.enabled) || (a == Action::Erase && b.selected) || (a == Action::Reload && _confirmReload)
 			|| (a == Action::Brush && b.selected && b.value == 2);
 		const COLORREF accent = danger ? Coral : Mint;
 		const COLORREF fg = !b.enabled ? Dim : primary ? Top : b.selected || danger ? accent : Text;
@@ -321,6 +347,13 @@ void MapEditScene::DrawPanel(HDC hdc)
 			return;
 		}
 
+		if (a == Action::OpenPalette && !_placing)
+		{
+			const COLORREF mark = b.enabled ? Mint : Dim;
+			Stroke(hdc, mark, {{cx-21,cy},{cx-10,cy}});
+			Stroke(hdc, mark, {{cx-16,cy-5},{cx-16,cy+6}});
+			r.left += 15;
+		}
 		const LONG x = r.left + 19;
 		if (a == Action::Pair || a == Action::Grid || a == Action::Pan || a == Action::Preview || a == Action::Overlay)
 		{
@@ -362,8 +395,11 @@ void MapEditScene::DrawPanel(HDC hdc)
 	COLORREF hintColor = Gold;
 	if (_menu)
 		hint = L"이동할 맵을 선택하세요. 별표가 있는 맵에는 저장하지 않은 변경이 있습니다.";
+	else if (_paletteOpen)
+		hint = _paletteTab == DeletedTab ? L"클릭하여 삭제한 원본 복원   ·   좌우 방향키로 페이지 이동   ·   Esc 닫기" :
+			L"배치할 그림을 선택하세요.    좌우 방향키로 페이지 이동   ·   Esc 닫기";
 	else if (mouse.y >= 304 && mouse.y < 340 && mouse.x >= 741 && mouse.x < 788)
-		hint = L"위치 편집   B   ·   드래그 또는 방향키로 한 칸씩 이동   ·   R 원위치";
+		hint = L"B 위치 편집   ·   A 추가   ·   Ctrl+D 복제   ·   Del 삭제   ·   R 원위치";
 	else if (::PtInRect(&Mini, mouse))
 		hint = L"미니맵을 클릭하거나 드래그해서 원하는 위치로 이동하세요.";
 	else if (mouse.y >= 9 && mouse.y < 43 && mouse.x >= 408 && mouse.x < 496)
@@ -383,15 +419,21 @@ void MapEditScene::DrawPanel(HDC hdc)
 		if (_pan) hint = L"지도를 드래그하세요. 화면 이동 버튼을 한 번 더 누르면 편집으로 돌아갑니다.";
 		else if (positioning)
 		{
-			if (_drag == Drag::Prop && _selected)
+			if (_placing)
+				hint = L"클릭 배치   ·   Shift+클릭 연속 배치   ·   우클릭 또는 Esc 취소";
+			else if (_drag == Drag::Prop && _selected)
 			{
 				const auto offset = SelectedOffset();
 				hint = std::format(L"원래 위치에서 X {:+}칸   Y {:+}칸     ·     충돌과 포탈은 별도로 조정하세요.", offset.x, offset.y);
 			}
+			else if (_selected && !CanEditProp())
+				hint = L"회복과 부활에 쓰는 침대는 위치만 옮길 수 있습니다.    드래그 또는 방향키 이동   ·   R 원위치";
 			else if (_selected)
-				hint = L"드래그 또는 방향키로 한 칸씩 이동   ·   R 원위치   ·   충돌과 포탈은 따로 조정하세요.";
+				hint = L"드래그 또는 방향키 이동   ·   R 원위치   ·   A 추가   ·   Ctrl+D 복제   ·   Del 삭제";
+			else if (_palette.empty())
+				hint = L"이 맵에는 추가할 수 있는 그림이 없습니다.";
 			else
-				hint = L"건물이나 소품을 드래그해 32px씩 옮기세요. 그림만 이동하며 충돌과 포탈은 그대로입니다.";
+				hint = L"A 건물과 소품 추가   ·   클릭 선택   ·   드래그 이동   ·   충돌과 포탈은 별도로 편집하세요.";
 		}
 		else if (_mode == Mode::Order)
 		{
@@ -411,4 +453,228 @@ void MapEditScene::DrawPanel(HDC hdc)
 			}
 	}
 	Label(hdc, _small, {134,564,792,600}, hint, hintColor, DT_LEFT);
+}
+
+namespace
+{
+	constexpr RECT Gallery{ 16,64,560,552 }, GalleryClose{ 476,73,544,103 };
+	constexpr RECT GalleryPrev{ 32,498,134,534 }, GalleryNext{ 442,498,544,534 };
+	constexpr int CardsPerPage = 12;
+	constexpr const wchar_t* GalleryTabs[] = { L"전체", L"건물", L"자연", L"소품", L"삭제함" };
+
+	RECT TabRect(int index)
+	{
+		const int x = 32 + index * 104;
+		return { x,109,x+96,139 };
+	}
+
+	RECT CardRect(int index)
+	{
+		const int x = 32 + index % 4 * 130, y = 148 + index / 4 * 114;
+		return { x,y,x+122,y+106 };
+	}
+
+	int Category(const std::wstring& sheet, Sprite* sprite)
+	{
+		if (sheet.ends_with(L"_buildings") || sheet == L"main01_pavilion") return 1;
+		if (sheet == L"neuti95_nature" || sheet == L"main01_trees" || sheet == L"main01_rocks_shrubs") return 2;
+		if (sheet == L"northforest_objects")
+		{
+			const auto p = sprite->GetPos();
+			return (p.y == 0 && p.x == 416) || (p.y == 160 && p.x >= 672) ||
+				(p.y == 256 && (p.x == 480 || p.x == 800)) ? 3 : 2;
+		}
+		return 3;
+	}
+
+	// Identify pictures by their atlas origin. Several placements can share the same picture.
+	std::wstring CardName(const VillageMap::DrawOrderKey& key, Sprite* sprite)
+	{
+		struct Name { int x, y; const wchar_t* text; };
+		static constexpr Name buildings[] = {
+			{0,0,L"느티국민학교"}, {576,0,L"은하슈퍼"}, {800,0,L"오락실"},
+			{0,256,L"이발관"}, {192,256,L"문방구"}, {0,416,L"주인공 집"},
+			{224,416,L"빨간 지붕 집"}, {448,416,L"초록 지붕 집"}, {672,416,L"파란 지붕 집"}
+		};
+		static constexpr Name nature[] = {
+			{192,0,L"느티나무"}, {608,0,L"참나무"}, {0,384,L"나무"}, {128,384,L"소나무"},
+			{224,384,L"바위"}, {288,384,L"수풀"}, {352,384,L"들꽃"}, {416,384,L"갈대"}
+		};
+		static constexpr Name props[] = {
+			{0,0,L"전신주"}, {32,0,L"버스"}, {480,0,L"버스 정류장"}, {608,0,L"정글짐"}, {704,0,L"교문 기둥"},
+			{128,160,L"빨랫줄"}, {256,160,L"게시판"}, {352,160,L"대문"}, {448,160,L"자전거"}, {512,160,L"오락기"},
+			{544,160,L"공중전화"}, {576,160,L"우체통"}, {608,160,L"벤치"}, {0,224,L"타이어"}, {96,224,L"담장"},
+			{192,224,L"아이스박스"}, {256,224,L"장독"}, {320,224,L"상자"}, {352,224,L"화분"},
+			{384,224,L"담장 끝"}, {416,224,L"세로 담장"}, {0,256,L"왼쪽 골대"}, {32,256,L"오른쪽 골대"},
+			{64,256,L"왼쪽 문기둥"}, {96,256,L"오른쪽 문기둥"}, {128,256,L"파란 대문"}
+		};
+		const auto& [sheet, index] = key;
+		const auto p = sprite->GetPos();
+		auto match = [p](const auto& names) -> const wchar_t* {
+			for (const auto& name : names)
+				if (name.x == p.x && name.y == p.y) return name.text;
+			return nullptr;
+		};
+		const auto* name = sheet == L"neuti95_buildings" ? match(buildings) :
+			sheet == L"neuti95_nature" ? match(nature) : sheet == L"neuti95_props" ? match(props) : nullptr;
+		if (name) return name;
+		return std::format(L"{} #{}", GalleryTabs[Category(sheet, sprite)], index + 1);
+	}
+
+	// Rendering and clicks use the same list. Deleted originals remain available as templates.
+	struct GalleryPage
+	{
+		std::array<int, 5> counts{};
+		std::vector<SpriteActor*> cards;
+		int page, pages;
+
+		GalleryPage(const std::vector<SpriteActor*>& palette, const GameResources::PropIndex& keys,
+			const std::map<VillageMap::DrawOrderKey, SpriteActor*>& originals, int tab, int requested)
+		{
+			for (auto* prop : palette)
+			{
+				const int category = Category(keys.at(prop).first, prop->GetSprite());
+				++counts[0];
+				++counts[category];
+				if (tab == 0 || tab == category) cards.push_back(prop);
+			}
+			for (const auto& [key, prop] : originals)
+			{
+				if (!prop->IsPlacementHidden()) continue;
+				++counts[DeletedTab];
+				if (tab == DeletedTab) cards.push_back(prop);
+			}
+			pages = (std::max)(1, (int(cards.size()) + CardsPerPage - 1) / CardsPerPage);
+			page = std::clamp(requested, 0, pages - 1);
+		}
+
+		SpriteActor* At(int slot) const
+		{
+			const int index = page * CardsPerPage + slot;
+			return index < int(cards.size()) ? cards[index] : nullptr;
+		}
+	};
+
+	void DrawThumbnail(HDC dc, RECT area, Sprite& sprite, bool colorKey)
+	{
+		const auto size = sprite.GetSize(), from = sprite.GetPos();
+		const int width = area.right - area.left, height = area.bottom - area.top;
+		if (size.x <= 0 || size.y <= 0) return;
+		const double scale = (std::min)({ 1.0, double(width) / size.x, double(height) / size.y });
+		const int w = (std::max)(1, int(size.x * scale)), h = (std::max)(1, int(size.y * scale));
+		const int x = area.left + (width - w) / 2, y = area.top + (height - h) / 2;
+		if (colorKey)
+			::TransparentBlt(dc, x, y, w, h, sprite.GetDC(), from.x, from.y, size.x, size.y, sprite.GetTransparent());
+		else
+			::AlphaBlend(dc, x, y, w, h, sprite.GetDC(), from.x, from.y, size.x, size.y, { AC_SRC_OVER, 0, 255, AC_SRC_ALPHA });
+	}
+}
+
+void MapEditScene::HandlePaletteInput()
+{
+	auto* input = GET(InputMgr);
+	auto down = [input](KeyType key) { return input->GetButtonDown(key); };
+	const auto mouse = Mouse();
+	const bool click = down(KeyType::LeftMouse);
+	if (down(KeyType::Esc) || down(KeyType::RightMouse) ||
+		(click && (!::PtInRect(&Gallery, mouse) || ::PtInRect(&GalleryClose, mouse))))
+	{
+		_paletteOpen = false;
+		return;
+	}
+	const bool prev = down(KeyType::Left) || (click && ::PtInRect(&GalleryPrev, mouse));
+	const bool next = down(KeyType::Right) || (click && ::PtInRect(&GalleryNext, mouse));
+	if (!click && !prev && !next) return;
+	const GalleryPage gallery(_palette, _propKeys, _originals, _paletteTab, _palettePage);
+	if (prev || next)
+	{
+		_palettePage = std::clamp(gallery.page + (next ? 1 : -1), 0, gallery.pages - 1);
+		return;
+	}
+	for (int i = 0; i <= DeletedTab; ++i)
+	{
+		const auto r = TabRect(i);
+		if (::PtInRect(&r, mouse))
+		{
+			if (gallery.counts[i] || i == DeletedTab)
+			{
+				_paletteTab = i;
+				_palettePage = 0;
+			}
+			return;
+		}
+	}
+	for (int i = 0; i < CardsPerPage; ++i)
+	{
+		const auto r = CardRect(i);
+		if (auto* prop = gallery.At(i); prop && ::PtInRect(&r, mouse))
+		{
+			_paletteOpen = false;
+			PickPaletteItem(prop, _paletteTab == DeletedTab);
+			return;
+		}
+	}
+}
+
+void MapEditScene::DrawPalette(HDC hdc) const
+{
+	const GalleryPage gallery(_palette, _propKeys, _originals, _paletteTab, _palettePage);
+	const bool restoring = _paletteTab == DeletedTab;
+	const auto mouse = Mouse();
+	const auto& map = VillageMap::Map(_mapId);
+	const int saved = ::SaveDC(hdc);
+	::SetBkMode(hdc, TRANSPARENT);
+	::SelectObject(hdc, ::GetStockObject(DC_BRUSH));
+	::SelectObject(hdc, ::GetStockObject(NULL_PEN));
+	::SetStretchBltMode(hdc, COLORONCOLOR);
+	Box(hdc, Gallery, Border, 12);
+	Box(hdc, {17,65,559,551}, Panel, 12);
+	Label(hdc, _bold, {32,70,168,106}, restoring ? L"삭제한 물체 복원" : L"건물과 소품 추가", Text, DT_LEFT);
+	Label(hdc, _small, {175,70,464,106}, map.name, Muted, DT_LEFT);
+
+	auto button = [&](RECT r, const std::wstring& label, bool enabled, bool active = false)
+	{
+		const bool hover = enabled && ::PtInRect(&r, mouse);
+		Box(hdc, r, active || hover ? Mint : Border, 8);
+		::InflateRect(&r, -1, -1);
+		Box(hdc, r, active ? Mint : hover ? RGB(57,78,94) : RGB(35,50,64), 8);
+		Label(hdc, _font, r, label, active ? Top : enabled ? Text : Dim);
+	};
+	button(GalleryClose, L"닫기", true);
+	for (int i = 0; i <= DeletedTab; ++i)
+		button(TabRect(i), std::format(L"{}  {}", GalleryTabs[i], gallery.counts[i]),
+			gallery.counts[i] || i == DeletedTab, i == _paletteTab);
+	if (gallery.cards.empty())
+		Label(hdc, _font, {32,148,544,482}, restoring ? L"삭제한 원본이 없습니다." : L"추가할 수 있는 그림이 없습니다.", Muted);
+	for (int i = 0; i < CardsPerPage; ++i)
+	{
+		auto* prop = gallery.At(i);
+		if (!prop) break;
+		const auto& key = _propKeys.at(prop);
+		auto* sprite = prop->GetSprite();
+		auto r = CardRect(i);
+		const bool hover = ::PtInRect(&r, mouse);
+		const COLORREF accent = restoring ? Gold : Mint;
+		Box(hdc, r, hover ? accent : Border, 8);
+		::InflateRect(&r, -1, -1);
+		Box(hdc, r, hover ? RGB(37,59,72) : Top, 8);
+		const bool lantern = std::any_of(map.layers.begin(), map.layers.end(), [&](const auto& layer) {
+			return layer.name == key.first && layer.kind == "lanterns";
+		});
+		const LONG split = r.bottom - (restoring ? 40 : 24);
+		DrawThumbnail(hdc, {r.left+5,r.top+5,r.right-5,split-4}, *sprite, lantern);
+		if (restoring)
+		{
+			const auto pos = prop->GetPos() - _pos;
+			const int x = int(pos.x / VillageMap::CellSize), y = int(pos.y / VillageMap::CellSize);
+			Label(hdc, _small, {r.left,split,r.right,split+19}, std::format(L"복원  #{}", key.second + 1), Gold);
+			Label(hdc, _small, {r.left,split+19,r.right,r.bottom}, std::format(L"X {}   Y {}", x, y), Muted);
+		}
+		else
+			Label(hdc, _small, {r.left+3,split,r.right-3,r.bottom}, CardName(key, sprite), hover ? accent : Text);
+	}
+	button(GalleryPrev, L"이전", gallery.page > 0);
+	button(GalleryNext, L"다음", gallery.page + 1 < gallery.pages);
+	Label(hdc, _font, {134,498,442,534}, std::format(L"{}   /   {}", gallery.page + 1, gallery.pages), Muted);
+	::RestoreDC(hdc, saved);
 }

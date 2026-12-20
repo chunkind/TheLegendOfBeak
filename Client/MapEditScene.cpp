@@ -81,7 +81,7 @@ void MapEditScene::ShowMap(Id id)
 		}
 		try
 		{
-			draft.savedPositions = VillageMap::ReadPlacementOffsets(id);
+			draft.savedPositions = VillageMap::ReadPlacementLayout(id);
 			draft.positions = draft.savedPositions;
 		}
 		catch (const std::exception&)
@@ -92,6 +92,10 @@ void MapEditScene::ShowMap(Id id)
 
 	_selected = nullptr;
 	_previewCell = { -1, -1 };
+	_placing = nullptr;
+	_paletteOpen = false;
+	_originals.clear();
+	_copies.clear();
 	_propKeys.clear();
 	_origins.clear();
 	_placementOrder.clear();
@@ -102,15 +106,21 @@ void MapEditScene::ShowMap(Id id)
 	_mapId = id;
 	_nextPortal = 0;
 	GET(SceneMgr)->SetCameraPos({ GWinSizeX / 2.f, GWinSizeY / 2.f });
-	GameResources::AddMap(*this, id, &_propKeys);
+	_shadows = GameResources::AddMap(*this, id, &_propKeys);
 	_preview = new SpriteActor();
 	_preview->SetPivot({ 32, 48 });
 	_preview->SetAlpha(true);
 	AddActor(_preview);
 	_placementOrder = _actors[LAYER_OBJECT];
 	_pos = {};
+	_originalCount = _placementOrder.size();
 	for (const auto& [prop, key] : _propKeys)
+	{
 		_origins.emplace(prop, prop->GetPos());
+		_originals.emplace(key, static_cast<SpriteActor*>(prop));
+	}
+	BuildPalette();
+	SyncAdditions();
 	ApplyPlacements();
 	if (!first)
 		ScrollTo(draft.scroll);
@@ -174,7 +184,7 @@ POINT MapEditScene::Mouse() const
 Vec2Int MapEditScene::CursorCell() const
 {
 	const auto mouse = Mouse();
-	if (_menu || !::PtInRect(&View, mouse)) return { -1, -1 };
+	if (_menu || _paletteOpen || !::PtInRect(&View, mouse)) return { -1, -1 };
 	const int x = (mouse.x - int(_pos.x)) / Cell;
 	const int y = (mouse.y - int(_pos.y)) / Cell;
 	if (x >= VillageMap::Columns(_mapId) || y >= VillageMap::Rows(_mapId))
@@ -227,12 +237,15 @@ void MapEditScene::ApplyPlacements()
 		actor->SetDrawOrder(it == draft.orders.end() ? 0 : it->second);
 		const auto origin = _origins.at(actor);
 		auto pos = origin;
-		if (auto move = draft.positions.find(key); move != draft.positions.end())
-			pos = GameResources::OffsetPosition(origin, GameResources::ClampOffset(_mapId,
-				*static_cast<SpriteActor*>(actor), origin, move->second));
+		auto* prop = static_cast<SpriteActor*>(actor);
+		prop->SetPlacementHidden(draft.positions.removed.contains(key));
+		if (auto move = draft.positions.offsets.find(key); move != draft.positions.offsets.end())
+			pos = GameResources::OffsetPosition(origin, GameResources::ClampOffset(_mapId, *prop, origin, move->second));
 		actor->SetPos(pos + _pos);
 	}
-	draft.positionDirty = draft.positions != draft.savedPositions;
+	// An unused serial is not a visible change when an addition is undone.
+	draft.positionDirty = draft.positions.offsets != draft.savedPositions.offsets ||
+		draft.positions.added != draft.savedPositions.added || draft.positions.removed != draft.savedPositions.removed;
 	draft.orderDirty = draft.orders != draft.savedOrders;
 }
 
@@ -282,7 +295,7 @@ MapEditScene::Offset MapEditScene::SelectedOffset() const
 {
 	if (!_selected) return {};
 	if (_drag == Drag::Prop) return _dragOffset;
-	const auto& positions = _maps.at(_mapId).positions;
+	const auto& positions = _maps.at(_mapId).positions.offsets;
 	const auto it = positions.find(_propKeys.at(_selected));
 	return it == positions.end() ? Offset{} : it->second;
 }
@@ -310,8 +323,8 @@ void MapEditScene::ChangePosition(Offset offset)
 	Change change;
 	change.prop = _propKeys.at(_selected);
 	change.offset = before;
-	if (target == Offset{}) draft.positions.erase(change.prop);
-	else draft.positions[change.prop] = target;
+	if (target == Offset{}) draft.positions.offsets.erase(change.prop);
+	else draft.positions.offsets[change.prop] = target;
 	draft.positionHistory.Push(std::move(change));
 	ApplyPlacements();
 	RevealSelection();
@@ -332,18 +345,21 @@ void MapEditScene::SaveOrReloadPositions(bool reload)
 	auto& draft = _maps.at(_mapId);
 	if (reload)
 	{
-		draft.positions = VillageMap::ReadPlacementOffsets(_mapId);
+		draft.positions = VillageMap::ReadPlacementLayout(_mapId);
+		_selected = nullptr;
+		_placing = nullptr;
+		SyncAdditions(true);
 		draft.positionHistory = {};
 		draft.positionLoadFailed = false;
 	}
 	else
 	{
-		if (draft.positionLoadFailed || VillageMap::ReadPlacementOffsets(_mapId) != draft.savedPositions)
+		if (draft.positionLoadFailed || VillageMap::ReadPlacementLayout(_mapId) != draft.savedPositions)
 		{
 			_message = L"위치 파일을 확인하고 다시 불러온 뒤 저장하세요.";
 			return;
 		}
-		VillageMap::SavePlacementOffsets(_mapId, draft.positions);
+		VillageMap::SavePlacementLayout(_mapId, draft.positions);
 	}
 	draft.savedPositions = draft.positions;
 	ApplyPlacements();
@@ -404,11 +420,13 @@ void MapEditScene::Undo(bool redo)
 	auto& change = from.back();
 	if (_mode == Mode::Order || _mode == Mode::Position)
 	{
-		if (_mode == Mode::Position)
+		if (change.togglePlacement)
+			TogglePlacement(change);
+		else if (_mode == Mode::Position)
 		{
-			auto& offset = draft.positions[change.prop];
+			auto& offset = draft.positions.offsets[change.prop];
 			std::swap(offset, change.offset);
-			if (offset == Offset{}) draft.positions.erase(change.prop);
+			if (offset == Offset{}) draft.positions.offsets.erase(change.prop);
 		}
 		else
 		{
@@ -416,8 +434,7 @@ void MapEditScene::Undo(bool redo)
 			if (draft.orders.at(change.prop) == 0) draft.orders.erase(change.prop);
 		}
 		ApplyPlacements();
-		for (auto& [actor, key] : _propKeys)
-			if (key == change.prop) _selected = static_cast<SpriteActor*>(actor);
+		SelectProp(change.prop);
 		if (_mode == Mode::Position) RevealSelection();
 	}
 	else if (_mode == Mode::Portals)
@@ -687,6 +704,8 @@ void MapEditScene::CancelTool()
 	_source.reset();
 	_selected = nullptr;
 	_previewOn = false;
+	_placing = nullptr;
+	_paletteOpen = false;
 	_previewCell = { -1, -1 };
 	_pan = _erase = _menu = _confirmReload = false;
 	_message.clear();
@@ -698,6 +717,8 @@ void MapEditScene::Activate(Action action, unsigned value)
 	if (action != Action::Reload) _confirmReload = false;
 	const auto& world = VillageMap::Data();
 	const auto& map = VillageMap::Map(_mapId);
+	if (action != Action::Grid && action != Action::Overlay && action != Action::OpenPalette)
+		_placing = nullptr;
 	switch (action)
 	{
 	case Action::MainMenu:
@@ -749,6 +770,16 @@ void MapEditScene::Activate(Action action, unsigned value)
 		if (_mode == Mode::Order || _mode == Mode::Position) _selected = selection;
 		break;
 	}
+	case Action::OpenPalette:
+		if (!_maps.at(_mapId).positionLoadFailed && !_palette.empty())
+		{
+			_pan = false;
+			_paletteOpen = true;
+		}
+		break;
+	case Action::CancelPlacement: _placing = nullptr; break;
+	case Action::Duplicate: DuplicateProp(); break;
+	case Action::DeleteProp: DeleteProp(); break;
 	case Action::Nudge:
 	{
 		_pan = false;
@@ -800,6 +831,11 @@ void MapEditScene::HandleInput()
 	auto* input = GET(InputMgr);
 	auto down = [input](KeyType key) { return input->GetButtonDown(key); };
 	const auto mid = static_cast<KeyType>(VK_MBUTTON);
+	if (_paletteOpen)
+	{
+		HandlePaletteInput();
+		return;
+	}
 	if (_drag != Drag::None)
 	{
 		if (_drag == Drag::Prop && (down(KeyType::Esc) || down(KeyType::RightMouse)))
@@ -827,6 +863,11 @@ void MapEditScene::HandleInput()
 	{
 		if (_menu) _menu = false;
 		else CancelTool();
+		return;
+	}
+	if (_placing && down(KeyType::RightMouse))
+	{
+		Activate(Action::CancelPlacement);
 		return;
 	}
 	if (down(KeyType::LeftMouse) || down(KeyType::RightMouse) || down(mid))
@@ -861,6 +902,12 @@ void MapEditScene::HandleInput()
 			_anchor = mouse;
 			_startScroll = _pos;
 			_drag = Drag::Pan;
+		}
+		else if (_placing && left)
+		{
+			const auto shift = static_cast<KeyType>(VK_SHIFT);
+			PlaceProp(cell, down(shift) || input->GetButton(shift));
+			return;
 		}
 		else if (_mode == Mode::Position)
 		{
@@ -900,7 +947,11 @@ void MapEditScene::HandleInput()
 	else if (down(KeyType::P)) Activate(_mode == Mode::Portals ? Action::Collision : Action::Portals);
 	else if (down(KeyType::O)) Activate(_mode == Mode::Order ? Action::Collision : Action::Order);
 	else if (down(KeyType::B)) Activate(_mode == Mode::Position ? Action::Collision : Action::Position);
-	else if (_mode == Mode::Position && down(KeyType::R)) Activate(Action::ResetPosition);
+	else if (_mode == Mode::Position && down(KeyType::A)) Activate(Action::OpenPalette);
+	else if (_mode == Mode::Position && !_placing && down(static_cast<KeyType>(VK_DELETE))) Activate(Action::DeleteProp);
+	else if (_mode == Mode::Position && !_placing && down(KeyType::D) &&
+		(down(static_cast<KeyType>(VK_CONTROL)) || input->GetButton(static_cast<KeyType>(VK_CONTROL)))) Activate(Action::Duplicate);
+	else if (_mode == Mode::Position && !_placing && down(KeyType::R)) Activate(Action::ResetPosition);
 	else if (_mode == Mode::Order && down(KeyType::KEY_1)) Activate(Action::Lower);
 	else if (_mode == Mode::Order && down(KeyType::KEY_2)) Activate(Action::AutoOrder);
 	else if (_mode == Mode::Order && down(KeyType::KEY_3)) Activate(Action::Raise);
@@ -915,7 +966,7 @@ void MapEditScene::HandleInput()
 	else if (_mode == Mode::Portals && down(KeyType::KEY_2)) Activate(Action::Direction, 'R');
 	else if (_mode == Mode::Portals && down(KeyType::KEY_3)) Activate(Action::Direction, 'U');
 	else if (_mode == Mode::Portals && down(KeyType::KEY_4)) Activate(Action::Direction, 'D');
-	else if (_mode == Mode::Position && _selected && !_pan)
+	else if (_mode == Mode::Position && _selected && !_placing && !_pan)
 	{
 		if (down(KeyType::Left)) Activate(Action::Nudge, 'L');
 		else if (down(KeyType::Right)) Activate(Action::Nudge, 'R');
@@ -986,9 +1037,14 @@ void MapEditScene::Render(HDC hdc)
 	MapEditCanvas::Paint(hdc, _maps.at(_mapId).tiles, _mapId, _portals, _source ? &*_source : nullptr,
 		cell, _pos, _mode == Mode::Portals, _grid, orderMode || (_mode == Mode::Position && !_overlay),
 		_mode == Mode::Position && _overlay);
-	if (orderMode || _mode == Mode::Position) DrawSelection(hdc);
+	if (!_paletteOpen)
+	{
+		if (_placing) DrawPlacementPreview(hdc, cell);
+		else if (orderMode || _mode == Mode::Position) DrawSelection(hdc);
+	}
 	::RestoreDC(hdc, clip);
 	const int panel = ::SaveDC(hdc);
 	DrawPanel(hdc);
+	if (_paletteOpen) DrawPalette(hdc);
 	::RestoreDC(hdc, panel);
 }

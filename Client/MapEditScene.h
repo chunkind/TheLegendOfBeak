@@ -14,6 +14,7 @@ class MapEditScene : public Scene
 	using Super = Scene;
 	using Id = VillageMap::Id;
 	using Offset = VillageMap::PlacementOffset;
+	using PropKey = VillageMap::DrawOrderKey;
 	using Portal = VillageMap::Portal;
 
 public:
@@ -33,6 +34,8 @@ private:
 		VillageMap::DrawOrderKey prop;
 		int order = 0;
 		Offset offset;
+		bool togglePlacement = false;
+		std::optional<VillageMap::AddedPlacement> addition;
 	};
 	struct History
 	{
@@ -48,7 +51,7 @@ private:
 		VillageMap::DrawOrders orders, savedOrders;
 		History orderHistory;
 		bool orderDirty = false, orderLoadFailed = false;
-		VillageMap::PlacementOffsets positions, savedPositions;
+		VillageMap::PlacementLayout positions, savedPositions;
 		History positionHistory;
 		bool positionDirty = false, positionLoadFailed = false;
 	};
@@ -58,6 +61,7 @@ private:
 	{
 		MainMenu, MapList, PickMap, Previous, Next, OpenFile, Settings, Undo, Redo, Reload, Save,
 		Collision, Portals, Order, Position, Lower, AutoOrder, Raise, Preview, Nudge, ResetPosition, Overlay,
+		OpenPalette, Duplicate, DeleteProp, CancelPlacement,
 		Brush, Direction, Pair, Erase, Focus, Cancel, Spawn, Merchant, Pan, Grid
 	};
 	struct Button
@@ -84,6 +88,20 @@ private:
 	void PaintCell(Vec2Int cell);
 	void EditPortal(Vec2Int cell, bool remove);
 	void ApplyPlacements();
+	void BuildPalette();
+	void DrawPalette(HDC hdc) const;
+	void HandlePaletteInput();
+	void PickPaletteItem(SpriteActor* source, bool restore);
+	void SyncAdditions(bool reload = false);
+	bool CanEditProp() const;
+	void SelectProp(const PropKey& key);
+	void TogglePlacement(Change& change);
+	void EditPlacement(Change change);
+	void DuplicateProp();
+	void DeleteProp();
+	Offset PlacementShift(Vec2Int cell) const;
+	void PlaceProp(Vec2Int cell, bool repeat);
+	void DrawPlacementPreview(HDC hdc, Vec2Int cell) const;
 	Offset SelectedOffset() const;
 	Offset LimitPosition(Offset offset) const;
 	void ChangePosition(Offset offset);
@@ -121,6 +139,13 @@ private:
 	Offset _dragStart, _dragOffset;
 	bool _cycleOnClick = false, _overlay = false;
 	std::vector<Actor*> _placementOrder;
+	size_t _originalCount = 0;
+	std::map<PropKey, SpriteActor*> _originals, _copies;
+	PlacementShadows* _shadows = nullptr;
+	std::vector<SpriteActor*> _palette;
+	int _palettePage = 0, _paletteTab = 0;
+	bool _paletteOpen = false;
+	SpriteActor* _placing = nullptr;
 	SpriteActor* _selected = nullptr;
 	SpriteActor* _preview = nullptr;
 	Sprite* _hari = nullptr;

@@ -518,7 +518,7 @@ namespace VillageMap
 			FileName(sheet, "");
 			if (sheet.front() == '#' || sheet.find(' ') != std::string::npos)
 				throw std::runtime_error("Invalid placement sheet name");
-			file << sheet << ' ' << key.second << ' ';
+			file << sheet << ' ' << key.second;
 		}
 
 		void SavePlacementOverrides(Id id, const std::string& name, const std::string& text)
@@ -536,6 +536,55 @@ namespace VillageMap
 			// Border trees can be anchored beyond the playable rectangle.
 			if (offset.x < -2 * Width || offset.x > 2 * Width || offset.y < -2 * Height || offset.y > 2 * Height)
 				throw std::runtime_error("Placement offset exceeds map limits");
+		}
+
+		// A template row is still usable after the corresponding original is hidden.
+		void CheckPlacementLayout(Id id, const PlacementLayout& layout)
+		{
+			if (!layout.nextId || layout.nextId > AddedPlacementBase)
+				throw std::runtime_error("Invalid next placement ID");
+			std::set<unsigned> serials;
+			std::map<std::wstring, unsigned> required;
+			auto requireOriginal = [&](const std::wstring& sheet, unsigned index)
+			{
+				if (index >= AddedPlacementBase || sheet == L"neuti95_people" ||
+					(id == HeroHomeId && sheet == L"hero_home_bed"))
+					throw std::runtime_error("Invalid or protected placement");
+				auto& count = required[sheet];
+				count = (std::max)(count, index + 1);
+			};
+			for (const auto& key : layout.removed)
+				requireOriginal(key.first, key.second);
+			for (const auto& entry : layout.added)
+			{
+				const auto& key = entry.first;
+				if (key.second <= AddedPlacementBase || key.second - AddedPlacementBase >= layout.nextId ||
+					!serials.insert(key.second).second)
+					throw std::runtime_error("Invalid or duplicate added placement ID");
+				requireOriginal(key.first, entry.second.source);
+				CheckPlacementOffset(id, key, entry.second.shift);
+			}
+			for (const auto& entry : layout.offsets)
+			{
+				CheckPlacementOffset(id, entry.first, entry.second);
+				if (entry.first.second >= AddedPlacementBase && !layout.added.count(entry.first))
+					throw std::runtime_error("Missing added placement for offset");
+			}
+
+			// Check each referenced source table once, not once per copy.
+			for (const auto& table : required)
+			{
+				const auto& map = Map(id);
+				const auto layer = std::find_if(map.layers.begin(), map.layers.end(), [&](const Layer& item) {
+					return item.name == table.first && item.kind != "foreground";
+				});
+				if (layer == map.layers.end()) throw std::runtime_error("Unknown placement sheet");
+				std::ifstream input(map.PlacementFile(table.first).c_str());
+				std::string line;
+				for (unsigned i = 0; i < table.second; ++i)
+					if (!std::getline(input >> std::ws, line))
+						throw std::runtime_error("Missing original placement row");
+			}
 		}
 	}
 
@@ -709,43 +758,103 @@ namespace VillageMap
 			if (order < -MaxDrawOrder || order > MaxDrawOrder)
 				throw std::runtime_error("Draw order must be between -99 and 99");
 			WritePlacementKey(file, entry.first);
-			file << order << '\n';
+			file << ' ' << order << '\n';
 		}
 		SavePlacementOverrides(id, "DrawOrder", file.str());
 	}
 
-	PlacementOffsets ReadPlacementOffsets(Id id)
+	PlacementLayout ReadPlacementLayout(Id id)
 	{
 		const auto file = "PlacementOffsets\\" + std::to_string(id) + ".txt";
-		PlacementOffsets offsets;
+		PlacementLayout layout;
+		bool hasNext = false;
 		ReadLines(file, ReadText(file, true), [&](std::istringstream& row)
 		{
-			const auto key = ReadPlacementKey(row);
-			PlacementOffset offset;
-			if (!(row >> offset.x) || !std::isspace(row.peek()) || !(row >> offset.y))
-				throw std::runtime_error("Expected sheet placementIndex dx dy in whole cells");
-			CheckPlacementOffset(id, key, offset);
-			if (!offsets.emplace(key, offset).second)
-				throw std::runtime_error("Duplicate offset for the same placement");
+			// The original four-field offset rows remain valid even for sheets named "add" or "remove".
+			std::vector<std::string> fields;
+			while (!row.eof())
+			{
+				row >> std::ws;
+				if (row.eof() || row.peek() == '#') break;
+				std::string field;
+				if (!(row >> field) || fields.size() == 6)
+					throw std::runtime_error("Invalid placement entry");
+				fields.push_back(field);
+			}
+			auto number = [&](size_t column)
+			{
+				std::istringstream value(fields[column]);
+				int n;
+				if (!(value >> n) || !value.eof()) throw std::runtime_error("Expected integer placement value");
+				return n;
+			};
+			auto index = [&](size_t column)
+			{
+				const int n = number(column);
+				if (n < 0) throw std::runtime_error("Negative placement ID");
+				return static_cast<unsigned>(n);
+			};
+			if (fields.size() == 4)
+			{
+				DrawOrderKey key{ FileName(fields[0], ""), index(1) };
+				if (!layout.offsets.emplace(key, PlacementOffset{ number(2), number(3) }).second)
+					throw std::runtime_error("Duplicate offset for the same placement");
+			}
+			else if (fields.size() == 2 && fields[0] == "next")
+			{
+				if (hasNext) throw std::runtime_error("Duplicate next placement ID");
+				hasNext = true;
+				layout.nextId = index(1);
+			}
+			else if (fields.size() == 3 && fields[0] == "remove")
+			{
+				if (!layout.removed.emplace(FileName(fields[1], ""), index(2)).second)
+					throw std::runtime_error("Duplicate removed placement");
+			}
+			else if (fields.size() == 6 && fields[0] == "add")
+			{
+				const auto serial = index(2);
+				if (!serial || serial >= AddedPlacementBase) throw std::runtime_error("Invalid added placement ID");
+				DrawOrderKey key{ FileName(fields[1], ""), AddedPlacementBase + serial };
+				AddedPlacement item{ index(3), { number(4), number(5) } };
+				if (!layout.added.emplace(key, item).second)
+					throw std::runtime_error("Duplicate added placement");
+			}
+			else throw std::runtime_error("Invalid placement entry");
 		});
-		for (auto it = offsets.begin(); it != offsets.end(); )
-			if (it->second == PlacementOffset{}) it = offsets.erase(it);
+		CheckPlacementLayout(id, layout);
+		for (auto it = layout.offsets.begin(); it != layout.offsets.end(); )
+			if (it->second == PlacementOffset{}) it = layout.offsets.erase(it);
 			else ++it;
-		return offsets;
+		return layout;
 	}
 
-	void SavePlacementOffsets(Id id, const PlacementOffsets& offsets)
+	void SavePlacementLayout(Id id, const PlacementLayout& layout)
 	{
+		CheckPlacementLayout(id, layout);
 		std::ostringstream file;
 		file << "# sheet placementIndex dx dy (zero-based index, offsets in cells from original placement)\n";
-		for (const auto& entry : offsets)
+		if (layout.nextId != 1)
+			file << "# next serial | add sheet serial sourceIndex dx dy\nnext " << layout.nextId << '\n';
+		for (const auto& entry : layout.added)
+		{
+			file << "add ";
+			WritePlacementKey(file, { entry.first.first, entry.first.second - AddedPlacementBase });
+			const auto& item = entry.second;
+			file << ' ' << item.source << ' ' << item.shift.x << ' ' << item.shift.y << '\n';
+		}
+		for (const auto& key : layout.removed)
+		{
+			file << "remove ";
+			WritePlacementKey(file, key);
+			file << '\n';
+		}
+		for (const auto& entry : layout.offsets)
 		{
 			const auto offset = entry.second;
-			if (offset == PlacementOffset{})
-				continue;
-			CheckPlacementOffset(id, entry.first, offset);
+			if (offset == PlacementOffset{}) continue;
 			WritePlacementKey(file, entry.first);
-			file << offset.x << ' ' << offset.y << '\n';
+			file << ' ' << offset.x << ' ' << offset.y << '\n';
 		}
 		SavePlacementOverrides(id, "PlacementOffsets", file.str());
 	}
@@ -757,9 +866,9 @@ namespace VillageMap
 		{
 			try
 			{
-				const auto offsets = ReadPlacementOffsets(HeroHomeId);
-				const auto it = offsets.find({ L"hero_home_bed", 0 });
-				if (it != offsets.end()) return it->second;
+				const auto layout = ReadPlacementLayout(HeroHomeId);
+				const auto it = layout.offsets.find({ L"hero_home_bed", 0 });
+				if (it != layout.offsets.end()) return it->second;
 			}
 			catch (const std::exception& error)
 			{

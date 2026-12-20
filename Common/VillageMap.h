@@ -2,6 +2,7 @@
 
 #include <array>
 #include <map>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -222,8 +223,31 @@ namespace VillageMap
 		constexpr bool operator!=(const PlacementOffset& other) const { return !(*this == other); }
 	};
 	using PlacementOffsets = std::map<DrawOrderKey, PlacementOffset>;
-	PlacementOffsets ReadPlacementOffsets(Id id);
-	void SavePlacementOffsets(Id id, const PlacementOffsets& offsets);
+	// New objects have stable serials, independent of the source table and its row numbering.
+	constexpr unsigned AddedPlacementBase = 0x40000000u;
+	struct AddedPlacement
+	{
+		unsigned source = 0;
+		PlacementOffset shift;
+		bool operator==(const AddedPlacement& other) const { return source == other.source && shift == other.shift; }
+		bool operator!=(const AddedPlacement& other) const { return !(*this == other); }
+	};
+
+	struct PlacementLayout
+	{
+		PlacementOffsets offsets;
+		std::set<DrawOrderKey> removed;
+		std::map<DrawOrderKey, AddedPlacement> added;
+		unsigned nextId = 1;
+
+		bool operator==(const PlacementLayout& other) const
+		{
+			return nextId == other.nextId && offsets == other.offsets && removed == other.removed && added == other.added;
+		}
+		bool operator!=(const PlacementLayout& other) const { return !(*this == other); }
+	};
+	PlacementLayout ReadPlacementLayout(Id id);
+	void SavePlacementLayout(Id id, const PlacementLayout& layout);
 
 	// Keep the 64x96 bed and both standing cells to its right inside the room.
 	constexpr bool ValidBedOffset(PlacementOffset offset)

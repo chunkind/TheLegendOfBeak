@@ -444,6 +444,9 @@
     <ClCompile Include="MapEditPanel.cpp">
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>
+    <ClCompile Include="MapEditProps.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
     <ClCompile Include="MapEditCanvas.cpp">
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>

@@ -59,7 +59,18 @@ namespace GameResources
 		return { origin.x + offset.x * VillageMap::CellSize, origin.y + offset.y * VillageMap::CellSize };
 	}
 
-	void AddMap(Scene& scene, VillageMap::Id map, PropIndex* editor)
+	SpriteActor* CreatePlacementCopy(VillageMap::Id map, SpriteActor& source, Vec2 origin,
+		VillageMap::PlacementOffset shift, PlacementShadows* shadows)
+	{
+		// Only the appearance is copied. Animated doors and interactions belong to the original.
+		auto* prop = new SpriteActor();
+		prop->CopyAppearance(source);
+		prop->SetPos(OffsetPosition(origin, ClampOffset(map, source, origin, shift)));
+		if (shadows) shadows->BindCopy(*prop, source);
+		return prop;
+	}
+
+	PlacementShadows* AddMap(Scene& scene, VillageMap::Id map, PropIndex* editor)
 	{
 		const auto& config = VillageMap::Map(map);
 		const auto prefix = std::format(L"Map_{}_", map);
@@ -88,7 +99,9 @@ namespace GameResources
 			scene.AddActor(new WaterShimmer(*ground));
 
 		VillageMap::DrawOrders orders;
-		VillageMap::PlacementOffsets offsets;
+		VillageMap::PlacementLayout layout;
+		struct Template { SpriteActor* prop; Vec2 origin; };
+		std::map<VillageMap::DrawOrderKey, Template> originals;
 		if (!editor)
 		{
 			try { orders = VillageMap::ReadDrawOrders(map); }
@@ -97,36 +110,41 @@ namespace GameResources
 				// A broken optional file should not prevent entering a playable map.
 				::OutputDebugStringA(error.what());
 			}
-			try { offsets = VillageMap::ReadPlacementOffsets(map); }
+			try { layout = VillageMap::ReadPlacementLayout(map); }
 			catch (const std::exception& error) { ::OutputDebugStringA(error.what()); }
 		}
 		PlacementShadows* shadows = nullptr;
-		if (ground && (editor || !offsets.empty()) && (map == VillageMap::Neuti95Id || map == VillageMap::NorthForestId))
+		if (ground && (editor || !layout.offsets.empty() || !layout.removed.empty() || !layout.added.empty())
+			&& (map == VillageMap::Neuti95Id || map == VillageMap::NorthForestId))
 		{
 			shadows = new PlacementShadows(map, *ground);
 			scene.AddActor(shadows);
 		}
-		auto bindPlacement = [&](SpriteActor* prop, const std::wstring& sheet, unsigned row, int u, int v)
+		auto applyOverrides = [&](SpriteActor* prop, const VillageMap::DrawOrderKey& key)
 		{
-			if (shadows) shadows->Bind(*prop, sheet, u, v);
-			if (editor)
-			{
-				editor->emplace(prop, VillageMap::DrawOrderKey{ sheet, row });
-				return;
-			}
-			if (!orders.empty())
-				if (auto it = orders.find({ sheet, row }); it != orders.end())
-					prop->SetDrawOrder(it->second);
+			if (auto it = orders.find(key); it != orders.end())
+				prop->SetDrawOrder(it->second);
+			const auto& [sheet, row] = key;
 
 			VillageMap::PlacementOffset offset;
 			if (map == VillageMap::HeroHomeId && sheet == L"hero_home_bed" && row == 0)
 				offset = VillageMap::BedOffset();
-			else if (!offsets.empty())
-			{
-				if (auto it = offsets.find({ sheet, row }); it != offsets.end())
-					offset = ClampOffset(map, *prop, prop->GetPos(), it->second);
-			}
+			else if (auto it = layout.offsets.find(key); it != layout.offsets.end())
+				offset = ClampOffset(map, *prop, prop->GetPos(), it->second);
 			prop->SetPos(OffsetPosition(prop->GetPos(), offset));
+		};
+		auto bindPlacement = [&](SpriteActor* prop, const std::wstring& sheet, unsigned row, int u, int v)
+		{
+			if (shadows) shadows->Bind(*prop, sheet, u, v);
+			const VillageMap::DrawOrderKey key{ sheet, row };
+			if (editor)
+			{
+				editor->emplace(prop, key);
+				return;
+			}
+			if (!layout.added.empty()) originals.emplace(key, Template{ prop, prop->GetPos() });
+			prop->SetPlacementHidden(layout.removed.contains(key));
+			applyOverrides(prop, key);
 		};
 
 		vector<SpriteActor*> props;
@@ -212,7 +230,7 @@ namespace GameResources
 				auto* prop = place(sprite, cellX, cellY, { pivotX, pivotY }, true);
 				bindPlacement(prop, art.name, id, x, y);
 				// Same sort anchor as the house so its door stays behind every closer actor.
-				if (town && art.name == L"neuti95_buildings" && cellX == 20 && cellY == 28)
+				if (town && !prop->IsPlacementHidden() && art.name == L"neuti95_buildings" && cellX == 20 && cellY == 28)
 				{
 					auto* door = new HomeDoor(HomeDoor::Kind::Outside, prop->GetPos());
 					door->SetDrawOrder(prop->GetDrawOrder());
@@ -255,6 +273,16 @@ namespace GameResources
 			}
 		}
 
+		for (const auto& [key, addition] : layout.added)
+		{
+			const auto it = originals.find({ key.first, addition.source });
+			if (it == originals.end()) continue;
+			const auto& source = it->second;
+			auto* prop = CreatePlacementCopy(map, *source.prop, source.origin, addition.shift, shadows);
+			applyOverrides(prop, key);
+			props.push_back(prop);
+		}
+
 		// Scene sorts by priority and current Y. Keep original sheet order to break ties after a move.
 		for (auto* prop : props)
 			scene.AddActor(prop);
@@ -265,6 +293,7 @@ namespace GameResources
 				addLayer(prefix + L"Foreground_" + art.name, art.name + L".bmp",
 					LAYER_FOREGROUND);
 		}
+		return shadows;
 	}
 
 	void LoadTextures()
