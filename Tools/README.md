@@ -13,11 +13,11 @@ PNG를 **알파 채널이 있는 32bit BMP**로 변환한다.
 ```
 python Tools\png2bmp32.py 파일.png                        # 같은 폴더에 파일_a.bmp 생성
 python Tools\png2bmp32.py a.png b.png                     # 여러 개 한 번에
-python Tools\png2bmp32.py C:\git\ck_dot_art\rpg\ui        # 폴더 안의 *.png 전부
-python Tools\png2bmp32.py a.png -o Resources\Sprite\UI    # 출력 폴더 지정
+python Tools\png2bmp32.py C:\git\ck_dot_art\rpg\ui\HUD    # 폴더 안의 *.png 전부
+python Tools\png2bmp32.py a.png -o Resources\Sprite\UI\HUD    # 출력 폴더 지정
 python Tools\png2bmp32.py a.png -s ""                     # 접미사 제거 (이름.bmp)
 
-python png2bmp32.py C:\\git\\TheLegendOfBeak\\Resources\\Sprite\\Building        # 폴더 안의 *.png 전부
+python Tools\png2bmp32.py Resources\Sprite\Building\PotionShop        # 폴더 안의 *.png 전부
 ```
 
 | 옵션 | 설명 |
@@ -48,7 +48,7 @@ python png2bmp32.py C:\\git\\TheLegendOfBeak\\Resources\\Sprite\\Building       
 ### 예시 (미니맵)
 
 ```
-python Tools\png2bmp32.py C:\git\ck_dot_art\rpg\ui\ui_minimap.png -o Resources\Sprite\UI
+python Tools\png2bmp32.py C:\git\ck_dot_art\rpg\ui\HUD\ui_minimap.png -o Resources\Sprite\UI\HUD
 ```
 
-→ `Resources\Sprite\UI\ui_minimap_a.bmp` 생성. `GameScene`에서 `LoadTexture(L"MiniMap", L"Sprite\\UI\\ui_minimap_a.bmp")`로 로드하고, `MiniMap::Render`에서 `AlphaBlend`로 그린다. 전체 투명도는 `MiniMap::SetAlpha(0~255)`로 조절한다.
+→ `Resources\Sprite\UI\HUD\ui_minimap_a.bmp` 생성. `GameResources.cpp`에서 `LoadTexture(L"MiniMap", L"Sprite\\UI\\HUD\\ui_minimap_a.bmp")`로 로드하고, `MiniMap::Render`에서 `AlphaBlend`로 그린다. 전체 투명도는 `MiniMap::SetAlpha(0~255)`로 조절한다.

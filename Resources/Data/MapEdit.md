@@ -2,7 +2,7 @@
 
 프로젝트 루트의 `MapEdit.cmd`를 더블클릭합니다. 서버에 접속하지 않고 편집기만 실행됩니다. Visual Studio에서 실행하려면 Client의 디버깅 명령 인수에 `--mapedit`을 입력합니다. 실행 인수가 없으면 게임이 시작됩니다.
 
-맵 이미지와 배치표는 파일 이름을 기준으로 연결합니다. `layer atlas neuti95_people`을 등록하면 클라이언트와 편집기는 `Resources/Sprite/Map/neuti95_people.bmp`와 `Resources/Data/Placements/neuti95_people.txt`를 읽습니다. 서버도 이 배치표에서 주민의 시작 위치를 읽습니다. 충돌 파일은 `Resources/Tilemap`에 둡니다.
+맵 이미지는 [장소별 리소스 분류표](../README.md)의 폴더와 파일 이름을 기준으로 배치표에 연결합니다. `layer atlas neuti95_people`을 등록하면 클라이언트와 편집기는 `Resources/Sprite/Map/Neuti95/neuti95_people.bmp`와 `Resources/Data/Placements/Neuti95/neuti95_people.txt`를 읽습니다. 서버도 이 배치표에서 주민의 시작 위치를 읽습니다. 느티마을의 충돌 파일은 `Resources/Tilemap/Neuti95/Tilemap_Neuti95.txt`입니다.
 
 ## 등록된 맵
 
@@ -45,9 +45,9 @@
 
 ## 주인공 집 가구
 
-실내 바탕은 `hero_home_base_a.bmp`입니다. `Resources/Data/Placements` 폴더의 `hero_home_furniture.txt`는 가구와 소품 45개, `hero_home_bed.txt`는 침대 한 개를 배치합니다. 각 줄은 기준 칸 X와 Y, 시트에서 읽을 왼쪽 X와 위쪽 Y, 너비와 높이, 기준점 X와 Y 순서입니다. 기준점은 스프라이트의 왼쪽 위에서 기준 칸 중심까지의 픽셀 거리입니다.
+실내 바탕은 `hero_home_base_a.bmp`입니다. `Resources/Data/Placements/HeroHome` 폴더의 `hero_home_furniture.txt`는 가구와 소품 45개, `hero_home_bed.txt`는 침대 한 개를 배치합니다. 각 줄은 기준 칸 X와 Y, 시트에서 읽을 왼쪽 X와 위쪽 Y, 너비와 높이, 기준점 X와 Y 순서입니다. 기준점은 스프라이트의 왼쪽 위에서 기준 칸 중심까지의 픽셀 거리입니다.
 
-가구를 옮길 때 통행을 막는 칸은 맵 편집기에서 별도로 조정합니다. 침대의 기준 칸은 Common/VillageMap.h의 BedX, BedY와 맞춰야 합니다. 각 스프라이트의 파일명과 원래 배치 행은 아트 폴더의 Building/HeroHome/placements.csv에서 찾을 수 있습니다.
+가구를 옮길 때 통행을 막는 칸은 맵 편집기에서 별도로 조정합니다. 침대의 기준 칸은 Common/VillageMap.h의 BedX, BedY와 맞춰야 합니다. 각 스프라이트의 파일명과 원래 배치 행은 아트 저장소의 `rpg/Data/Building/HeroHome/placements.csv`에서 찾을 수 있습니다.
 
 ## 마우스로 편집하기
 
@@ -92,17 +92,17 @@
 
 일반 야외 맵은 가로세로 100칸이고 한 칸은 32×32픽셀입니다. 왼쪽 위가 (0, 0)이고 오른쪽 아래가 (99, 99)입니다. X는 오른쪽, Y는 아래쪽으로 커집니다.
 
-1. `Resources/Sprite/Map`에 3200×3200 BMP 배경을 준비합니다.
-2. `Resources/Tilemap`에 새 맵 전용 충돌 파일을 준비합니다. 기존 충돌 파일을 새 이름으로 복사한 뒤 편집기로 수정해도 됩니다. 처음 두 줄에 가로와 세로 칸 수, 이어지는 100줄에 각 100개의 숫자를 씁니다. 0은 통행 가능, 1은 차단입니다.
-3. 상단 맵 목록에서 **맵 목록 파일 열기**를 선택하고 `Resources/Data/Maps.txt`의 끝에 새 맵을 추가합니다. 아래는 새 야외 맵에 ID 10을 사용하는 예입니다.
+1. `Resources/Sprite/Map/Mountain/`에 3200×3200 BMP 배경을 준비합니다.
+2. `Resources/Tilemap/Mountain/`에 새 맵 전용 충돌 파일을 준비합니다. 기존 충돌 파일을 새 이름으로 복사한 뒤 편집기로 수정해도 됩니다. 처음 두 줄에 가로와 세로 칸 수, 이어지는 100줄에 각 100개의 숫자를 씁니다. 0은 통행 가능, 1은 차단입니다.
+3. 상단 맵 목록에서 **맵 목록 파일 열기**를 선택하고 `Resources/Data/Maps.txt`의 끝에 새 맵을 추가합니다. 아래는 새 야외 맵에 ID 21을 사용하는 예입니다.
 
 ```text
-map 10 "산길" main07.bmp Tilemap_07.txt 10
+map 21 "산길" main07.bmp Tilemap_07.txt 10 Mountain
 layer atlas main07_props
 no_spawn 0 45 5 48
 ```
 
-`map` 다음에는 양의 정수 ID, 따옴표로 감싼 이름, 배경 파일명, 충돌 파일명, 몬스터 수(0~100)를 씁니다. ID와 충돌 파일명은 맵마다 달라야 합니다. 파일명은 폴더 경로와 공백 없이 씁니다. 맵 이름에는 공백을 넣을 수 있습니다.
+`map` 다음에는 양의 정수 ID, 따옴표로 감싼 이름, 배경 파일명, 충돌 파일명, 몬스터 수(0~100), 선택 항목인 폴더명을 씁니다. 맵마다 고유한 ID와 충돌 파일 경로를 사용합니다. 파일명과 폴더명에는 경로 구분자와 공백을 넣지 않습니다. 배경과 시트, 배치표, 충돌 지도에 같은 폴더명을 사용합니다. 폴더명을 생략하면 각 기본 폴더에서 파일을 찾습니다. 맵 이름에는 공백을 넣을 수 있습니다.
 
 몬스터가 죽으면 서버는 10초 뒤에 같은 맵의 빈칸을 무작위로 골라 체력이 가득 찬 몬스터 한 마리를 생성합니다. 여러 마리가 죽으면 각각의 사망 시점부터 시간을 잽니다. 생성할 수 있는 칸이 모두 차 있으면 빈칸이 생길 때까지 재시도합니다.
 
@@ -110,9 +110,9 @@ no_spawn 0 45 5 48
 
 | 설정 예시 | 의미 |
 |---|---|
-| `layer atlas main03_props` | `Resources/Sprite/Map/main03_props.bmp`와 `Resources/Data/Placements/main03_props.txt`를 사용합니다. 배치 파일 한 줄은 칸 X, 칸 Y, 이미지의 왼쪽 X, 위쪽 Y, 폭, 높이, 기준점 X, 기준점 Y입니다. |
-| `layer foreground main03_trees` | 배경과 같은 크기의 전경 BMP를 캐릭터 위에 그립니다. |
-| `layer lanterns main03_lamps` | 폭 40픽셀 프레임 등불 시트와 칸 X, 칸 Y, 프레임 번호가 적힌 `Resources/Data/Placements/main03_lamps.txt`를 사용합니다. |
+| `layer atlas main07_props` | `Resources/Sprite/Map/Mountain/main07_props.bmp`와 `Resources/Data/Placements/Mountain/main07_props.txt`를 사용합니다. 배치 파일 한 줄은 칸 X, 칸 Y, 이미지의 왼쪽 X, 위쪽 Y, 폭, 높이, 기준점 X, 기준점 Y입니다. |
+| `layer foreground main07_trees` | 배경과 같은 크기의 전경 BMP를 캐릭터 위에 그립니다. |
+| `layer lanterns main07_lamps` | 폭 40픽셀 프레임 등불 시트와 칸 X, 칸 Y, 프레임 번호가 적힌 `Resources/Data/Placements/Mountain/main07_lamps.txt`를 사용합니다. |
 | `merchant 17 20` | 한 맵에 상인 한 명을 놓습니다. 일반 상점은 상인 바로 아래 칸을, 은하슈퍼는 계산대 앞 세 칸을 비워 둡니다. |
 | `safe 0 0 48 32` | 몬스터가 들어오거나 생성되지 않는 영역입니다. |
 | `no_spawn 0 88 5 91` | 몬스터의 최초 생성과 리스폰을 막습니다. 다른 곳에서 생성된 몬스터는 들어올 수 있습니다. |
