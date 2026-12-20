@@ -436,14 +436,29 @@ void GameScene::RenderTravelHint(HDC hdc)
 	}
 }
 
+static Vec2Int CameraTopLeft()
+{
+	const Vec2 camera = GET(SceneMgr)->GetCameraPos();
+	return { static_cast<int32>(camera.x) - GWinSizeX / 2, static_cast<int32>(camera.y) - GWinSizeY / 2 };
+}
+
+std::optional<Vec2Int> GameScene::GetMouseCell() const
+{
+	const auto* input = GET(InputMgr);
+	if (!input->IsMouseInViewport() || _arcade.IsOpen())
+		return std::nullopt;
+
+	// Check the pixel bounds before division so the margins of small rooms stay outside tile zero.
+	const Vec2Int world = CameraTopLeft() + Vec2Int{ input->GetMousePos() };
+	if (world.x < 0 || world.x >= VillageMap::Columns(_mapId) * GPixcelWidth ||
+		world.y < 0 || world.y >= VillageMap::Rows(_mapId) * GPixcelHeight)
+		return std::nullopt;
+
+	return Vec2Int{ world.x / GPixcelWidth, world.y / GPixcelHeight };
+}
+
 void GameScene::RenderDebugger(HDC hdc) {
-	// --- 카메라 오프셋 계산 ---
-	// cameraPos = 플레이어 위치 (화면 중심)
-	// offsetX/Y = 화면 좌상단의 월드 좌표
-	//   예) cameraPos=(500,400), 화면=800x600 -> offsetX=100, offsetY=100
-	const Vec2 cameraPos = GET(SceneMgr)->GetCameraPos();
-	const int32 offsetX = static_cast<int32>(cameraPos.x) - GWinSizeX / 2;
-	const int32 offsetY = static_cast<int32>(cameraPos.y) - GWinSizeY / 2;
+	const auto [offsetX, offsetY] = CameraTopLeft();
 
 	const int32 screenWidth = GET(Core)->GetScreenWidth();
 	const int32 screenHeight = GET(Core)->GetScreenHeight();

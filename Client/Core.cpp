@@ -138,6 +138,10 @@ void Core::Render()
 				const auto cell = player->GetCellPos();
 				drawDebugLine(90, std::format(L"Player Cell: ({}, {})", cell.x, cell.y));
 			}
+			if (const auto cell = game->GetMouseCell())
+				drawDebugLine(110, std::format(L"Mouse Cell: ({}, {})", cell->x, cell->y));
+			else
+				drawDebugLine(110, L"Mouse Cell: -");
 		}
 
 		// The black window background fills the margins when the window is resized.

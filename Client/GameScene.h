@@ -5,6 +5,7 @@
 #include "ResidentDialogue.h"
 #include "ArcadeRps.h"
 #include "../Common/VillageMap.h"
+#include <optional>
 #include <type_traits>
 
 class Actor;
@@ -35,6 +36,7 @@ public:
 	void LoadUI();
 
 	void RenderDebugger(HDC hdc);
+	std::optional<Vec2Int> GetMouseCell() const;
 
 	template<typename T>
 	T* SpawnObject(Vec2Int pos)
