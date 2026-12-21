@@ -218,6 +218,7 @@
     <ClInclude Include="Sprite.h" />
     <ClInclude Include="SpriteActor.h" />
     <ClInclude Include="WaterShimmer.h" />
+    <ClInclude Include="FishShadows.h" />
     <ClInclude Include="PlacementShadows.h" />
     <ClInclude Include="MapFloor.h" />
     <ClInclude Include="RooftopResidents.h" />
@@ -318,6 +319,7 @@
     <ClCompile Include="Sprite.cpp" />
     <ClCompile Include="SpriteActor.cpp" />
     <ClCompile Include="WaterShimmer.cpp" />
+    <ClCompile Include="FishShadows.cpp" />
     <ClCompile Include="PlacementShadows.cpp" />
     <ClCompile Include="MapFloor.cpp" />
     <ClCompile Include="RooftopResidents.cpp" />

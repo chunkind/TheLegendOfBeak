@@ -9,6 +9,7 @@
 
 namespace
 {
+	constexpr DWORD Dark = 0x91b8d1, Base = 0xa8cfe1, Pale = 0xb5d9e8, Gleam = 0xcce7ef;
 	constexpr int W = 24, H = 12, Frames = 8;
 	constexpr int SheetWidth = W * Frames, SheetHeight = H * 4;
 	constexpr int MarginX = W / 2 + 3, MarginY = H / 2 + 2;
@@ -87,6 +88,13 @@ namespace
 			if (!Water(colorAt(x, y))) return false;
 		return true;
 	}
+}
+
+bool WaterShimmer::Swimmable(DWORD pixel, bool winter)
+{
+	const DWORD c = pixel & 0xffffff;
+	if (winter) return c == Dark || c == Base || c == Pale || c == Gleam;
+	return Water(c);
 }
 
 WaterShimmer::WaterShimmer(Sprite& ground, MapFloor* floor)
@@ -226,7 +234,6 @@ void WaterShimmer::PaintIce(DWORD* pixels) const
 	constexpr int width = GWinSizeX, height = GWinSizeY, cell = VillageMap::CellSize;
 	const auto camera = GET(SceneMgr)->GetCameraPos();
 	const int left = int(camera.x) - width / 2, top = int(camera.y) - height / 2;
-	constexpr DWORD Dark = 0x91b8d1, Base = 0xa8cfe1, Pale = 0xb5d9e8, Gleam = 0xcce7ef;
 	for (const auto& tile : _tiles)
 	{
 		const int x0 = tile.x - left, y0 = tile.y - top;

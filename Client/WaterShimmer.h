@@ -12,6 +12,7 @@ public:
 	~WaterShimmer() override;
 	void SetSun(double light, uint64 worldMs);
 	void PaintIce(DWORD* pixels) const;
+	static bool Swimmable(DWORD pixel, bool winter);
 	void Render(HDC dc) override;
 
 private:

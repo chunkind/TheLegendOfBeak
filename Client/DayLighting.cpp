@@ -59,7 +59,7 @@ bool DayLighting::Surface::Create(int width, int height)
 }
 
 DayLighting::DayLighting(Scene& scene, VillageMap::Id map, RooftopResidents* view)
-	: _map(VillageMap::Map(map)), _scenery(scene, map), _indoor(VillageMap::IsInterior(map)), _window(_indoor ? view : nullptr)
+	: _map(VillageMap::Map(map)), _scenery(scene, map), _fish(_map), _indoor(VillageMap::IsInterior(map)), _window(_indoor ? view : nullptr)
 {
 	if (!_canvas.Create(W, H)) return;
 	if (view && map == VillageMap::OldHouseRoofId)
@@ -170,7 +170,7 @@ const DayLighting::Lights& DayLighting::LightsFor(Sprite* frame, const Sheet& sh
 	return lights;
 }
 
-void DayLighting::Begin(double hour, const Weather::Sample& weather)
+void DayLighting::Begin(double hour, const Weather::Sample& weather, const std::vector<const FishingUI*>& lines)
 {
 	_weather = weather;
 	const auto season = DayClock::SeasonAt(weather.timeMs);
@@ -182,6 +182,7 @@ void DayLighting::Begin(double hour, const Weather::Sample& weather)
 	const double sunless = 1. - Ramp(5., 7., hour) + Ramp(17., 19.5, hour);
 	if (_water)
 	{
+		_fish.Prepare(weather.timeMs, winter, lines);
 		// Use the same clock, cloud cover and daylight ramps as the sky.
 		const double clear = weather.intensity > 0 ? 0. : 1. - cloud;
 		_water->SetSun(season == Seasons::Season::Summer ? (1. - sunless) * clear : 0., weather.timeMs);
@@ -259,13 +260,22 @@ void DayLighting::CaptureWindow(HDC dc)
 // and all UI. The rooftop panorama and the window use their own sprite banks.
 void DayLighting::AfterGround(HDC dc)
 {
-	if (!_canvas.pixels || !_scenery.NeedsGround()) return;
-	if (!::BitBlt(_canvas.dc, 0, 0, W, H, dc, 0, 0, SRCCOPY)) return;
+	const bool full = _scenery.NeedsGround();
+	const bool fish = _water && _fish.Visible();
+	if (!_canvas.pixels || (!full && !fish)) return;
+	auto copy = [&](HDC dst, HDC src) {
+		return full ? ::BitBlt(dst, 0, 0, W, H, src, 0, 0, SRCCOPY) != FALSE : _fish.CopyRegions(dst, src);
+	};
+	if (!copy(_canvas.dc, dc)) return;
 	::GdiFlush();
-	if (_water && DayClock::SeasonAt(_weather.timeMs) == Seasons::Season::Winter)
-		_water->PaintIce(_canvas.pixels);
-	_scenery.PaintGround(_canvas.pixels);
-	::BitBlt(dc, 0, 0, W, H, _canvas.dc, 0, 0, SRCCOPY);
+	if (full)
+	{
+		if (_water && DayClock::SeasonAt(_weather.timeMs) == Seasons::Season::Winter)
+			_water->PaintIce(_canvas.pixels);
+		_scenery.PaintGround(_canvas.pixels);
+	}
+	if (fish) _fish.Paint(_canvas.pixels);
+	copy(dc, _canvas.dc);
 }
 
 void DayLighting::Finish(HDC dc)

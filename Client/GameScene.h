@@ -17,6 +17,7 @@ class Creature;
 class TownResident;
 class RooftopResidents;
 class DayLighting;
+class FishingUI;
 class HomeDoor;
 class MyPlayer;
 class GameObject;
@@ -142,6 +143,7 @@ private:
 	//class ShopUI* _shopUI = nullptr;	// 소유는 Scene::_uis (Scene 소멸자에서 삭제)
 	bool isDebugger = false;
 	std::unique_ptr<DayLighting> _lighting;
+	std::vector<const FishingUI*> _playerLines; // Non-owning, one per live player.
 	Weather::Sample _weather;
 	RainSound _rainSound;
 };

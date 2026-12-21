@@ -2,6 +2,7 @@
 #include "../Common/VillageMap.h"
 #include "Weather.h"
 #include "SeasonScenery.h"
+#include "FishShadows.h"
 #include <map>
 #include <vector>
 
@@ -17,7 +18,7 @@ class DayLighting final
 {
 public:
 	DayLighting(Scene& scene, VillageMap::Id map, RooftopResidents* view);
-	void Begin(double hour, const Weather::Sample& weather);
+	void Begin(double hour, const Weather::Sample& weather, const std::vector<const FishingUI*>& lines);
 	void Forget(Actor* actor);
 	bool AtHome() const { return _window && _active; }
 	void AfterHomeActor(HDC dc, Actor* actor);
@@ -67,6 +68,7 @@ private:
 	void DrawRain(RECT view, const VillageMap::MapInfo& map, Vec2Int offset);
 	const VillageMap::MapInfo& _map;
 	SeasonScenery _scenery;
+	FishShadows _fish;
 	WaterShimmer* _water = nullptr;
 	Weather::Sample _weather;
 	Vec2Int _streetOrigin{};

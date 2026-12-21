@@ -399,7 +399,7 @@ void GameScene::Render(HDC hdc)
 			person->SetRaining(raining);
 	if (_streetView) _streetView->SetRaining(raining);
 	_rainSound.Update(weather.snow ? 0.f : weather.intensity, VillageMap::IsInterior(_mapId));
-	if (_lighting) _lighting->Begin(hour, weather);
+	if (_lighting) _lighting->Begin(hour, weather, _playerLines);
 	RenderWorld(hdc, _lighting.get());
 	if (_arcade.IsOpen())
 	{
@@ -1004,6 +1004,8 @@ bool GameScene::AddActor(Actor* actor)
 	if (!Super::AddActor(actor))
 		return false;
 
+	if (auto* player = dynamic_cast<Player*>(actor))
+		_playerLines.push_back(&player->FishingLine());
 	if (auto* door = dynamic_cast<HomeDoor*>(actor); door && !door->IsGate())
 		_door = door;
 	if (auto* resident = dynamic_cast<TownResident*>(actor))
@@ -1020,6 +1022,8 @@ bool GameScene::RemoveActor(Actor* actor)
 		_dialogue.Close();
 	if (auto* resident = dynamic_cast<TownResident*>(actor))
 		_residents.erase(resident->GetId());
+	if (auto* player = dynamic_cast<Player*>(actor))
+		std::erase(_playerLines, &player->FishingLine());
 	if (_lighting) _lighting->Forget(actor);
 	if (actor == _streetView)
 		_streetView = nullptr;
