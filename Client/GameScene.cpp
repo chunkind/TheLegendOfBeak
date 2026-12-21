@@ -64,10 +64,11 @@ struct GameScene::DebugGrid
 		{ 195, 45, 38, L"-1분", Change::Adjust, -1 },
 		{ 237, 45, 38, L"+1분", Change::Adjust, 1 },
 		{ 279, 45, 62, L"원래 시간", Change::Reset, 0 },
-		{ 44, 70, 36, L"자동", Change::Weather, Protocol::WEATHER_AUTO },
-		{ 84, 70, 36, L"맑음", Change::Weather, Protocol::WEATHER_CLEAR },
-		{ 124, 70, 29, L"비", Change::Weather, Protocol::WEATHER_RAIN },
-		{ 157, 70, 29, L"눈", Change::Weather, Protocol::WEATHER_SNOW },
+		{ 44, 70, 34, L"자동", Change::Weather, Protocol::WEATHER_AUTO },
+		{ 82, 70, 34, L"맑음", Change::Weather, Protocol::WEATHER_CLEAR },
+		{ 120, 70, 29, L"비", Change::Weather, Protocol::WEATHER_RAIN },
+		{ 153, 70, 29, L"눈", Change::Weather, Protocol::WEATHER_SNOW },
+		{ 186, 70, 31, L"폭우", Change::Weather, Protocol::WEATHER_STORM },
 		{ 223, 70, 36, L"06시", Change::Preset, 6 * 60 },
 		{ 263, 70, 36, L"19시", Change::Preset, 19 * 60 },
 		{ 303, 70, 38, L"23시", Change::Preset, 23 * 60 },
@@ -240,8 +241,8 @@ struct GameScene::DebugGrid
 		{
 			::MoveToEx(dc, left + 9, top + 40, nullptr);
 			::LineTo(dc, left + PanelWidth - 9, top + 40);
-			::MoveToEx(dc, left + 190, top + 72, nullptr);
-			::LineTo(dc, left + 190, top + 89);
+			::MoveToEx(dc, left + 220, top + 72, nullptr);
+			::LineTo(dc, left + 220, top + 89);
 
 			// Use acknowledged values so all clients show the same active settings.
 			const int minute = Minute();
@@ -259,7 +260,6 @@ struct GameScene::DebugGrid
 			const auto clock = std::format(L"{:02}:{:02}", minute / 60, minute % 60);
 			label({ left + 42, top + 45, left + 86, top + 66 }, clock.c_str(), manual ? gold : ivory);
 			label({ left + 8, top + 70, left + 38, top + 91 }, L"날씨", beige);
-			label({ left + 192, top + 70, left + 222, top + 91 }, L"시각", beige);
 			label({ left + 8, top + 95, left + 38, top + 116 }, L"계절", beige);
 			const auto date = std::format(L"{}일째", day % Seasons::DaysPerSeason + 1);
 			label({ left + 42, top + 95, left + 86, top + 116 }, date.c_str(), manual ? gold : ivory);
@@ -392,13 +392,15 @@ void GameScene::Render(HDC hdc)
 	auto weather = _weather;
 	weather.timeMs = DayClock::WorldMillis();
 	const double hour = weather.timeMs ? DayClock::HourAt(weather.timeMs) : 12.;
-	const bool raining = !weather.snow && weather.intensity > .02f;
+	const auto sky = weather.CurrentSky();
+	const bool raining = sky == Weather::Sky::Rain || sky == Weather::Sky::Storm;
 	// Residents visiting their homes stay dry. Only the view outside uses the street weather.
 	if (_mapId == VillageMap::Neuti95Id || _mapId == VillageMap::HillVillageId)
 		for (const auto& [id, person] : _residents)
 			person->SetRaining(raining);
 	if (_streetView) _streetView->SetRaining(raining);
-	_rainSound.Update(weather.snow ? 0.f : weather.intensity, VillageMap::IsInterior(_mapId));
+	_rainSound.Update(weather.snow ? 0.f : weather.intensity, VillageMap::IsInterior(_mapId),
+		weather.timeMs, weather.lightningMs);
 	if (_lighting) _lighting->Begin(hour, weather, _playerLines);
 	RenderWorld(hdc, _lighting.get());
 	if (_arcade.IsOpen())
@@ -417,7 +419,7 @@ void GameScene::Render(HDC hdc)
 	auto* owner = QuickSlotPlayer();
 	if (owner) _quickSlots.Render(hdc, *owner);
 	if (GET(SceneMgr)->GetMyPlayer() && !_progressUnavailable && !_quickSlots.SaveUnavailable())
-		DrawDayClock(hdc, hour, raining, weather.snow && weather.intensity > .02f);
+		DrawDayClock(hdc, hour, sky);
 	if (_mapId == VillageMap::HeroHomeId)
 	{
 		if (_sleep) RenderSleep(hdc);

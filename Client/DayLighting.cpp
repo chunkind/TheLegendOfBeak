@@ -196,9 +196,16 @@ void DayLighting::Begin(double hour, const Weather::Sample& weather, const std::
 	_shadeAmount = Channel(255 * (std::max)(sunless, cloud));
 	_lamps = Channel(255 * (1. - Ramp(5.4, 6.4, hour) + Ramp(18., 19., hour)));
 	// Cool and soften the daylight before rain, keeping night lamps warm.
-	const double dim = cloud * (1. - .56 * sunless);
-	auto mix = [t, dim](double x, double y, double reduce, double haze) {
-		return Channel((x + (y - x) * t) * (1 - reduce * dim) + dim * haze);
+	const double storm = weather.storm ? weather.intensity : 0.;
+	const double dim = cloud * (1. - .56 * sunless) * (1. + .44 * storm);
+	// The same brief blue-white light reaches the street and the rooftop
+	// window. Keep the room, HUD, and menus at their usual brightness.
+	const double age = weather.lightningMs && weather.timeMs >= weather.lightningMs ?
+		double(weather.timeMs - weather.lightningMs) : 1000.;
+	const double flash = Ramp(0., 58., age) * (1. - Ramp(58., 580., age));
+	auto mix = [t, dim, flash](double x, double y, double reduce, double haze) {
+		const double base = (x + (y - x) * t) * (1 - reduce * dim) + dim * haze;
+		return Channel(base + (224. + haze * 1.7 - base) * .24 * flash);
 	};
 	for (int i = 0; i < 256; ++i)
 	{

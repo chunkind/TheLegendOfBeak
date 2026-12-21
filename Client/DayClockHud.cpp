@@ -81,6 +81,24 @@ namespace
 		".......1......."
 	};
 
+	constexpr Icon Storm = {
+		".....1111......",
+		"....133321.....",
+		"...13222221....",
+		"..11322222211..",
+		".1332222222331.",
+		"132222111122221",
+		"122221466122221",
+		".1221466122221.",
+		"..11146111111..",
+		"....1466661.1..",
+		"...1511661.151.",
+		"..1451161.1451.",
+		"..151161..151..",
+		"...1.11....1...",
+		".....1........."
+	};
+
 	constexpr Icon Snow = {
 		".......1.......",
 		".....11411.....",
@@ -99,11 +117,12 @@ namespace
 		".......1......."
 	};
 
-	void DrawIcon(HDC dc, int hour, bool raining, bool snowing)
+	void DrawIcon(HDC dc, int hour, Weather::Sky sky)
 	{
 		const bool night = hour >= 20 || hour < 5;
 		const bool dusk = hour >= 17 && hour < 20;
-		const Icon& icon = snowing ? Snow : raining ? Rain : night ? Moon : hour >= 7 && hour < 17 ? Sun : Horizon;
+		const Icon& icon = sky == Weather::Sky::Storm ? Storm : sky == Weather::Sky::Snow ? Snow :
+			sky == Weather::Sky::Rain ? Rain : night ? Moon : hour >= 7 && hour < 17 ? Sun : Horizon;
 		const COLORREF dry[] = {
 			night ? RGB(44, 53, 75) : RGB(80, 51, 56),
 			night ? RGB(132, 185, 189) : dusk ? RGB(180, 65, 52) : RGB(232, 109, 59),
@@ -114,9 +133,9 @@ namespace
 		const COLORREF wet[] = {
 			RGB(44, 53, 75), RGB(75, 128, 151),
 			night ? RGB(132, 185, 189) : RGB(208, 220, 202),
-			RGB(255, 246, 227), night ? RGB(134, 196, 198) : RGB(55, 140, 178)
+			RGB(255, 246, 227), night ? RGB(134, 196, 198) : RGB(55, 140, 178), RGB(255, 213, 123)
 		};
-		const auto* colors = (raining || snowing) ? wet : dry;
+		const auto* colors = sky == Weather::Sky::Dry ? dry : wet;
 		for (int y = 0; y < 15; ++y)
 			for (int x = 0; x < 15; ++x)
 				if (icon[y][x] != '.')
@@ -130,8 +149,7 @@ namespace
 		HBITMAP bitmap;
 		int minute = -1;
 		unsigned day = 0;
-		bool rainy = false;
-		bool snowy = false;
+		Weather::Sky shown = Weather::Sky::Dry;
 
 		explicit ClockBadge(HDC dc)
 			: canvas(::CreateCompatibleDC(dc)), bitmap(::CreateCompatibleBitmap(dc, Width, Height))
@@ -144,7 +162,7 @@ namespace
 			::DeleteObject(bitmap);
 		}
 
-		void Update(int time, unsigned date, bool raining, bool snowing)
+		void Update(int time, unsigned date, Weather::Sky sky)
 		{
 			auto* frame = GET(ResMgr)->GetSprite(L"ExperienceBar");
 			if (!frame) return;
@@ -152,7 +170,7 @@ namespace
 			const RECT area{ 0, 0, Width, Height };
 			::SetDCBrushColor(canvas, Key);
 			::FillRect(canvas, &area, static_cast<HBRUSH>(::GetStockObject(DC_BRUSH)));
-			DrawIcon(canvas, time / 60, raining, snowing);
+			DrawIcon(canvas, time / 60, sky);
 
 			// Align the date and clock with the two ends of the experience bar above.
 			const auto src = frame->GetPos();
@@ -167,21 +185,20 @@ namespace
 				true, 13, RGB(56, 30, 22), true);
 			minute = time;
 			day = date;
-			rainy = raining;
-			snowy = snowing;
+			shown = sky;
 		}
 	};
 }
 
-void DrawDayClock(HDC dc, double hour, bool raining, bool snowing)
+void DrawDayClock(HDC dc, double hour, Weather::Sky sky)
 {
 	static ClockBadge badge(dc);
 	if (!badge.canvas || !badge.bitmap) return;
 	// Avoid losing a minute to floating point rounding at exact boundaries.
 	const int minute = static_cast<int>(hour * 60.0 + 1e-8) % 1440;
 	const auto day = DayClock::DayOfYear();
-	if (minute != badge.minute || day != badge.day || raining != badge.rainy || snowing != badge.snowy)
-		badge.Update(minute, day, raining, snowing);
+	if (minute != badge.minute || day != badge.day || sky != badge.shown)
+		badge.Update(minute, day, sky);
 	if (badge.minute >= 0)
 		::TransparentBlt(dc, 34, 152, Width, Height, badge.canvas, 0, 0, Width, Height, Key);
 }

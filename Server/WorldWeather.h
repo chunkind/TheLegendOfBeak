@@ -20,4 +20,5 @@ private:
 	const WorldClock& _clock;
 	Protocol::DebugWeather _mode = Protocol::WEATHER_AUTO;
 	Protocol::S_Weather _current;
+	std::uint64_t _previewStrike = 0;
 };

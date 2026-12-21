@@ -65,6 +65,7 @@ private:
 	void Glow(int x, int y, int radius, int strength, bool ground);
 	void CaptureWindow(HDC dc);
 	void DrawWeather(RECT view, const VillageMap::MapInfo& map, Vec2Int offset);
+	void DrawLightning(uint64 strike, int ageMs);
 	void DrawRain(RECT view, const VillageMap::MapInfo& map, Vec2Int offset);
 	const VillageMap::MapInfo& _map;
 	SeasonScenery _scenery;
