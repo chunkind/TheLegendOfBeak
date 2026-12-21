@@ -7,6 +7,7 @@
 #include "ClientPacketHandler.h"
 #include "QuickSlots.h"
 #include "UI.h"
+#include "PlayerPage.h"
 #include "../Common/Fishing.h"
 #include "../Common/DayClock.h"
 #include <algorithm>
@@ -40,12 +41,48 @@ namespace
 		Utils::DrawText(dc, { float(x),float(y) }, text, true, size, color);
 	}
 
-	void Send(Protocol::FishAction action, uint64 cast, Dir facing)
+	constexpr int BaitCount = int(std::size(Fishing::Baits));
+	constexpr int ThrowButton = BaitCount, CloseButton = ThrowButton+1;
+	constexpr RECT ThrowRect{ 306,248,450,292 }, CloseRect{ 430,12,462,44 };
+
+	RECT BaitRect(int index)
+	{
+		const int x = 30+142*index;
+		return { x,106,x+136,224 };
+	}
+
+	int TackleHit()
+	{
+		auto* input = GET(InputMgr);
+		if (!input->IsMouseInViewport()) return -1;
+		auto point = input->GetMousePos();
+		point.x -= PaperUI::Left;
+		point.y -= PaperUI::Top;
+		if (::PtInRect(&ThrowRect,point)) return ThrowButton;
+		if (::PtInRect(&CloseRect,point)) return CloseButton;
+		for (int i=0; i<BaitCount; ++i)
+		{
+			const auto rect = BaitRect(i);
+			if (::PtInRect(&rect,point)) return i;
+		}
+		return -1;
+	}
+
+	uint32 Owned(const MyPlayer& player, Protocol::ITEM_TYPE type)
+	{
+		for (const auto& stack : player.GetInventory())
+			if (stack.item_type() == type) return stack.count();
+		return 0;
+	}
+
+	void Send(Protocol::FishAction action, uint64 cast, Dir facing,
+		Protocol::ITEM_TYPE bait = Protocol::ITEM_TYPE_NONE)
 	{
 		Protocol::C_Fish request;
 		request.set_action(action);
 		request.set_cast_id(cast);
 		request.set_dir(facing);
+		request.set_bait(bait);
 		GET(NetMgr)->RegisterPacket(ClientPacketHandler::MakeSendBuffer(request, C_Fish));
 	}
 }
@@ -57,11 +94,30 @@ bool FishingUI::Update(MyPlayer& player)
 
 	auto* keys = GET(InputMgr);
 	const bool cast = keys->GetButtonDown(KeyType::F);
+	if (_choosing)
+	{
+		if (player.info.state() != IDLE) _choosing = false;
+		else UpdateTackle(player);
+		return true;
+	}
 	if (!Active())
 	{
 		if (!cast || player.info.state() != IDLE) return false;
-		Send(Protocol::FISH_CAST, 0, player.info.dir());
-		_pendingUntil = now + 3000;
+		const auto here = player.GetCellPos();
+		Fishing::Spot spot{};
+		if (!Fishing::FindSpot(player.info.map_id(),here.x,here.y,player.info.dir(),spot))
+		{
+			_line.Clear();
+			_line.set_phase(Protocol::FISH_NO_WATER);
+			_received = now;
+			return true;
+		}
+		_choosing = true;
+		_pressed = -1;
+		// Keep the last bait while it is available, but never spend it on opening.
+		if (!Owned(player,Fishing::Baits[_bait]))
+			for (int i=0; i<BaitCount; ++i)
+				if (Owned(player,Fishing::Baits[i])) { _bait = i; break; }
 		return true;
 	}
 
@@ -77,6 +133,32 @@ bool FishingUI::Update(MyPlayer& player)
 		return true;
 	_pendingUntil = now + 3000;
 	return true;
+}
+
+void FishingUI::UpdateTackle(MyPlayer& player)
+{
+	auto* keys = GET(InputMgr);
+	auto down = [&](KeyType key) { return keys->GetButtonDown(key); };
+	const int hit = TackleHit();
+	if (down(KeyType::LeftMouse)) _pressed = hit;
+	const bool release = keys->GetButtonUp(KeyType::LeftMouse);
+	const int click = release && _pressed == hit ? hit : -1;
+	if (release) _pressed = -1;
+	if (down(KeyType::Esc) || click == CloseButton)
+	{
+		_choosing = false;
+		return;
+	}
+	if (down(KeyType::A) || down(KeyType::Left)) _bait = (_bait+BaitCount-1)%BaitCount;
+	if (down(KeyType::D) || down(KeyType::Right)) _bait = (_bait+1)%BaitCount;
+	if (click >= 0 && click < BaitCount) _bait = click;
+	if (!down(KeyType::F) && !down(KeyType::SpaceBar) && !down(KeyType::Enter) && click != ThrowButton)
+		return;
+	const auto bait = Fishing::Baits[_bait];
+	if (!Owned(player,Protocol::ITEM_TYPE_ROD) || !Owned(player,bait)) return;
+	Send(Protocol::FISH_CAST,0,player.info.dir(),bait);
+	_choosing = false;
+	_pendingUntil = ::GetTickCount64()+3000;
 }
 
 void FishingUI::Receive(const Protocol::S_Fish& state, const MyPlayer* owner)
@@ -209,6 +291,66 @@ void FishingUI::Render(HDC dc, Vec2 position, bool local) const
 	::SetDCBrushColor(dc,oldBrush);
 }
 
+void FishingUI::RenderTackle(HDC dc, const MyPlayer& player, bool storm, bool rain) const
+{
+	const int saved = ::SaveDC(dc);
+	if (!saved) return;
+	::OffsetViewportOrgEx(dc,PaperUI::Left,PaperUI::Top,nullptr);
+	::SetTextAlign(dc,TA_CENTER | TA_TOP);
+	const int hit = TackleHit();
+	const auto bait = Fishing::Baits[_bait];
+	const bool ice = DayClock::CurrentSeason() == Seasons::Season::Winter;
+	const bool rod = Owned(player,Protocol::ITEM_TYPE_ROD) > 0;
+	const bool ready = rod && Owned(player,bait);
+	constexpr auto brown = PaperUI::Umber, ink = PaperUI::Ink, green = PaperUI::Jade;
+	UI::DrawSprite(dc,L"Shop",0,0);
+	UI::DrawSprite(dc,_pressed == CloseButton && hit == CloseButton ? L"UI_X_Press" : L"Ui_X",
+		CloseRect.left,CloseRect.top);
+	Text(dc,240,13,ice ? L"얼음낚시 준비" : L"낚시 준비",ink,22);
+
+	UI::DrawItemIcon(dc,Protocol::ITEM_TYPE_ROD,39,63);
+	Text(dc,135,68,rod ? Fishing::Name(Protocol::ITEM_TYPE_ROD) : L"낚싯대 없음",rod ? ink : brown,16);
+	Text(dc,217,68,L"+",brown,16);
+	UI::DrawItemIcon(dc,bait,239,65);
+	Text(dc,313,68,Fishing::Name(bait),ink,16);
+	Text(dc,406,69,ice ? L"얼음낚시" : storm ? L"폭우" : rain ? L"비" : L"강낚시",green,14);
+
+	for (int i=0; i<BaitCount; ++i)
+	{
+		const auto rect = BaitRect(i);
+		const int x = rect.left, y = rect.top, cx = x+68;
+		const auto type = Fishing::Baits[i];
+		const auto count = Owned(player,type);
+		const bool selected = i == _bait;
+		const auto accent = selected ? Gold : brown;
+		Fill(dc,x,y,136,118,selected ? ink : brown);
+		Fill(dc,x+1,y+1,134,116,selected ? Gold : Cream);
+		Fill(dc,x+2,y+2,132,114,selected ? green : hit == i ? Gold : RGB(249,223,172));
+		UI::DrawItemIcon(dc,type,cx-16,y+5);
+		Text(dc,cx,y+36,Fishing::Name(type),selected ? Cream : ink,16);
+		Text(dc,cx,y+56,count ? std::format(L"{}개",count) : L"보유 없음",accent,13);
+		Fill(dc,x+14,y+76,108,1,selected ? Water : RGB(210,164,111));
+		// Derive the two ordinary species from the same table the server rolls.
+		const auto first = Fishing::RegularSpecies(type,ice,rain,1);
+		const auto last = Fishing::RegularSpecies(type,ice,rain,100);
+		Text(dc,cx,y+78,std::format(L"{} · {}",Fishing::Name(first),Fishing::Name(last)),selected ? Cream : green,14);
+		Text(dc,cx,y+96,std::format(L"쏘가리 {}%",Fishing::MandarinPercent(type)),accent,13);
+	}
+
+	const auto* hint = !rod ? L"낚싯대가 필요해요." : !ready ? L"이 미끼가 없어요." :
+		storm ? L"폭우에만 번개장어가 나타나요!" :
+		ice && bait == Protocol::ITEM_TYPE_WORM ? L"겨울 빙어가 좋아하는 미끼예요." :
+		rain && bait != Protocol::ITEM_TYPE_DOUGH ? L"비가 오면 메기가 잘 물어요." : L"한 번 던질 때 미끼 한 개를 써요.";
+	Text(dc,162,250,hint,ready ? green : brown,15);
+	Text(dc,162,274,ready ? L"친구와 함께 낚으면 쏘가리 확률 3배" : L"큰 다리 북서쪽 낚시용품점에서 팔아요.",brown,13);
+	UI::DrawSprite(dc,!ready ? L"ShopBuyDisabled" : hit == ThrowButton && _pressed == hit ?
+		L"ShopBuyPressed" : L"ShopBuy",ThrowRect.left,ThrowRect.top);
+	Text(dc,344,259,L"던지기",Cream,16);
+	Text(dc,410,259,L"F",ink,16);
+	Text(dc,240,307,L"←→  미끼 선택     F / Space  던지기     Esc  닫기",brown,15);
+	::RestoreDC(dc,saved);
+}
+
 void FishingUI::RenderHint(HDC dc, MyPlayer& player) const
 {
 	const auto now = ::GetTickCount64();
@@ -219,22 +361,28 @@ void FishingUI::RenderHint(HDC dc, MyPlayer& player) const
 	const bool shop = Fishing::AtShop(map, here.x, here.y);
 	const bool recent = _received && now - _received < ResultMs;
 	const bool caught = recent && phase == Protocol::FISH_CAUGHT;
+	wstring waitText;
 	const wchar_t* hint = nullptr;
 	if (shop)
-		hint = L"[Space]  낚시용품   ·   낚싯대 구매 / 물고기 판매";
+		hint = L"[Space]  낚시용품   ·   낚싯대·미끼·물고기 밥 구매 / 물고기 판매";
 	else if (bite)
 		hint = L"입질이 왔다!     [Space]  낚아채기";
 	else if (Active())
-		hint = _line.ice() ? L"얼음낚시   ·   입질을 기다리는 중     [Esc]  접기" :
-			L"입질을 기다리는 중     [Esc]  접기";
+	{
+		waitText = std::format(L"{}{}   ·   입질을 기다리는 중     [Esc]  접기",
+			_line.ice() ? L"얼음낚시 · " : L"", Fishing::Name(_line.bait()));
+		hint = waitText.c_str();
+	}
 	else if (recent)
 	{
 		switch (phase)
 		{
 		case Protocol::FISH_EARLY: hint = L"너무 빨랐어!   느낌표가 뜨면 Space를 눌러 봐."; break;
-		case Protocol::FISH_MISSED: hint = L"놓쳤다!     [F]  다시 던지기"; break;
+		case Protocol::FISH_MISSED: hint = L"놓쳤다!     [F]  미끼 고르기"; break;
 		case Protocol::FISH_FULL: hint = L"가방에 빈자리가 없어."; break;
 		case Protocol::FISH_NO_WATER: hint = L"물가로 조금 더 다가가 봐."; break;
+		case Protocol::FISH_NO_BAIT: hint = L"미끼가 부족해. 낚시용품점에서 사 올 수 있어."; break;
+		case Protocol::FISH_SAVE_FAILED: hint = L"낚시 기록을 저장하지 못했어. 다시 시도해 봐."; break;
 		case Protocol::FISH_NO_ROD: hint = L"낚싯대는 느티나무 마을 큰 다리 북서쪽 ‘낚시용품’에서 살 수 있어."; break;
 		default: break;
 		}
@@ -243,15 +391,11 @@ void FishingUI::RenderHint(HDC dc, MyPlayer& player) const
 	{
 		Fishing::Spot spot{};
 		if (!map || !Fishing::FindSpot(map, here.x, here.y, player.info.dir(), spot)) return;
-		const auto& bag = player.GetInventory();
-		const bool rod = std::any_of(bag.begin(), bag.end(), [](const auto& item) {
-			return item.item_type() == Protocol::ITEM_TYPE_ROD && item.count();
-		});
-		if (!rod)
+		if (!Owned(player,Protocol::ITEM_TYPE_ROD))
 			hint = L"낚싯대 300원   ·   느티나무 마을 큰 다리 북서쪽  ‘낚시용품’";
 		else
 			hint = DayClock::CurrentSeason() == Seasons::Season::Winter ?
-				L"[F]  얼음낚시" : L"[F]  낚싯대 던지기";
+				L"[F]  얼음낚시 · 미끼 선택" : L"[F]  낚시 준비 · 미끼 선택";
 	}
 
 	constexpr int cx = GWinSizeX/2, cy = QuickSlots::HintY;
@@ -259,15 +403,18 @@ void FishingUI::RenderHint(HDC dc, MyPlayer& player) const
 	const auto align = ::SetTextAlign(dc,TA_CENTER | TA_TOP);
 	if (caught && !shop)
 	{
-		if (_milestone)
+		const bool rare = _line.item() == Protocol::ITEM_TYPE_STORM_EEL;
+		if (_milestone || rare)
 		{
-			Panel(dc,cx-112,cy-48,224,26,Gold);
-			Text(dc,cx,cy-44,std::format(L"{}    [B] 낚시 도감",_milestone),Gold,13);
+			const int half = rare ? 142 : 112;
+			Panel(dc,cx-half,cy-48,half*2,26,Gold);
+			Text(dc,cx,cy-44,std::format(L"{}{}    [B] 낚시 도감",
+				rare ? L"희귀종!  " : L"", _milestone ? _milestone : L""),Gold,13);
 		}
 		Panel(dc,cx-151,cy-21,302,42,Gold);
 		UI::DrawItemIcon(dc,_line.item(),cx-140,cy-14);
 		Text(dc,cx+14,cy-11,std::format(L"{}  {}cm   ·   매입가 {}원",
-			Fishing::Name(_line.item()), _line.length_cm(), Fishing::Price(_line.item())),Cream,15);
+			Fishing::Name(_line.item()), _line.length_cm(), Fishing::Price(_line.item())),rare ? Gold : Cream,15);
 	}
 	else
 	{

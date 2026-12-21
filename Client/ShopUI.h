@@ -26,10 +26,11 @@ public:
 	bool IsOpen() { return IsVisible(); }
 
 	// 서버의 거래 결과(S_Buy) 반영
-	void OnBuyResult(bool success, Protocol::ITEM_TYPE itemType);
+	void OnBuyResult(bool success, Protocol::ITEM_TYPE itemType, int32 salePrice);
 
 private:
 	const ShopItem* FindItem(Protocol::ITEM_TYPE itemType);
+	void ShowFishingTab(bool selling);
 	void Select(int index);
 	void TradeSelected();
 	bool CanTrade() const;
@@ -38,6 +39,7 @@ private:
 
 private:
 	bool _fishing = false;
+	bool _selling = false;
 	wstring _resultMsg;
 	COLORREF _resultColor = RGB(255, 255, 255);
 	bool _waitingTrade = false;			// 응답 대기 중 중복 요청 방지

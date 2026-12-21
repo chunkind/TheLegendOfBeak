@@ -68,6 +68,15 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 	case S_Attack_Arrow:
 		Handle_S_Attack_Arrow(session, buffer, len);
 		break;
+	case S_Aquarium:
+	{
+		Protocol::S_Aquarium pkt;
+		constexpr int32 offset = sizeof(PacketHeader);
+		if (len == header.size && len >= offset && pkt.ParseFromArray(buffer + offset, len - offset))
+			if (auto* scene = GET(SceneMgr)->GetGameScene())
+				scene->Handle_S_Aquarium(pkt);
+		break;
+	}
 	case S_Fish:
 	{
 		Protocol::S_Fish pkt;
@@ -459,7 +468,7 @@ void ClientPacketHandler::Handle_S_Buy(ServerSessionRef session, BYTE* buffer, i
 	if (scene) {
 		ShopUI* shopUi = dynamic_cast<ShopUI*>(scene->GetUIByName("ShopUI"));
 		if (shopUi)
-			shopUi->OnBuyResult(pkt.success(), pkt.itemtype());
+			shopUi->OnBuyResult(pkt.success(), pkt.itemtype(), pkt.sale_price());
 	}
 }
 

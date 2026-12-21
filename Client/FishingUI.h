@@ -10,6 +10,8 @@ public:
 	void Receive(const Protocol::S_Fish& state, const MyPlayer* owner);
 	Protocol::ITEM_TYPE LastCatch() const { return _lastCatch; }
 	bool Update(MyPlayer& player);
+	bool ChoosingBait() const { return _choosing; }
+	void RenderTackle(HDC dc, const MyPlayer& player, bool storm, bool rain) const;
 	void Render(HDC dc, Vec2 position, bool local) const;
 	void RenderHint(HDC dc, MyPlayer& player) const;
 
@@ -17,6 +19,10 @@ public:
 	uint64 CastAge(uint64 now) const { return now >= _castAt ? now - _castAt : 0; }
 
 private:
+	void UpdateTackle(MyPlayer& player);
+	bool _choosing = false;
+	int _bait = 0;
+	int _pressed = -1;
 	Protocol::S_Fish _line;
 	Protocol::ITEM_TYPE _lastCatch = Protocol::ITEM_TYPE_NONE;
 	const wchar_t* _milestone = nullptr;

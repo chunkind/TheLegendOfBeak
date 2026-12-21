@@ -1,5 +1,7 @@
 ﻿#include "pch.h"
 #include "GameResources.h"
+#include "AquariumArt.h"
+#include "../Common/Aquarium.h"
 #include "PlayerArt.h"
 #include "ResMgr.h"
 #include "Flipbook.h"
@@ -143,6 +145,8 @@ namespace GameResources
 			VillageMap::PlacementOffset offset;
 			if (map == VillageMap::HeroHomeId && sheet == L"hero_home_bed" && row == 0)
 				offset = VillageMap::BedOffset();
+			else if (map == VillageMap::HeroHomeId && sheet == L"hill_aquarium" && row == 0)
+				offset = Aquarium::Offset();
 			else if (auto it = layout.offsets.find(key); it != layout.offsets.end())
 				offset = ClampOffset(map, *prop, prop->GetPos(), it->second);
 			prop->SetPos(OffsetPosition(prop->GetPos(), offset));
@@ -258,7 +262,10 @@ namespace GameResources
 					art.name == L"hill_roofroom" && id == 0 && w == 160 && h == 64;
 				if (window)
 					streetView = new RooftopResidents(map);
-				auto* prop = place(sprite, cellX, cellY, { pivotX, pivotY }, true, window ? streetView : nullptr);
+				SpriteActor* animated = window ? streetView : nullptr;
+				if (!editor && map == VillageMap::HeroHomeId && art.name == L"hill_aquarium" && id == 0)
+					animated = new AquariumArt::Cabinet();
+				auto* prop = place(sprite, cellX, cellY, { pivotX, pivotY }, true, animated);
 				bindPlacement(prop, art.name, id, x, y);
 				// Same sort anchor as the house so its door stays behind every closer actor.
 				if (!editor && map == VillageMap::HillVillageId && !prop->IsPlacementHidden() &&
@@ -390,6 +397,7 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"SkillIcons", L"Sprite\\UI\\Skills\\ui_skills_a.bmp");
 		GET(ResMgr)->LoadTexture(L"Equipment", L"Sprite\\UI\\Equipment\\ui_equipment_a.bmp");
 		GET(ResMgr)->LoadTexture(L"FishJournal", L"Sprite\\UI\\Fishing\\fish_journal.bmp");
+		GET(ResMgr)->LoadTexture(L"Aquarium", L"Sprite\\UI\\Fishing\\aquarium.bmp");
 		GET(ResMgr)->LoadTexture(L"Shop", L"Sprite\\UI\\Shop\\ui_shop_a.bmp");
 		GET(ResMgr)->LoadTexture(L"ShopParts", L"Sprite\\UI\\Shop\\ui_shop_parts_a.bmp");
 		GET(ResMgr)->LoadTexture(L"MonsterUI", L"Sprite\\UI\\HUD\\ui_monster_a.bmp");

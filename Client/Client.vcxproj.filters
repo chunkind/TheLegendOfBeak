@@ -109,6 +109,9 @@
     <ClInclude Include="..\Common\VillageMap.h">
       <Filter>src\99. Headers</Filter>
     </ClInclude>
+    <ClInclude Include="..\Common\Aquarium.h">
+      <Filter>src\99. Headers</Filter>
+    </ClInclude>
     <ClInclude Include="..\Common\Fishing.h">
       <Filter>src\99. Headers</Filter>
     </ClInclude>
@@ -281,6 +284,12 @@
       <Filter>src\06. UI\Game</Filter>
     </ClInclude>
     <ClInclude Include="GameMenuUI.h">
+      <Filter>src\06. UI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="AquariumArt.h">
+      <Filter>src\06. UI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="AquariumUI.h">
       <Filter>src\06. UI\Game</Filter>
     </ClInclude>
     <ClInclude Include="ArcadeRps.h">
@@ -535,6 +544,12 @@
       <Filter>src\06. UI\Game</Filter>
     </ClCompile>
     <ClCompile Include="CharacterInfoUI.cpp">
+      <Filter>src\06. UI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="AquariumArt.cpp">
+      <Filter>src\06. UI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="AquariumUI.cpp">
       <Filter>src\06. UI\Game</Filter>
     </ClCompile>
     <ClCompile Include="ArcadeRps.cpp">

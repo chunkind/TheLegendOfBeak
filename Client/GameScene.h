@@ -4,6 +4,7 @@
 #include "QuickSlots.h"
 #include "ResidentDialogue.h"
 #include "ArcadeRps.h"
+#include "AquariumUI.h"
 #include "RainSound.h"
 #include "Weather.h"
 #include "../Common/VillageMap.h"
@@ -72,6 +73,11 @@ public:
 	void Handle_S_Attack(Protocol::S_Attack& pkt);
 	void Handle_S_SkillState(const Protocol::S_SkillState& pkt, const QuickSlotStore& bindings);
 	void Handle_S_Fish(const Protocol::S_Fish& pkt);
+	const AquariumUI& HomeTank() const { return _aquarium; }
+	void Handle_S_Aquarium(const Protocol::S_Aquarium& pkt)
+	{
+		if (_mapId == VillageMap::HeroHomeId) _aquarium.Receive(pkt);
+	}
 	void Handle_S_MonsterReward(const Protocol::S_MonsterReward& pkt);
 
 public:
@@ -123,6 +129,7 @@ private:
 		Vec2Int cell;
 		bool machine = false;
 		bool fishingShop = false;
+		bool aquarium = false;
 	};
 	Interaction NearbyInteraction(MyPlayer& player);
 	void RenderInteraction(HDC dc);
@@ -131,6 +138,7 @@ private:
 	HomeDoor* _door = nullptr; // Owned by Scene.
 	ResidentDialogue _dialogue;
 	ArcadeRps _arcade;
+	AquariumUI _aquarium;
 	GameMenuUI _menu;
 	QuickSlots _quickSlots;
 	bool _bindingsLoaded = false;

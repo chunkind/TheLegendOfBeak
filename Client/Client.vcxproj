@@ -184,6 +184,8 @@
     <ClInclude Include="MenuScene.h" />
     <ClInclude Include="MiniMap.h" />
     <ClInclude Include="GameMenuUI.h" />
+    <ClInclude Include="AquariumArt.h" />
+    <ClInclude Include="AquariumUI.h" />
     <ClInclude Include="ArcadeRps.h" />
     <ClInclude Include="FishingUI.h" />
     <ClInclude Include="FishingIcons.h" />
@@ -195,6 +197,7 @@
     <ClInclude Include="NetMgr.h" />
     <ClInclude Include="Panel.h" />
     <ClInclude Include="..\Common\VillageMap.h" />
+    <ClInclude Include="..\Common\Aquarium.h" />
     <ClInclude Include="..\Common\Fishing.h" />
     <ClInclude Include="..\Common\DayClock.h" />
     <ClInclude Include="..\Common\Seasons.h" />
@@ -282,6 +285,8 @@
     <ClCompile Include="MiniMap.cpp" />
     <ClCompile Include="GameMenuUI.cpp" />
     <ClCompile Include="CharacterInfoUI.cpp" />
+    <ClCompile Include="AquariumArt.cpp" />
+    <ClCompile Include="AquariumUI.cpp" />
     <ClCompile Include="ArcadeRps.cpp" />
     <ClCompile Include="FishingUI.cpp" />
     <ClCompile Include="RectBar.cpp" />

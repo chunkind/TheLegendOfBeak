@@ -1,6 +1,8 @@
 ﻿#include "pch.h"
 #include "GameScene.h"
 #include "../Common/Fishing.h"
+#include "../Common/Aquarium.h"
+#include "AquariumArt.h"
 #include "ServerSession.h"
 #include "Utils.h"
 #include "InputMgr.h"
@@ -328,7 +330,7 @@ void GameScene::Init()
 MyPlayer* GameScene::QuickSlotPlayer() const
 {
 	auto* player = GET(SceneMgr)->GetMyPlayer();
-	if (!player || !player->CanUseQuickSlots() || _menu.IsOpen() || _dialogue.HasSpeaker() || _arcade.IsOpen())
+	if (!player || !player->CanUseQuickSlots() || _aquarium.IsOpen() || _menu.IsOpen() || _dialogue.HasSpeaker() || _arcade.IsOpen())
 		return nullptr;
 	return player;
 }
@@ -337,7 +339,16 @@ void GameScene::Update()
 {
 	// Consume the closing key for the full frame as well. Esc must not also open the menu.
 	auto action = GameMenuUI::Action::Consume;
-	if (_arcade.IsOpen())
+	if (_aquarium.IsOpen())
+	{
+		const auto* player = GET(SceneMgr)->GetMyPlayer();
+		if (!player || player->info.hp() <= 0 || player->info.resting() || player->info.state() != IDLE ||
+			!Aquarium::IsNearby(_mapId, player->info.posx(), player->info.posy()))
+			_aquarium.Close();
+		else
+			_aquarium.Update();
+	}
+	else if (_arcade.IsOpen())
 	{
 		auto* player = GET(SceneMgr)->GetMyPlayer();
 		if (!player || player->info.hp() <= 0 || player->info.state() != IDLE ||
@@ -403,6 +414,16 @@ void GameScene::Render(HDC hdc)
 		weather.timeMs, weather.lightningMs);
 	if (_lighting) _lighting->Begin(hour, weather, _playerLines);
 	RenderWorld(hdc, _lighting.get());
+	if (auto* angler = QuickSlotPlayer(); angler && angler->FishingLine().ChoosingBait())
+	{
+		angler->FishingLine().RenderTackle(hdc, *angler, weather.storm, !weather.snow && weather.intensity > 0);
+		return;
+	}
+	if (_aquarium.IsOpen())
+	{
+		_aquarium.Render(hdc);
+		return;
+	}
 	if (_arcade.IsOpen())
 	{
 		_arcade.Render(hdc);
@@ -451,6 +472,12 @@ void GameScene::Render(HDC hdc)
 GameScene::Interaction GameScene::NearbyInteraction(MyPlayer& player)
 {
 	const auto here = player.GetCellPos();
+	if (Aquarium::IsNearby(_mapId, here.x, here.y))
+	{
+		const auto offset = Aquarium::Offset();
+		const int x = std::clamp(here.x, Aquarium::Left + offset.x, Aquarium::Right + offset.x);
+		return { nullptr, nullptr, { x, Aquarium::Row + offset.y }, false, false, true };
+	}
 	if (Fishing::AtShop(_mapId, here.x, here.y))
 		return { nullptr, nullptr, { here.x, Fishing::ShopY }, false, true };
 	if (ArcadeRps::CanPlay(_mapId, here))
@@ -502,10 +529,10 @@ GameScene::Interaction GameScene::NearbyInteraction(MyPlayer& player)
 
 bool GameScene::TryInteract(MyPlayer& player)
 {
-	if (_menu.IsOpen() || _dialogue.HasSpeaker() || _arcade.IsOpen())
+	if (_aquarium.IsOpen() || _menu.IsOpen() || _dialogue.HasSpeaker() || _arcade.IsOpen())
 		return true;
 	const auto target = NearbyInteraction(player);
-	if (!target.resident && !target.shop && !target.machine && !target.fishingShop)
+	if (!target.resident && !target.shop && !target.machine && !target.fishingShop && !target.aquarium)
 		return false;
 	if (target.resident && target.resident->IsSleeping())
 		return true; // No conversation or accidental attack beside a sleeper.
@@ -518,7 +545,12 @@ bool GameScene::TryInteract(MyPlayer& player)
 	if (update)
 		GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move(player.GetCellPos()));
 
-	if (target.fishingShop)
+	if (target.aquarium)
+	{
+		if (auto* bag = GetUIByName("Inven")) bag->SetVisible(false);
+		_aquarium.Open();
+	}
+	else if (target.fishingShop)
 	{
 		if (auto* store = dynamic_cast<ShopUI*>(GetUIByName("ShopUI")))
 			store->OpenFishing();
@@ -547,7 +579,9 @@ void GameScene::RenderInteraction(HDC dc)
 	Interaction nearby;
 	if (!_dialogue.HasSpeaker() && !player->FishingLine().Active())
 		nearby = NearbyInteraction(*player);
-	if (nearby.machine)
+	if (nearby.aquarium)
+		AquariumArt::DrawHint(dc);
+	else if (nearby.machine)
 		ArcadeRps::RenderHint(dc);
 	else if (_dialogue.HasSpeaker() || nearby.resident || nearby.shop)
 		_dialogue.Render(dc, nearby.resident, nearby.shop != nullptr);
@@ -1036,6 +1070,7 @@ bool GameScene::RemoveActor(Actor* actor)
 	if (actor == GET(SceneMgr)->GetMyPlayer())
 	{
 		_arcade.Close();
+		_aquarium.Reset();
 		GET(SceneMgr)->SetMyPlayer(nullptr);
 	}
 
@@ -1109,6 +1144,7 @@ void GameScene::LoadMap(VillageMap::Id map, bool revived, uint32 experienceLost)
 		(VillageMap::IsHomeEntrance(_mapId, map) || VillageMap::IsHomeEntrance(map, _mapId));
 	_dialogue.Close();
 	_arcade.Close();
+	_aquarium.Reset();
 	// A transfer keeps the local player, HUD and tilemap. All other actors belong to the old room.
 	auto* tm = GET(ResMgr)->CreateTilemap(L"ActiveMap");
 	VillageMap::LoadMap(*tm, map);
