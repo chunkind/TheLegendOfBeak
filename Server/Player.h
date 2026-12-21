@@ -41,9 +41,13 @@ public:
 	Protocol::S_ArcadePlay PlayArcade(const Protocol::C_ArcadePlay& request);
 	void LeaveArcade() { _arcade.set_success(false); }
 	bool TryBuy(Protocol::ITEM_TYPE itemType);
-	bool TrySellFish(Protocol::ITEM_TYPE itemType);
-	bool TryCatch(Protocol::ITEM_TYPE itemType, int lengthCm);
+	int32 TrySellFish(Protocol::ITEM_TYPE itemType);
+	Protocol::FishPhase TryUseBait(Protocol::ITEM_TYPE bait);
+	Protocol::FishPhase TryCatch(Protocol::ITEM_TYPE itemType, int lengthCm);
 	bool HasRod() const;
+	void SendFishInventory() const;
+	Protocol::AquariumResult TryAquarium(const Protocol::C_Aquarium& request, uint64 day);
+	const auto& GetAquarium() const { return _aquarium; }
 	bool TryUseItem(uint32 slotIndex, Protocol::ITEM_TYPE& outItemType);
 	const auto& GetInventory() const { return _inventory; }
 	const auto& GetFishRecords() const { return _fishRecords; }
@@ -52,7 +56,11 @@ public:
 
 private:
 	void SaveProgress();
-	bool AddItem(Protocol::ITEM_TYPE itemType);
+	using Inventory = google::protobuf::RepeatedPtrField<Protocol::InventoryItem>;
+	int BagSlot(Protocol::ITEM_TYPE type) const;
+	Protocol::InventoryItem* AddItem(Protocol::ITEM_TYPE type, uint32 amount = 1, uint32 limit = UINT32_MAX);
+	void RemoveOne(int slot, bool mature = false);
+	bool CommitInventory(Inventory& previous, int32 moneyDelta = 0);
 	Protocol::FishRecord& FishRecordFor(Protocol::ITEM_TYPE species);
 	std::unique_ptr<CharacterStore::Writer> _writer;
 	bool _saveFailed = false;
@@ -75,8 +83,9 @@ private:
 	Protocol::S_ArcadePlay _arcade;
 	Protocol::ArcadeHand _lastHand = Protocol::ARCADE_NONE;
 
-	google::protobuf::RepeatedPtrField<Protocol::InventoryItem> _inventory;
+	Inventory _inventory;
 	google::protobuf::RepeatedPtrField<Protocol::FishRecord> _fishRecords;
+	Protocol::AquariumState _aquarium;
 
 	// Next time (ms, GetTickCount64) each item type can be used again.
 	unordered_map<int32, uint64> _useItemReadyTick;

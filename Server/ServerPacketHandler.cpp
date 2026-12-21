@@ -87,6 +87,15 @@ void ServerPacketHandler::HandlePacket(GameSessionRef session, BYTE* buffer, int
 
 	switch (header.id)
 	{
+	case C_Aquarium:
+	{
+		Protocol::C_Aquarium request;
+		constexpr int32 size = sizeof(PacketHeader);
+		if (session && len == header.size && len >= size && request.ParseFromArray(buffer + size, len - size))
+			if (auto room = session->gameRoom.lock())
+				room->Handle_C_Aquarium(session, request);
+		break;
+	}
 	case C_Fish:
 	{
 		Protocol::C_Fish request;
@@ -356,10 +365,11 @@ SendBufferRef ServerPacketHandler::Make_S_Attack_Arrow(const Protocol::S_Attack_
 	return MakeSendBuffer(pkt, S_Attack_Arrow);
 }
 
-SendBufferRef ServerPacketHandler::Make_S_Buy(bool success, Protocol::ITEM_TYPE itemType, const Player& player)
+SendBufferRef ServerPacketHandler::Make_S_Buy(bool success, Protocol::ITEM_TYPE itemType, const Player& player, int32 salePrice)
 {
 	Protocol::S_Buy pkt;
 	pkt.set_success(success);
+	pkt.set_sale_price(salePrice);
 	pkt.set_itemtype(itemType);
 	pkt.set_money(player.info.money());
 	*pkt.mutable_inventory() = player.GetInventory();

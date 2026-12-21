@@ -53,6 +53,7 @@ bool Player::LoadProgress(const std::string& profileId)
 	// Pre-journal saves only know unsold quantities. Never invent lengths
 	// or add the same stack to its lifetime total on a later login.
 	_fishRecords = data.fish_records();
+	_aquarium = data.aquarium();
 	bool migrated = false;
 	for (const auto& stack : _inventory)
 	{
@@ -111,6 +112,8 @@ void Player::SaveProgress()
 	data.set_money(info.money());
 	*data.mutable_inventory() = _inventory;
 	*data.mutable_fish_records() = _fishRecords;
+	if (_aquarium.fish_size() || _aquarium.has_last_fed_day())
+		*data.mutable_aquarium() = _aquarium;
 	data.set_weapon(info.weapon());
 	data.set_top(info.top());
 	data.set_bottom(info.bottom());

@@ -41,6 +41,7 @@ public:
 	void Handle_C_Skill(GameSessionRef session, const Protocol::C_Skill& pkt);
 	void Handle_C_Equip(GameSessionRef session, const Protocol::C_Equip& pkt);
 	void Handle_C_ArcadePlay(GameSessionRef session, const Protocol::C_ArcadePlay& pkt);
+	void Handle_C_Aquarium(GameSessionRef session, const Protocol::C_Aquarium& pkt);
 	void Handle_C_Fish(GameSessionRef session, const Protocol::C_Fish& pkt);
 	void Handle_C_Buy(GameSessionRef session, const Protocol::C_Buy& pkt);
 	void Handle_C_UseItem(GameSessionRef session, Protocol::C_UseItem& pkt);
@@ -101,10 +102,12 @@ private:
 		Protocol::S_Fish Snapshot(uint64 now) const;
 	};
 	map<uint64, FishLine> _lines;
-	void StartFishing(Player& player, Dir facing);
+	void StartFishing(Player& player, Dir facing, Protocol::ITEM_TYPE bait);
 	void UpdateFishing(uint64 now);
 	void FinishFishing(uint64 id, Protocol::FishPhase phase = Protocol::FISH_STOPPED);
 	void BroadcastLine(uint64 id, uint64 now);
+
+	void SendAquarium(GameSessionRef session, Protocol::AquariumResult result);
 
 	void InitMonsters();
 	bool TrySpawnMonster();

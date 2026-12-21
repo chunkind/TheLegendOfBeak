@@ -25,7 +25,7 @@ public:
 	static SendBufferRef Make_S_Move(const Protocol::ObjectInfo& info);
 	static SendBufferRef Make_S_Attack(const Protocol::ObjectInfo& info, bool monsterHit);
 	static SendBufferRef Make_S_Attack_Arrow(const Protocol::S_Attack_Arrow& info);
-	static SendBufferRef Make_S_Buy(bool success, Protocol::ITEM_TYPE itemType, const Player& player);
+	static SendBufferRef Make_S_Buy(bool success, Protocol::ITEM_TYPE itemType, const Player& player, int32 salePrice);
 	static SendBufferRef Make_S_UseItem(bool success, Protocol::ITEM_TYPE itemType, const Player& player);
 
 	template<typename T>

@@ -14,6 +14,7 @@ public:
 
 	void Handle(const GameSessionRef& session, const Protocol::C_World& request);
 
+	PlayerRef Host() const { return _host.lock(); }
 	WorldClock clock;
 	WorldWeather weather;
 	map<VillageMap::Id, GameRoomRef> rooms;

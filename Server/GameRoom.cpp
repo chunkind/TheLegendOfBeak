@@ -310,6 +310,8 @@ void GameRoom::AttachPlayer(GameSessionRef session, PlayerRef player, Vec2Int sp
 	{
 		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_MyPlayer(_world, *player, revived, experienceLost);
 		session->Send(sendBuffer);
+		if (_map.id == VillageMap::HeroHomeId)
+			SendAquarium(session, Protocol::TANK_SNAPSHOT);
 		player->SendSkillState();
 	}
 	// Include the current door pose for players joining in the middle of a swing.
@@ -950,18 +952,21 @@ void GameRoom::Handle_C_Buy(GameSessionRef session, const Protocol::C_Buy& pkt)
 	const auto pos = player->GetCellPos();
 	const bool wasUnavailable = player->SaveUnavailable();
 	bool success = false;
+	int32 salePrice = 0;
 	if (player->info.hp() > 0 && !player->info.resting() && !_lines.count(player->info.objectid()))
 	{
-		if (pkt.sell() || itemType == Protocol::ITEM_TYPE_ROD)
+		const bool tackleShop = Fishing::AtShop(_map.id, pos.x, pos.y);
+		if (pkt.sell())
 		{
-			if (Fishing::AtShop(_map.id, pos.x, pos.y))
-				success = pkt.sell() ? player->TrySellFish(itemType) : player->TryBuy(itemType);
+			if (tackleShop) salePrice = player->TrySellFish(itemType);
+			success = salePrice > 0;
 		}
-		else if (_map.merchantX >= 0 && (!VillageMap::IsMarket(_map.id) || _map.AtCounter(pos.x, pos.y)))
+		else if (Fishing::IsSupply(itemType) ? tackleShop :
+			_map.merchantX >= 0 && (!VillageMap::IsMarket(_map.id) || _map.AtCounter(pos.x, pos.y)))
 			success = player->TryBuy(itemType);
 	}
 
-	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_Buy(success, itemType, *player);
+	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_Buy(success, itemType, *player, salePrice);
 	session->Send(sendBuffer);
 	if (wasUnavailable != player->SaveUnavailable()) player->SendSkillState();
 }

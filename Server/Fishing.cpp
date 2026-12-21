@@ -9,23 +9,17 @@
 
 namespace
 {
+	constexpr bool SeparateRareRolls()
+	{
+		for (const auto bait : Fishing::Baits)
+			if (Fishing::MandarinPercent(bait) * 3 + Fishing::StormEelPercent > 100) return false;
+		return true;
+	}
+
 	int Roll(int first, int last)
 	{
 		static thread_local std::mt19937 rng(std::random_device{}());
 		return std::uniform_int_distribution<int>(first, last)(rng);
-	}
-
-	Protocol::ITEM_TYPE RegularSpecies(bool ice, const Protocol::S_Weather& weather)
-	{
-		const int roll = Roll(1, 100);
-		const bool rain = !weather.snow() && weather.intensity_permille() > 0;
-		if (ice && roll <= 50)
-			return Protocol::ITEM_TYPE_SMELT;
-		if (!ice && roll <= (rain ? 35 : 10))
-			return Protocol::ITEM_TYPE_CATFISH;
-		if (roll > 75)
-			return Protocol::ITEM_TYPE_CARP;
-		return Protocol::ITEM_TYPE_CRUCIAN;
 	}
 }
 
@@ -33,7 +27,18 @@ void GameRoom::FishLine::DrawCatch(const Protocol::S_Weather& weather)
 {
 	const int rare = Roll(1, 100);
 	constexpr auto mandarin = Protocol::ITEM_TYPE_MANDARIN;
-	species = rare <= 5 ? mandarin : RegularSpecies(state.ice(), weather);
+	// Reserve the upper end of the same roll, outside every co-op range.
+	static_assert(SeparateRareRolls(), "Overlapping rare fish rolls");
+	const int chance = Fishing::MandarinPercent(state.bait());
+	if (weather.storm() && rare > 100 - Fishing::StormEelPercent)
+		species = Protocol::ITEM_TYPE_STORM_EEL;
+	else if (rare <= chance)
+		species = mandarin;
+	else
+	{
+		const bool rain = !weather.snow() && weather.intensity_permille() > 0;
+		species = Fishing::RegularSpecies(state.bait(), state.ice(), rain, Roll(1, 100));
+	}
 
 	// Use the same percentile for both possible lengths. The product gives
 	// each species a uniform distribution, with similar sizes on a late bonus.
@@ -41,7 +46,7 @@ void GameRoom::FishLine::DrawCatch(const Protocol::S_Weather& weather)
 	constexpr int bonusSpan = Fishing::MaxCm(mandarin) - Fishing::MinCm(mandarin) + 1;
 	const int rank = Roll(0, span * bonusSpan - 1);
 	lengthCm = Fishing::MinCm(species) + rank / bonusSpan;
-	if (rare > 5 && rare <= 15)
+	if (rare > chance && rare <= chance * 3)
 		bonusMandarinCm = Fishing::MinCm(mandarin) + rank / span;
 	state.set_shadow_size(Fishing::ShadowSize(lengthCm));
 }
@@ -84,7 +89,7 @@ void GameRoom::Handle_C_Fish(GameSessionRef session, const Protocol::C_Fish& pkt
 	if (pkt.action() == Protocol::FISH_CAST)
 	{
 		if (!pkt.cast_id() && it == _lines.end())
-			StartFishing(*player, pkt.dir());
+			StartFishing(*player, pkt.dir(), pkt.bait());
 		return;
 	}
 
@@ -104,26 +109,30 @@ void GameRoom::Handle_C_Fish(GameSessionRef session, const Protocol::C_Fish& pkt
 	}
 }
 
-void GameRoom::StartFishing(Player& player, Dir facing)
+void GameRoom::StartFishing(Player& player, Dir facing, Protocol::ITEM_TYPE bait)
 {
 	const auto id = player.info.objectid();
 	const auto cell = player.GetCellPos();
 	Fishing::Spot spot{};
-	Protocol::FishPhase error = Protocol::FISH_IDLE;
+	const bool wasUnavailable = player.SaveUnavailable();
+	Protocol::FishPhase phase;
 	if (player.info.hp() <= 0 || player.info.resting() || _crossings.count(id) ||
 		std::any_of(_residents.begin(), _residents.end(), [id](const auto& r) { return r.second.talker == id; }))
-		error = Protocol::FISH_STOPPED;
+		phase = Protocol::FISH_STOPPED;
 	else if (!player.HasRod())
-		error = Protocol::FISH_NO_ROD;
+		phase = Protocol::FISH_NO_ROD;
 	else if (!Protocol::DIR_TYPE_IsValid(facing) || !Fishing::FindSpot(_map.id, cell.x, cell.y, facing, spot))
-		error = Protocol::FISH_NO_WATER;
+		phase = Protocol::FISH_NO_WATER;
+	else
+		phase = player.TryUseBait(bait);
 
-	if (error != Protocol::FISH_IDLE)
+	if (phase != Protocol::FISH_WAIT)
 	{
 		Protocol::S_Fish reply;
 		reply.set_player_id(id);
-		reply.set_phase(error);
+		reply.set_phase(phase);
 		player.session->Send(ServerPacketHandler::MakeSendBuffer(reply, S_Fish));
+		if (wasUnavailable != player.SaveUnavailable()) player.SendSkillState();
 		return;
 	}
 
@@ -141,6 +150,7 @@ void GameRoom::StartFishing(Player& player, Dir facing)
 	state.set_player_id(id);
 	state.set_cast_id(nextCast++);
 	state.set_phase(Protocol::FISH_WAIT);
+	state.set_bait(bait);
 	state.set_x(spot.x);
 	state.set_y(spot.y);
 	state.set_dir(spot.dir);
@@ -162,6 +172,10 @@ void GameRoom::StartFishing(Player& player, Dir facing)
 			changed.push_back(other.first);
 		}
 	}
+	// Send the private deduction before announcing the cast. Only a valid
+	// cast spends bait, regardless of its eventual catch, miss or cancellation.
+	player.SendFishInventory();
+	if (wasUnavailable != player.SaveUnavailable()) player.SendSkillState();
 	// Sending can synchronously remove a player and invalidate an iterator.
 	BroadcastLine(id, now);
 	for (const auto other : changed) BroadcastLine(other, now);
@@ -197,8 +211,8 @@ void GameRoom::FinishFishing(uint64 id, Protocol::FishPhase phase)
 {
 	const auto it = _lines.find(id);
 	if (it == _lines.end()) return;
-	const auto species = it->second.species;
-	const int length = it->second.lengthCm;
+	auto species = it->second.species;
+	int length = it->second.lengthCm;
 	auto result = std::move(it->second.state);
 	_lines.erase(it);
 
@@ -206,24 +220,26 @@ void GameRoom::FinishFishing(uint64 id, Protocol::FishPhase phase)
 	const bool wasUnavailable = player->SaveUnavailable();
 	if (phase == Protocol::FISH_CAUGHT)
 	{
-		if (player->TryCatch(species, length))
+		// A fading storm must not award an eel. Keep the same shadow and
+		// select a fish that takes this bait (carp never bite on worms).
+		if (species == Protocol::ITEM_TYPE_STORM_EEL && !_world.weather.Current().storm())
+		{
+			species = result.bait() == Protocol::ITEM_TYPE_WORM ?
+				Protocol::ITEM_TYPE_CATFISH : Protocol::ITEM_TYPE_CARP;
+			length = (std::min)(length, Fishing::MaxCm(species));
+		}
+		phase = player->TryCatch(species, length);
+		if (phase == Protocol::FISH_CAUGHT)
 		{
 			result.set_item(species);
 			result.set_length_cm(length);
 		}
-		else
-			phase = Protocol::FISH_FULL;
 	}
 
 	result.set_phase(phase);
 	auto packet = ServerPacketHandler::MakeSendBuffer(result, S_Fish);
 	Broadcast(packet);
 	if (phase == Protocol::FISH_CAUGHT)
-	{
-		Protocol::S_Catch bag;
-		*bag.mutable_inventory() = player->GetInventory();
-		*bag.mutable_fish_records() = player->GetFishRecords();
-		player->session->Send(ServerPacketHandler::MakeSendBuffer(bag, S_Catch));
-		if (wasUnavailable != player->SaveUnavailable()) player->SendSkillState();
-	}
+		player->SendFishInventory();
+	if (wasUnavailable != player->SaveUnavailable()) player->SendSkillState();
 }

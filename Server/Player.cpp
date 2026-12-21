@@ -26,8 +26,7 @@ namespace
 		{
 		case Protocol::ITEM_TYPE_HP_POTION:	return 50;
 		case Protocol::ITEM_TYPE_MP_POTION:	return 50;
-		case Protocol::ITEM_TYPE_ROD:		return Fishing::RodPrice;
-		default:							return 0;
+		default: return Fishing::IsSupply(itemType) ? Fishing::Price(itemType) : 0;
 		}
 	}
 
@@ -268,39 +267,63 @@ Protocol::S_ArcadePlay Player::PlayArcade(const Protocol::C_ArcadePlay& request)
 bool Player::TryBuy(Protocol::ITEM_TYPE itemType)
 {
 	const int32 price = GetItemPrice(itemType);
-	if (price <= 0 || info.money() < price || (itemType == Protocol::ITEM_TYPE_ROD && HasRod()) ||
-		!AddItem(itemType))
+	if (price <= 0 || info.money() < price || (itemType == Protocol::ITEM_TYPE_ROD && HasRod()))
 		return false;
-	info.set_money(info.money() - price);
-	SaveProgress();
-	return true;
+
+	auto previous = _inventory;
+	const uint32 amount = Fishing::IsSupply(itemType) ? Fishing::Bundle(itemType) : 1;
+	if (!AddItem(itemType, amount)) return false;
+	return CommitInventory(previous, -price);
 }
 
 bool Player::HasRod() const
 {
-	return std::any_of(_inventory.begin(), _inventory.end(), [](const Protocol::InventoryItem& item) {
-		return item.item_type() == Protocol::ITEM_TYPE_ROD && item.count() > 0;
-	});
+	return BagSlot(Protocol::ITEM_TYPE_ROD) >= 0;
 }
 
-bool Player::TrySellFish(Protocol::ITEM_TYPE itemType)
+int32 Player::TrySellFish(Protocol::ITEM_TYPE itemType)
 {
-	if (!Fishing::IsFish(itemType)) return false;
-	const auto price = Fishing::Price(itemType);
-	if (price <= 0 || info.money() > INT32_MAX - price) return false;
-	for (int i = 0; i < _inventory.size(); ++i)
-	{
-		auto* item = _inventory.Mutable(i);
-		if (item->item_type() != itemType || !item->count()) continue;
-		if (item->count() == 1)
-			_inventory.DeleteSubrange(i, 1);
-		else
-			item->set_count(item->count() - 1);
-		info.set_money(info.money() + price);
-		SaveProgress();
-		return true;
-	}
+	if (!Fishing::IsFish(itemType)) return 0;
+	const int slot = BagSlot(itemType);
+	if (slot < 0) return 0;
+
+	// Sell mature fish first. The client can request a species, never a grade or price.
+	const bool mature = _inventory.Get(slot).mature_count() > 0;
+	const int32 price = Fishing::SalePrice(itemType, mature);
+	if (price <= 0 || info.money() > INT32_MAX - price) return 0;
+	auto previous = _inventory;
+	RemoveOne(slot, mature);
+	return CommitInventory(previous, price) ? price : 0;
+}
+
+Protocol::FishPhase Player::TryUseBait(Protocol::ITEM_TYPE bait)
+{
+	if (!Fishing::IsBait(bait)) return Protocol::FISH_NO_BAIT;
+	const int slot = BagSlot(bait);
+	if (slot < 0) return Protocol::FISH_NO_BAIT;
+	auto previous = _inventory;
+	RemoveOne(slot);
+	return CommitInventory(previous) ? Protocol::FISH_WAIT : Protocol::FISH_SAVE_FAILED;
+}
+
+bool Player::CommitInventory(Inventory& previous, int32 moneyDelta)
+{
+	const int32 balance = info.money();
+	info.set_money(balance + moneyDelta);
+	SaveProgress();
+	if (!SaveUnavailable()) return true;
+
+	info.set_money(balance);
+	_inventory.Swap(&previous);
 	return false;
+}
+
+void Player::SendFishInventory() const
+{
+	Protocol::S_Catch bag;
+	*bag.mutable_inventory() = _inventory;
+	*bag.mutable_fish_records() = _fishRecords;
+	session->Send(ServerPacketHandler::MakeSendBuffer(bag, S_Catch));
 }
 
 Protocol::FishRecord& Player::FishRecordFor(Protocol::ITEM_TYPE species)
@@ -312,43 +335,65 @@ Protocol::FishRecord& Player::FishRecordFor(Protocol::ITEM_TYPE species)
 	return *entry;
 }
 
-bool Player::TryCatch(Protocol::ITEM_TYPE itemType, int lengthCm)
+Protocol::FishPhase Player::TryCatch(Protocol::ITEM_TYPE itemType, int lengthCm)
 {
 	if (!Fishing::IsFish(itemType) || lengthCm < Fishing::MinCm(itemType) ||
-		lengthCm > Fishing::MaxCm(itemType) || !AddItem(itemType)) return false;
+		lengthCm > Fishing::MaxCm(itemType)) return Protocol::FISH_STOPPED;
+
+	// Every fish in the tank must still fit back into its stack.
+	uint32 limit = UINT32_MAX;
+	for (const auto& fish : _aquarium.fish())
+		if (fish.item() == itemType) --limit;
+	auto previous = _inventory;
+	if (!AddItem(itemType, 1, limit)) return Protocol::FISH_FULL;
 
 	// A full bag never awards a record. Commit the catch and its record together.
+	auto records = _fishRecords;
 	auto& entry = FishRecordFor(itemType);
 	if (entry.count() < UINT32_MAX) entry.set_count(entry.count() + 1);
 	entry.set_best_cm((std::max)(entry.best_cm(), static_cast<uint32>(lengthCm)));
-	SaveProgress();
-	return true;
+	if (CommitInventory(previous)) return Protocol::FISH_CAUGHT;
+	_fishRecords.Swap(&records);
+	return Protocol::FISH_SAVE_FAILED;
 }
 
-bool Player::AddItem(Protocol::ITEM_TYPE itemType)
+int Player::BagSlot(Protocol::ITEM_TYPE type) const
 {
-	Protocol::InventoryItem* stack = nullptr;
-	for (auto& item : _inventory)
-	{
-		if (item.item_type() == itemType)
-		{
-			stack = &item;
-			break;
-		}
-	}
+	for (int i = 0; i < _inventory.size(); ++i)
+		if (_inventory.Get(i).item_type() == type) return i;
+	return -1;
+}
 
-	if (!stack)
+Protocol::InventoryItem* Player::AddItem(Protocol::ITEM_TYPE type, uint32 amount, uint32 limit)
+{
+	if (!amount || amount > limit) return nullptr;
+	const int slot = BagSlot(type);
+	Protocol::InventoryItem* stack;
+	if (slot < 0)
 	{
-		if (_inventory.size() >= PlayerStats::InventoryCapacity)
-			return false;
-
+		if (_inventory.size() >= PlayerStats::InventoryCapacity) return nullptr;
 		stack = _inventory.Add();
-		stack->set_item_type(itemType);
+		stack->set_item_type(type);
 	}
+	else
+	{
+		stack = _inventory.Mutable(slot);
+		if (stack->count() > limit - amount) return nullptr;
+	}
+	stack->set_count(stack->count() + amount);
+	return stack;
+}
 
-	if (stack->count() == UINT32_MAX) return false;
-	stack->set_count(stack->count() + 1);
-	return true;
+void Player::RemoveOne(int slot, bool mature)
+{
+	auto* stack = _inventory.Mutable(slot);
+	if (stack->count() == 1)
+		_inventory.DeleteSubrange(slot, 1);
+	else
+	{
+		stack->set_count(stack->count() - 1);
+		if (mature) stack->set_mature_count(stack->mature_count() - 1);
+	}
 }
 
 bool Player::TryUseItem(uint32 slotIndex, Protocol::ITEM_TYPE& outItemType)
@@ -367,9 +412,7 @@ bool Player::TryUseItem(uint32 slotIndex, Protocol::ITEM_TYPE& outItemType)
 	readyTick = now + USE_ITEM_COOLDOWN_MS;
 
 	outItemType = slot.item_type();
-	slot.set_count(slot.count() - 1);
-	if (slot.count() == 0)
-		_inventory.DeleteSubrange(static_cast<int>(slotIndex), 1);
+	RemoveOne(static_cast<int>(slotIndex));
 
 	// Commit the consumed item and its effect in the same profile write.
 	constexpr int32 potionAmount = 30;

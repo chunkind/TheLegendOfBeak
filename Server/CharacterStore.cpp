@@ -3,6 +3,8 @@
 #include "../Common/CharacterSave.h"
 #include "../Common/Equipment.h"
 #include "../Common/Fishing.h"
+#include "../Common/Aquarium.h"
+#include "../Common/DayClock.h"
 #include "../Common/PlayerStats.h"
 #include "../Common/Skills.h"
 
@@ -14,7 +16,17 @@ namespace
 	constexpr uint32 VitalsVersion = 4;
 	constexpr uint32 OutfitVersion = 5;
 	constexpr uint32 ClothingVersion = 6;
-	constexpr uint32 FormatVersion = ClothingVersion;
+	constexpr uint32 AquariumVersion = 7;
+	constexpr uint32 SuppliesVersion = 8;
+
+	uint32 RequiredVersion(const Protocol::SkillProgress& data)
+	{
+		for (const auto& stack : data.inventory())
+			if (stack.mature_count() || stack.item_type() == Protocol::ITEM_TYPE_FISH_FOOD ||
+				Fishing::IsBait(stack.item_type()))
+				return SuppliesVersion;
+		return data.has_aquarium() ? AquariumVersion : ClothingVersion;
+	}
 
 	struct Clothing
 	{
@@ -52,10 +64,14 @@ namespace
 
 	bool ValidPossessions(const Protocol::SkillProgress& data)
 	{
+		const auto required = RequiredVersion(data);
+		if ((required > ClothingVersion && data.version() < required) ||
+			(data.version() == AquariumVersion && !data.has_aquarium()))
+			return false;
 		if (data.version() == SkillsOnlyVersion)
 			return !data.has_money() && !data.has_weapon() && !data.has_top() &&
 				data.inventory_size() == 0 && data.fish_records_size() == 0;
-		if (data.version() < PossessionsVersion || data.version() > FormatVersion ||
+		if (data.version() < PossessionsVersion || data.version() > SuppliesVersion ||
 			!data.has_money() || data.money() < 0 ||
 			!data.has_weapon() || !data.has_top() || data.inventory_size() > PlayerStats::InventoryCapacity)
 			return false;
@@ -63,14 +79,28 @@ namespace
 			return false;
 
 		// A bag has one nonempty stack per type, in its original slot order.
-		uint32 inBag[Protocol::ITEM_TYPE_ARRAYSIZE]{};
+		uint64 held[Protocol::ITEM_TYPE_ARRAYSIZE]{};
 		for (const auto& stack : data.inventory())
 		{
 			const auto type = stack.item_type();
 			if (!Protocol::ITEM_TYPE_IsValid(type) || type == Protocol::ITEM_TYPE_NONE ||
-				!stack.count() || inBag[type])
+				!stack.count() || held[type] || stack.mature_count() > stack.count() ||
+				(stack.mature_count() && !Fishing::IsFish(type)))
 				return false;
-			inBag[type] = stack.count();
+			held[type] = stack.count();
+		}
+
+		const auto& tank = data.aquarium();
+		if (tank.fish_size() > Aquarium::Capacity || tank.last_fed_day() > UINT64_MAX / DayClock::DayMs)
+			return false;
+		bool occupied[Aquarium::Capacity]{};
+		for (const auto& fish : tank.fish())
+		{
+			if (fish.slot() >= Aquarium::Capacity || occupied[fish.slot()] ||
+				!Fishing::IsFish(fish.item()) || fish.growth() > Aquarium::MaxGrowth)
+				return false;
+			occupied[fish.slot()] = true;
+			++held[fish.item()];
 		}
 
 		// A missing record is allowed for old bags. Existing totals include
@@ -80,7 +110,7 @@ namespace
 		{
 			const auto type = entry.item();
 			if (!Fishing::IsFish(type) || recorded[type] || !entry.count() ||
-				entry.count() < inBag[type] || entry.imported() > entry.count())
+				entry.count() < held[type] || entry.imported() > entry.count())
 				return false;
 			recorded[type] = true;
 			if (!entry.best_cm())
@@ -92,6 +122,11 @@ namespace
 				(entry.count() != UINT32_MAX && entry.imported() == entry.count()))
 				return false;
 		}
+		// Mature fish and tanks were never available to pre-journal characters.
+		for (const auto& stack : data.inventory())
+			if (stack.mature_count() && !recorded[stack.item_type()]) return false;
+		for (const auto& fish : tank.fish())
+			if (!recorded[fish.item()]) return false;
 		return true;
 	}
 
@@ -143,7 +178,8 @@ namespace
 
 		bool Save(Protocol::SkillProgress snapshot) override
 		{
-			snapshot.set_version(FormatVersion);
+			// Older servers must not silently discard mature counts or new items.
+			snapshot.set_version(RequiredVersion(snapshot));
 			return SaveFile::Write(_path, snapshot.SerializeAsString());
 		}
 
