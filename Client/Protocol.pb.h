@@ -90,6 +90,9 @@ extern C_SkillDefaultTypeInternal _C_Skill_default_instance_;
 class C_UseItem;
 struct C_UseItemDefaultTypeInternal;
 extern C_UseItemDefaultTypeInternal _C_UseItem_default_instance_;
+class C_World;
+struct C_WorldDefaultTypeInternal;
+extern C_WorldDefaultTypeInternal _C_World_default_instance_;
 class InventoryItem;
 struct InventoryItemDefaultTypeInternal;
 extern InventoryItemDefaultTypeInternal _InventoryItem_default_instance_;
@@ -168,6 +171,9 @@ extern S_UseItemDefaultTypeInternal _S_UseItem_default_instance_;
 class S_Weather;
 struct S_WeatherDefaultTypeInternal;
 extern S_WeatherDefaultTypeInternal _S_Weather_default_instance_;
+class S_World;
+struct S_WorldDefaultTypeInternal;
+extern S_WorldDefaultTypeInternal _S_World_default_instance_;
 class SkillProgress;
 struct SkillProgressDefaultTypeInternal;
 extern SkillProgressDefaultTypeInternal _SkillProgress_default_instance_;
@@ -187,6 +193,7 @@ template<> ::Protocol::C_RemoveObject* Arena::CreateMaybeMessage<::Protocol::C_R
 template<> ::Protocol::C_ResidentTalk* Arena::CreateMaybeMessage<::Protocol::C_ResidentTalk>(Arena*);
 template<> ::Protocol::C_Skill* Arena::CreateMaybeMessage<::Protocol::C_Skill>(Arena*);
 template<> ::Protocol::C_UseItem* Arena::CreateMaybeMessage<::Protocol::C_UseItem>(Arena*);
+template<> ::Protocol::C_World* Arena::CreateMaybeMessage<::Protocol::C_World>(Arena*);
 template<> ::Protocol::InventoryItem* Arena::CreateMaybeMessage<::Protocol::InventoryItem>(Arena*);
 template<> ::Protocol::ResidentStep* Arena::CreateMaybeMessage<::Protocol::ResidentStep>(Arena*);
 template<> ::Protocol::S_AddObject* Arena::CreateMaybeMessage<::Protocol::S_AddObject>(Arena*);
@@ -213,6 +220,7 @@ template<> ::Protocol::S_SkillState* Arena::CreateMaybeMessage<::Protocol::S_Ski
 template<> ::Protocol::S_Sleep* Arena::CreateMaybeMessage<::Protocol::S_Sleep>(Arena*);
 template<> ::Protocol::S_UseItem* Arena::CreateMaybeMessage<::Protocol::S_UseItem>(Arena*);
 template<> ::Protocol::S_Weather* Arena::CreateMaybeMessage<::Protocol::S_Weather>(Arena*);
+template<> ::Protocol::S_World* Arena::CreateMaybeMessage<::Protocol::S_World>(Arena*);
 template<> ::Protocol::SkillProgress* Arena::CreateMaybeMessage<::Protocol::SkillProgress>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace Protocol {
@@ -270,6 +278,64 @@ inline bool ArcadeHand_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, ArcadeHand* value) {
   return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<ArcadeHand>(
     ArcadeHand_descriptor(), name, value);
+}
+enum WorldAction : int {
+  WORLD_UNKNOWN = 0,
+  WORLD_OPEN = 1,
+  WORLD_CLOSE = 2,
+  WORLD_JOIN = 3,
+  WORLD_RETURN = 4,
+  WorldAction_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  WorldAction_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool WorldAction_IsValid(int value);
+constexpr WorldAction WorldAction_MIN = WORLD_UNKNOWN;
+constexpr WorldAction WorldAction_MAX = WORLD_RETURN;
+constexpr int WorldAction_ARRAYSIZE = WorldAction_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* WorldAction_descriptor();
+template<typename T>
+inline const std::string& WorldAction_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, WorldAction>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function WorldAction_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    WorldAction_descriptor(), enum_t_value);
+}
+inline bool WorldAction_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, WorldAction* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<WorldAction>(
+    WorldAction_descriptor(), name, value);
+}
+enum WorldResult : int {
+  WORLD_OK = 0,
+  WORLD_INVALID = 1,
+  WORLD_FULL = 2,
+  WORLD_BUSY = 3,
+  WORLD_HOST_LEFT = 4,
+  WORLD_RETRY = 5,
+  WORLD_UNAVAILABLE = 6,
+  WorldResult_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  WorldResult_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool WorldResult_IsValid(int value);
+constexpr WorldResult WorldResult_MIN = WORLD_OK;
+constexpr WorldResult WorldResult_MAX = WORLD_UNAVAILABLE;
+constexpr int WorldResult_ARRAYSIZE = WorldResult_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* WorldResult_descriptor();
+template<typename T>
+inline const std::string& WorldResult_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, WorldResult>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function WorldResult_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    WorldResult_descriptor(), enum_t_value);
+}
+inline bool WorldResult_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, WorldResult* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<WorldResult>(
+    WorldResult_descriptor(), name, value);
 }
 // ===================================================================
 
@@ -7765,6 +7831,389 @@ class S_CharacterPreview final :
   union { Impl_ _impl_; };
   friend struct ::TableStruct_Protocol_2eproto;
 };
+// -------------------------------------------------------------------
+
+class C_World final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_World) */ {
+ public:
+  inline C_World() : C_World(nullptr) {}
+  ~C_World() override;
+  explicit PROTOBUF_CONSTEXPR C_World(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  C_World(const C_World& from);
+  C_World(C_World&& from) noexcept
+    : C_World() {
+    *this = ::std::move(from);
+  }
+
+  inline C_World& operator=(const C_World& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_World& operator=(C_World&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const C_World& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const C_World* internal_default_instance() {
+    return reinterpret_cast<const C_World*>(
+               &_C_World_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    41;
+
+  friend void swap(C_World& a, C_World& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_World* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_World* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  C_World* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<C_World>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const C_World& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const C_World& from) {
+    C_World::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_World* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_World";
+  }
+  protected:
+  explicit C_World(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kCodeFieldNumber = 2,
+    kActionFieldNumber = 1,
+  };
+  // string code = 2;
+  void clear_code();
+  const std::string& code() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_code(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_code();
+  PROTOBUF_NODISCARD std::string* release_code();
+  void set_allocated_code(std::string* code);
+  private:
+  const std::string& _internal_code() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_code(const std::string& value);
+  std::string* _internal_mutable_code();
+  public:
+
+  // .Protocol.WorldAction action = 1;
+  void clear_action();
+  ::Protocol::WorldAction action() const;
+  void set_action(::Protocol::WorldAction value);
+  private:
+  ::Protocol::WorldAction _internal_action() const;
+  void _internal_set_action(::Protocol::WorldAction value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_World)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr code_;
+    int action_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_World final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_World) */ {
+ public:
+  inline S_World() : S_World(nullptr) {}
+  ~S_World() override;
+  explicit PROTOBUF_CONSTEXPR S_World(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  S_World(const S_World& from);
+  S_World(S_World&& from) noexcept
+    : S_World() {
+    *this = ::std::move(from);
+  }
+
+  inline S_World& operator=(const S_World& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_World& operator=(S_World&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const S_World& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const S_World* internal_default_instance() {
+    return reinterpret_cast<const S_World*>(
+               &_S_World_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    42;
+
+  friend void swap(S_World& a, S_World& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_World* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_World* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  S_World* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<S_World>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const S_World& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const S_World& from) {
+    S_World::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_World* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_World";
+  }
+  protected:
+  explicit S_World(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kCodeFieldNumber = 2,
+    kPlayersFieldNumber = 3,
+    kResultFieldNumber = 4,
+    kVisitingFieldNumber = 1,
+    kResponseFieldNumber = 7,
+    kCapacityFieldNumber = 5,
+    kHostFieldNumber = 6,
+  };
+  // string code = 2;
+  void clear_code();
+  const std::string& code() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_code(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_code();
+  PROTOBUF_NODISCARD std::string* release_code();
+  void set_allocated_code(std::string* code);
+  private:
+  const std::string& _internal_code() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_code(const std::string& value);
+  std::string* _internal_mutable_code();
+  public:
+
+  // uint32 players = 3;
+  void clear_players();
+  uint32_t players() const;
+  void set_players(uint32_t value);
+  private:
+  uint32_t _internal_players() const;
+  void _internal_set_players(uint32_t value);
+  public:
+
+  // .Protocol.WorldResult result = 4;
+  void clear_result();
+  ::Protocol::WorldResult result() const;
+  void set_result(::Protocol::WorldResult value);
+  private:
+  ::Protocol::WorldResult _internal_result() const;
+  void _internal_set_result(::Protocol::WorldResult value);
+  public:
+
+  // bool visiting = 1;
+  void clear_visiting();
+  bool visiting() const;
+  void set_visiting(bool value);
+  private:
+  bool _internal_visiting() const;
+  void _internal_set_visiting(bool value);
+  public:
+
+  // bool response = 7;
+  void clear_response();
+  bool response() const;
+  void set_response(bool value);
+  private:
+  bool _internal_response() const;
+  void _internal_set_response(bool value);
+  public:
+
+  // uint32 capacity = 5;
+  void clear_capacity();
+  uint32_t capacity() const;
+  void set_capacity(uint32_t value);
+  private:
+  uint32_t _internal_capacity() const;
+  void _internal_set_capacity(uint32_t value);
+  public:
+
+  // .Protocol.PlayerCharacter host = 6;
+  void clear_host();
+  ::Protocol::PlayerCharacter host() const;
+  void set_host(::Protocol::PlayerCharacter value);
+  private:
+  ::Protocol::PlayerCharacter _internal_host() const;
+  void _internal_set_host(::Protocol::PlayerCharacter value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_World)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr code_;
+    uint32_t players_;
+    int result_;
+    bool visiting_;
+    bool response_;
+    uint32_t capacity_;
+    int host_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
 // ===================================================================
 
 
@@ -11927,9 +12376,261 @@ inline void S_CharacterPreview::set_available(bool value) {
   // @@protoc_insertion_point(field_set:Protocol.S_CharacterPreview.available)
 }
 
+// -------------------------------------------------------------------
+
+// C_World
+
+// .Protocol.WorldAction action = 1;
+inline void C_World::clear_action() {
+  _impl_.action_ = 0;
+}
+inline ::Protocol::WorldAction C_World::_internal_action() const {
+  return static_cast< ::Protocol::WorldAction >(_impl_.action_);
+}
+inline ::Protocol::WorldAction C_World::action() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_World.action)
+  return _internal_action();
+}
+inline void C_World::_internal_set_action(::Protocol::WorldAction value) {
+
+  _impl_.action_ = value;
+}
+inline void C_World::set_action(::Protocol::WorldAction value) {
+  _internal_set_action(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_World.action)
+}
+
+// string code = 2;
+inline void C_World::clear_code() {
+  _impl_.code_.ClearToEmpty();
+}
+inline const std::string& C_World::code() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_World.code)
+  return _internal_code();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void C_World::set_code(ArgT0&& arg0, ArgT... args) {
+
+ _impl_.code_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:Protocol.C_World.code)
+}
+inline std::string* C_World::mutable_code() {
+  std::string* _s = _internal_mutable_code();
+  // @@protoc_insertion_point(field_mutable:Protocol.C_World.code)
+  return _s;
+}
+inline const std::string& C_World::_internal_code() const {
+  return _impl_.code_.Get();
+}
+inline void C_World::_internal_set_code(const std::string& value) {
+
+  _impl_.code_.Set(value, GetArenaForAllocation());
+}
+inline std::string* C_World::_internal_mutable_code() {
+
+  return _impl_.code_.Mutable(GetArenaForAllocation());
+}
+inline std::string* C_World::release_code() {
+  // @@protoc_insertion_point(field_release:Protocol.C_World.code)
+  return _impl_.code_.Release();
+}
+inline void C_World::set_allocated_code(std::string* code) {
+  if (code != nullptr) {
+
+  } else {
+
+  }
+  _impl_.code_.SetAllocated(code, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.code_.IsDefault()) {
+    _impl_.code_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:Protocol.C_World.code)
+}
+
+// -------------------------------------------------------------------
+
+// S_World
+
+// bool visiting = 1;
+inline void S_World::clear_visiting() {
+  _impl_.visiting_ = false;
+}
+inline bool S_World::_internal_visiting() const {
+  return _impl_.visiting_;
+}
+inline bool S_World::visiting() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_World.visiting)
+  return _internal_visiting();
+}
+inline void S_World::_internal_set_visiting(bool value) {
+
+  _impl_.visiting_ = value;
+}
+inline void S_World::set_visiting(bool value) {
+  _internal_set_visiting(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_World.visiting)
+}
+
+// string code = 2;
+inline void S_World::clear_code() {
+  _impl_.code_.ClearToEmpty();
+}
+inline const std::string& S_World::code() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_World.code)
+  return _internal_code();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void S_World::set_code(ArgT0&& arg0, ArgT... args) {
+
+ _impl_.code_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:Protocol.S_World.code)
+}
+inline std::string* S_World::mutable_code() {
+  std::string* _s = _internal_mutable_code();
+  // @@protoc_insertion_point(field_mutable:Protocol.S_World.code)
+  return _s;
+}
+inline const std::string& S_World::_internal_code() const {
+  return _impl_.code_.Get();
+}
+inline void S_World::_internal_set_code(const std::string& value) {
+
+  _impl_.code_.Set(value, GetArenaForAllocation());
+}
+inline std::string* S_World::_internal_mutable_code() {
+
+  return _impl_.code_.Mutable(GetArenaForAllocation());
+}
+inline std::string* S_World::release_code() {
+  // @@protoc_insertion_point(field_release:Protocol.S_World.code)
+  return _impl_.code_.Release();
+}
+inline void S_World::set_allocated_code(std::string* code) {
+  if (code != nullptr) {
+
+  } else {
+
+  }
+  _impl_.code_.SetAllocated(code, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.code_.IsDefault()) {
+    _impl_.code_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:Protocol.S_World.code)
+}
+
+// uint32 players = 3;
+inline void S_World::clear_players() {
+  _impl_.players_ = 0u;
+}
+inline uint32_t S_World::_internal_players() const {
+  return _impl_.players_;
+}
+inline uint32_t S_World::players() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_World.players)
+  return _internal_players();
+}
+inline void S_World::_internal_set_players(uint32_t value) {
+
+  _impl_.players_ = value;
+}
+inline void S_World::set_players(uint32_t value) {
+  _internal_set_players(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_World.players)
+}
+
+// .Protocol.WorldResult result = 4;
+inline void S_World::clear_result() {
+  _impl_.result_ = 0;
+}
+inline ::Protocol::WorldResult S_World::_internal_result() const {
+  return static_cast< ::Protocol::WorldResult >(_impl_.result_);
+}
+inline ::Protocol::WorldResult S_World::result() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_World.result)
+  return _internal_result();
+}
+inline void S_World::_internal_set_result(::Protocol::WorldResult value) {
+
+  _impl_.result_ = value;
+}
+inline void S_World::set_result(::Protocol::WorldResult value) {
+  _internal_set_result(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_World.result)
+}
+
+// uint32 capacity = 5;
+inline void S_World::clear_capacity() {
+  _impl_.capacity_ = 0u;
+}
+inline uint32_t S_World::_internal_capacity() const {
+  return _impl_.capacity_;
+}
+inline uint32_t S_World::capacity() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_World.capacity)
+  return _internal_capacity();
+}
+inline void S_World::_internal_set_capacity(uint32_t value) {
+
+  _impl_.capacity_ = value;
+}
+inline void S_World::set_capacity(uint32_t value) {
+  _internal_set_capacity(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_World.capacity)
+}
+
+// .Protocol.PlayerCharacter host = 6;
+inline void S_World::clear_host() {
+  _impl_.host_ = 0;
+}
+inline ::Protocol::PlayerCharacter S_World::_internal_host() const {
+  return static_cast< ::Protocol::PlayerCharacter >(_impl_.host_);
+}
+inline ::Protocol::PlayerCharacter S_World::host() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_World.host)
+  return _internal_host();
+}
+inline void S_World::_internal_set_host(::Protocol::PlayerCharacter value) {
+
+  _impl_.host_ = value;
+}
+inline void S_World::set_host(::Protocol::PlayerCharacter value) {
+  _internal_set_host(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_World.host)
+}
+
+// bool response = 7;
+inline void S_World::clear_response() {
+  _impl_.response_ = false;
+}
+inline bool S_World::_internal_response() const {
+  return _impl_.response_;
+}
+inline bool S_World::response() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_World.response)
+  return _internal_response();
+}
+inline void S_World::_internal_set_response(bool value) {
+
+  _impl_.response_ = value;
+}
+inline void S_World::set_response(bool value) {
+  _internal_set_response(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_World.response)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
@@ -12026,6 +12727,16 @@ template <> struct is_proto_enum< ::Protocol::ArcadeHand> : ::std::true_type {};
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::ArcadeHand>() {
   return ::Protocol::ArcadeHand_descriptor();
+}
+template <> struct is_proto_enum< ::Protocol::WorldAction> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::WorldAction>() {
+  return ::Protocol::WorldAction_descriptor();
+}
+template <> struct is_proto_enum< ::Protocol::WorldResult> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::WorldResult>() {
+  return ::Protocol::WorldResult_descriptor();
 }
 
 PROTOBUF_NAMESPACE_CLOSE

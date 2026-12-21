@@ -356,3 +356,42 @@ message S_CharacterPreview
 	GearItem bottom = 5;
 	bool available = 6; // New characters are available at level one with empty slots.
 }
+
+// Each character has a private world. No client-supplied identity or
+// destination coordinate is needed to visit another active player.
+enum WorldAction
+{
+	WORLD_UNKNOWN = 0;
+	WORLD_OPEN = 1;
+	WORLD_CLOSE = 2;
+	WORLD_JOIN = 3;
+	WORLD_RETURN = 4;
+}
+
+message C_World
+{
+	WorldAction action = 1;
+	string code = 2;
+}
+
+enum WorldResult
+{
+	WORLD_OK = 0;
+	WORLD_INVALID = 1;
+	WORLD_FULL = 2;
+	WORLD_BUSY = 3;
+	WORLD_HOST_LEFT = 4;
+	WORLD_RETRY = 5;
+	WORLD_UNAVAILABLE = 6;
+}
+
+message S_World
+{
+	bool visiting = 1;
+	string code = 2; // Present only on the host's own connection.
+	uint32 players = 3;
+	WorldResult result = 4;
+	uint32 capacity = 5;
+	PlayerCharacter host = 6;
+	bool response = 7; // False for initial state, occupancy and host exit.
+}
