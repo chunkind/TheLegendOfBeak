@@ -2,6 +2,8 @@
 
 namespace PlayerStats
 {
+	constexpr int InventoryCapacity = 8 * 8;
+
 	struct Attributes
 	{
 		int maxHp;

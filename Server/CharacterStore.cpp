@@ -1,0 +1,170 @@
+#include "pch.h"
+#include "CharacterStore.h"
+#include "../Common/CharacterSave.h"
+#include "../Common/Equipment.h"
+#include "../Common/PlayerStats.h"
+#include "../Common/Skills.h"
+
+namespace
+{
+	constexpr uint32 SkillsOnlyVersion = 1;
+	constexpr uint32 PossessionsVersion = 2;
+	constexpr uint32 LocationVersion = 3;
+	constexpr uint32 VitalsVersion = 4;
+	constexpr uint32 OutfitVersion = 5;
+	constexpr uint32 ClothingVersion = 6;
+	constexpr uint32 FormatVersion = ClothingVersion;
+
+	struct Clothing
+	{
+		Protocol::GearItem top;
+		Protocol::GearItem bottom;
+	};
+
+	bool ReadClothing(const Protocol::SkillProgress& data, Clothing& clothes)
+	{
+		clothes = { data.top(), data.bottom() };
+		if (data.version() >= ClothingVersion)
+			return data.has_bottom() && !data.has_legacy_outfit() &&
+				(clothes.top == Protocol::GEAR_NONE || Equipment::IsTop(clothes.top)) &&
+				(clothes.bottom == Protocol::GEAR_NONE || Equipment::IsBottom(clothes.bottom));
+
+		// Field 8 used to be armor. Only the original two pieces could be saved there.
+		if (data.has_bottom() || data.has_legacy_outfit() != (data.version() == OutfitVersion))
+			return false;
+		if (clothes.top != Protocol::GEAR_NONE && clothes.top != Protocol::GEAR_DENIM &&
+			clothes.top != Protocol::GEAR_CATCHER)
+			return false;
+
+		// Retain the visible v5 outfit. Its hidden armor remains available in the wardrobe.
+		switch (data.legacy_outfit())
+		{
+		case Protocol::GEAR_NONE: return true;
+		case Protocol::GEAR_SPRING: clothes = { Protocol::GEAR_WINDBREAKER, Protocol::GEAR_JEANS }; break;
+		case Protocol::GEAR_SUMMER: clothes = { Protocol::GEAR_NONE, Protocol::GEAR_NONE }; break;
+		case Protocol::GEAR_AUTUMN: clothes = { Protocol::GEAR_SWEATSHIRT, Protocol::GEAR_TRACK_PANTS }; break;
+		case Protocol::GEAR_WINTER: clothes = { Protocol::GEAR_PARKA, Protocol::GEAR_QUILTED_PANTS }; break;
+		default: return false;
+		}
+		return true;
+	}
+
+	bool ValidPossessions(const Protocol::SkillProgress& data)
+	{
+		if (data.version() == SkillsOnlyVersion)
+			return !data.has_money() && !data.has_weapon() && !data.has_top() && data.inventory_size() == 0;
+		if (data.version() < PossessionsVersion || data.version() > FormatVersion ||
+			!data.has_money() || data.money() < 0 ||
+			!data.has_weapon() || !data.has_top() || data.inventory_size() > PlayerStats::InventoryCapacity)
+			return false;
+		if (data.weapon() != Protocol::GEAR_NONE && !Equipment::IsWeapon(data.weapon()))
+			return false;
+
+		// A bag has one nonempty stack per type, in its original slot order.
+		bool seen[Protocol::ITEM_TYPE_ARRAYSIZE]{};
+		for (const auto& stack : data.inventory())
+		{
+			const auto type = stack.item_type();
+			if (!Protocol::ITEM_TYPE_IsValid(type) || type == Protocol::ITEM_TYPE_NONE ||
+				!stack.count() || seen[type])
+				return false;
+			seen[type] = true;
+		}
+		return true;
+	}
+
+	bool ValidProgress(const Protocol::SkillProgress& data)
+	{
+		if (data.ranks_size() != Skills::Count || data.ready_at_ms_size() != Skills::Count ||
+			!ValidPossessions(data))
+			return false;
+
+		int32 points = static_cast<int32>(PlayerStats::LevelFromExperience(data.experience())) - 1;
+		for (int i = 0; i < Skills::Count; ++i)
+		{
+			const auto id = static_cast<Skills::Id>(i);
+			if (data.ranks(i) < uint32(Skills::InitialRank(id)) || data.ranks(i) > uint32(Skills::MaxRank(id)))
+				return false;
+			points -= static_cast<int32>(data.ranks(i)) - Skills::InitialRank(id);
+		}
+		return points >= 0;
+	}
+
+	bool Decode(const std::string& bytes, Protocol::SkillProgress& data)
+	{
+		Clothing clothes{};
+		if (!data.ParseFromString(bytes) || !ValidProgress(data) || !ReadClothing(data, clothes))
+			return false;
+
+		// Older records may omit the wallet, position or vitals. Preserve
+		// absence so defaults come from gameplay, even for a saved zero value.
+		if (data.version() >= PossessionsVersion)
+		{
+			data.set_top(clothes.top);
+			data.set_bottom(clothes.bottom);
+			data.clear_legacy_outfit();
+		}
+		if (data.version() < LocationVersion || !data.has_pos_x() || !data.has_pos_y())
+			data.clear_map_id();
+		if (data.version() < VitalsVersion)
+		{
+			data.clear_hp();
+			data.clear_mp();
+		}
+		return true;
+	}
+
+	class FileWriter final : public CharacterStore::Writer
+	{
+	public:
+		explicit FileWriter(const std::wstring& path) : _path(path) {}
+
+		bool Save(Protocol::SkillProgress snapshot) override
+		{
+			snapshot.set_version(FormatVersion);
+			return SaveFile::Write(_path, snapshot.SerializeAsString());
+		}
+
+		SaveFile::Lease lease;
+
+	private:
+		std::wstring _path;
+	};
+}
+
+CharacterStore::Record CharacterStore::Load(const std::string& profileId,
+	Protocol::PlayerCharacter character, Access access)
+{
+	Record record;
+	const auto key = CharacterSave::Key(profileId, character);
+	if (key.empty())
+	{
+		record.status = Status::InvalidProfile;
+		return record;
+	}
+	const auto dir = SaveFile::Directory(L"Server");
+	if (dir.empty()) return record;
+
+	// Preview reads an atomically replaced snapshot without creating a lock.
+	// Play must reserve this character before reading, including on first entry.
+	const auto path = dir + key + L".skills";
+	std::unique_ptr<FileWriter> writer;
+	if (access == Access::Play)
+	{
+		writer = std::make_unique<FileWriter>(path);
+		if (!writer->lease.Acquire(dir + key + L".lock"))
+			return record;
+	}
+
+	std::string bytes;
+	const auto result = SaveFile::Read(path, bytes);
+	if (result == SaveFile::Result::Missing)
+		record.status = Status::Missing;
+	else if (result == SaveFile::Result::Ok && Decode(bytes, record.data))
+		record.status = Status::Loaded;
+	else
+		return record; // No writer for a damaged, newer or inaccessible record.
+
+	record.writer = std::move(writer);
+	return record;
+}

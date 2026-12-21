@@ -2,7 +2,7 @@
 #include "GameObject.h"
 #include "../Common/PlayerStats.h"
 #include "../Common/Skills.h"
-#include "../Common/SaveFile.h"
+#include "CharacterStore.h"
 
 class Player : public GameObject
 {
@@ -27,9 +27,8 @@ public:
 	const Location& LastLocation() const { return _location; }
 	void RecordPosition();
 	bool FlushPosition(bool force);
-	static bool ReadPreview(const Protocol::C_CharacterPreview& request, Protocol::S_CharacterPreview& preview);
 	void LoadProgress(const std::string& profileId);
-	bool SaveUnavailable() const { return _progressPath.empty() || _saveFailed; }
+	bool SaveUnavailable() const { return !_writer || _saveFailed; }
 	void SendSkillState() const;
 	void TryUpgradeSkill(Skills::Id id);
 	bool TryCastSkill(Skills::Id id);
@@ -39,7 +38,6 @@ public:
 	bool TryEquip(const Protocol::C_Equip& request);
 	Protocol::S_ArcadePlay PlayArcade(const Protocol::C_ArcadePlay& request);
 	void LeaveArcade() { _arcade.set_success(false); }
-	static constexpr int InventoryCapacity = 8 * 8;
 	bool TryBuy(Protocol::ITEM_TYPE itemType);
 	bool TryUseItem(uint32 slotIndex, Protocol::ITEM_TYPE& outItemType);
 	const auto& GetInventory() const { return _inventory; }
@@ -48,8 +46,7 @@ public:
 
 private:
 	void SaveProgress();
-	SaveFile::Lease _profileLease;
-	std::wstring _progressPath;
+	std::unique_ptr<CharacterStore::Writer> _writer;
 	bool _saveFailed = false;
 	Location _location;
 	uint64 _positionDue = 0;

@@ -3,7 +3,8 @@
 #include "GameSessionManager.h"
 #include "ServerPacketHandler.h"
 #include "GameRoom.h"
-#include "Player.h"
+#include "CharacterStore.h"
+#include "../Common/PlayerStats.h"
 
 void GameSession::OnConnected()
 {
@@ -18,8 +19,20 @@ void GameSession::PreviewCharacter(const Protocol::C_CharacterPreview& request)
 	if (!IsConnected() || _entered || !Protocol::PlayerCharacter_IsValid(character) || _previewed[character])
 		return;
 
+	const auto record = CharacterStore::Load(request.profile_id(), character, CharacterStore::Access::Preview);
+	if (record.status == CharacterStore::Status::InvalidProfile) return;
+
 	Protocol::S_CharacterPreview preview;
-	if (!Player::ReadPreview(request, preview)) return;
+	preview.set_character(character);
+	if (record.status != CharacterStore::Status::Unavailable)
+	{
+		// An empty snapshot is a new character with zero XP and no equipment.
+		preview.set_available(true);
+		preview.set_level(PlayerStats::LevelFromExperience(record.data.experience()));
+		preview.set_weapon(record.data.weapon());
+		preview.set_top(record.data.top());
+		preview.set_bottom(record.data.bottom());
+	}
 	_previewed[character] = true;
 	Send(ServerPacketHandler::MakeSendBuffer(preview, S_CharacterPreview));
 }

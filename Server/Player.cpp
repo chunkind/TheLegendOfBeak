@@ -280,7 +280,7 @@ bool Player::TryBuy(Protocol::ITEM_TYPE itemType)
 
 	if (!stack)
 	{
-		if (_inventory.size() >= InventoryCapacity)
+		if (_inventory.size() >= PlayerStats::InventoryCapacity)
 			return false;
 
 		stack = _inventory.Add();
