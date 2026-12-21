@@ -38,6 +38,15 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     // 1) 윈도우 창 정보 등록
     MyRegisterClass(hInstance);
 
+    int count = 0;
+    LPWSTR* args = ::CommandLineToArgvW(::GetCommandLineW(), &count);
+    const bool mapEdit = args && count > 1 && std::wstring_view(args[1]) == L"--mapedit";
+    ::LocalFree(args);
+
+    // Maximize normal game launches, keeping the editor and explicit hidden/minimized starts intact.
+    if (!mapEdit && (nCmdShow == SW_SHOWNORMAL || nCmdShow == SW_SHOW || nCmdShow == SW_SHOWDEFAULT))
+        nCmdShow = SW_SHOWMAXIMIZED;
+
     // 2) 윈도우 창 생성
     if (!InitInstance(hInstance, nCmdShow))
         return FALSE;
@@ -45,10 +54,6 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
     try
     {
         VillageMap::ValidateClientAssets();
-        int count = 0;
-        LPWSTR* args = ::CommandLineToArgvW(::GetCommandLineW(), &count);
-        const bool mapEdit = args && count > 1 && std::wstring_view(args[1]) == L"--mapedit";
-        ::LocalFree(args);
         GET(Core)->Init(g_hWnd, mapEdit);
     }
     catch (const std::exception& error)

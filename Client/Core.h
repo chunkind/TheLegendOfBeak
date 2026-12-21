@@ -20,7 +20,7 @@ public:
 private:
 	HWND _hwnd = {};
 	RECT _viewport = {};
-	bool _integerScale = true;
+	bool _integerScale = false;
 
 	// Fixed-size game back buffer
 	HDC hdcBack = {};

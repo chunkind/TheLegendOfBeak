@@ -62,20 +62,25 @@ bool Video::FitWindow()
 		return true;
 
 	const int cx = client.right, cy = client.bottom;
-	int w = cx, h = ::MulDiv(cx, _height, _width);
-	if (h > cy)
+	// In a maximized or borderless game, fill the height without stretching the video.
+	// Keep the whole frame when the user restores or narrows the window.
+	const bool expanded = ::IsZoomed(_parent) || (::GetWindowLongPtrW(_parent, GWL_STYLE) & WS_POPUP);
+	const bool fillHeight = expanded && cx * GWinSizeY >= cy * GWinSizeX;
+	int h = cy, w = ::MulDiv(cy, _width, _height);
+	if (!fillHeight && w > cx)
 	{
-		h = cy;
-		w = ::MulDiv(cy, _width, _height);
+		w = cx;
+		h = ::MulDiv(cx, _height, _width);
 	}
 	if (w <= 0 || h <= 0)
 		return true;
-	if (!::MoveWindow(_videoWnd, 0, 0, cx, cy, TRUE))
+
+	// The parent clips the centered child, so MCI always receives a positive destination.
+	if (!::MoveWindow(_videoWnd, (cx - w) / 2, (cy - h) / 2, w, h, TRUE))
 		return false;
 
-	// Recompute letterboxing when the parent is resized or toggles fullscreen.
 	_rc = client;
-	return Mci(std::format(L"put {} destination at {} {} {} {}", _alias, (cx - w) / 2, (cy - h) / 2, w, h));
+	return Mci(std::format(L"put {} destination at 0 0 {} {}", _alias, w, h));
 }
 
 void Video::Play()
