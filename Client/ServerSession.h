@@ -10,6 +10,11 @@ public:
 	void RequestPreviews();
 	void ReceivePreview(const Protocol::S_CharacterPreview& preview);
 	bool EnterGame(Protocol::PlayerCharacter character);
+	const Protocol::S_World& World() const { return _world; }
+	bool RequestWorld(Protocol::WorldAction action, const std::string& code = {});
+	void ReceiveWorld(const Protocol::S_World& state);
+	bool WorldPending() const { return _worldPending; }
+	uint64 WorldRevision() const { return _worldRevision; }
 	bool Ready() const { return _ready; }
 	const Protocol::S_CharacterPreview* Preview(Protocol::PlayerCharacter character) const
 	{
@@ -53,4 +58,7 @@ private:
 	bool _ready = false;
 	QuickSlotStore _bindings;
 	bool _entered = false;
+	Protocol::S_World _world;
+	uint64 _worldRevision = 0;
+	bool _worldPending = false;
 };

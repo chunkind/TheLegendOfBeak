@@ -50,3 +50,23 @@ bool ServerSession::EnterGame(Protocol::PlayerCharacter character)
 	Send(ClientPacketHandler::MakeSendBuffer(request, C_EnterGame));
 	return true;
 }
+
+bool ServerSession::RequestWorld(Protocol::WorldAction action, const std::string& code)
+{
+	if (!_entered || !IsConnected() || !_world.capacity() || _worldPending) return false;
+	Protocol::C_World request;
+	request.set_action(action);
+	request.set_code(code);
+	_worldPending = true;
+	// A revival can discard queued gameplay inputs during the same frame.
+	Send(ClientPacketHandler::MakeSendBuffer(request, C_World));
+	return true;
+}
+
+void ServerSession::ReceiveWorld(const Protocol::S_World& state)
+{
+	if (state.response() || state.result() == Protocol::WORLD_HOST_LEFT)
+		_worldPending = false;
+	_world = state;
+	++_worldRevision;
+}

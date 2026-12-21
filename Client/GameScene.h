@@ -62,6 +62,7 @@ public:
 	void Handle_S_ArcadePlay(const Protocol::S_ArcadePlay& pkt) { _arcade.OnPlay(pkt); }
 	void Handle_S_ResidentTalk(const Protocol::S_ResidentTalk& pkt) { _dialogue.OnReply(pkt); }
 	void SyncHomeDoor(uint32 elapsedMs);
+	void OnWorldState(const Protocol::S_World& previous, const Protocol::S_World& state);
 	void OnSleep(uint32 durationMs, bool morning);
 	void SyncWeather(const Protocol::S_Weather& state) { _weather.Sync(state); }
 	void Handle_S_ResidentSteps(const Protocol::S_ResidentSteps& pkt);
@@ -102,6 +103,9 @@ private:
 	void RenderBedHint(HDC hdc);
 	void RenderTravelHint(HDC hdc);
 	void RenderMonsterReward(HDC hdc);
+	bool _changingWorld = false;
+	uint64 _worldNoticeUntil = 0;
+	std::wstring _worldNotice;
 	uint64 _reviveUntil = 0;
 	uint32 _reviveExperienceLost = 0;
 	uint64 _rewardUntil = 0;

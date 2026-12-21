@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 #include "../Common/Skills.h"
+#include <string>
 
 class UI;
 class QuickSlots;
@@ -16,6 +17,7 @@ public:
 	GameMenuUI(const GameMenuUI&) = delete;
 	GameMenuUI& operator=(const GameMenuUI&) = delete;
 
+	void CloseWorldMenu() { if (_page == Page::World) Dismiss(); }
 	void Dismiss() { Show(Page::Closed); }
 	bool IsOpen() const { return _page != Page::Closed; }
 	bool IsCharacterOpen() const { return _page == Page::Character; }
@@ -26,8 +28,8 @@ public:
 	void Render(HDC dc) const;
 
 private:
-	enum class Page { Closed, Menu, Character, Equipment, Skill, Settings, Leave, Quit };
-	static constexpr Page MenuPages[]{ Page::Closed, Page::Character, Page::Equipment, Page::Skill, Page::Settings, Page::Leave, Page::Quit };
+	enum class Page { Closed, Menu, Character, Equipment, Skill, World, Settings, Leave, Quit };
+	static constexpr Page MenuPages[]{ Page::Closed, Page::Character, Page::Equipment, Page::Skill, Page::World, Page::Settings, Page::Leave, Page::Quit };
 	static RECT CharacterCloseButton();
 	void RenderPlayerPage(HDC dc) const;
 	static constexpr int GearClose = 10;
@@ -38,6 +40,8 @@ private:
 	void RenderEquipment(HDC dc) const;
 	bool Confirming() const { return _page == Page::Leave || _page == Page::Quit; }
 	bool PlayerPage() const { return IsCharacterOpen() || IsEquipmentOpen() || IsSkillOpen(); }
+	void UpdateWorld(bool moved);
+	void RenderWorld(HDC dc) const;
 	void UpdateSkills();
 	void RenderSkills(HDC dc) const;
 	void RenderSkillTray(HDC dc) const;
@@ -52,6 +56,9 @@ private:
 	UI* _inventory = nullptr;
 	UI* _shop = nullptr;
 	QuickSlots* _slots = nullptr;
+	std::string _visitCode;
+	uint64 _worldRevision = 0;
+	const wchar_t* _worldMessage = nullptr;
 	int _skillTab = 0;
 	Skills::Id _dragSkill = Skills::None;
 	POINT _dragStart{};

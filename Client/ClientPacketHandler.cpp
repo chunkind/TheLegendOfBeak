@@ -29,6 +29,19 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 	case S_EnterGame:
 		Handle_S_EnterGame(session, buffer, len);
 		break;
+	case S_World:
+	{
+		Protocol::S_World state;
+		constexpr int32 size = sizeof(PacketHeader);
+		if (!session || len != header.size || len < size || !state.ParseFromArray(buffer + size, len - size) ||
+			!state.capacity() || !state.players() || state.players() > state.capacity() ||
+			!Protocol::PlayerCharacter_IsValid(state.host()) || !Protocol::WorldResult_IsValid(state.result()))
+			break;
+		if (auto* scene = GET(SceneMgr)->GetGameScene())
+			scene->OnWorldState(session->World(), state);
+		session->ReceiveWorld(state);
+		break;
+	}
 	case S_CharacterPreview:
 	{
 		Protocol::S_CharacterPreview preview;

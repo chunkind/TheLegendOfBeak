@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "GameScene.h"
+#include "ServerSession.h"
 #include "Utils.h"
 #include "InputMgr.h"
 #include "TimeMgr.h"
@@ -420,6 +421,14 @@ void GameScene::Render(HDC hdc)
 	RenderUI(hdc);
 	if (owner) _quickSlots.RenderDrag(hdc, *owner);
 	RenderInteraction(hdc);
+	if (::GetTickCount64() < _worldNoticeUntil && !isDebugger && !_menu.IsOpen() && !_sleep)
+	{
+		const float x = GWinSizeX / 2.f;
+		Utils::DrawRectAlpha(hdc, { x, 36.f }, 336, 34, RGB(35, 57, 57), 225);
+		const auto align = ::SetTextAlign(hdc, TA_CENTER | TA_TOP);
+		Utils::DrawText(hdc, { x, 25.f }, _worldNotice, true, 16, RGB(255, 235, 186));
+		::SetTextAlign(hdc, align);
+	}
 	_menu.Render(hdc);
 	if (_progressUnavailable || _quickSlots.SaveUnavailable())
 	{
@@ -836,6 +845,8 @@ std::optional<Vec2Int> GameScene::GetMouseCell() const
 
 bool GameScene::CanAdjustWorld()
 {
+	const auto session = GET(NetMgr)->GetSession();
+	if (!session || !GET(NetMgr)->IsLocalServer() || session->World().visiting()) return false;
 	auto* player = GET(SceneMgr)->GetMyPlayer();
 	if (!player || player->info.resting() || _sleep || _menu.IsOpen() || _arcade.IsOpen() || _dialogue.HasSpeaker())
 		return false;
@@ -1007,6 +1018,30 @@ bool GameScene::RemoveActor(Actor* actor)
 	return true;
 }
 
+void GameScene::OnWorldState(const Protocol::S_World& previous, const Protocol::S_World& state)
+{
+	if (!previous.capacity()) return;
+	if (previous.visiting() != state.visiting())
+	{
+		// The next full snapshot may have the same map ID in a different world.
+		_changingWorld = true;
+		_menu.CloseWorldMenu();
+		GET(NetMgr)->DiscardPendingActions();
+		if (state.visiting())
+			_worldNotice = std::format(L"{}의 월드에 도착했어요", PlayerArt::Name(state.host()));
+		else if (state.result() == Protocol::WORLD_HOST_LEFT)
+			_worldNotice = L"친구가 나가서 내 월드로 돌아왔어요";
+		else
+			_worldNotice = L"내 월드로 돌아왔어요";
+	}
+	else if (previous.players() != state.players())
+	{
+		_worldNotice = state.players() > previous.players() ? L"친구가 월드에 들어왔어요" : L"친구가 월드를 떠났어요";
+	}
+	else return;
+	_worldNoticeUntil = ::GetTickCount64() + 2700;
+}
+
 void GameScene::SyncHomeDoor(uint32 elapsedMs)
 {
 	if (_door && elapsedMs < VillageMap::DoorEndMs)
@@ -1033,13 +1068,14 @@ void GameScene::Handle_S_ResidentSteps(const Protocol::S_ResidentSteps& pkt)
 void GameScene::LoadMap(VillageMap::Id map, bool revived, uint32 experienceLost)
 {
 	// A revival includes a fresh room snapshot, even for a defeat at home.
-	if (!revived && _tilemapActor && _mapId == map)
+	const bool transfer = std::exchange(_changingWorld, false);
+	if (!transfer && !revived && _tilemapActor && _mapId == map)
 		return;
 
 	_sleep.reset();
 	// Carry the open pose across the map change even when the next snapshot
 	// arrives in a later network tick.
-	const bool crossing = !revived && _door && _door->IsMoving() &&
+	const bool crossing = !transfer && !revived && _door && _door->IsMoving() &&
 		(VillageMap::IsHomeEntrance(_mapId, map) || VillageMap::IsHomeEntrance(map, _mapId));
 	_dialogue.Close();
 	_arcade.Close();
@@ -1051,7 +1087,7 @@ void GameScene::LoadMap(VillageMap::Id map, bool revived, uint32 experienceLost)
 	{
 		if (auto* shop = dynamic_cast<ShopUI*>(GetUIByName("ShopUI")); shop && shop->IsOpen())
 			shop->Close();
-		if (revived)
+		if (revived || transfer)
 		{
 			// Network dispatch precedes the current frame's outgoing inputs.
 			GET(NetMgr)->DiscardPendingActions();
