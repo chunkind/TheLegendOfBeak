@@ -7,6 +7,8 @@ class FishingUI
 {
 public:
 	bool Active() const { return _line.phase() == Protocol::FISH_WAIT || _line.phase() == Protocol::FISH_BITE; }
+	// Include the short wait for server confirmation after casting or reeling.
+	bool CastInProgress() const { return Active() || _pendingUntil > ::GetTickCount64(); }
 	void Receive(const Protocol::S_Fish& state, const MyPlayer* owner);
 	Protocol::ITEM_TYPE LastCatch() const { return _lastCatch; }
 	bool Update(MyPlayer& player);

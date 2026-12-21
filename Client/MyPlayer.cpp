@@ -156,11 +156,6 @@ void MyPlayer::TickInput()
 		_keyPressed = false;
 	}
 
-	// 디버그 모드
-	if (GET(InputMgr)->GetButtonUp(KeyType::P)) {
-		scene->ToggleDebugger();
-	}
-
 	if (GET(InputMgr)->GetButtonDown(KeyType::I))
 	{
 		Scene* scene = GET(SceneMgr)->GetCurrentScene();

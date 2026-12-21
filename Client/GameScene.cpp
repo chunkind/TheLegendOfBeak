@@ -82,18 +82,25 @@ struct GameScene::DebugGrid
 		{ 303, 95, 38, L"겨울", Change::Season, int(Seasons::Season::Winter) },
 	};
 	int controlsTop = -1; // Hit-test exactly where the last frame drew the panel.
+	bool weatherOnly = false;
+
+	bool Enabled(const Control& button) const
+	{
+		return !weatherOnly || button.change == Change::Weather;
+	}
 
 	static int Minute()
 	{
 		return int((DayClock::WorldMillis() % DayClock::DayMs) / (DayClock::HourMs / 60));
 	}
 
-	static const Control* Hovered(int top)
+	const Control* Hovered(int top) const
 	{
 		const auto* input = GET(InputMgr);
 		if (top < 0 || !input->IsMouseInViewport()) return nullptr;
 		for (const auto& control : Controls)
 		{
+			if (!Enabled(control)) continue;
 			const auto rect = control.Bounds(top);
 			if (::PtInRect(&rect, input->GetMousePos())) return &control;
 		}
@@ -251,6 +258,8 @@ struct GameScene::DebugGrid
 			const bool manual = DayClock::DebugTimeActive();
 			const auto weather = DayClock::DebugWeather();
 			const auto day = DayClock::DayOfYear();
+			// Do not change the calendar or freeze/thaw the water under an active line.
+			weatherOnly = player && player->FishingLine().CastInProgress();
 			const auto* hover = Hovered(top);
 			const auto brush = static_cast<HBRUSH>(::GetStockObject(DC_BRUSH));
 			auto label = [&](RECT rect, const wchar_t* value, COLORREF color)
@@ -273,6 +282,11 @@ struct GameScene::DebugGrid
 					(button.change == Change::Weather && unsigned(button.value) == weather);
 				const bool hot = hover == &button;
 				const RECT r = button.Bounds(top);
+				if (!Enabled(button))
+				{
+					label(r, button.label, active ? beige : RGB(168, 143, 122));
+					continue;
+				}
 				::SetDCBrushColor(dc, active ? gold : hot ? RGB(132, 80, 62) : RGB(80, 51, 56));
 				::FillRect(dc, &r, brush);
 				::SetDCBrushColor(dc, hot ? ivory : active ? RGB(229, 171, 89) : RGB(174, 120, 85));
@@ -362,8 +376,21 @@ void GameScene::Update()
 	else
 	{
 		auto* player = QuickSlotPlayer();
-		if (!player || GetUIByName("Inven")->IsVisible() || !player->FishingLine().Update(*player))
+		auto* line = player && !GetUIByName("Inven")->IsVisible() ? &player->FishingLine() : nullptr;
+		// Check before Update so a click closing the tackle window cannot reach the panel.
+		const bool fishing = line && line->CastInProgress();
+		if (!line || !line->Update(*player))
 			action = _menu.Update();
+
+		// Handle the overlay before fishing captures gameplay input (including Space and Esc).
+		if (action == GameMenuUI::Action::Pass || fishing)
+		{
+			auto* input = GET(InputMgr);
+			if (player && input->GetButtonUp(KeyType::P))
+				ToggleDebugger();
+			if (_debugGrid && input->GetButtonDown(KeyType::LeftMouse) && CanAdjustWorld())
+				_debugGrid->Click();
+		}
 	}
 	if (action == GameMenuUI::Action::MainMenu)
 	{
@@ -375,11 +402,6 @@ void GameScene::Update()
 		::PostMessageW(GET(Core)->GetHwnd(), WM_CLOSE, 0, 0);
 		return;
 	}
-
-	// These controls use only the left mouse button. Movement and hotkeys stay live.
-	if (_debugGrid && action == GameMenuUI::Action::Pass &&
-		GET(InputMgr)->GetButtonDown(KeyType::LeftMouse) && CanAdjustWorld())
-		_debugGrid->Click();
 
 	// Keep the world and the connection live while a modal owns input.
 	GET(InputMgr)->SetCaptured(action == GameMenuUI::Action::Consume);

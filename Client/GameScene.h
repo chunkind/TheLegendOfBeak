@@ -85,13 +85,13 @@ public:
 
 	bool CanGo(Vec2Int cellPos);
 	Vec2 ConvertPos(Vec2Int cellPos);
-	void ToggleDebugger();
 
 	//class ShopUI* GetShopUI() { return _shopUI; }
 
 private:
 	struct DebugGrid;
 	std::unique_ptr<DebugGrid> _debugGrid;
+	void ToggleDebugger();
 	bool CanAdjustWorld();
 	void RenderDebugger(HDC hdc);
 	void RenderDebugGrid(HDC hdc, std::optional<Vec2Int> mouseCell);
