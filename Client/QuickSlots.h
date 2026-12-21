@@ -1,7 +1,6 @@
 ﻿#pragma once
-#include "../Common/Skills.h"
+#include "LocalProfile.h"
 #include <array>
-#include <string>
 
 class Inven;
 class MyPlayer;
@@ -14,7 +13,7 @@ public:
 	static constexpr int HintY = Top - 30;
 
 	void Bind(Inven& inventory, UI& shop);
-	void LoadBindings(const std::wstring& path, const MyPlayer& player);
+	void LoadBindings(const QuickSlotStore& store, const MyPlayer& player);
 	bool SaveUnavailable() const { return _saveUnavailable; }
 	void Update(MyPlayer* player);
 	void Render(HDC dc, MyPlayer& player, bool editingSkills = false);
@@ -36,13 +35,13 @@ private:
 	void Drop(int to);
 
 	// Store types, never bag indices. Depleting a stack compacts the inventory.
-	using ItemTray = std::array<Protocol::ITEM_TYPE, 4>;
-	using SkillTray = std::array<Skills::Id, 4>;
+	using ItemTray = QuickSlotStore::ItemTray;
+	using SkillTray = QuickSlotStore::SkillTray;
 	static constexpr ItemTray DefaultItems{ Protocol::ITEM_TYPE_HP_POTION, Protocol::ITEM_TYPE_MP_POTION };
 	static constexpr SkillTray DefaultSkills{ Skills::Basic };
 	ItemTray _items = DefaultItems;
 	SkillTray _skills = DefaultSkills;
-	std::wstring _bindingsPath;
+	QuickSlotStore _store;
 	bool _saveUnavailable = false;
 	template<class Id> void Assign(std::array<Id, 4>& tray, int index, Id id);
 	void SaveBindings();

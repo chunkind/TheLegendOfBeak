@@ -3,6 +3,7 @@
 #include "GameSessionManager.h"
 #include "ServerPacketHandler.h"
 #include "GameRoom.h"
+#include "Player.h"
 
 void GameSession::OnConnected()
 {
@@ -11,11 +12,23 @@ void GameSession::OnConnected()
 	Send(ServerPacketHandler::Make_S_EnterGame());
 }
 
-void GameSession::EnterGame(const std::string& profileId)
+void GameSession::PreviewCharacter(const Protocol::C_CharacterPreview& request)
+{
+	const auto character = request.character();
+	if (!IsConnected() || _entered || !Protocol::PlayerCharacter_IsValid(character) || _previewed[character])
+		return;
+
+	Protocol::S_CharacterPreview preview;
+	if (!Player::ReadPreview(request, preview)) return;
+	_previewed[character] = true;
+	Send(ServerPacketHandler::MakeSendBuffer(preview, S_CharacterPreview));
+}
+
+void GameSession::EnterGame(const Protocol::C_EnterGame& request)
 {
 	if (!IsConnected() || _entered) return;
 	_entered = true;
-	GRooms.at(VillageMap::Data().startMap)->EnterRoom(GetSessionRef(), profileId);
+	GRooms.at(VillageMap::Data().startMap)->EnterRoom(GetSessionRef(), request);
 }
 
 void GameSession::OnDisconnected()

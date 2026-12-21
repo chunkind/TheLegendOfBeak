@@ -164,7 +164,7 @@ private:
 	SpriteActor* _placing = nullptr;
 	SpriteActor* _selected = nullptr;
 	SpriteActor* _preview = nullptr;
-	Sprite* _hari = nullptr;
+	Sprite* _playerPreview = nullptr;
 	bool _previewOn = false;
 	Vec2Int _previewCell{ -1, -1 };
 	bool _pan = false, _grid = true, _confirmReload = false, _menu = false;

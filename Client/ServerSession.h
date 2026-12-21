@@ -1,12 +1,22 @@
 #pragma once
 #include "ClientPacketHandler.h"
-#include "../Common/SaveFile.h"
+#include "LocalProfile.h"
+#include <array>
+#include <optional>
 
 class ServerSession : public PacketSession
 {
 public:
-	void EnterGame();
-	const std::wstring& BindingsPath() const { return _bindingsPath; }
+	void RequestPreviews();
+	void ReceivePreview(const Protocol::S_CharacterPreview& preview);
+	bool EnterGame(Protocol::PlayerCharacter character);
+	bool Ready() const { return _ready; }
+	const Protocol::S_CharacterPreview* Preview(Protocol::PlayerCharacter character) const
+	{
+		const auto& preview = _profiles[character].preview;
+		return preview ? &*preview : nullptr;
+	}
+	const QuickSlotStore& Bindings() const { return _bindings; }
 
 	~ServerSession()
 	{
@@ -34,8 +44,13 @@ public:
 	}
 
 private:
-	std::string OpenProfile();
-	SaveFile::Lease _profileLease;
-	std::wstring _bindingsPath;
+	struct Profile
+	{
+		LocalProfile local;
+		std::optional<Protocol::S_CharacterPreview> preview;
+	};
+	std::array<Profile, Protocol::PlayerCharacter_ARRAYSIZE> _profiles{};
+	bool _ready = false;
+	QuickSlotStore _bindings;
 	bool _entered = false;
 };

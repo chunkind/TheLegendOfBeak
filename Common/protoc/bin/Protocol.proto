@@ -14,6 +14,7 @@ message S_EnterGame
 message C_EnterGame
 {
 	bytes profile_id = 1;
+	PlayerCharacter character = 2;
 }
 
 message InventoryItem
@@ -247,10 +248,12 @@ message S_LevelUp
 // Change only one slot. GEAR_NONE explicitly clears the selected slot.
 message C_Equip
 {
+	reserved 3; // Legacy one-piece outfit.
 	oneof slot
 	{
 		GearItem weapon = 1;
-		GearItem armor = 2;
+		GearItem top = 2;
+		GearItem bottom = 4;
 	}
 }
 
@@ -258,9 +261,11 @@ message S_Equipment
 {
 	uint64 player_id = 1;
 	GearItem weapon = 2;
-	GearItem armor = 3;
+	GearItem top = 3;
 	int32 attack = 4;
 	int32 defence = 5;
+	reserved 6;
+	GearItem bottom = 7;
 }
 
 // The server selects any targets from the caster's position and direction.
@@ -294,7 +299,7 @@ message SkillProgress
 	optional int32 money = 5;
 	repeated InventoryItem inventory = 6;
 	optional GearItem weapon = 7;
-	optional GearItem armor = 8;
+	optional GearItem top = 8; // Former armor slot.
 
 	// Version 3. Last standing cell confirmed by the server.
 	optional uint32 map_id = 9;
@@ -305,6 +310,12 @@ message SkillProgress
 	// Version 4. Store current values, including zero MP. Maxima come from the level.
 	optional int32 hp = 13;
 	optional int32 mp = 14;
+
+	// Version 5. A manual cosmetic choice independent of armor and the world calendar.
+	optional GearItem legacy_outfit = 15;
+
+	// Version 6. Each clothing slot can be cleared independently.
+	optional GearItem bottom = 16;
 }
 
 // Public animation only. Damage and healing use the normal combat events.
@@ -314,4 +325,21 @@ message S_SkillCast
 	uint32 skill = 2;
 	DIR_TYPE dir = 3;
 	uint32 duration_ms = 4;
+}
+
+// Read-only title screen lookup. Each character can have a different local profile.
+message C_CharacterPreview
+{
+	bytes profile_id = 1;
+	PlayerCharacter character = 2;
+}
+
+message S_CharacterPreview
+{
+	PlayerCharacter character = 1;
+	uint32 level = 2;
+	GearItem weapon = 3;
+	GearItem top = 4;
+	GearItem bottom = 5;
+	bool available = 6; // New characters are available at level one with empty slots.
 }

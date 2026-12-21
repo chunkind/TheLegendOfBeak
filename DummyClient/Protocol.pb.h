@@ -63,6 +63,9 @@ extern C_Attack_ArrowDefaultTypeInternal _C_Attack_Arrow_default_instance_;
 class C_Buy;
 struct C_BuyDefaultTypeInternal;
 extern C_BuyDefaultTypeInternal _C_Buy_default_instance_;
+class C_CharacterPreview;
+struct C_CharacterPreviewDefaultTypeInternal;
+extern C_CharacterPreviewDefaultTypeInternal _C_CharacterPreview_default_instance_;
 class C_DebugWorld;
 struct C_DebugWorldDefaultTypeInternal;
 extern C_DebugWorldDefaultTypeInternal _C_DebugWorld_default_instance_;
@@ -111,6 +114,9 @@ extern S_BedHealDefaultTypeInternal _S_BedHeal_default_instance_;
 class S_Buy;
 struct S_BuyDefaultTypeInternal;
 extern S_BuyDefaultTypeInternal _S_Buy_default_instance_;
+class S_CharacterPreview;
+struct S_CharacterPreviewDefaultTypeInternal;
+extern S_CharacterPreviewDefaultTypeInternal _S_CharacterPreview_default_instance_;
 class S_DebugWorld;
 struct S_DebugWorldDefaultTypeInternal;
 extern S_DebugWorldDefaultTypeInternal _S_DebugWorld_default_instance_;
@@ -169,6 +175,7 @@ template<> ::Protocol::C_ArcadePlay* Arena::CreateMaybeMessage<::Protocol::C_Arc
 template<> ::Protocol::C_Attack* Arena::CreateMaybeMessage<::Protocol::C_Attack>(Arena*);
 template<> ::Protocol::C_Attack_Arrow* Arena::CreateMaybeMessage<::Protocol::C_Attack_Arrow>(Arena*);
 template<> ::Protocol::C_Buy* Arena::CreateMaybeMessage<::Protocol::C_Buy>(Arena*);
+template<> ::Protocol::C_CharacterPreview* Arena::CreateMaybeMessage<::Protocol::C_CharacterPreview>(Arena*);
 template<> ::Protocol::C_DebugWorld* Arena::CreateMaybeMessage<::Protocol::C_DebugWorld>(Arena*);
 template<> ::Protocol::C_EnterGame* Arena::CreateMaybeMessage<::Protocol::C_EnterGame>(Arena*);
 template<> ::Protocol::C_Equip* Arena::CreateMaybeMessage<::Protocol::C_Equip>(Arena*);
@@ -185,6 +192,7 @@ template<> ::Protocol::S_Attack* Arena::CreateMaybeMessage<::Protocol::S_Attack>
 template<> ::Protocol::S_Attack_Arrow* Arena::CreateMaybeMessage<::Protocol::S_Attack_Arrow>(Arena*);
 template<> ::Protocol::S_BedHeal* Arena::CreateMaybeMessage<::Protocol::S_BedHeal>(Arena*);
 template<> ::Protocol::S_Buy* Arena::CreateMaybeMessage<::Protocol::S_Buy>(Arena*);
+template<> ::Protocol::S_CharacterPreview* Arena::CreateMaybeMessage<::Protocol::S_CharacterPreview>(Arena*);
 template<> ::Protocol::S_DebugWorld* Arena::CreateMaybeMessage<::Protocol::S_DebugWorld>(Arena*);
 template<> ::Protocol::S_EnterGame* Arena::CreateMaybeMessage<::Protocol::S_EnterGame>(Arena*);
 template<> ::Protocol::S_Equipment* Arena::CreateMaybeMessage<::Protocol::S_Equipment>(Arena*);
@@ -542,6 +550,7 @@ class C_EnterGame final :
 
   enum : int {
     kProfileIdFieldNumber = 1,
+    kCharacterFieldNumber = 2,
   };
   // bytes profile_id = 1;
   void clear_profile_id();
@@ -557,6 +566,15 @@ class C_EnterGame final :
   std::string* _internal_mutable_profile_id();
   public:
 
+  // .Protocol.PlayerCharacter character = 2;
+  void clear_character();
+  ::Protocol::PlayerCharacter character() const;
+  void set_character(::Protocol::PlayerCharacter value);
+  private:
+  ::Protocol::PlayerCharacter _internal_character() const;
+  void _internal_set_character(::Protocol::PlayerCharacter value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.C_EnterGame)
  private:
   class _Internal;
@@ -566,6 +584,7 @@ class C_EnterGame final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr profile_id_;
+    int character_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -5809,7 +5828,8 @@ class C_Equip final :
   }
   enum SlotCase {
     kWeapon = 1,
-    kArmor = 2,
+    kTop = 2,
+    kBottom = 4,
     SLOT_NOT_SET = 0,
   };
 
@@ -5892,7 +5912,8 @@ class C_Equip final :
 
   enum : int {
     kWeaponFieldNumber = 1,
-    kArmorFieldNumber = 2,
+    kTopFieldNumber = 2,
+    kBottomFieldNumber = 4,
   };
   // .Protocol.GearItem weapon = 1;
   bool has_weapon() const;
@@ -5907,17 +5928,30 @@ class C_Equip final :
   void _internal_set_weapon(::Protocol::GearItem value);
   public:
 
-  // .Protocol.GearItem armor = 2;
-  bool has_armor() const;
+  // .Protocol.GearItem top = 2;
+  bool has_top() const;
   private:
-  bool _internal_has_armor() const;
+  bool _internal_has_top() const;
   public:
-  void clear_armor();
-  ::Protocol::GearItem armor() const;
-  void set_armor(::Protocol::GearItem value);
+  void clear_top();
+  ::Protocol::GearItem top() const;
+  void set_top(::Protocol::GearItem value);
   private:
-  ::Protocol::GearItem _internal_armor() const;
-  void _internal_set_armor(::Protocol::GearItem value);
+  ::Protocol::GearItem _internal_top() const;
+  void _internal_set_top(::Protocol::GearItem value);
+  public:
+
+  // .Protocol.GearItem bottom = 4;
+  bool has_bottom() const;
+  private:
+  bool _internal_has_bottom() const;
+  public:
+  void clear_bottom();
+  ::Protocol::GearItem bottom() const;
+  void set_bottom(::Protocol::GearItem value);
+  private:
+  ::Protocol::GearItem _internal_bottom() const;
+  void _internal_set_bottom(::Protocol::GearItem value);
   public:
 
   void clear_slot();
@@ -5926,7 +5960,8 @@ class C_Equip final :
  private:
   class _Internal;
   void set_has_weapon();
-  void set_has_armor();
+  void set_has_top();
+  void set_has_bottom();
 
   inline bool has_slot() const;
   inline void clear_has_slot();
@@ -5939,7 +5974,8 @@ class C_Equip final :
       constexpr SlotUnion() : _constinit_{} {}
         ::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized _constinit_;
       int weapon_;
-      int armor_;
+      int top_;
+      int bottom_;
     } slot_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     uint32_t _oneof_case_[1];
@@ -6073,9 +6109,10 @@ class S_Equipment final :
   enum : int {
     kPlayerIdFieldNumber = 1,
     kWeaponFieldNumber = 2,
-    kArmorFieldNumber = 3,
+    kTopFieldNumber = 3,
     kAttackFieldNumber = 4,
     kDefenceFieldNumber = 5,
+    kBottomFieldNumber = 7,
   };
   // uint64 player_id = 1;
   void clear_player_id();
@@ -6095,13 +6132,13 @@ class S_Equipment final :
   void _internal_set_weapon(::Protocol::GearItem value);
   public:
 
-  // .Protocol.GearItem armor = 3;
-  void clear_armor();
-  ::Protocol::GearItem armor() const;
-  void set_armor(::Protocol::GearItem value);
+  // .Protocol.GearItem top = 3;
+  void clear_top();
+  ::Protocol::GearItem top() const;
+  void set_top(::Protocol::GearItem value);
   private:
-  ::Protocol::GearItem _internal_armor() const;
-  void _internal_set_armor(::Protocol::GearItem value);
+  ::Protocol::GearItem _internal_top() const;
+  void _internal_set_top(::Protocol::GearItem value);
   public:
 
   // int32 attack = 4;
@@ -6122,6 +6159,15 @@ class S_Equipment final :
   void _internal_set_defence(int32_t value);
   public:
 
+  // .Protocol.GearItem bottom = 7;
+  void clear_bottom();
+  ::Protocol::GearItem bottom() const;
+  void set_bottom(::Protocol::GearItem value);
+  private:
+  ::Protocol::GearItem _internal_bottom() const;
+  void _internal_set_bottom(::Protocol::GearItem value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_Equipment)
  private:
   class _Internal;
@@ -6132,9 +6178,10 @@ class S_Equipment final :
   struct Impl_ {
     uint64_t player_id_;
     int weapon_;
-    int armor_;
+    int top_;
     int32_t attack_;
     int32_t defence_;
+    int bottom_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -6660,13 +6707,15 @@ class SkillProgress final :
     kExperienceFieldNumber = 2,
     kMoneyFieldNumber = 5,
     kWeaponFieldNumber = 7,
-    kArmorFieldNumber = 8,
+    kTopFieldNumber = 8,
     kMapIdFieldNumber = 9,
     kPosXFieldNumber = 10,
     kPosYFieldNumber = 11,
     kDirFieldNumber = 12,
     kHpFieldNumber = 13,
     kMpFieldNumber = 14,
+    kLegacyOutfitFieldNumber = 15,
+    kBottomFieldNumber = 16,
   };
   // repeated uint32 ranks = 3;
   int ranks_size() const;
@@ -6774,17 +6823,17 @@ class SkillProgress final :
   void _internal_set_weapon(::Protocol::GearItem value);
   public:
 
-  // optional .Protocol.GearItem armor = 8;
-  bool has_armor() const;
+  // optional .Protocol.GearItem top = 8;
+  bool has_top() const;
   private:
-  bool _internal_has_armor() const;
+  bool _internal_has_top() const;
   public:
-  void clear_armor();
-  ::Protocol::GearItem armor() const;
-  void set_armor(::Protocol::GearItem value);
+  void clear_top();
+  ::Protocol::GearItem top() const;
+  void set_top(::Protocol::GearItem value);
   private:
-  ::Protocol::GearItem _internal_armor() const;
-  void _internal_set_armor(::Protocol::GearItem value);
+  ::Protocol::GearItem _internal_top() const;
+  void _internal_set_top(::Protocol::GearItem value);
   public:
 
   // optional uint32 map_id = 9;
@@ -6865,6 +6914,32 @@ class SkillProgress final :
   void _internal_set_mp(int32_t value);
   public:
 
+  // optional .Protocol.GearItem legacy_outfit = 15;
+  bool has_legacy_outfit() const;
+  private:
+  bool _internal_has_legacy_outfit() const;
+  public:
+  void clear_legacy_outfit();
+  ::Protocol::GearItem legacy_outfit() const;
+  void set_legacy_outfit(::Protocol::GearItem value);
+  private:
+  ::Protocol::GearItem _internal_legacy_outfit() const;
+  void _internal_set_legacy_outfit(::Protocol::GearItem value);
+  public:
+
+  // optional .Protocol.GearItem bottom = 16;
+  bool has_bottom() const;
+  private:
+  bool _internal_has_bottom() const;
+  public:
+  void clear_bottom();
+  ::Protocol::GearItem bottom() const;
+  void set_bottom(::Protocol::GearItem value);
+  private:
+  ::Protocol::GearItem _internal_bottom() const;
+  void _internal_set_bottom(::Protocol::GearItem value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.SkillProgress)
  private:
   class _Internal;
@@ -6884,13 +6959,15 @@ class SkillProgress final :
     uint32_t experience_;
     int32_t money_;
     int weapon_;
-    int armor_;
+    int top_;
     uint32_t map_id_;
     int32_t pos_x_;
     int32_t pos_y_;
     int dir_;
     int32_t hp_;
     int32_t mp_;
+    int legacy_outfit_;
+    int bottom_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_Protocol_2eproto;
@@ -7076,6 +7153,373 @@ class S_SkillCast final :
   union { Impl_ _impl_; };
   friend struct ::TableStruct_Protocol_2eproto;
 };
+// -------------------------------------------------------------------
+
+class C_CharacterPreview final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_CharacterPreview) */ {
+ public:
+  inline C_CharacterPreview() : C_CharacterPreview(nullptr) {}
+  ~C_CharacterPreview() override;
+  explicit PROTOBUF_CONSTEXPR C_CharacterPreview(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  C_CharacterPreview(const C_CharacterPreview& from);
+  C_CharacterPreview(C_CharacterPreview&& from) noexcept
+    : C_CharacterPreview() {
+    *this = ::std::move(from);
+  }
+
+  inline C_CharacterPreview& operator=(const C_CharacterPreview& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_CharacterPreview& operator=(C_CharacterPreview&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const C_CharacterPreview& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const C_CharacterPreview* internal_default_instance() {
+    return reinterpret_cast<const C_CharacterPreview*>(
+               &_C_CharacterPreview_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    38;
+
+  friend void swap(C_CharacterPreview& a, C_CharacterPreview& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_CharacterPreview* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_CharacterPreview* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  C_CharacterPreview* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<C_CharacterPreview>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const C_CharacterPreview& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const C_CharacterPreview& from) {
+    C_CharacterPreview::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_CharacterPreview* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_CharacterPreview";
+  }
+  protected:
+  explicit C_CharacterPreview(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kProfileIdFieldNumber = 1,
+    kCharacterFieldNumber = 2,
+  };
+  // bytes profile_id = 1;
+  void clear_profile_id();
+  const std::string& profile_id() const;
+  template <typename ArgT0 = const std::string&, typename... ArgT>
+  void set_profile_id(ArgT0&& arg0, ArgT... args);
+  std::string* mutable_profile_id();
+  PROTOBUF_NODISCARD std::string* release_profile_id();
+  void set_allocated_profile_id(std::string* profile_id);
+  private:
+  const std::string& _internal_profile_id() const;
+  inline PROTOBUF_ALWAYS_INLINE void _internal_set_profile_id(const std::string& value);
+  std::string* _internal_mutable_profile_id();
+  public:
+
+  // .Protocol.PlayerCharacter character = 2;
+  void clear_character();
+  ::Protocol::PlayerCharacter character() const;
+  void set_character(::Protocol::PlayerCharacter value);
+  private:
+  ::Protocol::PlayerCharacter _internal_character() const;
+  void _internal_set_character(::Protocol::PlayerCharacter value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_CharacterPreview)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::ArenaStringPtr profile_id_;
+    int character_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_CharacterPreview final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_CharacterPreview) */ {
+ public:
+  inline S_CharacterPreview() : S_CharacterPreview(nullptr) {}
+  ~S_CharacterPreview() override;
+  explicit PROTOBUF_CONSTEXPR S_CharacterPreview(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  S_CharacterPreview(const S_CharacterPreview& from);
+  S_CharacterPreview(S_CharacterPreview&& from) noexcept
+    : S_CharacterPreview() {
+    *this = ::std::move(from);
+  }
+
+  inline S_CharacterPreview& operator=(const S_CharacterPreview& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_CharacterPreview& operator=(S_CharacterPreview&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const S_CharacterPreview& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const S_CharacterPreview* internal_default_instance() {
+    return reinterpret_cast<const S_CharacterPreview*>(
+               &_S_CharacterPreview_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    39;
+
+  friend void swap(S_CharacterPreview& a, S_CharacterPreview& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_CharacterPreview* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_CharacterPreview* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  S_CharacterPreview* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<S_CharacterPreview>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const S_CharacterPreview& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const S_CharacterPreview& from) {
+    S_CharacterPreview::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_CharacterPreview* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_CharacterPreview";
+  }
+  protected:
+  explicit S_CharacterPreview(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kCharacterFieldNumber = 1,
+    kLevelFieldNumber = 2,
+    kWeaponFieldNumber = 3,
+    kTopFieldNumber = 4,
+    kBottomFieldNumber = 5,
+    kAvailableFieldNumber = 6,
+  };
+  // .Protocol.PlayerCharacter character = 1;
+  void clear_character();
+  ::Protocol::PlayerCharacter character() const;
+  void set_character(::Protocol::PlayerCharacter value);
+  private:
+  ::Protocol::PlayerCharacter _internal_character() const;
+  void _internal_set_character(::Protocol::PlayerCharacter value);
+  public:
+
+  // uint32 level = 2;
+  void clear_level();
+  uint32_t level() const;
+  void set_level(uint32_t value);
+  private:
+  uint32_t _internal_level() const;
+  void _internal_set_level(uint32_t value);
+  public:
+
+  // .Protocol.GearItem weapon = 3;
+  void clear_weapon();
+  ::Protocol::GearItem weapon() const;
+  void set_weapon(::Protocol::GearItem value);
+  private:
+  ::Protocol::GearItem _internal_weapon() const;
+  void _internal_set_weapon(::Protocol::GearItem value);
+  public:
+
+  // .Protocol.GearItem top = 4;
+  void clear_top();
+  ::Protocol::GearItem top() const;
+  void set_top(::Protocol::GearItem value);
+  private:
+  ::Protocol::GearItem _internal_top() const;
+  void _internal_set_top(::Protocol::GearItem value);
+  public:
+
+  // .Protocol.GearItem bottom = 5;
+  void clear_bottom();
+  ::Protocol::GearItem bottom() const;
+  void set_bottom(::Protocol::GearItem value);
+  private:
+  ::Protocol::GearItem _internal_bottom() const;
+  void _internal_set_bottom(::Protocol::GearItem value);
+  public:
+
+  // bool available = 6;
+  void clear_available();
+  bool available() const;
+  void set_available(bool value);
+  private:
+  bool _internal_available() const;
+  void _internal_set_available(bool value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_CharacterPreview)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    int character_;
+    uint32_t level_;
+    int weapon_;
+    int top_;
+    int bottom_;
+    bool available_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
 // ===================================================================
 
 
@@ -7179,6 +7623,26 @@ inline void C_EnterGame::set_allocated_profile_id(std::string* profile_id) {
   }
 #endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
   // @@protoc_insertion_point(field_set_allocated:Protocol.C_EnterGame.profile_id)
+}
+
+// .Protocol.PlayerCharacter character = 2;
+inline void C_EnterGame::clear_character() {
+  _impl_.character_ = 0;
+}
+inline ::Protocol::PlayerCharacter C_EnterGame::_internal_character() const {
+  return static_cast< ::Protocol::PlayerCharacter >(_impl_.character_);
+}
+inline ::Protocol::PlayerCharacter C_EnterGame::character() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_EnterGame.character)
+  return _internal_character();
+}
+inline void C_EnterGame::_internal_set_character(::Protocol::PlayerCharacter value) {
+  
+  _impl_.character_ = value;
+}
+inline void C_EnterGame::set_character(::Protocol::PlayerCharacter value) {
+  _internal_set_character(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_EnterGame.character)
 }
 
 // -------------------------------------------------------------------
@@ -9665,42 +10129,80 @@ inline void C_Equip::set_weapon(::Protocol::GearItem value) {
   // @@protoc_insertion_point(field_set:Protocol.C_Equip.weapon)
 }
 
-// .Protocol.GearItem armor = 2;
-inline bool C_Equip::_internal_has_armor() const {
-  return slot_case() == kArmor;
+// .Protocol.GearItem top = 2;
+inline bool C_Equip::_internal_has_top() const {
+  return slot_case() == kTop;
 }
-inline bool C_Equip::has_armor() const {
-  return _internal_has_armor();
+inline bool C_Equip::has_top() const {
+  return _internal_has_top();
 }
-inline void C_Equip::set_has_armor() {
-  _impl_._oneof_case_[0] = kArmor;
+inline void C_Equip::set_has_top() {
+  _impl_._oneof_case_[0] = kTop;
 }
-inline void C_Equip::clear_armor() {
-  if (_internal_has_armor()) {
-    _impl_.slot_.armor_ = 0;
+inline void C_Equip::clear_top() {
+  if (_internal_has_top()) {
+    _impl_.slot_.top_ = 0;
     clear_has_slot();
   }
 }
-inline ::Protocol::GearItem C_Equip::_internal_armor() const {
-  if (_internal_has_armor()) {
-    return static_cast< ::Protocol::GearItem >(_impl_.slot_.armor_);
+inline ::Protocol::GearItem C_Equip::_internal_top() const {
+  if (_internal_has_top()) {
+    return static_cast< ::Protocol::GearItem >(_impl_.slot_.top_);
   }
   return static_cast< ::Protocol::GearItem >(0);
 }
-inline ::Protocol::GearItem C_Equip::armor() const {
-  // @@protoc_insertion_point(field_get:Protocol.C_Equip.armor)
-  return _internal_armor();
+inline ::Protocol::GearItem C_Equip::top() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Equip.top)
+  return _internal_top();
 }
-inline void C_Equip::_internal_set_armor(::Protocol::GearItem value) {
-  if (!_internal_has_armor()) {
+inline void C_Equip::_internal_set_top(::Protocol::GearItem value) {
+  if (!_internal_has_top()) {
     clear_slot();
-    set_has_armor();
+    set_has_top();
   }
-  _impl_.slot_.armor_ = value;
+  _impl_.slot_.top_ = value;
 }
-inline void C_Equip::set_armor(::Protocol::GearItem value) {
-  _internal_set_armor(value);
-  // @@protoc_insertion_point(field_set:Protocol.C_Equip.armor)
+inline void C_Equip::set_top(::Protocol::GearItem value) {
+  _internal_set_top(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Equip.top)
+}
+
+// .Protocol.GearItem bottom = 4;
+inline bool C_Equip::_internal_has_bottom() const {
+  return slot_case() == kBottom;
+}
+inline bool C_Equip::has_bottom() const {
+  return _internal_has_bottom();
+}
+inline void C_Equip::set_has_bottom() {
+  _impl_._oneof_case_[0] = kBottom;
+}
+inline void C_Equip::clear_bottom() {
+  if (_internal_has_bottom()) {
+    _impl_.slot_.bottom_ = 0;
+    clear_has_slot();
+  }
+}
+inline ::Protocol::GearItem C_Equip::_internal_bottom() const {
+  if (_internal_has_bottom()) {
+    return static_cast< ::Protocol::GearItem >(_impl_.slot_.bottom_);
+  }
+  return static_cast< ::Protocol::GearItem >(0);
+}
+inline ::Protocol::GearItem C_Equip::bottom() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Equip.bottom)
+  return _internal_bottom();
+}
+inline void C_Equip::_internal_set_bottom(::Protocol::GearItem value) {
+  if (!_internal_has_bottom()) {
+    clear_slot();
+    set_has_bottom();
+  }
+  _impl_.slot_.bottom_ = value;
+}
+inline void C_Equip::set_bottom(::Protocol::GearItem value) {
+  _internal_set_bottom(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Equip.bottom)
 }
 
 inline bool C_Equip::has_slot() const {
@@ -9756,24 +10258,24 @@ inline void S_Equipment::set_weapon(::Protocol::GearItem value) {
   // @@protoc_insertion_point(field_set:Protocol.S_Equipment.weapon)
 }
 
-// .Protocol.GearItem armor = 3;
-inline void S_Equipment::clear_armor() {
-  _impl_.armor_ = 0;
+// .Protocol.GearItem top = 3;
+inline void S_Equipment::clear_top() {
+  _impl_.top_ = 0;
 }
-inline ::Protocol::GearItem S_Equipment::_internal_armor() const {
-  return static_cast< ::Protocol::GearItem >(_impl_.armor_);
+inline ::Protocol::GearItem S_Equipment::_internal_top() const {
+  return static_cast< ::Protocol::GearItem >(_impl_.top_);
 }
-inline ::Protocol::GearItem S_Equipment::armor() const {
-  // @@protoc_insertion_point(field_get:Protocol.S_Equipment.armor)
-  return _internal_armor();
+inline ::Protocol::GearItem S_Equipment::top() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Equipment.top)
+  return _internal_top();
 }
-inline void S_Equipment::_internal_set_armor(::Protocol::GearItem value) {
+inline void S_Equipment::_internal_set_top(::Protocol::GearItem value) {
   
-  _impl_.armor_ = value;
+  _impl_.top_ = value;
 }
-inline void S_Equipment::set_armor(::Protocol::GearItem value) {
-  _internal_set_armor(value);
-  // @@protoc_insertion_point(field_set:Protocol.S_Equipment.armor)
+inline void S_Equipment::set_top(::Protocol::GearItem value) {
+  _internal_set_top(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Equipment.top)
 }
 
 // int32 attack = 4;
@@ -9814,6 +10316,26 @@ inline void S_Equipment::_internal_set_defence(int32_t value) {
 inline void S_Equipment::set_defence(int32_t value) {
   _internal_set_defence(value);
   // @@protoc_insertion_point(field_set:Protocol.S_Equipment.defence)
+}
+
+// .Protocol.GearItem bottom = 7;
+inline void S_Equipment::clear_bottom() {
+  _impl_.bottom_ = 0;
+}
+inline ::Protocol::GearItem S_Equipment::_internal_bottom() const {
+  return static_cast< ::Protocol::GearItem >(_impl_.bottom_);
+}
+inline ::Protocol::GearItem S_Equipment::bottom() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Equipment.bottom)
+  return _internal_bottom();
+}
+inline void S_Equipment::_internal_set_bottom(::Protocol::GearItem value) {
+  
+  _impl_.bottom_ = value;
+}
+inline void S_Equipment::set_bottom(::Protocol::GearItem value) {
+  _internal_set_bottom(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Equipment.bottom)
 }
 
 // -------------------------------------------------------------------
@@ -10272,32 +10794,32 @@ inline void SkillProgress::set_weapon(::Protocol::GearItem value) {
   // @@protoc_insertion_point(field_set:Protocol.SkillProgress.weapon)
 }
 
-// optional .Protocol.GearItem armor = 8;
-inline bool SkillProgress::_internal_has_armor() const {
+// optional .Protocol.GearItem top = 8;
+inline bool SkillProgress::_internal_has_top() const {
   bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
   return value;
 }
-inline bool SkillProgress::has_armor() const {
-  return _internal_has_armor();
+inline bool SkillProgress::has_top() const {
+  return _internal_has_top();
 }
-inline void SkillProgress::clear_armor() {
-  _impl_.armor_ = 0;
+inline void SkillProgress::clear_top() {
+  _impl_.top_ = 0;
   _impl_._has_bits_[0] &= ~0x00000004u;
 }
-inline ::Protocol::GearItem SkillProgress::_internal_armor() const {
-  return static_cast< ::Protocol::GearItem >(_impl_.armor_);
+inline ::Protocol::GearItem SkillProgress::_internal_top() const {
+  return static_cast< ::Protocol::GearItem >(_impl_.top_);
 }
-inline ::Protocol::GearItem SkillProgress::armor() const {
-  // @@protoc_insertion_point(field_get:Protocol.SkillProgress.armor)
-  return _internal_armor();
+inline ::Protocol::GearItem SkillProgress::top() const {
+  // @@protoc_insertion_point(field_get:Protocol.SkillProgress.top)
+  return _internal_top();
 }
-inline void SkillProgress::_internal_set_armor(::Protocol::GearItem value) {
+inline void SkillProgress::_internal_set_top(::Protocol::GearItem value) {
   _impl_._has_bits_[0] |= 0x00000004u;
-  _impl_.armor_ = value;
+  _impl_.top_ = value;
 }
-inline void SkillProgress::set_armor(::Protocol::GearItem value) {
-  _internal_set_armor(value);
-  // @@protoc_insertion_point(field_set:Protocol.SkillProgress.armor)
+inline void SkillProgress::set_top(::Protocol::GearItem value) {
+  _internal_set_top(value);
+  // @@protoc_insertion_point(field_set:Protocol.SkillProgress.top)
 }
 
 // optional uint32 map_id = 9;
@@ -10468,6 +10990,62 @@ inline void SkillProgress::set_mp(int32_t value) {
   // @@protoc_insertion_point(field_set:Protocol.SkillProgress.mp)
 }
 
+// optional .Protocol.GearItem legacy_outfit = 15;
+inline bool SkillProgress::_internal_has_legacy_outfit() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000200u) != 0;
+  return value;
+}
+inline bool SkillProgress::has_legacy_outfit() const {
+  return _internal_has_legacy_outfit();
+}
+inline void SkillProgress::clear_legacy_outfit() {
+  _impl_.legacy_outfit_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000200u;
+}
+inline ::Protocol::GearItem SkillProgress::_internal_legacy_outfit() const {
+  return static_cast< ::Protocol::GearItem >(_impl_.legacy_outfit_);
+}
+inline ::Protocol::GearItem SkillProgress::legacy_outfit() const {
+  // @@protoc_insertion_point(field_get:Protocol.SkillProgress.legacy_outfit)
+  return _internal_legacy_outfit();
+}
+inline void SkillProgress::_internal_set_legacy_outfit(::Protocol::GearItem value) {
+  _impl_._has_bits_[0] |= 0x00000200u;
+  _impl_.legacy_outfit_ = value;
+}
+inline void SkillProgress::set_legacy_outfit(::Protocol::GearItem value) {
+  _internal_set_legacy_outfit(value);
+  // @@protoc_insertion_point(field_set:Protocol.SkillProgress.legacy_outfit)
+}
+
+// optional .Protocol.GearItem bottom = 16;
+inline bool SkillProgress::_internal_has_bottom() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000400u) != 0;
+  return value;
+}
+inline bool SkillProgress::has_bottom() const {
+  return _internal_has_bottom();
+}
+inline void SkillProgress::clear_bottom() {
+  _impl_.bottom_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000400u;
+}
+inline ::Protocol::GearItem SkillProgress::_internal_bottom() const {
+  return static_cast< ::Protocol::GearItem >(_impl_.bottom_);
+}
+inline ::Protocol::GearItem SkillProgress::bottom() const {
+  // @@protoc_insertion_point(field_get:Protocol.SkillProgress.bottom)
+  return _internal_bottom();
+}
+inline void SkillProgress::_internal_set_bottom(::Protocol::GearItem value) {
+  _impl_._has_bits_[0] |= 0x00000400u;
+  _impl_.bottom_ = value;
+}
+inline void SkillProgress::set_bottom(::Protocol::GearItem value) {
+  _internal_set_bottom(value);
+  // @@protoc_insertion_point(field_set:Protocol.SkillProgress.bottom)
+}
+
 // -------------------------------------------------------------------
 
 // S_SkillCast
@@ -10552,9 +11130,211 @@ inline void S_SkillCast::set_duration_ms(uint32_t value) {
   // @@protoc_insertion_point(field_set:Protocol.S_SkillCast.duration_ms)
 }
 
+// -------------------------------------------------------------------
+
+// C_CharacterPreview
+
+// bytes profile_id = 1;
+inline void C_CharacterPreview::clear_profile_id() {
+  _impl_.profile_id_.ClearToEmpty();
+}
+inline const std::string& C_CharacterPreview::profile_id() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_CharacterPreview.profile_id)
+  return _internal_profile_id();
+}
+template <typename ArgT0, typename... ArgT>
+inline PROTOBUF_ALWAYS_INLINE
+void C_CharacterPreview::set_profile_id(ArgT0&& arg0, ArgT... args) {
+ 
+ _impl_.profile_id_.SetBytes(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
+  // @@protoc_insertion_point(field_set:Protocol.C_CharacterPreview.profile_id)
+}
+inline std::string* C_CharacterPreview::mutable_profile_id() {
+  std::string* _s = _internal_mutable_profile_id();
+  // @@protoc_insertion_point(field_mutable:Protocol.C_CharacterPreview.profile_id)
+  return _s;
+}
+inline const std::string& C_CharacterPreview::_internal_profile_id() const {
+  return _impl_.profile_id_.Get();
+}
+inline void C_CharacterPreview::_internal_set_profile_id(const std::string& value) {
+  
+  _impl_.profile_id_.Set(value, GetArenaForAllocation());
+}
+inline std::string* C_CharacterPreview::_internal_mutable_profile_id() {
+  
+  return _impl_.profile_id_.Mutable(GetArenaForAllocation());
+}
+inline std::string* C_CharacterPreview::release_profile_id() {
+  // @@protoc_insertion_point(field_release:Protocol.C_CharacterPreview.profile_id)
+  return _impl_.profile_id_.Release();
+}
+inline void C_CharacterPreview::set_allocated_profile_id(std::string* profile_id) {
+  if (profile_id != nullptr) {
+    
+  } else {
+    
+  }
+  _impl_.profile_id_.SetAllocated(profile_id, GetArenaForAllocation());
+#ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  if (_impl_.profile_id_.IsDefault()) {
+    _impl_.profile_id_.Set("", GetArenaForAllocation());
+  }
+#endif // PROTOBUF_FORCE_COPY_DEFAULT_STRING
+  // @@protoc_insertion_point(field_set_allocated:Protocol.C_CharacterPreview.profile_id)
+}
+
+// .Protocol.PlayerCharacter character = 2;
+inline void C_CharacterPreview::clear_character() {
+  _impl_.character_ = 0;
+}
+inline ::Protocol::PlayerCharacter C_CharacterPreview::_internal_character() const {
+  return static_cast< ::Protocol::PlayerCharacter >(_impl_.character_);
+}
+inline ::Protocol::PlayerCharacter C_CharacterPreview::character() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_CharacterPreview.character)
+  return _internal_character();
+}
+inline void C_CharacterPreview::_internal_set_character(::Protocol::PlayerCharacter value) {
+  
+  _impl_.character_ = value;
+}
+inline void C_CharacterPreview::set_character(::Protocol::PlayerCharacter value) {
+  _internal_set_character(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_CharacterPreview.character)
+}
+
+// -------------------------------------------------------------------
+
+// S_CharacterPreview
+
+// .Protocol.PlayerCharacter character = 1;
+inline void S_CharacterPreview::clear_character() {
+  _impl_.character_ = 0;
+}
+inline ::Protocol::PlayerCharacter S_CharacterPreview::_internal_character() const {
+  return static_cast< ::Protocol::PlayerCharacter >(_impl_.character_);
+}
+inline ::Protocol::PlayerCharacter S_CharacterPreview::character() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_CharacterPreview.character)
+  return _internal_character();
+}
+inline void S_CharacterPreview::_internal_set_character(::Protocol::PlayerCharacter value) {
+  
+  _impl_.character_ = value;
+}
+inline void S_CharacterPreview::set_character(::Protocol::PlayerCharacter value) {
+  _internal_set_character(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_CharacterPreview.character)
+}
+
+// uint32 level = 2;
+inline void S_CharacterPreview::clear_level() {
+  _impl_.level_ = 0u;
+}
+inline uint32_t S_CharacterPreview::_internal_level() const {
+  return _impl_.level_;
+}
+inline uint32_t S_CharacterPreview::level() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_CharacterPreview.level)
+  return _internal_level();
+}
+inline void S_CharacterPreview::_internal_set_level(uint32_t value) {
+  
+  _impl_.level_ = value;
+}
+inline void S_CharacterPreview::set_level(uint32_t value) {
+  _internal_set_level(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_CharacterPreview.level)
+}
+
+// .Protocol.GearItem weapon = 3;
+inline void S_CharacterPreview::clear_weapon() {
+  _impl_.weapon_ = 0;
+}
+inline ::Protocol::GearItem S_CharacterPreview::_internal_weapon() const {
+  return static_cast< ::Protocol::GearItem >(_impl_.weapon_);
+}
+inline ::Protocol::GearItem S_CharacterPreview::weapon() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_CharacterPreview.weapon)
+  return _internal_weapon();
+}
+inline void S_CharacterPreview::_internal_set_weapon(::Protocol::GearItem value) {
+  
+  _impl_.weapon_ = value;
+}
+inline void S_CharacterPreview::set_weapon(::Protocol::GearItem value) {
+  _internal_set_weapon(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_CharacterPreview.weapon)
+}
+
+// .Protocol.GearItem top = 4;
+inline void S_CharacterPreview::clear_top() {
+  _impl_.top_ = 0;
+}
+inline ::Protocol::GearItem S_CharacterPreview::_internal_top() const {
+  return static_cast< ::Protocol::GearItem >(_impl_.top_);
+}
+inline ::Protocol::GearItem S_CharacterPreview::top() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_CharacterPreview.top)
+  return _internal_top();
+}
+inline void S_CharacterPreview::_internal_set_top(::Protocol::GearItem value) {
+  
+  _impl_.top_ = value;
+}
+inline void S_CharacterPreview::set_top(::Protocol::GearItem value) {
+  _internal_set_top(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_CharacterPreview.top)
+}
+
+// .Protocol.GearItem bottom = 5;
+inline void S_CharacterPreview::clear_bottom() {
+  _impl_.bottom_ = 0;
+}
+inline ::Protocol::GearItem S_CharacterPreview::_internal_bottom() const {
+  return static_cast< ::Protocol::GearItem >(_impl_.bottom_);
+}
+inline ::Protocol::GearItem S_CharacterPreview::bottom() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_CharacterPreview.bottom)
+  return _internal_bottom();
+}
+inline void S_CharacterPreview::_internal_set_bottom(::Protocol::GearItem value) {
+  
+  _impl_.bottom_ = value;
+}
+inline void S_CharacterPreview::set_bottom(::Protocol::GearItem value) {
+  _internal_set_bottom(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_CharacterPreview.bottom)
+}
+
+// bool available = 6;
+inline void S_CharacterPreview::clear_available() {
+  _impl_.available_ = false;
+}
+inline bool S_CharacterPreview::_internal_available() const {
+  return _impl_.available_;
+}
+inline bool S_CharacterPreview::available() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_CharacterPreview.available)
+  return _internal_available();
+}
+inline void S_CharacterPreview::_internal_set_available(bool value) {
+  
+  _impl_.available_ = value;
+}
+inline void S_CharacterPreview::set_available(bool value) {
+  _internal_set_available(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_CharacterPreview.available)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

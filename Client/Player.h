@@ -14,7 +14,7 @@ class Player : public Creature
 {
 	using Super = Creature;
 public:
-	Player();
+	explicit Player(Protocol::PlayerCharacter character);
 	virtual ~Player() override;
 
 	virtual void BeginPlay() override;
@@ -46,9 +46,12 @@ public:
 	}
 
 private:
+	void RenderGear(HDC dc, Protocol::GearItem item, const FlipbookInfo& clip, int32 frame,
+		int x, int y, int height) const;
 	ULONGLONG _healUntil = 0;
 	ULONGLONG _dodgeUntil = 0;
 	Texture* _gearAtlas = nullptr;
+	Texture* _clothesAtlas = nullptr;
 	struct RemoteStep
 	{
 		Vec2 target;

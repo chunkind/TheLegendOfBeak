@@ -7,7 +7,7 @@ class MyPlayer : public Player
 {
 	using Super = Player;
 public:
-	MyPlayer();
+	explicit MyPlayer(Protocol::PlayerCharacter character);
 	virtual ~MyPlayer() override;
 
 	virtual void BeginPlay() override;

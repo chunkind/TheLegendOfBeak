@@ -161,7 +161,7 @@ Protocol::S_MonsterReward Player::GrantMonsterReward()
 void Player::RefreshEquipmentStats()
 {
 	info.set_attack(PlayerStats::AtLevel(GetLevel()).attack + Equipment::Bonus(info.weapon()));
-	info.set_defence(Equipment::Bonus(info.armor()));
+	info.set_defence(Equipment::Bonus(info.top()) + Equipment::Bonus(info.bottom()));
 }
 
 bool Player::TryEquip(const Protocol::C_Equip& request)
@@ -176,12 +176,19 @@ bool Player::TryEquip(const Protocol::C_Equip& request)
 			return false;
 		info.set_weapon(item);
 	}
-	else if (request.has_armor())
+	else if (request.has_top())
 	{
-		const auto item = request.armor();
-		if (item == info.armor() || (item != Protocol::GEAR_NONE && !Equipment::IsArmor(item)))
+		const auto item = request.top();
+		if (item == info.top() || (item != Protocol::GEAR_NONE && !Equipment::IsTop(item)))
 			return false;
-		info.set_armor(item);
+		info.set_top(item);
+	}
+	else if (request.has_bottom())
+	{
+		const auto item = request.bottom();
+		if (item == info.bottom() || (item != Protocol::GEAR_NONE && !Equipment::IsBottom(item)))
+			return false;
+		info.set_bottom(item);
 	}
 	else
 		return false;

@@ -267,11 +267,10 @@ GameMenuUI::Action GameMenuUI::Update()
 	if (IsCharacterOpen()) return Action::Consume;
 	if (IsEquipmentOpen())
 	{
-		// Two columns, each with two choices. The close and action buttons never take keyboard focus.
-		if (down(KeyType::Up) || down(KeyType::Down) || down(KeyType::W) || down(KeyType::S))
-			_selected ^= 1;
-		if (down(KeyType::Left) || down(KeyType::Right) || down(KeyType::A) || down(KeyType::D))
-			_selected ^= 2;
+		const int dx = int(down(KeyType::Right) || down(KeyType::D)) - int(down(KeyType::Left) || down(KeyType::A));
+		const int dy = int(down(KeyType::Down) || down(KeyType::S)) - int(down(KeyType::Up) || down(KeyType::W));
+		if (dx || dy)
+			_selected = MoveGearSelection(_selected, dx, dy);
 		if (down(KeyType::Enter) || down(KeyType::SpaceBar))
 			return Select(_selected);
 		return Action::Consume;

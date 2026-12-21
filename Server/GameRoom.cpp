@@ -137,10 +137,11 @@ void GameRoom::Update()
 		UpdateMonsterRespawns();
 }
 
-void GameRoom::EnterRoom(GameSessionRef session, const std::string& profileId)
+void GameRoom::EnterRoom(GameSessionRef session, const Protocol::C_EnterGame& request)
 {
 	auto player = GameObject::CreatePlayer();
-	player->LoadProgress(profileId);
+	player->info.set_character(request.character());
+	player->LoadProgress(request.profile_id());
 	SpawnPlayer(session, player);
 }
 
@@ -172,6 +173,7 @@ void GameRoom::SpawnPlayer(GameSessionRef session, PlayerRef player)
 		session->Disconnect(L"No available spawn cell");
 		return;
 	}
+	player->SetDir(DIR_DOWN);
 	start.AttachPlayer(session, player, spawn);
 }
 
@@ -830,7 +832,8 @@ void GameRoom::Handle_C_Equip(GameSessionRef session, const Protocol::C_Equip& p
 	Protocol::S_Equipment result;
 	result.set_player_id(info.objectid());
 	result.set_weapon(info.weapon());
-	result.set_armor(info.armor());
+	result.set_top(info.top());
+	result.set_bottom(info.bottom());
 	result.set_attack(info.attack());
 	result.set_defence(info.defence());
 	auto update = ServerPacketHandler::MakeSendBuffer(result, S_Equipment);

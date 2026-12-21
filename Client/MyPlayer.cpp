@@ -12,7 +12,7 @@
 #include "EventTrigger.h"
 #include "Texture.h"
 
-MyPlayer::MyPlayer()
+MyPlayer::MyPlayer(Protocol::PlayerCharacter character) : Player(character)
 {
 	CameraComponent* camera = new CameraComponent();
 	AddComponent(camera);

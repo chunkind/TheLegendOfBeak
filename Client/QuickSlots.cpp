@@ -4,9 +4,7 @@
 #include "Inven.h"
 #include "MyPlayer.h"
 #include "SceneMgr.h"
-#include "../Common/SaveFile.h"
 #include <algorithm>
-#include <string_view>
 
 namespace
 {
@@ -19,24 +17,6 @@ namespace
 		KeyType::J, KeyType::K, KeyType::L, KeyType::Semicolon };
 	constexpr wchar_t Labels[] = L"1234JKL;";
 	static_assert(std::size(Labels) == std::size(Keys) + 1);
-
-	// QSL1 followed by one unsigned byte per key in Labels order. Zero means unbound.
-	constexpr std::string_view BindingVersion = "QSL1";
-
-	template<int Limit, class Id>
-	bool ReadTray(const char* bytes, std::array<Id, 4>& tray)
-	{
-		static_assert(Limit <= 256);
-		bool seen[Limit]{};
-		for (auto& binding : tray)
-		{
-			const auto value = static_cast<unsigned char>(*bytes++);
-			if (value >= Limit || (value && seen[value])) return false;
-			seen[value] = true;
-			binding = static_cast<Id>(value);
-		}
-		return true;
-	}
 
 	int BagIndex(const MyPlayer& player, Protocol::ITEM_TYPE type)
 	{
@@ -88,55 +68,23 @@ int QuickSlots::FindSkill(Skills::Id id) const
 	return -1;
 }
 
-void QuickSlots::LoadBindings(const std::wstring& path, const MyPlayer& player)
+void QuickSlots::LoadBindings(const QuickSlotStore& store, const MyPlayer& player)
 {
 	_items = DefaultItems;
 	_skills = DefaultSkills;
-	_bindingsPath = path;
-	_saveUnavailable = path.empty();
-	if (_saveUnavailable) return;
+	_store = store;
+	const bool loaded = _store.Load(_items, _skills);
+	_saveUnavailable = !_store.Available();
+	if (!loaded) return;
 
-	std::string data;
-	const auto result = SaveFile::Read(path, data);
-	if (result == SaveFile::Result::Missing) return;
-	if (result != SaveFile::Result::Ok || !data.starts_with(BindingVersion))
-	{
-		// Preserve an unreadable file or a layout from a newer client.
-		_bindingsPath.clear();
-		_saveUnavailable = true;
-		::OutputDebugStringW(L"QuickSlots: cannot read this layout. Using temporary defaults.\n");
-		return;
-	}
-
-	ItemTray items{};
-	SkillTray skills{};
-	const char* bytes = data.data() + BindingVersion.size();
-	if (data.size() != BindingVersion.size() + items.size() + skills.size() ||
-		!ReadTray<Protocol::ITEM_TYPE_ARRAYSIZE>(bytes, items) ||
-		!ReadTray<Skills::Count>(bytes + items.size(), skills))
-	{
-		_bindingsPath.clear();
-		_saveUnavailable = true;
-		::OutputDebugStringW(L"QuickSlots: invalid layout. Using temporary defaults.\n");
-		return;
-	}
-
-	// The server's first rank snapshot has arrived. Equipment and stock can change later.
-	for (auto& id : skills)
+	// Validate equipped skills only after the first server rank snapshot.
+	for (auto& id : _skills)
 		if (id != Skills::None && !player.SkillRank(id)) id = Skills::None;
-	_items = items;
-	_skills = skills;
 }
 
 void QuickSlots::SaveBindings()
 {
-	if (_bindingsPath.empty()) return;
-	std::string data(BindingVersion);
-	for (auto item : _items) data.push_back(static_cast<char>(item));
-	for (auto skill : _skills) data.push_back(static_cast<char>(skill));
-	_saveUnavailable = !SaveFile::Write(_bindingsPath, data);
-	if (_saveUnavailable)
-		::OutputDebugStringW(L"QuickSlots: failed to save the current layout.\n");
+	if (_store.Available()) _saveUnavailable = !_store.Save(_items, _skills);
 }
 
 template<class Id>
@@ -180,7 +128,7 @@ int QuickSlots::Hit(POINT point) const
 
 void QuickSlots::Layout(MyPlayer& player)
 {
-	// The camera stops at the map edge. Open a path for Hari without changing the world scale.
+	// The camera stops at the map edge. Open a path for the player without changing the world scale.
 	// Keep using the last drawn hit boxes during a click or drag.
 	if (_pressed >= 0 || _bagItem != Protocol::ITEM_TYPE_NONE) return;
 	const auto relative = player.GetPos() - GET(SceneMgr)->GetCameraPos();

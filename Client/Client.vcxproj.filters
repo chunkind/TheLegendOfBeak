@@ -226,6 +226,9 @@
     <ClInclude Include="Res.h">
       <Filter>src\04. Resources</Filter>
     </ClInclude>
+    <ClInclude Include="LocalProfile.h">
+      <Filter>src\04. Resources</Filter>
+    </ClInclude>
     <ClInclude Include="ServerSession.h">
       <Filter>src\07. Network</Filter>
     </ClInclude>
@@ -287,6 +290,9 @@
       <Filter>src\03. Objects\Creature\Player</Filter>
     </ClInclude>
     <ClInclude Include="Player.h">
+      <Filter>src\03. Objects\Creature\Player</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayerArt.h">
       <Filter>src\03. Objects\Creature\Player</Filter>
     </ClInclude>
     <ClInclude Include="Monster.h">
@@ -451,6 +457,9 @@
       <Filter>src\01. Manager</Filter>
     </ClCompile>
     <ClCompile Include="Res.cpp">
+      <Filter>src\04. Resources</Filter>
+    </ClCompile>
+    <ClCompile Include="LocalProfile.cpp">
       <Filter>src\04. Resources</Filter>
     </ClCompile>
     <ClCompile Include="ServerSession.cpp">

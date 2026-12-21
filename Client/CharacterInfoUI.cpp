@@ -1,7 +1,7 @@
 ﻿#include "pch.h"
 #include "GameMenuUI.h"
 #include "PlayerPage.h"
-#include "../Common/Equipment.h"
+#include "PlayerArt.h"
 #include "NetMgr.h"
 #include "ClientPacketHandler.h"
 #include "MyPlayer.h"
@@ -97,7 +97,7 @@ void GameMenuUI::RenderPlayerPage(HDC dc) const
 	::OffsetViewportOrgEx(dc, Left, Top, nullptr);
 	::SetTextAlign(dc, TA_LEFT | TA_TOP | TA_NOUPDATECP);
 	SpriteAt(dc, L"Shop", 0, 0);
-	Label(dc, 165, 305, 28, IsSkillOpen() ? L"스킬 연습장" : IsEquipmentOpen() ? L"장비" : L"캐릭터 정보", _titleFont, Ink);
+	Label(dc, 165, 305, 28, IsSkillOpen() ? L"스킬 연습장" : IsEquipmentOpen() ? L"장비와 의상" : L"캐릭터 정보", _titleFont, Ink);
 	const auto close = CharacterCloseButton();
 	const int closeIndex = IsEquipmentOpen() ? GearClose : 0;
 	SpriteAt(dc, _pressed == closeIndex && _hot == closeIndex ? L"UI_X_Press" : L"Ui_X",
@@ -116,7 +116,7 @@ void GameMenuUI::RenderPlayerPage(HDC dc) const
 
 	Portrait(dc, *player);
 	const auto name = info.name().empty() || info.name().starts_with("Player ")
-		? L"하리" : CoreUtil::TrnWstr(info.name());
+		? PlayerArt::Name(info.character()) : CoreUtil::TrnWstr(info.name());
 	Label(dc, 39, 93, 195, name, _bodyFont, RGB(255, 242, 202));
 	Label(dc, 93, 149, 195, std::format(L"Lv.{}", player->GetLevel()), _detailFont, Gold);
 
@@ -163,24 +163,51 @@ void GameMenuUI::RenderPlayerPage(HDC dc) const
 
 namespace
 {
-	constexpr const wchar_t* GearNames[]{ L"권투 장갑", L"나무 활", L"청조끼", L"포수 보호대" };
-	constexpr const wchar_t* GearSprites[]{ L"GearGloves", L"GearBow", L"GearDenim", L"GearCatcher" };
-	static_assert(std::size(GearNames) == std::size(Equipment::Items));
-	static_assert(std::size(GearSprites) == std::size(Equipment::Items));
+	struct Column
+	{
+		int first, count, x, width, pitch;
+		const wchar_t* label;
+	};
+	constexpr Column Columns[]{
+		{ 0, 2, 24, 92, 78, L"무기" },
+		{ 2, 5, 122, 173, 31, L"상의" },
+		{ 7, 3, 301, 155, 52, L"하의" },
+	};
+
+	constexpr int ColumnFor(int index)
+	{
+		return index < Columns[1].first ? 0 : index < Columns[2].first ? 1 : 2;
+	}
 
 	Protocol::GearItem Equipped(const Protocol::ObjectInfo& info, Protocol::GearItem item)
 	{
-		return Equipment::IsWeapon(item) ? info.weapon() : info.armor();
+		if (Equipment::IsWeapon(item)) return info.weapon();
+		return Equipment::IsTop(item) ? info.top() : info.bottom();
 	}
+}
+
+int GameMenuUI::MoveGearSelection(int index, int dx, int dy)
+{
+	const int col = ColumnFor(index);
+	const auto& current = Columns[col];
+	const int row = index - current.first;
+	if (!dx)
+		return current.first + (row + dy + current.count) % current.count;
+
+	// Keep the cursor at the nearest height across columns of different lengths.
+	constexpr int count = int(std::size(Columns));
+	const auto& next = Columns[(col + dx + count) % count];
+	return next.first + (2 * row + 1) * next.count / (2 * current.count);
 }
 
 RECT GameMenuUI::GearButton(int index)
 {
 	if (index == GearClose) return CharacterCloseButton();
 	if (index == GearAction) return { Left+294, Top+281, Left+438, Top+325 };
-	const int x = Left + 26 + (index / 2) * 220;
-	const int y = Top + 84 + (index % 2) * 74;
-	return { x, y, x+208, y+64 };
+	const auto& col = Columns[ColumnFor(index)];
+	const int x = Left + col.x;
+	const int y = Top + 78 + (index - col.first) * col.pitch;
+	return { x, y, x + col.width, y + col.pitch - (col.count == 5 ? 1 : 4) };
 }
 
 void GameMenuUI::ToggleEquipment(int index)
@@ -189,11 +216,12 @@ void GameMenuUI::ToggleEquipment(int index)
 	if (!player || player->info.resting() || index < 0 || index >= GearClose)
 		return;
 
-	const auto item = Equipment::Items[index];
+	const auto item = PlayerArt::For(player->info.character()).gear[index].item;
 	const auto desired = Equipped(player->info, item) == item ? Protocol::GEAR_NONE : item;
 	Protocol::C_Equip request;
 	if (Equipment::IsWeapon(item)) request.set_weapon(desired);
-	else request.set_armor(desired);
+	else if (Equipment::IsTop(item)) request.set_top(desired);
+	else request.set_bottom(desired);
 	GET(NetMgr)->RegisterPacket(ClientPacketHandler::MakeSendBuffer(request, C_Equip));
 }
 
@@ -204,39 +232,58 @@ void GameMenuUI::RenderEquipment(HDC dc) const
 	constexpr COLORREF cream = RGB(255, 244, 205);
 	constexpr COLORREF green = RGB(44, 106, 65);
 	constexpr COLORREF red = RGB(159, 47, 31);
-	constexpr COLORREF ochre = RGB(207, 155, 91);
-	static_assert(GearClose == std::size(Equipment::Items));
-	Label(dc, 26, 234, 69, L"무기", _detailFont, Umber);
-	Label(dc, 246, 454, 69, L"방어구", _detailFont, Umber);
+	static_assert(GearClose == std::size(PlayerArt::Woodi.gear));
+	const auto& cards = PlayerArt::For(info.character()).gear;
+	for (const auto& col : Columns)
+		Label(dc, col.x, col.x + col.width, 67, col.label, _detailFont, Umber);
+
 	for (int i = 0; i < GearClose; ++i)
 	{
-		const auto item = Equipment::Items[i];
-		const bool wearing = Equipped(info, item) == item;
+		const auto& card = cards[i];
+		const bool wearing = Equipped(info, card.item) == card.item;
 		const bool selected = _selected == i;
 		const auto rect = GearButton(i);
 		const int x = rect.left - Left;
 		const int y = rect.top - Top + (_pressed == i && _hot == i ? 1 : 0);
+		const int w = rect.right - rect.left, h = rect.bottom - rect.top;
+		const auto text = selected ? cream : Ink;
+		const auto accent = selected ? Gold : wearing ? Jade : Umber;
+		Fill(dc, x, y, w, h, selected ? Ink : wearing ? Jade : RGB(160, 107, 66));
+		Fill(dc, x+1, y+1, w-2, h-2, selected ? Gold : cream);
+		Fill(dc, x+2, y+2, w-4, h-4, selected ? Jade : wearing ? RGB(219, 230, 183) : RGB(249, 224, 179));
 
-		Fill(dc, x, y, 208, 64, selected ? Ink : RGB(160, 107, 66));
-		Fill(dc, x+1, y+1, 206, 62, selected ? Gold : cream);
-		Fill(dc, x+3, y+3, 202, 58, selected ? Jade : RGB(249, 224, 179));
-		Fill(dc, x+11, y+11, 42, 42, selected ? Ink : ochre);
-		Fill(dc, x+12, y+12, 40, 40, cream);
-		Fill(dc, x+14, y+14, 36, 36, RGB(235, 202, 157));
-		SpriteAt(dc, GearSprites[i], x+16, y+16);
-		Label(dc, x+62, x+203, y+20, GearNames[i], _bodyFont, selected ? cream : Ink, DT_LEFT);
-		const auto bonus = std::format(L"{} +{}", Equipment::IsWeapon(item) ? L"공격력" : L"방어력",
-			Equipment::Bonus(item));
-		Label(dc, x+62, x+148, y+44, bonus, _detailFont, selected ? Gold : Umber, DT_LEFT);
+		const int bonus = Equipment::Bonus(card.item);
+		if (Equipment::IsWeapon(card.item))
+		{
+			SpriteAt(dc, card.icon, x+w/2-16, y+3);
+			Label(dc, x+3, x+w-3, y+43, card.name, _detailFont, text);
+			Label(dc, x+3, x+w-3, y+61, std::format(L"공격력 +{}", bonus), _detailFont, accent);
+		}
+		else if (Equipment::IsTop(card.item))
+		{
+			SpriteAt(dc, card.icon, x+3, y+h/2-16);
+			Label(dc, x+38, x+w-29, y+h/2, card.name, _detailFont, text, DT_LEFT);
+			Label(dc, x+w-30, x+w-6, y+h/2, std::format(L"+{}", bonus), _detailFont, accent, DT_RIGHT);
+		}
+		else
+		{
+			SpriteAt(dc, card.icon, x+5, y+h/2-16);
+			Label(dc, x+38, x+w-3, y+14, card.name, _detailFont, text, DT_LEFT);
+			Label(dc, x+38, x+w-3, y+33, std::format(L"방어력 +{}", bonus), _detailFont, accent, DT_LEFT);
+		}
 		if (wearing)
 		{
-			Fill(dc, x+141, y+33, 57, 22, selected ? Gold : Jade);
-			Label(dc, x+141, x+198, y+44, L"장착 중", _detailFont, selected ? Ink : cream);
+			const int u = x+2, v = y+2;
+			Fill(dc, u, v, 13, 13, selected ? Gold : Jade);
+			for (int k = 0; k < 4; ++k)
+				Fill(dc, u+2+k, v+6+k, 2, 2, selected ? Ink : cream);
+			for (int k = 0; k < 6; ++k)
+				Fill(dc, u+5+k, v+9-k, 2, 2, selected ? Ink : cream);
 		}
 	}
 
 	// Show the actual totals and only preview the slot that will change.
-	const auto item = Equipment::Items[_selected];
+	const auto item = cards[_selected].item;
 	const auto current = Equipped(info, item);
 	const bool remove = item == current;
 	const int delta = (remove ? 0 : Equipment::Bonus(item)) - Equipment::Bonus(current);
@@ -251,7 +298,7 @@ void GameMenuUI::RenderEquipment(HDC dc) const
 		}
 	};
 	comparison(269, L"공격력", info.attack(), Equipment::IsWeapon(item) ? delta : 0);
-	comparison(305, L"방어력", info.defence(), Equipment::IsArmor(item) ? delta : 0);
+	comparison(305, L"방어력", info.defence(), !Equipment::IsWeapon(item) ? delta : 0);
 	// Show the server-confirmed outfit beside the numerical comparison.
 	Fill(dc, 231, 314, 38, 4, RGB(224, 183, 132));
 	Fill(dc, 237, 313, 26, 6, RGB(224, 183, 132));
@@ -259,8 +306,11 @@ void GameMenuUI::RenderEquipment(HDC dc) const
 	const auto rect = GearButton(GearAction);
 	const int x = rect.left - Left, y = rect.top - Top;
 	const bool pressed = _pressed == GearAction && _hot == GearAction;
-	const wchar_t* action = remove ? L"해제" : current == Protocol::GEAR_NONE ? L"장착" : L"교체";
-	Label(dc, x-10, x+154, y-18, info.resting() ? L"침대에서 일어나세요" : GearNames[_selected],
+	const bool outfit = !Equipment::IsWeapon(item);
+	const wchar_t* action = outfit ? (remove ? L"벗기" : L"입기") :
+		remove ? L"해제" : current == Protocol::GEAR_NONE ? L"장착" : L"교체";
+	const auto caption = std::format(L"{} · {}", Columns[ColumnFor(_selected)].label, cards[_selected].name);
+	Label(dc, x-10, x+154, y-18, info.resting() ? L"침대에서 일어나세요" : caption,
 		_detailFont, Ink);
 	SpriteAt(dc, info.resting() ? L"ShopBuyDisabled" : pressed ? L"ShopBuyPressed" : L"ShopBuy", x, y);
 	Label(dc, x, x+76, y+21, action, _bodyFont, cream);

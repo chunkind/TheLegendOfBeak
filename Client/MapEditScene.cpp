@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "MapEditScene.h"
+#include "PlayerArt.h"
 #include "MapEditCanvas.h"
 #include "MapFloor.h"
 #include "MapSettingsDialog.h"
@@ -54,8 +55,8 @@ void MapEditScene::Init()
 	_bold = font(16, FW_BOLD);
 	_small = font(13, FW_NORMAL);
 	auto* resources = GET(ResMgr);
-	auto* idle = resources->LoadTexture(L"PlayerHariIdle", L"Sprite\\Player\\Hari\\hari_idle_a.bmp");
-	_hari = resources->CreateSprite(L"MapEditHari", idle, 0, 64, 64, 64);
+	auto* idle = resources->LoadTexture(PlayerArt::Woodi.Key(L"Idle"), PlayerArt::Woodi.Sheet(L"idle"));
+	_playerPreview = resources->CreateSprite(L"MapEditPlayer", idle, 0, 64, 64, 64);
 	_portals = VillageMap::Data().portals;
 	ShowMap(VillageMap::Data().startMap);
 	Super::Init();
@@ -1102,11 +1103,11 @@ void MapEditScene::Render(HDC hdc)
 	const auto cell = CursorCell();
 	if (orderMode && _previewOn && !_pan && cell.x >= 0)
 		_previewCell = cell;
-	const bool showHari = orderMode && _previewOn && _previewCell.x >= 0;
-	_preview->SetSprite(showHari ? _hari : nullptr);
-	if (showHari)
+	const bool showPlayer = orderMode && _previewOn && _previewCell.x >= 0;
+	_preview->SetSprite(showPlayer ? _playerPreview : nullptr);
+	if (showPlayer)
 	{
-		// Match the player foot anchor. A fractional tie-break draws Hari after scenery on the same row.
+		// Match the player foot anchor. A fractional tie-break draws the player after scenery on the same row.
 		_preview->SetPos({ _pos.x + (_previewCell.x + 0.5f) * Cell,
 			_pos.y + (_previewCell.y + 0.5f) * Cell + 0.25f });
 	}

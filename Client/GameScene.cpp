@@ -26,6 +26,7 @@
 #include "StoreNcp.h"
 #include "GameResources.h"
 #include "MyPlayer.h"
+#include "PlayerArt.h"
 #include "EventTrigger.h"
 #include "ShopUI.h"
 #include "Inven.h"
@@ -214,7 +215,11 @@ struct GameScene::DebugGrid
 		for (auto i = count.size(); i > 3; i -= 3)
 			count.insert(i - 3, 1, L',');
 
-		text(11, 0, 97, VillageMap::Map(scene.GetMapId()).name, gold);
+		const auto& mapName = VillageMap::Map(scene.GetMapId()).name;
+		if (scene.GetMapId() == VillageMap::HeroHomeId && mapName == L"주인공의 옥탑방")
+			text(11, 0, 97, std::format(L"{}의 옥탑방", PlayerArt::Name(PlayerArt::Selected())), gold);
+		else
+			text(11, 0, 97, mapName, gold);
 		text(129, 0, 46, std::format(L"{} FPS", fps), rateColor);
 		text(176, 0, 50, std::format(L"{:.1f} ms", DT * 1000.f), ivory, DT_RIGHT);
 		text(247, 0, 28, L"객체", beige);
@@ -300,7 +305,7 @@ void GameScene::PreLoad(HWND hwnd)
 
 	GET(SoundMgr)->Init(hwnd);
 
-	GET(NetMgr)->Init();
+	// Keep the existing connection and profile lease from character selection.
 }
 
 void GameScene::Init()
@@ -524,7 +529,7 @@ void GameScene::RenderInteraction(HDC dc)
 		_dialogue.Render(dc, nearby.resident, nearby.shop != nullptr);
 }
 
-void GameScene::Handle_S_SkillState(const Protocol::S_SkillState& pkt, const std::wstring& bindingsPath)
+void GameScene::Handle_S_SkillState(const Protocol::S_SkillState& pkt, const QuickSlotStore& bindings)
 {
 	auto* player = GET(SceneMgr)->GetMyPlayer();
 	if (!player || pkt.ranks_size() != Skills::Count || pkt.remaining_ms_size() != Skills::Count)
@@ -536,7 +541,7 @@ void GameScene::Handle_S_SkillState(const Protocol::S_SkillState& pkt, const std
 	// defaults at spawn or on every cast, purchase or map transfer.
 	if (!_bindingsLoaded)
 	{
-		_quickSlots.LoadBindings(_progressUnavailable ? std::wstring{} : bindingsPath, *player);
+		_quickSlots.LoadBindings(_progressUnavailable ? QuickSlotStore{} : bindings, *player);
 		_bindingsLoaded = true;
 	}
 }
@@ -1181,7 +1186,7 @@ void GameScene::Handle_S_AddObject(Protocol::S_AddObject& pkt)
 
 		if (info.objecttype() == Protocol::OBJECT_TYPE_PLAYER)
 		{
-			Player* player = SpawnObject<Player>(Vec2Int{ info.posx(), info.posy() });
+			Player* player = SpawnObject<Player>(Vec2Int{ info.posx(), info.posy() }, info.character());
 			player->SetDir(info.dir());
 			player->SetState(info.state());
 			player->SetName(info.name());

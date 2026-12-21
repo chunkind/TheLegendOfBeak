@@ -135,7 +135,7 @@ std::vector<MapEditScene::Button> MapEditScene::Buttons(bool menu) const
 			{ Action::Lower, {588,378,652,414}, L"아래로", 0, false, editable && order > -VillageMap::MaxDrawOrder },
 			{ Action::AutoOrder, {656,378,720,414}, L"자동", 0, editable && order == 0, editable },
 			{ Action::Raise, {724,378,788,414}, L"위로", 0, false, editable && order < VillageMap::MaxDrawOrder },
-			{ Action::Preview, {588,464,788,498}, L"하리 미리보기", 0, _previewOn },
+			{ Action::Preview, {588,464,788,498}, L"우디 미리보기", 0, _previewOn },
 		});
 		return buttons;
 	}
@@ -327,7 +327,7 @@ void MapEditScene::DrawPanel(HDC hdc)
 			{
 				const int order = prop->GetDrawOrder();
 				const auto value = order == 0 ? L"자동  0" :
-					std::format(L"하리 {}  {:+}", order > 0 ? L"위" : L"아래", order);
+					std::format(L"우디 {}  {:+}", order > 0 ? L"위" : L"아래", order);
 				Label(hdc, _font, {685,344,788,378}, value, order ? Gold : Mint, DT_RIGHT);
 			}
 			const auto& [sheet, index] = _propKeys.at(prop);
@@ -530,7 +530,7 @@ void MapEditScene::DrawPanel(HDC hdc)
 		}
 		else if (_mode == Mode::Order)
 		{
-			hint = _previewOn ? L"마우스를 움직여 하리와 소품의 앞뒤를 확인하세요." :
+			hint = _previewOn ? L"마우스를 움직여 우디와 소품의 앞뒤를 확인하세요." :
 				L"같은 곳을 다시 클릭하면 겹친 소품을 차례로 선택합니다.";
 			hint += L"    1 아래로   ·   2 자동   ·   3 위로";
 		}

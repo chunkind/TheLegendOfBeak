@@ -4,6 +4,7 @@
 #include "BufferReader.h"
 #include "GameScene.h"
 #include "MyPlayer.h"
+#include "PlayerArt.h"
 #include "SceneMgr.h"
 #include "GameObject.h"
 #include "HitEffect.h"
@@ -28,6 +29,14 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 	case S_EnterGame:
 		Handle_S_EnterGame(session, buffer, len);
 		break;
+	case S_CharacterPreview:
+	{
+		Protocol::S_CharacterPreview preview;
+		constexpr int32 size = sizeof(PacketHeader);
+		if (session && len >= size && preview.ParseFromArray(buffer + size, len - size))
+			session->ReceivePreview(preview);
+		break;
+	}
 	case S_MyPlayer:
 		Handle_S_MyPlayer(session, buffer, len);
 		break;
@@ -70,7 +79,7 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 		constexpr int32 size = sizeof(PacketHeader);
 		auto* scene = GET(SceneMgr)->GetGameScene();
 		if (scene && session && len >= size && pkt.ParseFromArray(buffer + size, len - size))
-			scene->Handle_S_SkillState(pkt, session->BindingsPath());
+			scene->Handle_S_SkillState(pkt, session->Bindings());
 		break;
 	}
 	case S_SkillCast:
@@ -95,7 +104,8 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 		if (auto* player = dynamic_cast<Player*>(scene->GetObject(pkt.player_id())))
 		{
 			player->info.set_weapon(pkt.weapon());
-			player->info.set_armor(pkt.armor());
+			player->info.set_top(pkt.top());
+			player->info.set_bottom(pkt.bottom());
 			player->info.set_attack(pkt.attack());
 			player->info.set_defence(pkt.defence());
 			player->SyncCombatStats();
@@ -182,7 +192,7 @@ void ClientPacketHandler::Handle_S_EnterGame(ServerSessionRef session, BYTE* buf
 	Protocol::S_EnterGame pkt;
 	constexpr int32 size = sizeof(PacketHeader);
 	if (session && len >= size && pkt.ParseFromArray(buffer + size, len - size) && pkt.success())
-		session->EnterGame();
+		session->RequestPreviews();
 }
 
 void ClientPacketHandler::Handle_S_MyPlayer(ServerSessionRef session, BYTE* buffer, int32 len)
@@ -211,7 +221,8 @@ void ClientPacketHandler::Handle_S_MyPlayer(ServerSessionRef session, BYTE* buff
 	scene->LoadMap(map, pkt.revived(), pkt.experience_lost());
 	if (!myPlayer)
 	{
-		myPlayer = scene->SpawnObject<MyPlayer>(Vec2Int{ info.posx(), info.posy() });
+		PlayerArt::Select(info.character());
+		myPlayer = scene->SpawnObject<MyPlayer>(Vec2Int{ info.posx(), info.posy() }, info.character());
 		myPlayer->info = info;
 		myPlayer->SetName(info.name());
 		GET(SceneMgr)->SetMyPlayer(myPlayer);
@@ -226,7 +237,8 @@ void ClientPacketHandler::Handle_S_MyPlayer(ServerSessionRef session, BYTE* buff
 		myPlayer->info.set_attack(info.attack());
 		myPlayer->info.set_defence(info.defence());
 		myPlayer->info.set_weapon(info.weapon());
-		myPlayer->info.set_armor(info.armor());
+		myPlayer->info.set_top(info.top());
+		myPlayer->info.set_bottom(info.bottom());
 	}
 	myPlayer->SyncCombatStats();
 	myPlayer->SetExperience(pkt.experience());

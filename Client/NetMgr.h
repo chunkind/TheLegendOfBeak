@@ -8,6 +8,7 @@ class NetMgr
 
 public:
 	void Init();
+	ServerSessionRef GetSession() const { return _session; }
 	void Clear();
 	void Update();
 	void SyncToServer();

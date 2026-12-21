@@ -96,12 +96,21 @@ void ServerPacketHandler::HandlePacket(GameSessionRef session, BYTE* buffer, int
 			ApplyDebugWorld(session, request);
 		break;
 	}
+	case C_CharacterPreview:
+	{
+		Protocol::C_CharacterPreview request;
+		constexpr int32 size = sizeof(PacketHeader);
+		if (session && len == header.size && len >= size && request.ParseFromArray(buffer + size, len - size))
+			session->PreviewCharacter(request);
+		break;
+	}
 	case C_EnterGame:
 	{
 		Protocol::C_EnterGame pkt;
 		constexpr int32 size = sizeof(PacketHeader);
-		if (len >= size && pkt.ParseFromArray(buffer + size, len - size))
-			session->EnterGame(pkt.profile_id());
+		if (len >= size && pkt.ParseFromArray(buffer + size, len - size) &&
+			Protocol::PlayerCharacter_IsValid(pkt.character()))
+			session->EnterGame(pkt);
 		break;
 	}
 	case C_Skill:

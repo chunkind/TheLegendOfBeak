@@ -25,7 +25,7 @@ public:
 	static void RefreshResidentSchedule(double hour);
 	void OnWorldTimeChanged(uint64 worldMs);
 
-	void EnterRoom(GameSessionRef session, const std::string& profileId = {});
+	void EnterRoom(GameSessionRef session, const Protocol::C_EnterGame& request);
 	void LeaveRoom(GameSessionRef session);
 	GameObjectRef FindObject(uint64 id);
 	GameRoomRef GetRoomRef() { return shared_from_this(); }

@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "GameResources.h"
+#include "PlayerArt.h"
 #include "ResMgr.h"
 #include "Flipbook.h"
 #include "Scene.h"
@@ -358,11 +359,18 @@ namespace GameResources
 	{
 		GET(ResMgr)->LoadTexture(L"Arrow", L"Sprite\\Item\\Weapons\\Arrow.bmp", RGB(255, 0, 255));
 
-		GET(ResMgr)->LoadTexture(L"PlayerHariIdle", L"Sprite\\Player\\Hari\\hari_idle_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerHariWalk", L"Sprite\\Player\\Hari\\hari_walk_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerHariPunch", L"Sprite\\Player\\Hari\\hari_punch_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerHariBow", L"Sprite\\Player\\Hari\\hari_bow_a.bmp");
-		GET(ResMgr)->LoadTexture(L"PlayerHariGear", L"Sprite\\Player\\Hari\\hari_gear_a.bmp");
+		for (auto character : PlayerArt::Characters)
+		{
+			const auto& art = PlayerArt::For(character);
+			auto* resources = GET(ResMgr);
+			resources->LoadTexture(art.Key(L"Idle"), art.Sheet(L"idle"));
+			resources->LoadTexture(art.Key(L"Walk"), art.Sheet(L"walk"));
+			resources->LoadTexture(art.Key(L"Punch"), art.Sheet(L"punch"));
+			resources->LoadTexture(art.Key(L"Bow"), art.Sheet(L"bow"));
+			resources->LoadTexture(art.Key(L"Gear"), art.Sheet(L"gear"));
+			resources->LoadTexture(art.Key(L"Clothes"), art.Sheet(art.clothes));
+			resources->LoadTexture(art.Key(L"Icons"), art.icons);
+		}
 
 		for (const wchar_t* motion : { L"idle", L"move", L"peck", L"hurt", L"death" })
 		{
@@ -425,10 +433,15 @@ namespace GameResources
 		GET(ResMgr)->CreateSprite(L"QuickGloves", attacks, 32, 0, 32, 32);
 		GET(ResMgr)->CreateSprite(L"QuickBow", attacks, 64, 0, 32, 32);
 		auto* gear = GET(ResMgr)->GetTexture(L"Equipment");
-		GET(ResMgr)->CreateSprite(L"GearGloves", gear, 0, 0, 32, 32);
-		GET(ResMgr)->CreateSprite(L"GearBow", gear, 32, 0, 32, 32);
-		GET(ResMgr)->CreateSprite(L"GearDenim", gear, 64, 0, 32, 32);
-		GET(ResMgr)->CreateSprite(L"GearCatcher", gear, 96, 0, 32, 32);
+		for (int i = 0; i < PlayerArt::ClothesStart; ++i)
+			GET(ResMgr)->CreateSprite(PlayerArt::Woodi.gear[i].icon, gear, i * 32, 0, 32, 32);
+		for (auto character : PlayerArt::Characters)
+		{
+			const auto& art = PlayerArt::For(character);
+			auto* clothes = GET(ResMgr)->GetTexture(art.Key(L"Icons"));
+			for (int i = PlayerArt::ClothesStart; i < std::ssize(art.gear); ++i)
+				GET(ResMgr)->CreateSprite(art.gear[i].icon, clothes, (i - PlayerArt::ClothesStart) * 32, 0, 32, 32);
+		}
 
 		auto* monsterUI = GET(ResMgr)->GetTexture(L"MonsterUI");
 		GET(ResMgr)->CreateSprite(L"MonsterHpTrack", monsterUI, 4, 2, 40, 5);
@@ -439,7 +452,7 @@ namespace GameResources
 
 	void LoadPlayer()
 	{
-		// The Hari sheets store per-pixel alpha for both local and remote players.
+		// The player sheets store per-pixel alpha for both local and remote players.
 		// Each item's four rows contain idle, walk, punch and bow frames in that order.
 		int32 column = 0;
 		auto load = [&column](const wstring& prefix, const wstring& texture, int32 lastFrame, bool loop)
@@ -461,10 +474,15 @@ namespace GameResources
 			}
 		};
 
-		load(L"FB_Idle",   L"PlayerHariIdle",  4, true);
-		load(L"FB_Move",   L"PlayerHariWalk",  7, true);
-		load(L"FB_Attack", L"PlayerHariPunch", 6, false);
-		load(L"FB_Bow",    L"PlayerHariBow",   6, false);
+		for (auto character : PlayerArt::Characters)
+		{
+			const auto& art = PlayerArt::For(character);
+			column = 0;
+			load(art.Key(L"FB_Idle"),   art.Key(L"Idle"),  4, true);
+			load(art.Key(L"FB_Move"),   art.Key(L"Walk"),  7, true);
+			load(art.Key(L"FB_Attack"), art.Key(L"Punch"), 6, false);
+			load(art.Key(L"FB_Bow"),    art.Key(L"Bow"),   6, false);
+		}
 	}
 
 	void LoadNpc()

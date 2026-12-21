@@ -1,4 +1,5 @@
 ﻿#include "pch.h"
+#include "PlayerArt.h"
 #include "QuickSlots.h"
 #include "ArcadeRps.h"
 #include "InputMgr.h"
@@ -221,7 +222,8 @@ void ArcadeRps::Render(HDC dc) const
 		draw(424-i*24, 65, 336,448,8,8);
 	}
 
-	label(70,104,L"하리",17,Cream);
+	const auto* playerName = PlayerArt::Name(PlayerArt::Selected());
+	label(70,104,playerName,17,Cream);
 	label(374,104,L"오락기",17,Cream);
 	for (int i = 0; i < Goal; ++i)
 	{
@@ -254,7 +256,7 @@ void ArcadeRps::Render(HDC dc) const
 	else if (rolling) status = ms < 200 ? L"가위!" : ms < 400 ? L"바위!" : L"보!";
 	if (result)
 	{
-		if (Finished()) status = win ? std::format(L"하리의 승리!  +{}원", _reply.reward()) : L"오락기의 최종 승리!";
+		if (Finished()) status = win ? std::format(L"{}의 승리!  +{}원", playerName, _reply.reward()) : L"오락기의 최종 승리!";
 		else status = win ? L"이겼다!" : loss ? L"아깝다, 졌어!" : L"비겼다!";
 	}
 	label(224,274,status.c_str(),blocked ? 18 : 20,loss ? Mint : Gold);

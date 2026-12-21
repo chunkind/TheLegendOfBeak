@@ -78,5 +78,7 @@ enum
 	S_SkillCast = 36,
 	S_Sleep = 37,
 	C_DebugWorld = 38,
-	S_DebugWorld = 39
+	S_DebugWorld = 39,
+	C_CharacterPreview = 40,
+	S_CharacterPreview = 41
 };

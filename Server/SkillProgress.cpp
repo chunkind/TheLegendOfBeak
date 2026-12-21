@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Player.h"
 #include "../Common/Equipment.h"
+#include "../Common/CharacterSave.h"
 
 namespace
 {
@@ -8,7 +9,9 @@ namespace
 	constexpr uint32 PossessionsVersion = 2;
 	constexpr uint32 LocationVersion = 3;
 	constexpr uint32 VitalsVersion = 4;
-	constexpr uint32 FormatVersion = VitalsVersion;
+	constexpr uint32 OutfitVersion = 5;
+	constexpr uint32 ClothingVersion = 6;
+	constexpr uint32 FormatVersion = ClothingVersion;
 
 	uint64 UtcMillis()
 	{
@@ -16,17 +19,49 @@ namespace
 		return static_cast<uint64>(duration_cast<milliseconds>(system_clock::now().time_since_epoch()).count());
 	}
 
+	struct Clothing
+	{
+		Protocol::GearItem top;
+		Protocol::GearItem bottom;
+	};
+
+	bool ReadClothing(const Protocol::SkillProgress& data, Clothing& clothes)
+	{
+		clothes = { data.top(), data.bottom() };
+		if (data.version() >= ClothingVersion)
+			return data.has_bottom() && !data.has_legacy_outfit() &&
+				(clothes.top == Protocol::GEAR_NONE || Equipment::IsTop(clothes.top)) &&
+				(clothes.bottom == Protocol::GEAR_NONE || Equipment::IsBottom(clothes.bottom));
+
+		// Field 8 used to be armor. Only the original two pieces could be saved there.
+		if (data.has_bottom() || data.has_legacy_outfit() != (data.version() == OutfitVersion))
+			return false;
+		if (clothes.top != Protocol::GEAR_NONE && clothes.top != Protocol::GEAR_DENIM &&
+			clothes.top != Protocol::GEAR_CATCHER)
+			return false;
+
+		// Retain the visible v5 outfit. Its hidden armor remains available in the wardrobe.
+		switch (data.legacy_outfit())
+		{
+		case Protocol::GEAR_NONE: return true;
+		case Protocol::GEAR_SPRING: clothes = { Protocol::GEAR_WINDBREAKER, Protocol::GEAR_JEANS }; break;
+		case Protocol::GEAR_SUMMER: clothes = { Protocol::GEAR_NONE, Protocol::GEAR_NONE }; break;
+		case Protocol::GEAR_AUTUMN: clothes = { Protocol::GEAR_SWEATSHIRT, Protocol::GEAR_TRACK_PANTS }; break;
+		case Protocol::GEAR_WINTER: clothes = { Protocol::GEAR_PARKA, Protocol::GEAR_QUILTED_PANTS }; break;
+		default: return false;
+		}
+		return true;
+	}
+
 	bool ValidPossessions(const Protocol::SkillProgress& data)
 	{
 		if (data.version() == SkillsOnlyVersion)
-			return !data.has_money() && !data.has_weapon() && !data.has_armor() && data.inventory_size() == 0;
+			return !data.has_money() && !data.has_weapon() && !data.has_top() && data.inventory_size() == 0;
 		if (data.version() < PossessionsVersion || data.version() > FormatVersion ||
 			!data.has_money() || data.money() < 0 ||
-			!data.has_weapon() || !data.has_armor() || data.inventory_size() > Player::InventoryCapacity)
+			!data.has_weapon() || !data.has_top() || data.inventory_size() > Player::InventoryCapacity)
 			return false;
 		if (data.weapon() != Protocol::GEAR_NONE && !Equipment::IsWeapon(data.weapon()))
-			return false;
-		if (data.armor() != Protocol::GEAR_NONE && !Equipment::IsArmor(data.armor()))
 			return false;
 
 		// A bag has one nonempty stack per type, in its original slot order.
@@ -58,12 +93,49 @@ namespace
 		}
 		return points >= 0;
 	}
+
+	// SaveFile::Write replaces a complete record atomically. A preview can
+	// read the same validated snapshot as login without taking a writer lease.
+	SaveFile::Result ReadProgress(const std::wstring& path, Protocol::SkillProgress& data, Clothing& clothes)
+	{
+		std::string bytes;
+		const auto result = SaveFile::Read(path, bytes);
+		if (result != SaveFile::Result::Ok) return result;
+		if (!data.ParseFromString(bytes) || !ValidProgress(data) || !ReadClothing(data, clothes))
+			return SaveFile::Result::Error;
+		return SaveFile::Result::Ok;
+	}
+}
+
+bool Player::ReadPreview(const Protocol::C_CharacterPreview& request, Protocol::S_CharacterPreview& preview)
+{
+	const auto key = CharacterSave::Key(request.profile_id(), request.character());
+	if (key.empty()) return false;
+
+	preview.set_character(request.character());
+	const auto dir = SaveFile::Directory(L"Server");
+	Protocol::SkillProgress data;
+	Clothing clothes{};
+	// Reply with available=false on an I/O or format error. A missing file
+	// is a new character with zero XP and no equipment.
+	if (dir.empty() || ReadProgress(dir + key + L".skills", data, clothes) == SaveFile::Result::Error)
+		return true;
+
+	preview.set_available(true);
+	preview.set_level(PlayerStats::LevelFromExperience(data.experience()));
+	if (data.version() >= PossessionsVersion)
+	{
+		preview.set_weapon(data.weapon());
+		preview.set_top(clothes.top);
+		preview.set_bottom(clothes.bottom);
+	}
+	return true;
 }
 
 void Player::LoadProgress(const std::string& profileId)
 {
 	// Only called for a newly created player, before the initial room snapshot.
-	const auto key = SaveFile::ProfileName(profileId);
+	const auto key = CharacterSave::Key(profileId, info.character());
 	if (key.empty()) return;
 	const auto dir = SaveFile::Directory(L"Server");
 	if (dir.empty() || !_profileLease.Acquire(dir + key + L".lock"))
@@ -73,16 +145,10 @@ void Player::LoadProgress(const std::string& profileId)
 	}
 
 	const auto path = dir + key + L".skills";
-	std::string bytes;
-	const auto result = SaveFile::Read(path, bytes);
-	if (result == SaveFile::Result::Missing)
-	{
-		_progressPath = path;
-		return;
-	}
-
 	Protocol::SkillProgress data;
-	if (result != SaveFile::Result::Ok || !data.ParseFromString(bytes) || !ValidProgress(data))
+	Clothing clothes{};
+	const auto result = ReadProgress(path, data, clothes);
+	if (result == SaveFile::Result::Error)
 	{
 		// Do not let a default character overwrite a damaged or newer record.
 		std::cerr << "Cannot read player progress. The existing save will be preserved.\n";
@@ -90,14 +156,16 @@ void Player::LoadProgress(const std::string& profileId)
 	}
 
 	_progressPath = path;
-	// Version 1 keeps the normal new-player wallet, bag and outfit until the
+	if (result == SaveFile::Result::Missing) return;
+	// Version 1 keeps the normal new-player wallet, bag and equipment until the
 	// next successful change. Never add starting money to a restored balance.
 	if (data.version() >= PossessionsVersion)
 	{
 		info.set_money(data.money());
 		_inventory = data.inventory();
 		info.set_weapon(data.weapon());
-		info.set_armor(data.armor());
+		info.set_top(clothes.top);
+		info.set_bottom(clothes.bottom);
 	}
 	// A removed map or a partial location must not invalidate the rest of the character.
 	// The room checks the current grid and occupants before using this cell.
@@ -177,7 +245,8 @@ void Player::SaveProgress()
 	data.set_money(info.money());
 	*data.mutable_inventory() = _inventory;
 	data.set_weapon(info.weapon());
-	data.set_armor(info.armor());
+	data.set_top(info.top());
+	data.set_bottom(info.bottom());
 	const auto now = ::GetTickCount64();
 	const auto utc = UtcMillis();
 	for (int i = 0; i < Skills::Count; ++i)

@@ -3,6 +3,13 @@ package Protocol;
 
 import "Enum.proto";
 
+// The zero value keeps clients without a character selection on Woodi.
+enum PlayerCharacter
+{
+	CHARACTER_WOODI = 0;
+	CHARACTER_HARI = 1;
+}
+
 enum GearItem
 {
 	GEAR_NONE = 0;
@@ -10,6 +17,18 @@ enum GearItem
 	GEAR_BOW = 2;
 	GEAR_DENIM = 3;
 	GEAR_CATCHER = 4;
+	// Values 5 through 8 only occur in version 5 player saves.
+	GEAR_SPRING = 5;
+	GEAR_SUMMER = 6;
+	GEAR_AUTUMN = 7;
+	GEAR_WINTER = 8;
+
+	GEAR_WINDBREAKER = 9;
+	GEAR_SWEATSHIRT = 10;
+	GEAR_PARKA = 11;
+	GEAR_JEANS = 12;
+	GEAR_TRACK_PANTS = 13;
+	GEAR_QUILTED_PANTS = 14;
 }
 
 message ObjectInfo
@@ -29,7 +48,10 @@ message ObjectInfo
 	uint32 map_id = 13;
 	bool resting = 14;
 	GearItem weapon = 15;
-	GearItem armor = 16;
+	GearItem top = 16;
+	reserved 17; // Legacy one-piece outfit.
+	GearItem bottom = 18;
+	PlayerCharacter character = 19;
 }
 
 message AttackInfo

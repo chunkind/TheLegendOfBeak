@@ -1,6 +1,6 @@
 ﻿#include "pch.h"
 #include "Player.h"
-#include "../Common/Equipment.h"
+#include "PlayerArt.h"
 #include "../Common/Skills.h"
 #include "GameScene.h"
 #include "Arrow.h"
@@ -26,30 +26,24 @@ namespace
 	};
 }
 
-Player::Player()
+Player::Player(Protocol::PlayerCharacter character)
 {
+	info.set_character(character);
 	_stat.speed = 200.f;
-	_gearAtlas = GET(ResMgr)->GetTexture(L"PlayerHariGear");
+	const auto& art = PlayerArt::For(character);
+	auto* resources = GET(ResMgr);
+	_gearAtlas = resources->GetTexture(art.Key(L"Gear"));
+	_clothesAtlas = resources->GetTexture(art.Key(L"Clothes"));
 
-	_flipbookIdle[DIR_UP] = GET(ResMgr)->GetFlipbook(L"FB_IdleUp");
-	_flipbookIdle[DIR_DOWN] = GET(ResMgr)->GetFlipbook(L"FB_IdleDown");
-	_flipbookIdle[DIR_LEFT] = GET(ResMgr)->GetFlipbook(L"FB_IdleLeft");
-	_flipbookIdle[DIR_RIGHT] = GET(ResMgr)->GetFlipbook(L"FB_IdleRight");
-
-	_flipbookMove[DIR_UP] = GET(ResMgr)->GetFlipbook(L"FB_MoveUp");
-	_flipbookMove[DIR_DOWN] = GET(ResMgr)->GetFlipbook(L"FB_MoveDown");
-	_flipbookMove[DIR_LEFT] = GET(ResMgr)->GetFlipbook(L"FB_MoveLeft");
-	_flipbookMove[DIR_RIGHT] = GET(ResMgr)->GetFlipbook(L"FB_MoveRight");
-
-	_flipbookAttack[DIR_UP] = GET(ResMgr)->GetFlipbook(L"FB_AttackUp");
-	_flipbookAttack[DIR_DOWN] = GET(ResMgr)->GetFlipbook(L"FB_AttackDown");
-	_flipbookAttack[DIR_LEFT] = GET(ResMgr)->GetFlipbook(L"FB_AttackLeft");
-	_flipbookAttack[DIR_RIGHT] = GET(ResMgr)->GetFlipbook(L"FB_AttackRight");
-
-	_flipbookBow[DIR_UP] = GET(ResMgr)->GetFlipbook(L"FB_BowUp");
-	_flipbookBow[DIR_DOWN] = GET(ResMgr)->GetFlipbook(L"FB_BowDown");
-	_flipbookBow[DIR_LEFT] = GET(ResMgr)->GetFlipbook(L"FB_BowLeft");
-	_flipbookBow[DIR_RIGHT] = GET(ResMgr)->GetFlipbook(L"FB_BowRight");
+	int dir = 0;
+	for (const wchar_t* suffix : { L"Up", L"Down", L"Left", L"Right" })
+	{
+		_flipbookIdle[dir] = resources->GetFlipbook(art.Key(L"FB_Idle") + suffix);
+		_flipbookMove[dir] = resources->GetFlipbook(art.Key(L"FB_Move") + suffix);
+		_flipbookAttack[dir] = resources->GetFlipbook(art.Key(L"FB_Attack") + suffix);
+		_flipbookBow[dir] = resources->GetFlipbook(art.Key(L"FB_Bow") + suffix);
+		++dir;
+	}
 }
 
 Player::~Player()
@@ -95,6 +89,7 @@ void Player::Render(HDC hdc)
 	const BLENDFUNCTION blend{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
 	::AlphaBlend(hdc, x - 32, y - 50, 64, 38, idle.texture->GetDC(),
 		(idle.start + 3) * idle.size.x, idle.line * idle.size.y, 64, 38, blend);
+	RenderGear(hdc, info.top(), idle, 3, x - 32, y - 50, 38);
 	::BitBlt(hdc, x - 23, fold, 46, 10, bedding, bedCenterX - 23, bedCenterY - 34, SRCCOPY);
 	::StretchBlt(hdc, x - 23, fold + 10, 46, y + 22 - (fold + 10), bedding, bedCenterX - 23, bedCenterY - 24, 46, 46, SRCCOPY);
 
@@ -120,23 +115,32 @@ void Player::Render(HDC hdc)
 void Player::RenderFrame(HDC dc, const FlipbookInfo& clip, int32 frame, int x, int y) const
 {
 	Super::RenderFrame(dc, clip, frame, x, y);
-	if (!_gearAtlas || clip.layerStart < 0 || (info.armor() == Protocol::GEAR_NONE && info.weapon() == Protocol::GEAR_NONE))
-		return;
+	if (clip.layerStart < 0) return;
 
-	// Use the frame actually on screen. A remote player may still be finishing a turn.
-	const int w = clip.size.x, h = clip.size.y;
-	const int sx = (clip.layerStart + frame) * w;
-	const BLENDFUNCTION alpha{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
 	auto draw = [&](Protocol::GearItem item)
 	{
-		if (item == Protocol::GEAR_NONE) return;
-		const auto slot = std::find(std::begin(Equipment::Items), std::end(Equipment::Items), item);
-		if (slot == std::end(Equipment::Items)) return;
-		const int row = int(slot - Equipment::Items) * 4 + clip.line;
-		::AlphaBlend(dc, x, y, w, h, _gearAtlas->GetDC(), sx, row * h, w, h, alpha);
+		RenderGear(dc, item, clip, frame, x, y, clip.size.y);
 	};
-	draw(info.armor());
+	// The shirt hem covers the waistband, and the weapon stays in front of both.
+	draw(info.bottom());
+	draw(info.top());
 	draw(info.weapon());
+}
+
+void Player::RenderGear(HDC dc, Protocol::GearItem item, const FlipbookInfo& clip, int32 frame,
+	int x, int y, int height) const
+{
+	if (item == Protocol::GEAR_NONE) return;
+	const int index = PlayerArt::For(info.character()).GearIndex(item);
+	if (index < 0) return;
+	const bool clothing = index >= PlayerArt::ClothesStart;
+	Texture* atlas = clothing ? _clothesAtlas : _gearAtlas;
+	if (!atlas) return;
+	const int block = clothing ? index - PlayerArt::ClothesStart : index;
+	const int sx = (clip.layerStart + frame) * clip.size.x;
+	const int sy = (block * 4 + clip.line) * clip.size.y;
+	const BLENDFUNCTION alpha{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
+	::AlphaBlend(dc, x, y, clip.size.x, height, atlas->GetDC(), sx, sy, clip.size.x, height, alpha);
 }
 
 void Player::RenderPortrait(HDC dc, int centerX, int bottom) const
@@ -217,8 +221,9 @@ void Player::RenderOverlay(HDC hdc)
 	::SelectObject(hdc, font.handle);
 	::SetBkMode(hdc, TRANSPARENT);
 	::SetTextAlign(hdc, TA_LEFT | TA_TOP | TA_NOUPDATECP);
-	const auto label = info.name().find_first_not_of(" \t\r\n") == string::npos
-		? std::format(L"Player {}", info.objectid()) : CoreUtil::TrnWstr(info.name());
+	const bool generated = info.name().starts_with("Player ") || info.name().find_first_not_of(" \t\r\n") == string::npos;
+	const auto label = generated ? std::format(L"{} {}", PlayerArt::Name(info.character()), info.objectid())
+		: CoreUtil::TrnWstr(info.name());
 	const int top = head - 9;
 	auto drawName = [&](int dx, int dy) {
 		RECT r{ x - halfLabel + dx, top - 16 + dy, x + halfLabel + dx, top - 1 + dy };

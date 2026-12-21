@@ -64,18 +64,53 @@ template<> ::Protocol::ObjectInfo* Arena::CreateMaybeMessage<::Protocol::ObjectI
 PROTOBUF_NAMESPACE_CLOSE
 namespace Protocol {
 
+enum PlayerCharacter : int {
+  CHARACTER_WOODI = 0,
+  CHARACTER_HARI = 1,
+  PlayerCharacter_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  PlayerCharacter_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool PlayerCharacter_IsValid(int value);
+constexpr PlayerCharacter PlayerCharacter_MIN = CHARACTER_WOODI;
+constexpr PlayerCharacter PlayerCharacter_MAX = CHARACTER_HARI;
+constexpr int PlayerCharacter_ARRAYSIZE = PlayerCharacter_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* PlayerCharacter_descriptor();
+template<typename T>
+inline const std::string& PlayerCharacter_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, PlayerCharacter>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function PlayerCharacter_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    PlayerCharacter_descriptor(), enum_t_value);
+}
+inline bool PlayerCharacter_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, PlayerCharacter* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<PlayerCharacter>(
+    PlayerCharacter_descriptor(), name, value);
+}
 enum GearItem : int {
   GEAR_NONE = 0,
   GEAR_GLOVES = 1,
   GEAR_BOW = 2,
   GEAR_DENIM = 3,
   GEAR_CATCHER = 4,
+  GEAR_SPRING = 5,
+  GEAR_SUMMER = 6,
+  GEAR_AUTUMN = 7,
+  GEAR_WINTER = 8,
+  GEAR_WINDBREAKER = 9,
+  GEAR_SWEATSHIRT = 10,
+  GEAR_PARKA = 11,
+  GEAR_JEANS = 12,
+  GEAR_TRACK_PANTS = 13,
+  GEAR_QUILTED_PANTS = 14,
   GearItem_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   GearItem_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool GearItem_IsValid(int value);
 constexpr GearItem GearItem_MIN = GEAR_NONE;
-constexpr GearItem GearItem_MAX = GEAR_CATCHER;
+constexpr GearItem GearItem_MAX = GEAR_QUILTED_PANTS;
 constexpr int GearItem_ARRAYSIZE = GearItem_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* GearItem_descriptor();
@@ -230,7 +265,9 @@ class ObjectInfo final :
     kMapIdFieldNumber = 13,
     kRestingFieldNumber = 14,
     kWeaponFieldNumber = 15,
-    kArmorFieldNumber = 16,
+    kTopFieldNumber = 16,
+    kBottomFieldNumber = 18,
+    kCharacterFieldNumber = 19,
   };
   // string name = 5;
   void clear_name();
@@ -372,13 +409,31 @@ class ObjectInfo final :
   void _internal_set_weapon(::Protocol::GearItem value);
   public:
 
-  // .Protocol.GearItem armor = 16;
-  void clear_armor();
-  ::Protocol::GearItem armor() const;
-  void set_armor(::Protocol::GearItem value);
+  // .Protocol.GearItem top = 16;
+  void clear_top();
+  ::Protocol::GearItem top() const;
+  void set_top(::Protocol::GearItem value);
   private:
-  ::Protocol::GearItem _internal_armor() const;
-  void _internal_set_armor(::Protocol::GearItem value);
+  ::Protocol::GearItem _internal_top() const;
+  void _internal_set_top(::Protocol::GearItem value);
+  public:
+
+  // .Protocol.GearItem bottom = 18;
+  void clear_bottom();
+  ::Protocol::GearItem bottom() const;
+  void set_bottom(::Protocol::GearItem value);
+  private:
+  ::Protocol::GearItem _internal_bottom() const;
+  void _internal_set_bottom(::Protocol::GearItem value);
+  public:
+
+  // .Protocol.PlayerCharacter character = 19;
+  void clear_character();
+  ::Protocol::PlayerCharacter character() const;
+  void set_character(::Protocol::PlayerCharacter value);
+  private:
+  ::Protocol::PlayerCharacter _internal_character() const;
+  void _internal_set_character(::Protocol::PlayerCharacter value);
   public:
 
   // @@protoc_insertion_point(class_scope:Protocol.ObjectInfo)
@@ -404,7 +459,9 @@ class ObjectInfo final :
     uint32_t map_id_;
     bool resting_;
     int weapon_;
-    int armor_;
+    int top_;
+    int bottom_;
+    int character_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -784,7 +841,7 @@ inline uint64_t ObjectInfo::objectid() const {
   return _internal_objectid();
 }
 inline void ObjectInfo::_internal_set_objectid(uint64_t value) {
-
+  
   _impl_.objectid_ = value;
 }
 inline void ObjectInfo::set_objectid(uint64_t value) {
@@ -804,7 +861,7 @@ inline ::Protocol::OBJECT_TYPE ObjectInfo::objecttype() const {
   return _internal_objecttype();
 }
 inline void ObjectInfo::_internal_set_objecttype(::Protocol::OBJECT_TYPE value) {
-
+  
   _impl_.objecttype_ = value;
 }
 inline void ObjectInfo::set_objecttype(::Protocol::OBJECT_TYPE value) {
@@ -824,7 +881,7 @@ inline ::Protocol::OBJECT_STATE_TYPE ObjectInfo::state() const {
   return _internal_state();
 }
 inline void ObjectInfo::_internal_set_state(::Protocol::OBJECT_STATE_TYPE value) {
-
+  
   _impl_.state_ = value;
 }
 inline void ObjectInfo::set_state(::Protocol::OBJECT_STATE_TYPE value) {
@@ -844,7 +901,7 @@ inline ::Protocol::DIR_TYPE ObjectInfo::dir() const {
   return _internal_dir();
 }
 inline void ObjectInfo::_internal_set_dir(::Protocol::DIR_TYPE value) {
-
+  
   _impl_.dir_ = value;
 }
 inline void ObjectInfo::set_dir(::Protocol::DIR_TYPE value) {
@@ -863,7 +920,7 @@ inline const std::string& ObjectInfo::name() const {
 template <typename ArgT0, typename... ArgT>
 inline PROTOBUF_ALWAYS_INLINE
 void ObjectInfo::set_name(ArgT0&& arg0, ArgT... args) {
-
+ 
  _impl_.name_.Set(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
   // @@protoc_insertion_point(field_set:Protocol.ObjectInfo.name)
 }
@@ -876,11 +933,11 @@ inline const std::string& ObjectInfo::_internal_name() const {
   return _impl_.name_.Get();
 }
 inline void ObjectInfo::_internal_set_name(const std::string& value) {
-
+  
   _impl_.name_.Set(value, GetArenaForAllocation());
 }
 inline std::string* ObjectInfo::_internal_mutable_name() {
-
+  
   return _impl_.name_.Mutable(GetArenaForAllocation());
 }
 inline std::string* ObjectInfo::release_name() {
@@ -889,9 +946,9 @@ inline std::string* ObjectInfo::release_name() {
 }
 inline void ObjectInfo::set_allocated_name(std::string* name) {
   if (name != nullptr) {
-
+    
   } else {
-
+    
   }
   _impl_.name_.SetAllocated(name, GetArenaForAllocation());
 #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -914,7 +971,7 @@ inline int32_t ObjectInfo::hp() const {
   return _internal_hp();
 }
 inline void ObjectInfo::_internal_set_hp(int32_t value) {
-
+  
   _impl_.hp_ = value;
 }
 inline void ObjectInfo::set_hp(int32_t value) {
@@ -934,7 +991,7 @@ inline int32_t ObjectInfo::maxhp() const {
   return _internal_maxhp();
 }
 inline void ObjectInfo::_internal_set_maxhp(int32_t value) {
-
+  
   _impl_.maxhp_ = value;
 }
 inline void ObjectInfo::set_maxhp(int32_t value) {
@@ -954,7 +1011,7 @@ inline int32_t ObjectInfo::attack() const {
   return _internal_attack();
 }
 inline void ObjectInfo::_internal_set_attack(int32_t value) {
-
+  
   _impl_.attack_ = value;
 }
 inline void ObjectInfo::set_attack(int32_t value) {
@@ -974,7 +1031,7 @@ inline int32_t ObjectInfo::defence() const {
   return _internal_defence();
 }
 inline void ObjectInfo::_internal_set_defence(int32_t value) {
-
+  
   _impl_.defence_ = value;
 }
 inline void ObjectInfo::set_defence(int32_t value) {
@@ -994,7 +1051,7 @@ inline int32_t ObjectInfo::posx() const {
   return _internal_posx();
 }
 inline void ObjectInfo::_internal_set_posx(int32_t value) {
-
+  
   _impl_.posx_ = value;
 }
 inline void ObjectInfo::set_posx(int32_t value) {
@@ -1014,7 +1071,7 @@ inline int32_t ObjectInfo::posy() const {
   return _internal_posy();
 }
 inline void ObjectInfo::_internal_set_posy(int32_t value) {
-
+  
   _impl_.posy_ = value;
 }
 inline void ObjectInfo::set_posy(int32_t value) {
@@ -1034,7 +1091,7 @@ inline int32_t ObjectInfo::money() const {
   return _internal_money();
 }
 inline void ObjectInfo::_internal_set_money(int32_t value) {
-
+  
   _impl_.money_ = value;
 }
 inline void ObjectInfo::set_money(int32_t value) {
@@ -1054,7 +1111,7 @@ inline uint32_t ObjectInfo::map_id() const {
   return _internal_map_id();
 }
 inline void ObjectInfo::_internal_set_map_id(uint32_t value) {
-
+  
   _impl_.map_id_ = value;
 }
 inline void ObjectInfo::set_map_id(uint32_t value) {
@@ -1074,7 +1131,7 @@ inline bool ObjectInfo::resting() const {
   return _internal_resting();
 }
 inline void ObjectInfo::_internal_set_resting(bool value) {
-
+  
   _impl_.resting_ = value;
 }
 inline void ObjectInfo::set_resting(bool value) {
@@ -1094,7 +1151,7 @@ inline ::Protocol::GearItem ObjectInfo::weapon() const {
   return _internal_weapon();
 }
 inline void ObjectInfo::_internal_set_weapon(::Protocol::GearItem value) {
-
+  
   _impl_.weapon_ = value;
 }
 inline void ObjectInfo::set_weapon(::Protocol::GearItem value) {
@@ -1102,24 +1159,64 @@ inline void ObjectInfo::set_weapon(::Protocol::GearItem value) {
   // @@protoc_insertion_point(field_set:Protocol.ObjectInfo.weapon)
 }
 
-// .Protocol.GearItem armor = 16;
-inline void ObjectInfo::clear_armor() {
-  _impl_.armor_ = 0;
+// .Protocol.GearItem top = 16;
+inline void ObjectInfo::clear_top() {
+  _impl_.top_ = 0;
 }
-inline ::Protocol::GearItem ObjectInfo::_internal_armor() const {
-  return static_cast< ::Protocol::GearItem >(_impl_.armor_);
+inline ::Protocol::GearItem ObjectInfo::_internal_top() const {
+  return static_cast< ::Protocol::GearItem >(_impl_.top_);
 }
-inline ::Protocol::GearItem ObjectInfo::armor() const {
-  // @@protoc_insertion_point(field_get:Protocol.ObjectInfo.armor)
-  return _internal_armor();
+inline ::Protocol::GearItem ObjectInfo::top() const {
+  // @@protoc_insertion_point(field_get:Protocol.ObjectInfo.top)
+  return _internal_top();
 }
-inline void ObjectInfo::_internal_set_armor(::Protocol::GearItem value) {
+inline void ObjectInfo::_internal_set_top(::Protocol::GearItem value) {
+  
+  _impl_.top_ = value;
+}
+inline void ObjectInfo::set_top(::Protocol::GearItem value) {
+  _internal_set_top(value);
+  // @@protoc_insertion_point(field_set:Protocol.ObjectInfo.top)
+}
 
-  _impl_.armor_ = value;
+// .Protocol.GearItem bottom = 18;
+inline void ObjectInfo::clear_bottom() {
+  _impl_.bottom_ = 0;
 }
-inline void ObjectInfo::set_armor(::Protocol::GearItem value) {
-  _internal_set_armor(value);
-  // @@protoc_insertion_point(field_set:Protocol.ObjectInfo.armor)
+inline ::Protocol::GearItem ObjectInfo::_internal_bottom() const {
+  return static_cast< ::Protocol::GearItem >(_impl_.bottom_);
+}
+inline ::Protocol::GearItem ObjectInfo::bottom() const {
+  // @@protoc_insertion_point(field_get:Protocol.ObjectInfo.bottom)
+  return _internal_bottom();
+}
+inline void ObjectInfo::_internal_set_bottom(::Protocol::GearItem value) {
+  
+  _impl_.bottom_ = value;
+}
+inline void ObjectInfo::set_bottom(::Protocol::GearItem value) {
+  _internal_set_bottom(value);
+  // @@protoc_insertion_point(field_set:Protocol.ObjectInfo.bottom)
+}
+
+// .Protocol.PlayerCharacter character = 19;
+inline void ObjectInfo::clear_character() {
+  _impl_.character_ = 0;
+}
+inline ::Protocol::PlayerCharacter ObjectInfo::_internal_character() const {
+  return static_cast< ::Protocol::PlayerCharacter >(_impl_.character_);
+}
+inline ::Protocol::PlayerCharacter ObjectInfo::character() const {
+  // @@protoc_insertion_point(field_get:Protocol.ObjectInfo.character)
+  return _internal_character();
+}
+inline void ObjectInfo::_internal_set_character(::Protocol::PlayerCharacter value) {
+  
+  _impl_.character_ = value;
+}
+inline void ObjectInfo::set_character(::Protocol::PlayerCharacter value) {
+  _internal_set_character(value);
+  // @@protoc_insertion_point(field_set:Protocol.ObjectInfo.character)
 }
 
 // -------------------------------------------------------------------
@@ -1138,7 +1235,7 @@ inline uint64_t AttackInfo::objectid() const {
   return _internal_objectid();
 }
 inline void AttackInfo::_internal_set_objectid(uint64_t value) {
-
+  
   _impl_.objectid_ = value;
 }
 inline void AttackInfo::set_objectid(uint64_t value) {
@@ -1158,7 +1255,7 @@ inline uint64_t AttackInfo::targetid() const {
   return _internal_targetid();
 }
 inline void AttackInfo::_internal_set_targetid(uint64_t value) {
-
+  
   _impl_.targetid_ = value;
 }
 inline void AttackInfo::set_targetid(uint64_t value) {
@@ -1178,7 +1275,7 @@ inline int32_t AttackInfo::damege() const {
   return _internal_damege();
 }
 inline void AttackInfo::_internal_set_damege(int32_t value) {
-
+  
   _impl_.damege_ = value;
 }
 inline void AttackInfo::set_damege(int32_t value) {
@@ -1202,7 +1299,7 @@ inline uint64_t AttackArrowInfo::objectid() const {
   return _internal_objectid();
 }
 inline void AttackArrowInfo::_internal_set_objectid(uint64_t value) {
-
+  
   _impl_.objectid_ = value;
 }
 inline void AttackArrowInfo::set_objectid(uint64_t value) {
@@ -1222,7 +1319,7 @@ inline uint64_t AttackArrowInfo::targetid() const {
   return _internal_targetid();
 }
 inline void AttackArrowInfo::_internal_set_targetid(uint64_t value) {
-
+  
   _impl_.targetid_ = value;
 }
 inline void AttackArrowInfo::set_targetid(uint64_t value) {
@@ -1242,7 +1339,7 @@ inline int32_t AttackArrowInfo::damege() const {
   return _internal_damege();
 }
 inline void AttackArrowInfo::_internal_set_damege(int32_t value) {
-
+  
   _impl_.damege_ = value;
 }
 inline void AttackArrowInfo::set_damege(int32_t value) {
@@ -1262,7 +1359,7 @@ inline bool AttackArrowInfo::hitflag() const {
   return _internal_hitflag();
 }
 inline void AttackArrowInfo::_internal_set_hitflag(bool value) {
-
+  
   _impl_.hitflag_ = value;
 }
 inline void AttackArrowInfo::set_hitflag(bool value) {
@@ -1284,6 +1381,11 @@ inline void AttackArrowInfo::set_hitflag(bool value) {
 
 PROTOBUF_NAMESPACE_OPEN
 
+template <> struct is_proto_enum< ::Protocol::PlayerCharacter> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::PlayerCharacter>() {
+  return ::Protocol::PlayerCharacter_descriptor();
+}
 template <> struct is_proto_enum< ::Protocol::GearItem> : ::std::true_type {};
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::GearItem>() {

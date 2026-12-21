@@ -1,45 +1,52 @@
-#include "pch.h"
+﻿#include "pch.h"
 #include "ServerSession.h"
+#include "PlayerArt.h"
 
-#pragma comment(lib, "ole32.lib")
-
-// The local game has no account selection. Reserve a stable profile for this
-// connection and give concurrent windows separate profiles in launch order.
-std::string ServerSession::OpenProfile()
+void ServerSession::RequestPreviews()
 {
-	const auto dir = SaveFile::Directory(L"Client");
-	if (dir.empty()) return {};
-	for (int i = 1; i <= 100; ++i)
+	if (_ready) return;
+	_ready = true;
+	for (const auto character : PlayerArt::Characters)
 	{
-		const auto base = dir + L"Player" + std::to_wstring(i);
-		if (!_profileLease.Acquire(base + L".lock"))
+		auto& slot = _profiles[character];
+		const auto status = slot.local.Probe(character);
+		if (status != LocalProfile::Status::Existing)
 		{
-			if (::GetLastError() == ERROR_SHARING_VIOLATION) continue;
-			return {};
+			// A new installation has no profile ID until the first confirmed entry.
+			auto& preview = slot.preview.emplace();
+			preview.set_character(character);
+			if (status == LocalProfile::Status::Fresh)
+			{
+				preview.set_available(true);
+				preview.set_level(1);
+			}
+			continue;
 		}
-		const auto file = base + L".id";
-		std::string id;
-		const auto result = SaveFile::Read(file, id);
-		if (result == SaveFile::Result::Missing)
-		{
-			GUID guid{};
-			if (FAILED(::CoCreateGuid(&guid))) return {};
-			id.assign(reinterpret_cast<const char*>(&guid), sizeof(guid));
-			if (!SaveFile::Write(file, id)) return {};
-		}
-		const auto key = SaveFile::ProfileName(id);
-		if (key.empty()) return {};
-		_bindingsPath = dir + key + L".slots";
-		return id;
+		Protocol::C_CharacterPreview request;
+		request.set_profile_id(slot.local.Id());
+		request.set_character(character);
+		Send(ClientPacketHandler::MakeSendBuffer(request, C_CharacterPreview));
 	}
-	return {};
 }
 
-void ServerSession::EnterGame()
+void ServerSession::ReceivePreview(const Protocol::S_CharacterPreview& preview)
 {
-	if (_entered) return;
-	_entered = true;
+	if (!_ready || _entered || !Protocol::PlayerCharacter_IsValid(preview.character())) return;
+	auto& slot = _profiles[preview.character()];
+	if (!slot.preview) slot.preview = preview;
+}
+
+bool ServerSession::EnterGame(Protocol::PlayerCharacter character)
+{
+	if (!_ready || _entered || !IsConnected() || !Protocol::PlayerCharacter_IsValid(character)) return false;
+	auto& profile = _profiles[character].local;
+	if (!profile.Open()) return false;
+	_bindings = profile.Bindings();
+
 	Protocol::C_EnterGame request;
-	request.set_profile_id(OpenProfile());
+	request.set_character(character);
+	request.set_profile_id(profile.Id());
+	_entered = true;
 	Send(ClientPacketHandler::MakeSendBuffer(request, C_EnterGame));
+	return true;
 }

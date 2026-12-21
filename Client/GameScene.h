@@ -66,7 +66,7 @@ public:
 	void Handle_S_AddObject(Protocol::S_AddObject& pkt);
 	void Handle_S_RemoveObject(Protocol::S_RemoveObject& pkt);
 	void Handle_S_Attack(Protocol::S_Attack& pkt);
-	void Handle_S_SkillState(const Protocol::S_SkillState& pkt, const std::wstring& bindingsPath);
+	void Handle_S_SkillState(const Protocol::S_SkillState& pkt, const QuickSlotStore& bindings);
 	void Handle_S_MonsterReward(const Protocol::S_MonsterReward& pkt);
 
 public:

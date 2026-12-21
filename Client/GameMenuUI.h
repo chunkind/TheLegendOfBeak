@@ -30,8 +30,9 @@ private:
 	static constexpr Page MenuPages[]{ Page::Closed, Page::Character, Page::Equipment, Page::Skill, Page::Settings, Page::Leave, Page::Quit };
 	static RECT CharacterCloseButton();
 	void RenderPlayerPage(HDC dc) const;
-	static constexpr int GearClose = 4;
-	static constexpr int GearAction = 5;
+	static constexpr int GearClose = 10;
+	static int MoveGearSelection(int index, int dx, int dy);
+	static constexpr int GearAction = GearClose + 1;
 	static RECT GearButton(int index);
 	void ToggleEquipment(int index);
 	void RenderEquipment(HDC dc) const;

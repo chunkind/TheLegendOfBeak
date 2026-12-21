@@ -27,6 +27,7 @@ public:
 	const Location& LastLocation() const { return _location; }
 	void RecordPosition();
 	bool FlushPosition(bool force);
+	static bool ReadPreview(const Protocol::C_CharacterPreview& request, Protocol::S_CharacterPreview& preview);
 	void LoadProgress(const std::string& profileId);
 	bool SaveUnavailable() const { return _progressPath.empty() || _saveFailed; }
 	void SendSkillState() const;
