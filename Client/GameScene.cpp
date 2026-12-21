@@ -1070,8 +1070,6 @@ void GameScene::LoadMap(VillageMap::Id map, bool revived, uint32 experienceLost)
 				RemoveActor(actor);
 			}
 		}
-		if (auto* miniMap = dynamic_cast<MiniMap*>(GetUIByName("MiniMap")))
-			miniMap->RefreshTerrain();
 	}
 	else
 	{
@@ -1283,7 +1281,9 @@ bool GameScene::CanEnterCell(Vec2Int cellPos, Creature* occupant) const
 		return false;
 
 	const Tile* tile = tm->GetTileAt(cellPos);
-	if (!tile || tile->value == 1)
+	if (!tile) return false;
+	if (tile->value == 1 && !(VillageMap::Map(_mapId).IsIce(cellPos.x, cellPos.y) &&
+		DayClock::CurrentSeason() == Seasons::Season::Winter))
 		return false;
 
 	// Keep entrances and stairs accessible even with a player on the landing.

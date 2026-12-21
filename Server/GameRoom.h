@@ -57,7 +57,10 @@ public:
 
 private:
 	static void SpawnPlayer(GameSessionRef session, PlayerRef player);
-	bool FindOpenCell(Vec2Int origin, Vec2Int& result);
+	bool FindOpenCell(Vec2Int origin, Vec2Int& result, bool winter = false);
+	void MarkPermanentLand();
+	void ReturnToShore();
+	VillageMap::Cells _permanentLand;
 	void AttachPlayer(GameSessionRef session, PlayerRef player, Vec2Int spawn);
 	void StartHomeDoor(PlayerRef player, const VillageMap::Portal& portal);
 	void UpdateHomeDoor();
@@ -65,7 +68,7 @@ private:
 	map<uint64, VillageMap::Portal> _crossings;
 	uint64 _doorStarted = 0;
 
-	bool IsWalkable(Vec2Int pos);
+	bool IsWalkable(Vec2Int pos, bool winter = false);
 	void StartRest(PlayerRef player);
 	bool ToggleBed(PlayerRef player);
 	void UpdateBed(uint64 now);

@@ -28,6 +28,7 @@ GameRoom::~GameRoom()
 void GameRoom::Init()
 {
 	VillageMap::LoadMap(_tilemap, _map.id);
+	if (_map.ice.any()) MarkPermanentLand();
 	if (_map.id == VillageMap::HeroHomeId)
 		VillageMap::BedOffset(); // Snapshot the movable bed with the room's collision data.
 	if (_map.id == VillageMap::Neuti95Id || !_map.residents.empty())
@@ -42,6 +43,63 @@ void GameRoom::Init()
 	EventTriggerRef event = GameObject::CreateEventTrigger();
 	event->SetCellPos({ _map.merchantX, _map.MerchantEventY() });
 	AddObject(event);
+}
+
+// A patch of dry ground surrounded by water is also unsafe when the ice
+// melts. Flood from the permanent routes, ignoring temporary occupants.
+void GameRoom::MarkPermanentLand()
+{
+	std::queue<Vec2Int> pending;
+	auto visit = [&](Vec2Int cell) {
+		const auto* tile = _tilemap.GetTileAt(cell);
+		if (!tile || tile->value == 1) return;
+		const int index = cell.y * VillageMap::Width + cell.x;
+		if (_permanentLand[index]) return;
+		_permanentLand.set(index);
+		pending.push(cell);
+	};
+	const auto& world = VillageMap::Data();
+	if (world.startMap == _map.id) visit({ world.spawnX, world.spawnY });
+	for (const auto& portal : world.portals)
+	{
+		if (portal.from == _map.id) visit({ portal.x, portal.y });
+		if (portal.to == _map.id) visit({ portal.destX, portal.destY });
+	}
+	if (pending.empty()) throw std::runtime_error("Ice map has no permanent landing");
+	while (!pending.empty())
+	{
+		const auto cell = pending.front();
+		pending.pop();
+		visit({ cell.x - 1, cell.y });
+		visit({ cell.x + 1, cell.y });
+		visit({ cell.x, cell.y - 1 });
+		visit({ cell.x, cell.y + 1 });
+	}
+}
+
+void GameRoom::ReturnToShore()
+{
+	// Covers real midnight and debug calendar jumps. Sending a correction can
+	// disconnect a recipient, so finish iterating the room before broadcasting.
+	vector<PlayerRef> stranded;
+	for (const auto& item : _players)
+	{
+		const auto& player = item.second;
+		const auto cell = player->GetCellPos();
+		if (!_permanentLand[cell.y * VillageMap::Width + cell.x])
+			stranded.push_back(player);
+	}
+	for (const auto& player : stranded)
+	{
+		Vec2Int shore;
+		if (player->room.lock().get() != this || !FindOpenCell(player->GetCellPos(), shore)) continue;
+		player->SetState(IDLE);
+		player->SetCellPos(shore);
+		const bool notify = player->FlushPosition(true);
+		player->BroadcastMove();
+		if (notify) player->SendSkillState();
+		EndResidentTalk(player->info.objectid(), true);
+	}
 }
 
 void GameRoom::InitMonsters()
@@ -102,6 +160,9 @@ void GameRoom::UpdateMonsterRespawns()
 
 void GameRoom::Update()
 {
+	if (!_players.empty() && _map.ice.any() && !WorldClock::IsWinter())
+		ReturnToShore();
+
 	if (!_crossings.empty())
 		UpdateHomeDoor();
 
@@ -159,7 +220,7 @@ void GameRoom::SpawnPlayer(GameSessionRef session, PlayerRef player)
 		auto& destination = *room->second;
 		const auto bed = VillageMap::BedCell();
 		const Vec2Int origin = defeated ? Vec2Int{ bed.x + 2, bed.y } : last.cell;
-		if (destination.FindOpenCell(origin, spawn))
+		if (destination.FindOpenCell(origin, spawn, WorldClock::IsWinter()))
 		{
 			player->SetDir(defeated ? DIR_LEFT : last.facing);
 			destination.AttachPlayer(session, player, spawn);
@@ -178,7 +239,7 @@ void GameRoom::SpawnPlayer(GameSessionRef session, PlayerRef player)
 	start.AttachPlayer(session, player, spawn);
 }
 
-bool GameRoom::FindOpenCell(Vec2Int origin, Vec2Int& result)
+bool GameRoom::FindOpenCell(Vec2Int origin, Vec2Int& result, bool winter)
 {
 	// The shared tile grid is larger than the actual interiors. Check bounds
 	// before doing arithmetic on coordinates from an older save.
@@ -202,6 +263,7 @@ bool GameRoom::FindOpenCell(Vec2Int origin, Vec2Int& result)
 
 	// Search in increasing Manhattan distance. Unlike monster spawns, the
 	// player may resume at an entrance, staircase, shop counter or safe zone.
+	const bool needLand = !winter && _map.ice.any();
 	for (int radius = 0; radius < cols + rows; ++radius)
 	{
 		const int top = (std::max)(0, origin.y - radius);
@@ -215,7 +277,8 @@ bool GameRoom::FindOpenCell(Vec2Int origin, Vec2Int& result)
 				if (_map.id == VillageMap::HeroHomeId && x == bed.x && y == bed.y)
 					continue;
 				const Vec2Int cell{ x, y };
-				if (IsWalkable(cell) && !GetGameObjectAt(cell))
+				if (needLand && !_permanentLand[y * VillageMap::Width + x]) continue;
+				if (IsWalkable(cell, winter) && !GetGameObjectAt(cell))
 				{
 					result = cell;
 					return true;
@@ -343,10 +406,10 @@ GameObjectRef GameRoom::FindObject(uint64 id)
 	return nullptr;
 }
 
-bool GameRoom::IsWalkable(Vec2Int pos)
+bool GameRoom::IsWalkable(Vec2Int pos, bool winter)
 {
 	const Tile* tile = _tilemap.GetTileAt(pos);
-	if (!tile || tile->value == 1)
+	if (!tile || (tile->value == 1 && !(winter && _map.IsIce(pos.x, pos.y))))
 		return false;
 
 	return (pos.x != _map.merchantX || pos.y != _map.merchantY) && !ResidentCell(pos);
@@ -653,7 +716,9 @@ void GameRoom::Handle_C_Move(GameSessionRef session, const Protocol::C_Move& pkt
 		return;
 	}
 
-	if (!Protocol::DIR_TYPE_IsValid(request.dir()) || !IsWalkable(to) || abs(to.x - from.x) + abs(to.y - from.y) > 1)
+	const bool onIce = _map.IsIce(to.x, to.y) && WorldClock::IsWinter();
+	if (!Protocol::DIR_TYPE_IsValid(request.dir()) || !IsWalkable(to, onIce) ||
+		abs(to.x - from.x) + abs(to.y - from.y) > 1 || (onIce && (from.x != to.x || from.y != to.y) && GetGameObjectAt(to)))
 	{
 		session->Send(ServerPacketHandler::Make_S_Move(player->info));
 		return;
@@ -770,10 +835,11 @@ void GameRoom::AttackInFront(Player& player, int32 range, int32 bonusAttack)
 {
 	auto cell = player.GetCellPos();
 	const auto step = player.GetFrontCellPos() - cell;
+	const bool winter = WorldClock::IsWinter();
 	for (int32 i = 0; i < range; ++i)
 	{
 		cell += step;
-		if (!IsWalkable(cell))
+		if (!IsWalkable(cell, winter))
 			return;
 
 		auto target = GetGameObjectAt(cell);

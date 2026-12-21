@@ -13,7 +13,6 @@ public:
 	virtual ~MiniMap() override;
 
 	virtual void BeginPlay() override;
-	void RefreshTerrain();
 	virtual void Render(HDC hdc) override;
 
 	virtual void SetSize(Vec2Int pos) override;
@@ -24,6 +23,11 @@ public:
 	void SetAlpha(uint8 alpha) { _alpha = alpha; }
 
 	void PrintDot(HDC hdc, int32 x, int32 y, int32 size, COLORREF color);
+
+private:
+	void RefreshTerrain(unsigned map, bool winter);
+	unsigned _terrainMap = 0;
+	bool _winter = false;
 
 protected:
 	uint8		_alpha			= 200; // 이미지 알파에 곱해지는 전체 투명도 (0: 완전 투명, 255: 이미지 그대로)

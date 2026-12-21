@@ -132,6 +132,8 @@ Sprite* SeasonScenery::Appearance(const Prop& prop) const
 		else return winter ? Frame(L"forest", x, y, size, src) : src;
 		[[fallthrough]];
 	case Kind::Nature:
+		// The seasonal atlas reuses the stepping stones' slots for alternate trees.
+		if (y == 384 && (x == 480 || x == 544)) return src;
 		// A few planters in Neuti get a snowman without adding an obstacle.
 		if (winter && _town && x == 352 && y == 384 && seed % 11 == 6)
 			return Frame(L"woodland", 608, 320 + bank * 544, size, src);

@@ -63,6 +63,11 @@ namespace WorldClock
 		return DayClock::UtcMillis() + Offset();
 	}
 
+	inline bool IsWinter()
+	{
+		return Seasons::At(DayOfYear(Now())) == Seasons::Season::Winter;
+	}
+
 	inline void SetDebugTime(std::uint64_t worldMs)
 	{
 		Preview() = { worldMs, ::GetTickCount64() };

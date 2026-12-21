@@ -162,6 +162,26 @@ namespace VillageMap
 			return rows;
 		}
 
+		// Authored separately from the year-round grid. Collision never depends
+		// on the client's water palette, shadows or a particular camera view.
+		void ReadIce(MapInfo& map)
+		{
+			const auto file = "Ice\\" + std::to_string(map.id) + ".txt";
+			std::bitset<Height> seen;
+			ReadLines(file, ReadText(file, true), [&](std::istringstream& row)
+			{
+				int y;
+				std::string cells;
+				if (!(row >> y >> cells) || IsBuildingMap(map.id) || y <= 0 || y >= Rows(map.id) - 1 ||
+					seen[y] || cells.size() != Columns(map.id) || cells.find_first_not_of(".+") != std::string::npos ||
+					cells.front() != '.' || cells.back() != '.')
+					throw std::runtime_error("Invalid winter water row");
+				seen.set(y);
+				for (int x = 0; x < Columns(map.id); ++x)
+					if (cells[x] == '+') map.ice.set(y * Width + x);
+			});
+		}
+
 		void ReadMaps(Catalog& data, const std::string& text)
 		{
 			ReadLines("Maps.txt", text, [&](std::istringstream& row)
@@ -198,6 +218,7 @@ namespace VillageMap
 							throw std::runtime_error("Each map must have its own collision file");
 					}
 					map.grid = ReadGrid(map);
+					ReadIce(map);
 					data.maps.push_back(std::move(map));
 					return;
 				}

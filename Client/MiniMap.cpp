@@ -8,6 +8,7 @@
 #include "ResMgr.h"
 #include "Core.h"
 #include "MyPlayer.h"
+#include "../Common/DayClock.h"
 
 MiniMap::MiniMap()
 {
@@ -58,15 +59,16 @@ void MiniMap::BeginPlay()
 		_terrainDC = nullptr;
 		return;
 	}
-
-	RefreshTerrain();
 }
 
-void MiniMap::RefreshTerrain()
+void MiniMap::RefreshTerrain(unsigned map, bool winter)
 {
 	if (!_terrainDC || !_tm)
 		return;
 
+	_terrainMap = map;
+	_winter = winter;
+	const auto& config = VillageMap::Map(map);
 	const Vec2Int mapSize = _tm->GetMapSize();
 	// 2. 메모리 DC에 타일 색칠
 	for (int32 y = 0; y < mapSize.y; y++)
@@ -77,7 +79,9 @@ void MiniMap::RefreshTerrain()
 			if (tile == nullptr)
 				continue;
 
-			if (tile->value == 1)
+			if (winter && config.IsIce(x, y))
+				::SetPixel(_terrainDC, x, y, RGB(145, 184, 209));
+			else if (tile->value == 1)
 				::SetPixel(_terrainDC, x, y, RGB(60, 55, 50));      // 진입 불가 칸
 			else
 				::SetPixel(_terrainDC, x, y, RGB(170, 160, 130));   // 이동 가능 칸
@@ -118,6 +122,10 @@ void MiniMap::Render(HDC hdc)
 	// Crop away the padding in the shared 100 x 100 grid. Use the same
 	// centered projection for the terrain and every marker.
 	const auto id = curScene->GetMapId();
+	if (!id) return;
+	const bool winter = DayClock::CurrentSeason() == Seasons::Season::Winter;
+	if (_terrainMap != id || _winter != winter)
+		RefreshTerrain(id, winter);
 	const Vec2Int mapSize{ VillageMap::Columns(id), VillageMap::Rows(id) };
 	const float scale = (std::min)(float(_scrinSize.x) / mapSize.x, float(_scrinSize.y) / mapSize.y);
 	const int width = int(mapSize.x * scale + 0.5f), height = int(mapSize.y * scale + 0.5f);

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <bitset>
 #include <map>
 #include <set>
 #include <string>
@@ -94,6 +95,7 @@ namespace VillageMap
 	}
 
 	using Grid = std::array<std::string, Height>;
+	using Cells = std::bitset<Width * Height>;
 
 	struct Rect
 	{
@@ -194,6 +196,12 @@ namespace VillageMap
 		std::vector<ResidentRoute> residents;
 		std::vector<Rect> safeZones, noSpawn;
 		Grid grid;
+		Cells ice;
+
+		bool IsIce(int x, int y) const
+		{
+			return unsigned(x) < Width && unsigned(y) < Height && ice[y * Width + x];
+		}
 
 		std::wstring SpritePath(const std::wstring& file) const { return L"Sprite\\Map\\" + folder + file; }
 		std::wstring CollisionPath() const { return L"Tilemap\\" + folder + collision; }
