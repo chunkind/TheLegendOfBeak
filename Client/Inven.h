@@ -16,6 +16,10 @@ public:
 public:
 	void DefaultSetting();
 	int HoveredSlot();
+	static bool IsConsumable(Protocol::ITEM_TYPE type)
+	{
+		return type == Protocol::ITEM_TYPE_HP_POTION || type == Protocol::ITEM_TYPE_MP_POTION;
+	}
 	void UseItem(int slot);
 	void RenderCooldown(HDC dc, Protocol::ITEM_TYPE item, int x, int y) const;
 

@@ -109,6 +109,9 @@
     <ClInclude Include="..\Common\VillageMap.h">
       <Filter>src\99. Headers</Filter>
     </ClInclude>
+    <ClInclude Include="..\Common\Fishing.h">
+      <Filter>src\99. Headers</Filter>
+    </ClInclude>
     <ClInclude Include="..\Common\DayClock.h">
       <Filter>src\99. Headers</Filter>
     </ClInclude>
@@ -281,6 +284,12 @@
       <Filter>src\06. UI\Game</Filter>
     </ClInclude>
     <ClInclude Include="ArcadeRps.h">
+      <Filter>src\06. UI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="FishingUI.h">
+      <Filter>src\06. UI\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="FishingIcons.h">
       <Filter>src\06. UI\Game</Filter>
     </ClInclude>
     <ClInclude Include="Creature.h">
@@ -526,6 +535,9 @@
       <Filter>src\06. UI\Game</Filter>
     </ClCompile>
     <ClCompile Include="ArcadeRps.cpp">
+      <Filter>src\06. UI\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="FishingUI.cpp">
       <Filter>src\06. UI\Game</Filter>
     </ClCompile>
     <ClCompile Include="Creature.cpp">

@@ -3,6 +3,7 @@
 #include "InputMgr.h"
 #include "Sprite.h"
 #include "ResMgr.h"
+#include "FishingIcons.h"
 
 UI::UI()
 {
@@ -114,6 +115,8 @@ void UI::DrawItemIcon(HDC dc, Protocol::ITEM_TYPE type, int x, int y, int scale)
 		icon = L"Items_Posion";
 	else if (type == Protocol::ITEM_TYPE_MP_POTION)
 		icon = L"Items_MpPotion";
+	else if (FishingIcons::Draw(dc, type, x, y, scale))
+		return;
 
 	DrawSprite(dc, icon, x, y, scale);
 }

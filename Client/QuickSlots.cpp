@@ -77,6 +77,9 @@ void QuickSlots::LoadBindings(const QuickSlotStore& store, const MyPlayer& playe
 	_saveUnavailable = !_store.Available();
 	if (!loaded) return;
 
+	for (auto& item : _items)
+		if (!Inven::IsConsumable(item)) item = Protocol::ITEM_TYPE_NONE;
+
 	// Validate equipped skills only after the first server rank snapshot.
 	for (auto& id : _skills)
 		if (id != Skills::None && !player.SkillRank(id)) id = Skills::None;
@@ -198,7 +201,10 @@ void QuickSlots::Update(MyPlayer* player)
 			_pressed = _hover;
 			const int index = _inventory->HoveredSlot();
 			if (index >= 0 && index < player->GetInventory().size())
-				_bagItem = player->GetInventory()[index].item_type();
+			{
+				const auto item = player->GetInventory()[index].item_type();
+				if (Inven::IsConsumable(item)) _bagItem = item;
+			}
 		}
 		const bool fromBag = _bagItem != Protocol::ITEM_TYPE_NONE;
 		const bool movable = fromBag || SkillAt(_pressed) != Skills::None ||

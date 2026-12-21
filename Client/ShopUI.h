@@ -21,27 +21,32 @@ public:
 	virtual void Render(HDC hdc) override;
 
 	void Open(const wstring& title, const vector<ShopItem>& items);
+	void OpenFishing();
 	void Close();
 	bool IsOpen() { return IsVisible(); }
 
-	// 서버의 구매 결과(S_Buy) 반영
+	// 서버의 거래 결과(S_Buy) 반영
 	void OnBuyResult(bool success, Protocol::ITEM_TYPE itemType);
 
 private:
 	const ShopItem* FindItem(Protocol::ITEM_TYPE itemType);
 	void Select(int index);
-	void BuySelected();
+	void TradeSelected();
+	bool CanTrade() const;
+	int VisibleRows() const;
+	RECT ItemRect(int row) const;
 
 private:
-	wstring _resultMsg;					// 구매 결과 메시지
+	bool _fishing = false;
+	wstring _resultMsg;
 	COLORREF _resultColor = RGB(255, 255, 255);
-	bool _waitingBuy = false;			// 응답 대기 중 중복 요청 방지
+	bool _waitingTrade = false;			// 응답 대기 중 중복 요청 방지
 
 	wstring _title;
 	vector<ShopItem> _items;
 	int32 _selectedIdx = 0;
 	int32 _firstRow = 0;
-	enum class Control { None, Close, Buy };
+	enum class Control { None, Close, Trade };
 	Control _pressed = Control::None;
 	bool _inventoryWasVisible = false;
 	Vec2 _inventoryPos = {};

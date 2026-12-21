@@ -41,6 +41,15 @@ public:
 	const Inventory& GetInventory() const { return _inventory; }
 	void SetInventory(const Inventory& items) { _inventory = items; }
 
+	using Journal = google::protobuf::RepeatedPtrField<Protocol::FishRecord>;
+	void SetJournal(const Journal& entries) { _journal = entries; }
+	const Protocol::FishRecord* FindFish(Protocol::ITEM_TYPE type) const
+	{
+		for (const auto& entry : _journal)
+			if (entry.item() == type && entry.count()) return &entry;
+		return nullptr;
+	}
+
 private:
 	void TickInput();
 	void RequestSkill(Skills::Id id, bool upgrade);
@@ -54,6 +63,7 @@ private:
 private:
 	uint32 _experience = 0;
 	Inventory _inventory;
+	Journal _journal;
 	bool _keyPressed = false;
 	bool _queuedTalk = false;
 	Skills::Id _queuedSkill = Skills::None;

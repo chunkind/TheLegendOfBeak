@@ -25,7 +25,7 @@ public:
 	static SendBufferRef Make_C_Move(Vec2Int destination, bool resting = false);
 	static SendBufferRef Make_C_Attack(GameObject* target);
 	static SendBufferRef Make_C_Attack_Arrow();
-	static SendBufferRef Make_C_Buy(Protocol::ITEM_TYPE itemType);
+	static SendBufferRef Make_C_Buy(Protocol::ITEM_TYPE itemType, bool sell = false);
 	static SendBufferRef Make_C_UseItem(uint32 slotIndex);
 
 	template<typename T>

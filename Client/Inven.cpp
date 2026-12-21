@@ -11,6 +11,7 @@
 #include "GameScene.h"
 #include "ClientPacketHandler.h"
 #include "NetMgr.h"
+#include "../Common/Fishing.h"
 
 namespace
 {
@@ -106,9 +107,13 @@ void Inven::UseItem(int slot)
 	if (slot < 0 || slot >= player->GetInventory().size())
 		return;
 
+	const auto type = player->GetInventory()[slot].item_type();
+	if (!IsConsumable(type))
+		return;
+
 	// Skip the request while the item is on cooldown (the server checks it as well).
 	const ULONGLONG now = ::GetTickCount64();
-	ULONGLONG& readyTick = _useReadyTick[player->GetInventory()[slot].item_type()];
+	ULONGLONG& readyTick = _useReadyTick[type];
 	if (now < readyTick)
 		return;
 	readyTick = now + USE_ITEM_COOLDOWN_MS;
@@ -141,6 +146,8 @@ void Inven::Render(HDC hdc)
 			const int y = slotPos.y;
 			DrawItemIcon(hdc, item.item_type(), x, y);
 
+			if (item.item_type() == Protocol::ITEM_TYPE_ROD)
+				continue; // A permanent tool needs no stack badge.
 			RenderCooldown(hdc, item.item_type(), x, y);
 
 			const wstring count = std::to_wstring(item.count());
@@ -150,6 +157,29 @@ void Inven::Render(HDC hdc)
 			::FillRect(hdc, &badge, (HBRUSH)::GetStockObject(DC_BRUSH));
 			::SetDCBrushColor(hdc, old);
 			Utils::DrawText(hdc, { float(x + 29), float(y + 16) }, count, true, 12, RGB(255, 244, 214), true);
+		}
+
+		const int hovered = HoveredSlot();
+		if (hovered >= 0 && hovered < items.size())
+		{
+			const auto type = items[hovered].item_type();
+			if (type == Protocol::ITEM_TYPE_ROD || Fishing::IsFish(type))
+			{
+				const auto pos = GetSlotPos(panel, hovered);
+				const LONG x = std::clamp(pos.x - 98, panel.left + 10, panel.right - 238);
+				const LONG y = pos.y + 62 < panel.bottom - 40 ? pos.y + 34 : pos.y - 30;
+				const RECT tip{ x, y, x + 228, y + 28 };
+				const auto brush = static_cast<HBRUSH>(::GetStockObject(DC_BRUSH));
+				const auto old = ::SetDCBrushColor(hdc, RGB(31, 69, 63));
+				::FillRect(hdc, &tip, brush);
+				::SetDCBrushColor(hdc, RGB(38, 31, 41));
+				::FrameRect(hdc, &tip, brush);
+				::SetDCBrushColor(hdc, old);
+				Utils::DrawText(hdc, { float(x + 9), float(y + 4) }, Fishing::Name(type), true, 14, RGB(255, 240, 191));
+				const auto hint = type == Protocol::ITEM_TYPE_ROD ? L"물가에서 F" :
+					std::format(L"낚시용품 매입가 {}원", Fishing::Price(type));
+				Utils::DrawText(hdc, { float(x + 219), float(y + 4) }, hint, false, 13, RGB(255, 246, 227), true);
+			}
 		}
 
 		const Vec2 amount = { _pos.x + 55.f, _pos.y + 153.f };

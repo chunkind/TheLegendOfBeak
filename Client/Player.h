@@ -2,6 +2,7 @@
 
 #include "FlipbookActor.h"
 #include "Creature.h"
+#include "FishingUI.h"
 #include <deque>
 
 class Flipbook;
@@ -35,6 +36,7 @@ protected:
 
 public:
 	void PlaySkill(GameScene& scene, const Protocol::S_SkillCast& cast);
+	FishingUI& FishingLine() { return _fishing; }
 	void SyncCombatStats();
 	void ApplyLevelStats(uint32 level);
 	void ApplyRemoteMove(const Protocol::ObjectInfo& update);
@@ -48,6 +50,7 @@ public:
 private:
 	void RenderGear(HDC dc, Protocol::GearItem item, const FlipbookInfo& clip, int32 frame,
 		int x, int y, int height) const;
+	FishingUI _fishing;
 	ULONGLONG _healUntil = 0;
 	ULONGLONG _dodgeUntil = 0;
 	Texture* _gearAtlas = nullptr;

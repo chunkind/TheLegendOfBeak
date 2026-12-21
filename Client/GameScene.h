@@ -70,6 +70,7 @@ public:
 	void Handle_S_RemoveObject(Protocol::S_RemoveObject& pkt);
 	void Handle_S_Attack(Protocol::S_Attack& pkt);
 	void Handle_S_SkillState(const Protocol::S_SkillState& pkt, const QuickSlotStore& bindings);
+	void Handle_S_Fish(const Protocol::S_Fish& pkt);
 	void Handle_S_MonsterReward(const Protocol::S_MonsterReward& pkt);
 
 public:
@@ -120,6 +121,7 @@ private:
 		EventTrigger* shop = nullptr;
 		Vec2Int cell;
 		bool machine = false;
+		bool fishingShop = false;
 	};
 	Interaction NearbyInteraction(MyPlayer& player);
 	void RenderInteraction(HDC dc);

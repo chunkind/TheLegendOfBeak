@@ -68,6 +68,28 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 	case S_Attack_Arrow:
 		Handle_S_Attack_Arrow(session, buffer, len);
 		break;
+	case S_Fish:
+	{
+		Protocol::S_Fish pkt;
+		constexpr int32 offset = sizeof(PacketHeader);
+		if (len == header.size && len >= offset && pkt.ParseFromArray(buffer + offset, len - offset) &&
+			Protocol::DIR_TYPE_IsValid(pkt.dir()) && Protocol::FishPhase_IsValid(pkt.phase()))
+			if (auto* scene = GET(SceneMgr)->GetGameScene())
+				scene->Handle_S_Fish(pkt);
+		break;
+	}
+	case S_Catch:
+	{
+		Protocol::S_Catch pkt;
+		constexpr int32 offset = sizeof(PacketHeader);
+		if (len == header.size && len >= offset && pkt.ParseFromArray(buffer + offset, len - offset))
+			if (auto* player = GET(SceneMgr)->GetMyPlayer())
+			{
+				player->SetInventory(pkt.inventory());
+				player->SetJournal(pkt.fish_records());
+			}
+		break;
+	}
 	case S_Buy:
 		Handle_S_Buy(session, buffer, len);
 		break;
@@ -273,6 +295,7 @@ void ClientPacketHandler::Handle_S_MyPlayer(ServerSessionRef session, BYTE* buff
 	myPlayer->SyncCombatStats();
 	myPlayer->SetExperience(pkt.experience());
 	myPlayer->SetInventory(pkt.inventory());
+	myPlayer->SetJournal(pkt.fish_records());
 	myPlayer->SetDir(info.dir());
 	myPlayer->ApplyServerPosition({ info.posx(), info.posy() });
 }
@@ -545,10 +568,11 @@ SendBufferRef ClientPacketHandler::Make_C_Attack_Arrow()
 	return MakeSendBuffer(pkt, C_Attack_Arrow);
 }
 
-SendBufferRef ClientPacketHandler::Make_C_Buy(Protocol::ITEM_TYPE itemType)
+SendBufferRef ClientPacketHandler::Make_C_Buy(Protocol::ITEM_TYPE itemType, bool sell)
 {
 	Protocol::C_Buy pkt;
 	pkt.set_itemtype(itemType);
+	pkt.set_sell(sell);
 
 	return MakeSendBuffer(pkt, C_Buy);
 }

@@ -67,7 +67,11 @@ void Player::Tick()
 void Player::Render(HDC hdc)
 {
 	if (!info.resting() || info.map_id() != VillageMap::HeroHomeId)
-		return Super::Render(hdc);
+	{
+		Super::Render(hdc);
+		_fishing.Render(hdc, _pos, info.objectid() == GET(SceneMgr)->GetMyPlayerId());
+		return;
+	}
 
 	auto* bed = GET(ResMgr)->GetSprite(L"HeroHomeBed");
 	if (!bed || bed->GetSize().x < 46 || bed->GetSize().y < 70)
@@ -124,7 +128,7 @@ void Player::RenderFrame(HDC dc, const FlipbookInfo& clip, int32 frame, int x, i
 	// The shirt hem covers the waistband, and the weapon stays in front of both.
 	draw(info.bottom());
 	draw(info.top());
-	draw(info.weapon());
+	if (!_fishing.Active()) draw(info.weapon());
 }
 
 void Player::RenderGear(HDC dc, Protocol::GearItem item, const FlipbookInfo& clip, int32 frame,

@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "GameScene.h"
+#include "../Common/Fishing.h"
 #include "ServerSession.h"
 #include "Utils.h"
 #include "InputMgr.h"
@@ -348,7 +349,11 @@ void GameScene::Update()
 	else if (_dialogue.HasSpeaker())
 		_dialogue.Update();
 	else
-		action = _menu.Update();
+	{
+		auto* player = QuickSlotPlayer();
+		if (!player || GetUIByName("Inven")->IsVisible() || !player->FishingLine().Update(*player))
+			action = _menu.Update();
+	}
 	if (action == GameMenuUI::Action::MainMenu)
 	{
 		GET(SceneMgr)->ChangeScene(SceneType::MenuScene);
@@ -444,6 +449,8 @@ void GameScene::Render(HDC hdc)
 GameScene::Interaction GameScene::NearbyInteraction(MyPlayer& player)
 {
 	const auto here = player.GetCellPos();
+	if (Fishing::AtShop(_mapId, here.x, here.y))
+		return { nullptr, nullptr, { here.x, Fishing::ShopY }, false, true };
 	if (ArcadeRps::CanPlay(_mapId, here))
 		return { nullptr, nullptr, { here.x, here.y - 1 }, true };
 	const auto& map = VillageMap::Map(_mapId);
@@ -496,7 +503,7 @@ bool GameScene::TryInteract(MyPlayer& player)
 	if (_menu.IsOpen() || _dialogue.HasSpeaker() || _arcade.IsOpen())
 		return true;
 	const auto target = NearbyInteraction(player);
-	if (!target.resident && !target.shop && !target.machine)
+	if (!target.resident && !target.shop && !target.machine && !target.fishingShop)
 		return false;
 	if (target.resident && target.resident->IsSleeping())
 		return true; // No conversation or accidental attack beside a sleeper.
@@ -509,7 +516,12 @@ bool GameScene::TryInteract(MyPlayer& player)
 	if (update)
 		GET(NetMgr)->RegisterPacket(ClientPacketHandler::Make_C_Move(player.GetCellPos()));
 
-	if (target.machine)
+	if (target.fishingShop)
+	{
+		if (auto* store = dynamic_cast<ShopUI*>(GetUIByName("ShopUI")))
+			store->OpenFishing();
+	}
+	else if (target.machine)
 		_arcade.Open();
 	else if (target.shop)
 	{
@@ -524,19 +536,21 @@ bool GameScene::TryInteract(MyPlayer& player)
 
 void GameScene::RenderInteraction(HDC dc)
 {
-	if ((_residents.empty() && !VillageMap::IsShopInterior(_mapId)) || _menu.IsOpen())
+	if (_menu.IsOpen() || !_mapId)
 		return;
 	auto* player = GET(SceneMgr)->GetMyPlayer();
 	if (!player || player->info.hp() <= 0 || (player->info.state() != IDLE && player->info.state() != MOVE))
 		return;
 
 	Interaction nearby;
-	if (!_dialogue.HasSpeaker())
+	if (!_dialogue.HasSpeaker() && !player->FishingLine().Active())
 		nearby = NearbyInteraction(*player);
 	if (nearby.machine)
 		ArcadeRps::RenderHint(dc);
-	else
+	else if (_dialogue.HasSpeaker() || nearby.resident || nearby.shop)
 		_dialogue.Render(dc, nearby.resident, nearby.shop != nullptr);
+	else if (player->info.state() == IDLE && (nearby.fishingShop || !GetUIByName("Inven")->IsVisible()))
+		player->FishingLine().RenderHint(dc, *player);
 }
 
 void GameScene::Handle_S_SkillState(const Protocol::S_SkillState& pkt, const QuickSlotStore& bindings)
@@ -554,6 +568,16 @@ void GameScene::Handle_S_SkillState(const Protocol::S_SkillState& pkt, const Qui
 		_quickSlots.LoadBindings(_progressUnavailable ? QuickSlotStore{} : bindings, *player);
 		_bindingsLoaded = true;
 	}
+}
+
+void GameScene::Handle_S_Fish(const Protocol::S_Fish& pkt)
+{
+	auto* player = dynamic_cast<Player*>(GetObject(pkt.player_id()));
+	if (!player) return;
+
+	player->FishingLine().Receive(pkt, dynamic_cast<MyPlayer*>(player));
+	if (player->FishingLine().Active())
+		player->SetDir(pkt.dir());
 }
 
 void GameScene::Handle_S_MonsterReward(const Protocol::S_MonsterReward& pkt)
@@ -1097,6 +1121,7 @@ void GameScene::LoadMap(VillageMap::Id map, bool revived, uint32 experienceLost)
 			_rewardUntil = 0;
 		}
 		auto* local = GET(SceneMgr)->GetMyPlayer();
+		if (local) local->FishingLine() = {};
 		for (const auto layer : _actors)
 		{
 			for (auto* actor : layer)

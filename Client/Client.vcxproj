@@ -185,6 +185,8 @@
     <ClInclude Include="MiniMap.h" />
     <ClInclude Include="GameMenuUI.h" />
     <ClInclude Include="ArcadeRps.h" />
+    <ClInclude Include="FishingUI.h" />
+    <ClInclude Include="FishingIcons.h" />
     <ClInclude Include="RectBar.h" />
     <ClInclude Include="ShopUI.h" />
     <ClInclude Include="InputMgr.h" />
@@ -193,6 +195,7 @@
     <ClInclude Include="NetMgr.h" />
     <ClInclude Include="Panel.h" />
     <ClInclude Include="..\Common\VillageMap.h" />
+    <ClInclude Include="..\Common\Fishing.h" />
     <ClInclude Include="..\Common\DayClock.h" />
     <ClInclude Include="..\Common\Seasons.h" />
     <ClInclude Include="..\Common\ResidentHomes.h" />
@@ -278,6 +281,7 @@
     <ClCompile Include="GameMenuUI.cpp" />
     <ClCompile Include="CharacterInfoUI.cpp" />
     <ClCompile Include="ArcadeRps.cpp" />
+    <ClCompile Include="FishingUI.cpp" />
     <ClCompile Include="RectBar.cpp" />
     <ClCompile Include="ShopUI.cpp" />
     <ClCompile Include="InputMgr.cpp" />
