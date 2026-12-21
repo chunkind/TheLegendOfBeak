@@ -256,5 +256,6 @@ safe 0 0 24 18
 
 map 38 "주인공의 옥탑방" Hill_RoofRoom_base_a.bmp Tilemap_Hill_RoofRoom.txt 0 HillVillage
 layer atlas hill_roofroom
+layer atlas hill_aquarium
 layer atlas hero_home_bed HeroHome
 safe 0 0 18 11

@@ -380,7 +380,7 @@ void MapEditScene::SaveOrReloadPositions(bool reload)
 	ApplyPlacements();
 	RevealSelection();
 	_message = reload ? L"이 맵의 건물과 소품 위치를 불러왔습니다." :
-		_mapId == VillageMap::HeroHomeId ? L"위치 저장 완료. 침대를 옮긴 경우 게임과 서버를 다시 시작하세요." :
+		_mapId == VillageMap::HeroHomeId ? L"침대나 어항을 옮겼다면 게임과 서버를 다시 시작하세요." :
 		L"위치 저장 완료. 맵에 다시 들어가면 적용됩니다. 충돌과 포탈은 별도로 조정하세요.";
 }
 

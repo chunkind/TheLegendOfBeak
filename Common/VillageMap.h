@@ -328,7 +328,12 @@ namespace VillageMap
 	}
 
 	struct BedPosition { int x, y; };
-	PlacementOffset BedOffset();
+	PlacementOffset HomeFixtureOffset(const wchar_t* sheet);
+	inline PlacementOffset BedOffset()
+	{
+		static const auto offset = HomeFixtureOffset(L"hero_home_bed");
+		return offset;
+	}
 	inline BedPosition BedCell()
 	{
 		const auto offset = BedOffset();

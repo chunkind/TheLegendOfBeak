@@ -13,8 +13,9 @@ namespace
 
 	bool Editable(VillageMap::Id map, const VillageMap::DrawOrderKey& key)
 	{
-		// The server needs exactly one bed for resting and revival. Residents use their own tables.
-		return key.first != L"neuti95_people" && !(map == VillageMap::HeroHomeId && key.first == L"hero_home_bed");
+		// The home needs exactly one bed and one aquarium. Residents use their own tables.
+		return key.first != L"neuti95_people" && !(map == VillageMap::HeroHomeId &&
+			(key.first == L"hero_home_bed" || key.first == L"hill_aquarium"));
 	}
 }
 

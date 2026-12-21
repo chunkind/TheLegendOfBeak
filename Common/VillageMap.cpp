@@ -1,4 +1,5 @@
 #include "VillageMap.h"
+#include "Aquarium.h"
 
 #include <algorithm>
 #include <cctype>
@@ -591,6 +592,10 @@ namespace VillageMap
 		{
 			if (id == HeroHomeId && key.first == L"hero_home_bed" && key.second == 0 && !ValidBedOffset(offset))
 				throw std::runtime_error("Bed or bedside cells outside the room");
+			if (id == HeroHomeId && key.first == L"hill_aquarium" && key.second == 0 &&
+				(offset.x < -Aquarium::Left || offset.x >= HomeWidth - Aquarium::Right ||
+				 offset.y < 1 - Aquarium::Row || offset.y >= HomeHeight - Aquarium::Row))
+				throw std::runtime_error("Aquarium outside the room");
 			// Border trees can be anchored beyond the playable rectangle.
 			if (offset.x < -2 * Width || offset.x > 2 * Width || offset.y < -2 * Height || offset.y > 2 * Height)
 				throw std::runtime_error("Placement offset exceeds map limits");
@@ -606,7 +611,7 @@ namespace VillageMap
 			auto requireOriginal = [&](const std::wstring& sheet, unsigned index)
 			{
 				if (index >= AddedPlacementBase || sheet == L"neuti95_people" ||
-					(id == HeroHomeId && sheet == L"hero_home_bed"))
+					(id == HeroHomeId && (sheet == L"hero_home_bed" || sheet == L"hill_aquarium")))
 					throw std::runtime_error("Invalid or protected placement");
 				auto& count = required[sheet];
 				count = (std::max)(count, index + 1);
@@ -967,24 +972,17 @@ namespace VillageMap
 		SaveMapOverrides(id, "PlacementOffsets", file.str());
 	}
 
-	PlacementOffset BedOffset()
+	PlacementOffset HomeFixtureOffset(const wchar_t* sheet)
 	{
-		// Keep the sleeper, interaction hint and server position on the same anchor for the session.
-		static const auto offset = []() -> PlacementOffset
+		// The client and server pin interactive furniture to the same saved cells.
+		static const auto layout = []() -> PlacementLayout
 		{
-			try
-			{
-				const auto layout = ReadPlacementLayout(HeroHomeId);
-				const auto it = layout.offsets.find({ L"hero_home_bed", 0 });
-				if (it != layout.offsets.end()) return it->second;
-			}
-			catch (const std::exception& error)
-			{
-				::OutputDebugStringA(error.what());
-			}
+			try { return ReadPlacementLayout(HeroHomeId); }
+			catch (const std::exception& error) { ::OutputDebugStringA(error.what()); }
 			return {};
 		}();
-		return offset;
+		const auto it = layout.offsets.find({ sheet, 0 });
+		return it == layout.offsets.end() ? PlacementOffset{} : it->second;
 	}
 
 	std::vector<Portal> ReadPortals()
