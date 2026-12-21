@@ -159,6 +159,7 @@
     <ClCompile Include="GameObject.cpp" />
     <ClCompile Include="GameRoom.cpp" />
     <ClCompile Include="Residents.cpp" />
+    <ClCompile Include="Fishing.cpp" />
     <ClCompile Include="GameSession.cpp" />
     <ClCompile Include="GameSessionManager.cpp" />
     <ClCompile Include="Monster.cpp" />
@@ -199,6 +200,7 @@
     <ClInclude Include="..\Common\Seasons.h" />
     <ClInclude Include="WorldClock.h" />
     <ClInclude Include="..\Common\ResidentHomes.h" />
+    <ClInclude Include="..\Common\Fishing.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="CharacterStore.h" />

@@ -55,6 +55,9 @@
     <ClCompile Include="Residents.cpp">
       <Filter>소스 파일\03. Network\Room</Filter>
     </ClCompile>
+    <ClCompile Include="Fishing.cpp">
+      <Filter>소스 파일\03. Network\Room</Filter>
+    </ClCompile>
     <ClCompile Include="Tilemap.cpp">
       <Filter>소스 파일\03. Network\Room</Filter>
     </ClCompile>
@@ -127,6 +130,9 @@
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\ResidentHomes.h">
+      <Filter>소스 파일\99. Header</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Common\Fishing.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
     <ClInclude Include="pch.h">

@@ -3,6 +3,8 @@
 #include "GameSession.h"
 #include "../Common/VillageMap.h"
 #include "../Common/Equipment.h"
+#include "../Common/Fishing.h"
+#include <algorithm>
 
 Player::Player()
 {
@@ -24,6 +26,7 @@ namespace
 		{
 		case Protocol::ITEM_TYPE_HP_POTION:	return 50;
 		case Protocol::ITEM_TYPE_MP_POTION:	return 50;
+		case Protocol::ITEM_TYPE_ROD:		return Fishing::RodPrice;
 		default:							return 0;
 		}
 	}
@@ -265,9 +268,65 @@ Protocol::S_ArcadePlay Player::PlayArcade(const Protocol::C_ArcadePlay& request)
 bool Player::TryBuy(Protocol::ITEM_TYPE itemType)
 {
 	const int32 price = GetItemPrice(itemType);
-	if (price <= 0 || info.money() < price)
+	if (price <= 0 || info.money() < price || (itemType == Protocol::ITEM_TYPE_ROD && HasRod()) ||
+		!AddItem(itemType))
 		return false;
+	info.set_money(info.money() - price);
+	SaveProgress();
+	return true;
+}
 
+bool Player::HasRod() const
+{
+	return std::any_of(_inventory.begin(), _inventory.end(), [](const Protocol::InventoryItem& item) {
+		return item.item_type() == Protocol::ITEM_TYPE_ROD && item.count() > 0;
+	});
+}
+
+bool Player::TrySellFish(Protocol::ITEM_TYPE itemType)
+{
+	if (!Fishing::IsFish(itemType)) return false;
+	const auto price = Fishing::Price(itemType);
+	if (price <= 0 || info.money() > INT32_MAX - price) return false;
+	for (int i = 0; i < _inventory.size(); ++i)
+	{
+		auto* item = _inventory.Mutable(i);
+		if (item->item_type() != itemType || !item->count()) continue;
+		if (item->count() == 1)
+			_inventory.DeleteSubrange(i, 1);
+		else
+			item->set_count(item->count() - 1);
+		info.set_money(info.money() + price);
+		SaveProgress();
+		return true;
+	}
+	return false;
+}
+
+Protocol::FishRecord& Player::FishRecordFor(Protocol::ITEM_TYPE species)
+{
+	for (auto& entry : _fishRecords)
+		if (entry.item() == species) return entry;
+	auto* entry = _fishRecords.Add();
+	entry->set_item(species);
+	return *entry;
+}
+
+bool Player::TryCatch(Protocol::ITEM_TYPE itemType, int lengthCm)
+{
+	if (!Fishing::IsFish(itemType) || lengthCm < Fishing::MinCm(itemType) ||
+		lengthCm > Fishing::MaxCm(itemType) || !AddItem(itemType)) return false;
+
+	// A full bag never awards a record. Commit the catch and its record together.
+	auto& entry = FishRecordFor(itemType);
+	if (entry.count() < UINT32_MAX) entry.set_count(entry.count() + 1);
+	entry.set_best_cm((std::max)(entry.best_cm(), static_cast<uint32>(lengthCm)));
+	SaveProgress();
+	return true;
+}
+
+bool Player::AddItem(Protocol::ITEM_TYPE itemType)
+{
 	Protocol::InventoryItem* stack = nullptr;
 	for (auto& item : _inventory)
 	{
@@ -289,8 +348,6 @@ bool Player::TryBuy(Protocol::ITEM_TYPE itemType)
 
 	if (stack->count() == UINT32_MAX) return false;
 	stack->set_count(stack->count() + 1);
-	info.set_money(info.money() - price);
-	SaveProgress();
 	return true;
 }
 

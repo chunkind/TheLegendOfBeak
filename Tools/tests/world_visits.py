@@ -21,7 +21,7 @@ def listeners():
             if len(row) >= 5 and row[1].endswith(b":8989") and row[2] == b"0.0.0.0:0"}
 
 
-# Minimal protobuf helpers for the varints and non-repeated byte strings used here.
+# Minimal protobuf helpers for the varints and byte strings in these tests.
 def number(n):
     return bytes([n]) if n < 128 else bytes([128 | (n & 127)]) + number(n >> 7)
 
@@ -36,7 +36,7 @@ def encode(fields):
     return bytes(data)
 
 
-def decode(data):
+def decode(data, repeated=()):
     source = iter(data)
 
     def read(byte):
@@ -47,7 +47,12 @@ def decode(data):
         tag, kind = divmod(read(byte), 8)
         assert kind in (0, 2), (tag, kind)
         value = read(next(source))
-        result[tag] = value if kind == 0 else bytes(next(source) for _ in range(value))
+        if kind == 2:
+            value = bytes(next(source) for _ in range(value))
+        if tag in repeated:
+            result.setdefault(tag, []).append(value)
+        else:
+            result[tag] = value
     return result
 
 
@@ -56,22 +61,26 @@ def send(sock, op, fields):
     sock.sendall(struct.pack("<HH", 4 + len(body), op) + body)
 
 
-def take(stream, expected, match=lambda fields: True):
+def receive(stream):
     def exact(n):
         data = bytearray()
         while len(data) < n:
             chunk = stream.recv(n - len(data))
             if not chunk:
-                raise EOFError(f"Disconnected waiting for packet {expected}")
+                raise EOFError("Server disconnected during test")
             data.extend(chunk)
         return data
 
-    deadline = time.monotonic() + 5
+    size, op = struct.unpack("<HH", exact(4))
+    return op, exact(size - 4)
+
+
+def take(stream, expected, match=lambda fields: True, *, repeated=(), timeout=5):
+    deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        size, op = struct.unpack("<HH", exact(4))
-        body = exact(size - 4)
+        op, body = receive(stream)
         if op == expected:
-            fields = decode(body)
+            fields = decode(body, repeated)
             if match(fields):
                 return fields
     raise TimeoutError(f"Missing packet {expected}")
@@ -145,7 +154,7 @@ def exercise(folder, host, guest):
             code = action(host, OPEN)[2]
 
 
-def main(exe):
+def run(exe, test):
     if not __debug__ or listeners():
         raise SystemExit("Run with assertions enabled and TCP port 8989 free.")
     with tempfile.TemporaryDirectory() as root:
@@ -160,13 +169,13 @@ def main(exe):
                     raise RuntimeError("Test server did not acquire the listener")
                 time.sleep(.1)
             with socket.create_connection(ADDRESS, 5) as host, socket.create_connection(ADDRESS, 5) as guest:
-                exercise(folder, host, guest)
+                test(folder, host, guest)
         finally:
             if proc.poll() is None:
                 proc.terminate()
             proc.wait(timeout=5)
-    print("PASS private worlds, invitations, return, host exit and saved progress")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else SERVER)
+    run(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else SERVER, exercise)
+    print("PASS private worlds, invitations, return, host exit and saved progress")

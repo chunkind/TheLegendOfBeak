@@ -682,7 +682,7 @@ void GameRoom::Handle_C_ResidentTalk(GameSessionRef session, const Protocol::C_R
 	};
 	const int origin = distance(s.x(), s.y());
 	const int target = distance(s.to_x(), s.to_y());
-	if ((origin == 3 && target == 3) || player->info.hp() <= 0 ||
+	if ((origin == 3 && target == 3) || _lines.count(playerId) || player->info.hp() <= 0 ||
 		player->info.state() == Protocol::OBJECT_STATE_TYPE_DEAD || player->info.resting())
 	{
 		SendTalk(session, id, false);

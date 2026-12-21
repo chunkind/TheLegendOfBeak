@@ -41,7 +41,8 @@ public:
 	void Handle_C_Skill(GameSessionRef session, const Protocol::C_Skill& pkt);
 	void Handle_C_Equip(GameSessionRef session, const Protocol::C_Equip& pkt);
 	void Handle_C_ArcadePlay(GameSessionRef session, const Protocol::C_ArcadePlay& pkt);
-	void Handle_C_Buy(GameSessionRef session, Protocol::C_Buy& pkt);
+	void Handle_C_Fish(GameSessionRef session, const Protocol::C_Fish& pkt);
+	void Handle_C_Buy(GameSessionRef session, const Protocol::C_Buy& pkt);
 	void Handle_C_UseItem(GameSessionRef session, Protocol::C_UseItem& pkt);
 
 public:
@@ -85,6 +86,25 @@ private:
 	void AttackInFront(Player& player, int32 range, int32 bonusAttack);
 	// Send a private update when a kill changes the level or save status.
 	bool ResolvePlayerAttack(Player& attacker, const GameObjectRef& target, int32 bonusAttack = 0);
+
+	struct FishLine
+	{
+		Protocol::S_Fish state;
+		uint64 deadline = 0;
+
+		// Never expose the pending reward in a map or late-join snapshot.
+		Protocol::ITEM_TYPE species = Protocol::ITEM_TYPE_NONE;
+		int lengthCm = 0;
+		int bonusMandarinCm = 0;
+		void DrawCatch(const Protocol::S_Weather& weather);
+		void PairUp();
+		Protocol::S_Fish Snapshot(uint64 now) const;
+	};
+	map<uint64, FishLine> _lines;
+	void StartFishing(Player& player, Dir facing);
+	void UpdateFishing(uint64 now);
+	void FinishFishing(uint64 id, Protocol::FishPhase phase = Protocol::FISH_STOPPED);
+	void BroadcastLine(uint64 id, uint64 now);
 
 	void InitMonsters();
 	bool TrySpawnMonster();

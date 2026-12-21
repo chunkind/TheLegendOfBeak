@@ -87,6 +87,15 @@ void ServerPacketHandler::HandlePacket(GameSessionRef session, BYTE* buffer, int
 
 	switch (header.id)
 	{
+	case C_Fish:
+	{
+		Protocol::C_Fish request;
+		constexpr int32 size = sizeof(PacketHeader);
+		if (session && len == header.size && len >= size && request.ParseFromArray(buffer + size, len - size))
+			if (auto room = session->gameRoom.lock())
+				room->Handle_C_Fish(session, request);
+		break;
+	}
 	case C_World:
 	{
 		Protocol::C_World request;
@@ -254,11 +263,9 @@ void ServerPacketHandler::Handle_C_ObjectWeaponChange(GameSessionRef session, BY
 
 void ServerPacketHandler::Handle_C_Buy(GameSessionRef session, BYTE* buffer, int32 len)
 {
-	PacketHeader* header = (PacketHeader*)buffer;
-	uint16 size = header->size;
-
 	Protocol::C_Buy pkt;
-	if (!pkt.ParseFromArray(&header[1], size - sizeof(PacketHeader)))
+	constexpr int32 size = sizeof(PacketHeader);
+	if (!session || len < size || !pkt.ParseFromArray(buffer + size, len - size))
 		return;
 
 	GameRoomRef room = session->gameRoom.lock();
@@ -308,6 +315,7 @@ SendBufferRef ServerPacketHandler::Make_S_MyPlayer(GameWorld& world, const Playe
 	*pkt.mutable_info() = player.info;
 	pkt.set_experience(player.GetExperience());
 	*pkt.mutable_inventory() = player.GetInventory();
+	*pkt.mutable_fish_records() = player.GetFishRecords();
 
 	return MakeSendBuffer(pkt, S_MyPlayer);
 }

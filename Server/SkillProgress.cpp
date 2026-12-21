@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "Player.h"
 #include "../Common/DayClock.h"
+#include "../Common/Fishing.h"
 
 bool Player::LoadProgress(const std::string& profileId)
 {
@@ -49,6 +50,20 @@ bool Player::LoadProgress(const std::string& profileId)
 		if (due > utc)
 			_skillReady[i] = now + (std::min)(due - utc, uint64(Skills::CooldownMs(id)));
 	}
+	// Pre-journal saves only know unsold quantities. Never invent lengths
+	// or add the same stack to its lifetime total on a later login.
+	_fishRecords = data.fish_records();
+	bool migrated = false;
+	for (const auto& stack : _inventory)
+	{
+		if (!Fishing::IsFish(stack.item_type())) continue;
+		auto& entry = FishRecordFor(stack.item_type());
+		if (entry.count()) continue;
+		entry.set_count(stack.count());
+		entry.set_imported(stack.count());
+		migrated = true;
+	}
+	if (migrated) SaveProgress();
 	return true;
 }
 
@@ -95,6 +110,7 @@ void Player::SaveProgress()
 	data.set_mp(_mp);
 	data.set_money(info.money());
 	*data.mutable_inventory() = _inventory;
+	*data.mutable_fish_records() = _fishRecords;
 	data.set_weapon(info.weapon());
 	data.set_top(info.top());
 	data.set_bottom(info.bottom());

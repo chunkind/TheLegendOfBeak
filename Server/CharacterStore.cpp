@@ -2,6 +2,7 @@
 #include "CharacterStore.h"
 #include "../Common/CharacterSave.h"
 #include "../Common/Equipment.h"
+#include "../Common/Fishing.h"
 #include "../Common/PlayerStats.h"
 #include "../Common/Skills.h"
 
@@ -52,7 +53,8 @@ namespace
 	bool ValidPossessions(const Protocol::SkillProgress& data)
 	{
 		if (data.version() == SkillsOnlyVersion)
-			return !data.has_money() && !data.has_weapon() && !data.has_top() && data.inventory_size() == 0;
+			return !data.has_money() && !data.has_weapon() && !data.has_top() &&
+				data.inventory_size() == 0 && data.fish_records_size() == 0;
 		if (data.version() < PossessionsVersion || data.version() > FormatVersion ||
 			!data.has_money() || data.money() < 0 ||
 			!data.has_weapon() || !data.has_top() || data.inventory_size() > PlayerStats::InventoryCapacity)
@@ -61,14 +63,34 @@ namespace
 			return false;
 
 		// A bag has one nonempty stack per type, in its original slot order.
-		bool seen[Protocol::ITEM_TYPE_ARRAYSIZE]{};
+		uint32 inBag[Protocol::ITEM_TYPE_ARRAYSIZE]{};
 		for (const auto& stack : data.inventory())
 		{
 			const auto type = stack.item_type();
 			if (!Protocol::ITEM_TYPE_IsValid(type) || type == Protocol::ITEM_TYPE_NONE ||
-				!stack.count() || seen[type])
+				!stack.count() || inBag[type])
 				return false;
-			seen[type] = true;
+			inBag[type] = stack.count();
+		}
+
+		// A missing record is allowed for old bags. Existing totals include
+		// sold fish and can never be smaller than the quantity still held.
+		bool recorded[Protocol::ITEM_TYPE_ARRAYSIZE]{};
+		for (const auto& entry : data.fish_records())
+		{
+			const auto type = entry.item();
+			if (!Fishing::IsFish(type) || recorded[type] || !entry.count() ||
+				entry.count() < inBag[type] || entry.imported() > entry.count())
+				return false;
+			recorded[type] = true;
+			if (!entry.best_cm())
+			{
+				if (entry.imported() != entry.count()) return false;
+			}
+			else if (entry.best_cm() < uint32(Fishing::MinCm(type)) ||
+				entry.best_cm() > uint32(Fishing::MaxCm(type)) ||
+				(entry.count() != UINT32_MAX && entry.imported() == entry.count()))
+				return false;
 		}
 		return true;
 	}

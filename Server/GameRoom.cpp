@@ -6,6 +6,7 @@
 #include "CoreUtil.h"
 #include "EventTrigger.h"
 #include "../Common/PlayerStats.h"
+#include "../Common/Fishing.h"
 #include "GameWorld.h"
 
 #include <algorithm>
@@ -90,6 +91,7 @@ void GameRoom::ReturnToShore()
 	{
 		Vec2Int shore;
 		if (player->room.lock().get() != this || !FindOpenCell(player->GetCellPos(), shore)) continue;
+		FinishFishing(player->info.objectid());
 		player->SetState(IDLE);
 		player->SetCellPos(shore);
 		const bool notify = player->FlushPosition(true);
@@ -164,6 +166,9 @@ void GameRoom::Update()
 		UpdateHomeDoor();
 
 	const auto now = ::GetTickCount64();
+	if (!_lines.empty())
+		UpdateFishing(now);
+
 	if (!_residents.empty() && now >= _nextResidentUpdate)
 		UpdateResidents(now, DayClock::HourAt(_world.clock.Now()));
 
@@ -339,6 +344,14 @@ void GameRoom::AttachPlayer(GameSessionRef session, PlayerRef player, Vec2Int sp
 
 		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_AddObject(pkt);
 		session->Send(sendBuffer);
+	}
+
+	// The joining player is not in _players yet. Send active casts after their owners.
+	for (const auto& entry : _lines)
+	{
+		if (!session->IsConnected()) return;
+		auto snapshot = entry.second.Snapshot(::GetTickCount64());
+		session->Send(ServerPacketHandler::MakeSendBuffer(snapshot, S_Fish));
 	}
 
 	if (session->IsConnected() && !_residents.empty())
@@ -668,6 +681,13 @@ void GameRoom::Handle_C_Move(GameSessionRef session, const Protocol::C_Move& pkt
 
 	const Vec2Int from = player->GetCellPos();
 	const Vec2Int to{ request.posx(), request.posy() };
+	if (_lines.count(player->info.objectid()))
+	{
+		if (request.state() == SKILL || (from.x == to.x && from.y == to.y && request.dir() == player->info.dir()))
+			return;
+		FinishFishing(player->info.objectid());
+		if (!session->IsConnected()) return;
+	}
 	if (player->info.resting() || request.resting())
 	{
 		// Entering and leaving the bed are unpredicted same-cell requests.
@@ -735,7 +755,8 @@ void GameRoom::Handle_C_Attack(GameSessionRef session, const Protocol::C_Attack&
 	// Punches and arrow impacts share one damage path. Identity and damage come from the session.
 	const auto attacker = session->player.lock();
 	if (!attacker || attacker->info.resting() || session->gameRoom.lock().get() != this || attacker->info.hp() <= 0 ||
-		attacker->info.objectid() != pkt.info().objectid() || attacker->info.attack() <= 0)
+		attacker->info.objectid() != pkt.info().objectid() || attacker->info.attack() <= 0 ||
+		_lines.count(attacker->info.objectid()))
 		return;
 
 	if (ResolvePlayerAttack(*attacker, FindObject(pkt.info().targetid())))
@@ -781,7 +802,10 @@ bool GameRoom::ResolveAttack(GameObject& attacker, const GameObjectRef& target, 
 	const int32 damage = (std::max)(1, attacker.info.attack() + bonusAttack - target->info.defence());
 	const bool wasUnavailable = victim && victim->SaveUnavailable();
 	if (victim)
+	{
 		victim->TakeDamage(damage);
+		FinishFishing(victim->info.objectid());
+	}
 	else
 		target->info.set_hp((std::max)(0, target->info.hp() - damage));
 	if (target->info.hp() > 0)
@@ -809,7 +833,8 @@ void GameRoom::Handle_C_Attack_Arrow(GameSessionRef session, const Protocol::C_A
 {
 	const auto shooter = session->player.lock();
 	if (!shooter || shooter->info.resting() || session->gameRoom.lock().get() != this || shooter->info.hp() <= 0 ||
-		shooter->info.objectid() != pkt.info().objectid() || shooter->info.weapon() != Protocol::GEAR_BOW)
+		shooter->info.objectid() != pkt.info().objectid() || shooter->info.weapon() != Protocol::GEAR_BOW ||
+		_lines.count(shooter->info.objectid()))
 		return;
 
 	// Release is visual only. The firing client already spawned its projectile.
@@ -854,7 +879,7 @@ void GameRoom::Handle_C_Skill(GameSessionRef session, const Protocol::C_Skill& p
 		const auto id = static_cast<Skills::Id>(pkt.skill());
 		if (pkt.upgrade())
 			player->TryUpgradeSkill(id);
-		else if (Protocol::DIR_TYPE_IsValid(pkt.dir()) && player->TryCastSkill(id))
+		else if (!_lines.count(info.objectid()) && Protocol::DIR_TYPE_IsValid(pkt.dir()) && player->TryCastSkill(id))
 		{
 			player->SetDir(pkt.dir());
 			player->RecordPosition();
@@ -886,7 +911,7 @@ void GameRoom::Handle_C_Equip(GameSessionRef session, const Protocol::C_Equip& p
 		return;
 
 	const bool wasUnavailable = player->SaveUnavailable();
-	const bool changed = player->TryEquip(pkt);
+	const bool changed = !_lines.count(player->info.objectid()) && player->TryEquip(pkt);
 	const auto& info = player->info;
 	Protocol::S_Equipment result;
 	result.set_player_id(info.objectid());
@@ -915,17 +940,26 @@ void GameRoom::Handle_C_ArcadePlay(GameSessionRef session, const Protocol::C_Arc
 	if (wasUnavailable != player->SaveUnavailable()) player->SendSkillState();
 }
 
-void GameRoom::Handle_C_Buy(GameSessionRef session, Protocol::C_Buy& pkt)
+void GameRoom::Handle_C_Buy(GameSessionRef session, const Protocol::C_Buy& pkt)
 {
-	PlayerRef player = session->player.lock();
-	if (player == nullptr)
+	const auto player = session->player.lock();
+	if (!player || player->session != session || player->room.lock().get() != this)
 		return;
 
-	const Protocol::ITEM_TYPE itemType = pkt.itemtype();
+	const auto itemType = pkt.itemtype();
 	const auto pos = player->GetCellPos();
-	const bool inRange = !VillageMap::IsMarket(_map.id) || _map.AtCounter(pos.x, pos.y);
 	const bool wasUnavailable = player->SaveUnavailable();
-	const bool success = _map.merchantX >= 0 && inRange && player->TryBuy(itemType);
+	bool success = false;
+	if (player->info.hp() > 0 && !player->info.resting() && !_lines.count(player->info.objectid()))
+	{
+		if (pkt.sell() || itemType == Protocol::ITEM_TYPE_ROD)
+		{
+			if (Fishing::AtShop(_map.id, pos.x, pos.y))
+				success = pkt.sell() ? player->TrySellFish(itemType) : player->TryBuy(itemType);
+		}
+		else if (_map.merchantX >= 0 && (!VillageMap::IsMarket(_map.id) || _map.AtCounter(pos.x, pos.y)))
+			success = player->TryBuy(itemType);
+	}
 
 	SendBufferRef sendBuffer = ServerPacketHandler::Make_S_Buy(success, itemType, *player);
 	session->Send(sendBuffer);
@@ -1010,6 +1044,7 @@ void GameRoom::RemoveObject(uint64 id)
 		if (gameObject->info.resting())
 			ResetBed();
 		_crossings.erase(id);
+		_lines.erase(id); // S_RemoveObject clears the line for observers too.
 		EndResidentTalk(id, false);
 		_players.erase(id);
 		break;

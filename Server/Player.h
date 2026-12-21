@@ -41,13 +41,19 @@ public:
 	Protocol::S_ArcadePlay PlayArcade(const Protocol::C_ArcadePlay& request);
 	void LeaveArcade() { _arcade.set_success(false); }
 	bool TryBuy(Protocol::ITEM_TYPE itemType);
+	bool TrySellFish(Protocol::ITEM_TYPE itemType);
+	bool TryCatch(Protocol::ITEM_TYPE itemType, int lengthCm);
+	bool HasRod() const;
 	bool TryUseItem(uint32 slotIndex, Protocol::ITEM_TYPE& outItemType);
 	const auto& GetInventory() const { return _inventory; }
+	const auto& GetFishRecords() const { return _fishRecords; }
 
 	GameSessionRef session;
 
 private:
 	void SaveProgress();
+	bool AddItem(Protocol::ITEM_TYPE itemType);
+	Protocol::FishRecord& FishRecordFor(Protocol::ITEM_TYPE species);
 	std::unique_ptr<CharacterStore::Writer> _writer;
 	bool _saveFailed = false;
 	Location _location; // Standing cell in the personal world.
@@ -70,6 +76,7 @@ private:
 	Protocol::ArcadeHand _lastHand = Protocol::ARCADE_NONE;
 
 	google::protobuf::RepeatedPtrField<Protocol::InventoryItem> _inventory;
+	google::protobuf::RepeatedPtrField<Protocol::FishRecord> _fishRecords;
 
 	// Next time (ms, GetTickCount64) each item type can be used again.
 	unordered_map<int32, uint64> _useItemReadyTick;
