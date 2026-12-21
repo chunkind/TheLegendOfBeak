@@ -109,6 +109,12 @@
     <ClInclude Include="..\Common\VillageMap.h">
       <Filter>src\99. Headers</Filter>
     </ClInclude>
+    <ClInclude Include="..\Common\DayClock.h">
+      <Filter>src\99. Headers</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Common\ResidentHomes.h">
+      <Filter>src\99. Headers</Filter>
+    </ClInclude>
     <ClInclude Include="pch.h">
       <Filter>src\99. Headers</Filter>
     </ClInclude>
@@ -128,6 +134,18 @@
       <Filter>src\02. Scene</Filter>
     </ClInclude>
     <ClInclude Include="GameScene.h">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="DayClockHud.h">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="DayLighting.h">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="Weather.h">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="RainSound.h">
       <Filter>src\02. Scene\Game</Filter>
     </ClInclude>
     <ClInclude Include="TownResident.h">
@@ -295,6 +313,9 @@
     <ClInclude Include="MapFloor.h">
       <Filter>src\03. Objects</Filter>
     </ClInclude>
+    <ClInclude Include="RooftopResidents.h">
+      <Filter>src\03. Objects</Filter>
+    </ClInclude>
     <ClInclude Include="StoreNcp.h">
       <Filter>src\03. Objects\Creature\Npc</Filter>
     </ClInclude>
@@ -340,6 +361,18 @@
       <Filter>src\02. Scene</Filter>
     </ClCompile>
     <ClCompile Include="GameScene.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="DayClockHud.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="DayLighting.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="Rain.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="RainSound.cpp">
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>
     <ClCompile Include="TownResident.cpp">
@@ -514,6 +547,9 @@
       <Filter>src\03. Objects</Filter>
     </ClCompile>
     <ClCompile Include="MapFloor.cpp">
+      <Filter>src\03. Objects</Filter>
+    </ClCompile>
+    <ClCompile Include="RooftopResidents.cpp">
       <Filter>src\03. Objects</Filter>
     </ClCompile>
     <ClCompile Include="StoreNcp.cpp">

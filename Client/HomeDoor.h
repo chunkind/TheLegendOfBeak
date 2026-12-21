@@ -4,7 +4,7 @@
 class HomeDoor final : public SpriteActor
 {
 public:
-	enum class Kind { Outside, Inside, Gate };
+	enum class Kind { Outside, RoofOutside, Inside, Gate };
 
 	HomeDoor(Kind kind, Vec2 anchor);
 	void Tick() override;

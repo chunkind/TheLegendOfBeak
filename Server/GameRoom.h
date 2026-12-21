@@ -22,6 +22,8 @@ public:
 
 	void Init();
 	void Update();
+	static void RefreshResidentSchedule(double hour);
+	void OnWorldTimeChanged(uint64 worldMs);
 
 	void EnterRoom(GameSessionRef session, const std::string& profileId = {});
 	void LeaveRoom(GameSessionRef session);
@@ -66,7 +68,11 @@ private:
 	bool IsWalkable(Vec2Int pos);
 	void StartRest(PlayerRef player);
 	bool ToggleBed(PlayerRef player);
-	void UpdateBed();
+	void UpdateBed(uint64 now);
+	void ResetBed();
+	void HealSleeper(PlayerRef player, int32 amount);
+	void SendSleep(PlayerRef player, bool morning);
+	bool CanSkipNight() const;
 
 	void BroadcastHeal(const Player& player, int32 amount, GameSessionRef except = nullptr);
 	void AttackInFront(Player& player, int32 range, int32 bonusAttack);
@@ -81,8 +87,11 @@ private:
 	std::queue<uint64> _monsterRespawnTimes;
 
 	void InitResidents();
-	void UpdateResidents();
+	void InitResidentHomes(double hour);
+	void FinishNightJourneys(double hour = 0.0);
+	void UpdateResidents(uint64 now, double hour);
 	void SendResidents(GameSessionRef session);
+	void BroadcastResidentSteps(const Protocol::S_ResidentSteps& steps);
 	void EndResidentTalk(uint64 playerId, bool notify);
 	bool ResidentCell(Vec2Int cell);
 
@@ -91,6 +100,8 @@ private:
 		Vec2Int cell;
 		uint32 pauseMs;
 	};
+
+	enum class Journey { Patrol, GoingHome, Inside, Returning, Guest };
 
 	struct Resident
 	{
@@ -103,7 +114,16 @@ private:
 		vector<Stop> route;
 		size_t index = 0;
 		bool reverse = false;
+
+		Journey journey = Journey::Patrol;
+		Vec2Int doorstep{ -1, -1 }; // No commute without a linked entrance.
+		vector<Vec2Int> path; // Next step last, separate from the daytime ring.
 	};
+
+	bool SetGuestVisible(uint32 id, bool visible, bool sleeping = false);
+	bool UpdateJourney(Resident& r, uint64 now, double hour, Protocol::S_ResidentSteps& pkt);
+	bool ResidentCanEnter(Vec2Int cell);
+	bool PlanJourney(Resident& r, Vec2Int from, Vec2Int goal, bool occupiedEntrance = false);
 
 	map<uint32, Resident> _residents;
 	uint64 _nextResidentUpdate = 0;
@@ -113,6 +133,8 @@ private:
 	Vec2Int _bedside;
 	uint64 _nextBedHeal = 0;
 	int32 _bedHealLeft = 0;
+	uint64 _morningMs = 0; // Target in world time, only for voluntary overnight sleep.
+	uint64 _skipAt = 0;    // Real-time deadline, zero while another player is active.
 
 	const VillageMap::MapInfo& _map;
 	map<uint64, PlayerRef> _players;

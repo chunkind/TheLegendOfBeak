@@ -3,6 +3,8 @@
 #include "Actor.h"
 #include "SceneMgr.h"
 #include "GameScene.h"
+#include <algorithm>
+#include <cmath>
 
 CameraComponent::CameraComponent()
 {
@@ -41,6 +43,24 @@ void CameraComponent::TickComponent()
     const auto map = scene ? scene->GetMapId() : 0;
     const float mapFullWidth = static_cast<float>(VillageMap::Columns(map) * GPixcelWidth);
     const float mapFullHeight = static_cast<float>(VillageMap::Rows(map) * GPixcelHeight);
+
+    // Main01 lookout. Ease from the player's continuous position so reversing is immediate.
+    if (map == 1)
+    {
+        constexpr float lookoutX = 51.f, lookoutY = 13.f;
+        constexpr float halfWidth = 8.f, fadeCells = 6.f;
+        constexpr float lift = (lookoutY + 0.5f) * GPixcelHeight - GWinSizeY / 2.f;
+        auto weight = [](float t)
+        {
+            t = std::clamp(t, 0.f, 1.f);
+            return t * t * (3.f - 2.f * t);
+        };
+        const float x = pos.x / GPixcelWidth - 0.5f;
+        const float y = pos.y / GPixcelHeight - 0.5f;
+        const float across = weight((halfWidth + fadeCells - std::abs(x - lookoutX)) / fadeCells);
+        const float approach = weight((lookoutY + fadeCells - y) / fadeCells);
+        pos.y -= lift * across * approach;
+    }
 
     // 카메라 클램프: 화면 밖으로 맵이 벗어나지 않도록 제한
     // 최소값 = 화면 절반 (좌상단이 맵 원점 밖으로 안 나감)

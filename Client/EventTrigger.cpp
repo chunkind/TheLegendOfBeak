@@ -110,7 +110,7 @@ void EventTrigger::Render(HDC hdc)
 			::SetTextAlign(hdc, previousAlign);
 		}
 
-		const bool market = info.map_id() == VillageMap::EunhaMarketId;
+		const bool market = VillageMap::IsMarket(info.map_id());
 		Utils::DrawText(hdc, { 40, boxTop + 42 },
 			market ? L"어서 와, 하리야. 오늘은 뭘 찾니?" : L"안녕하세요. 상점입니다.", true, 20, RGB(55, 30, 21));
 		if (market)

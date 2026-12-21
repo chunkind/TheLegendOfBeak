@@ -192,6 +192,9 @@
     <ClInclude Include="GameSessionManager.h" />
     <ClInclude Include="Monster.h" />
     <ClInclude Include="..\Common\VillageMap.h" />
+    <ClInclude Include="..\Common\DayClock.h" />
+    <ClInclude Include="WorldClock.h" />
+    <ClInclude Include="..\Common\ResidentHomes.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Protocol.pb.h" />

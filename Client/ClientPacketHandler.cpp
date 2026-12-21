@@ -12,6 +12,7 @@
 #include "Player.h"
 #include "Monster.h"
 #include "ShopUI.h"
+#include "../Common/DayClock.h"
 
 /******* Server -> Client *******/
 
@@ -144,6 +145,29 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 	case S_ResidentSteps:
 		Handle_S_ResidentSteps(session, buffer, len);
 		break;
+	case S_DebugWorld:
+	{
+		Protocol::S_DebugWorld pkt;
+		constexpr int32 size = sizeof(PacketHeader);
+		if (len >= size && pkt.ParseFromArray(buffer + size, len - size) && pkt.world_ms() &&
+			Protocol::DebugWeather_IsValid(pkt.weather()))
+			DayClock::Sync(pkt.world_ms(), pkt.debug_time(), pkt.weather());
+		break;
+	}
+	case S_Sleep:
+	{
+		Protocol::S_Sleep pkt;
+		constexpr int32 size = sizeof(PacketHeader);
+		auto* scene = GET(SceneMgr)->GetGameScene();
+		if (scene && len >= size && pkt.ParseFromArray(buffer + size, len - size))
+		{
+			if (pkt.world_ms())
+				DayClock::Sync(pkt.world_ms());
+			if (scene->GetMapId() == VillageMap::HeroHomeId)
+				scene->OnSleep(pkt.duration_ms(), pkt.morning());
+		}
+		break;
+	}
 	case S_BedHeal:
 		Handle_S_BedHeal(session, buffer, len);
 		break;
@@ -181,6 +205,7 @@ void ClientPacketHandler::Handle_S_MyPlayer(ServerSessionRef session, BYTE* buff
 	if (myPlayer && myPlayer->info.objectid() != info.objectid())
 		return;
 
+	DayClock::Sync(pkt.server_unix_ms(), pkt.debug_time(), pkt.weather());
 	scene->LoadMap(map, pkt.revived(), pkt.experience_lost());
 	if (!myPlayer)
 	{

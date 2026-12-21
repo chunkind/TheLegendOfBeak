@@ -6,12 +6,14 @@
 #include "CoreUtil.h"
 #include "EventTrigger.h"
 #include "../Common/PlayerStats.h"
+#include "WorldClock.h"
 
 #include <algorithm>
 #include <random>
 
 map<VillageMap::Id, GameRoomRef> GRooms;
 
+constexpr uint32 SleepMs = 3000;
 constexpr uint64 MonsterRespawnMs = 10'000;
 
 GameRoom::GameRoom(VillageMap::Id mapId) : _map(VillageMap::Map(mapId))
@@ -27,8 +29,10 @@ void GameRoom::Init()
 	VillageMap::LoadMap(_tilemap, _map.id);
 	if (_map.id == VillageMap::HeroHomeId)
 		VillageMap::BedOffset(); // Snapshot the movable bed with the room's collision data.
-	if (_map.id == VillageMap::Neuti95Id || !_map.indoorResidents.empty())
+	if (_map.id == VillageMap::Neuti95Id || !_map.residents.empty())
 		InitResidents();
+	if (VillageMap::HasYardGate(_map.id) || VillageMap::IsNeighborHome(_map.id))
+		InitResidentHomes(DayClock::HourAt(WorldClock::Now()));
 	InitMonsters();
 
 	if (_map.merchantX < 0)
@@ -100,12 +104,13 @@ void GameRoom::Update()
 	if (!_crossings.empty())
 		UpdateHomeDoor();
 
-	if (!_residents.empty() && ::GetTickCount64() >= _nextResidentUpdate)
-		UpdateResidents();
+	const auto now = ::GetTickCount64();
+	if (!_residents.empty() && now >= _nextResidentUpdate)
+		UpdateResidents(now, DayClock::HourAt(WorldClock::Now()));
 
 	// Sending a heal may disconnect its recipient. Do this outside the player loop.
-	if (_bedHealLeft > 0)
-		UpdateBed();
+	if (_bedHealLeft > 0 || _morningMs)
+		UpdateBed(now);
 
 	vector<PlayerRef> saveNotifications;
 	for (auto& item : _players)
@@ -284,6 +289,14 @@ void GameRoom::AttachPlayer(GameSessionRef session, PlayerRef player, Vec2Int sp
 	if (session->IsConnected() && !_residents.empty())
 		SendResidents(session);
 
+	// The roof and its room only observe the street. Collision and dialogue stay local.
+	if (session->IsConnected() && VillageMap::HasStreetView(_map.id))
+	{
+		const auto street = GRooms.find(VillageMap::HillVillageId);
+		if (street != GRooms.end() && !street->second->_residents.empty())
+			street->second->SendResidents(session);
+	}
+
 	// Sending the snapshot can disconnect the player synchronously.
 	if (session->IsConnected())
 		AddObject(player);
@@ -300,7 +313,7 @@ void GameRoom::LeaveRoom(GameSessionRef session)
 	if (player)
 	{
 		player->FlushPosition(true);
-		if (_map.id == VillageMap::ArcadeId)
+		if (VillageMap::IsArcade(_map.id))
 			player->LeaveArcade();
 		RemoveObject(player->info.objectid());
 	}
@@ -358,6 +371,13 @@ bool GameRoom::ToggleBed(PlayerRef player)
 			return false;
 
 		StartRest(player);
+		// A revival uses StartRest directly and never advances the world clock.
+		const auto world = WorldClock::Now();
+		if (DayClock::IsNight(DayClock::HourAt(world)))
+		{
+			_morningMs = DayClock::NextMorning(world);
+			_skipAt = CanSkipNight() ? ::GetTickCount64() + SleepMs : 0;
+		}
 	}
 	else
 	{
@@ -370,34 +390,114 @@ bool GameRoom::ToggleBed(PlayerRef player)
 		if (!FindOpenCell(_bedside, arrival))
 			return false;
 		player->info.set_resting(false);
-		_sleeper.reset();
-		_bedHealLeft = 0;
+		ResetBed();
 		player->SetCellPos(arrival);
 	}
 
 	player->SetState(IDLE);
 	const bool notify = player->FlushPosition(true);
 	player->BroadcastMove();
+	if (_morningMs) SendSleep(player, false);
 	if (notify) player->SendSkillState();
 	return true;
 }
 
-void GameRoom::UpdateBed()
+void GameRoom::ResetBed()
 {
-	if (::GetTickCount64() < _nextBedHeal)
-		return;
+	_sleeper.reset();
+	_bedHealLeft = 0;
+	_morningMs = 0;
+	_skipAt = 0;
+}
 
-	auto player = _sleeper.lock();
-	if (!player || player->info.hp() <= 0)
+bool GameRoom::CanSkipNight() const
+{
+	// Only count characters in the world. A client on the title screen
+	// does not share a running game yet.
+	for (const auto& room : GRooms)
+		if (room.second.get() != this && !room.second->_players.empty())
+			return false;
+	return _players.size() == 1;
+}
+
+void GameRoom::SendSleep(PlayerRef player, bool morning)
+{
+	Protocol::S_Sleep sleep;
+	sleep.set_duration_ms(!morning && _skipAt ? SleepMs : 0);
+	sleep.set_morning(morning);
+	sleep.set_world_ms(WorldClock::Now());
+	player->session->Send(ServerPacketHandler::MakeSendBuffer(sleep, S_Sleep));
+}
+
+void GameRoom::OnWorldTimeChanged(uint64 worldMs)
+{
+	// Only a voluntary overnight sleep has a sunrise deadline. A daytime
+	// jump completes it through the normal wake path, without skipping again.
+	if (!_morningMs)
+		return;
+	if (DayClock::IsNight(DayClock::HourAt(worldMs)))
+		_morningMs = DayClock::NextMorning(worldMs);
+	else
 	{
-		_bedHealLeft = 0;
+		_morningMs = worldMs;
+		UpdateBed(::GetTickCount64());
+	}
+}
+
+void GameRoom::UpdateBed(uint64 now)
+{
+	auto player = _sleeper.lock();
+	if (!player || player->info.hp() <= 0 || !player->session->IsConnected())
+	{
+		ResetBed();
 		return;
 	}
+
+	if (_morningMs)
+	{
+		// Recheck even during the fade: another player can join or leave
+		// between the bedtime request and the scheduled time change.
+		const bool alone = CanSkipNight();
+		const bool sunrise = WorldClock::Now() >= _morningMs;
+		if (sunrise || (alone && _skipAt && now >= _skipAt))
+		{
+			if (!sunrise)
+			{
+				WorldClock::AdvanceTo(_morningMs);
+				// A night skipped during the evening walk must still end at home.
+				for (auto& room : GRooms)
+					if (VillageMap::HasYardGate(room.first))
+						room.second->FinishNightJourneys();
+			}
+			_morningMs = _skipAt = 0;
+			HealSleeper(player, (std::max)(player->info.maxhp(), player->GetMaxMp()));
+			if (_sleeper.lock() != player) return;
+			SendSleep(player, true);
+			if (_sleeper.lock() == player)
+				ToggleBed(player);
+			return;
+		}
+
+		if (alone != (_skipAt != 0))
+		{
+			_skipAt = alone ? now + SleepMs : 0;
+			SendSleep(player, false);
+			if (_sleeper.lock() != player) return;
+		}
+	}
+
+	if (!_bedHealLeft || now < _nextBedHeal)
+		return;
 
 	// Rest still recovers MP at full HP. The sleeper receives the same capped delta.
 	const int32 amount = (std::min)(5, _bedHealLeft);
 	_nextBedHeal += 1000;
 	_bedHealLeft -= amount;
+	HealSleeper(player, amount);
+}
+
+void GameRoom::HealSleeper(PlayerRef player, int32 amount)
+{
 	const auto hpBefore = player->info.hp();
 	const bool wasUnavailable = player->SaveUnavailable();
 	player->RecoverAtBed(amount);
@@ -563,7 +663,7 @@ void GameRoom::Handle_C_Move(GameSessionRef session, const Protocol::C_Move& pkt
 	Broadcast(move, needsAck ? nullptr : session);
 	if (from.x != to.x || from.y != to.y)
 	{
-		if (_map.id == VillageMap::ArcadeId)
+		if (VillageMap::IsArcade(_map.id))
 			player->LeaveArcade();
 		EndResidentTalk(player->info.objectid(), true);
 	}
@@ -760,7 +860,7 @@ void GameRoom::Handle_C_Buy(GameSessionRef session, Protocol::C_Buy& pkt)
 
 	const Protocol::ITEM_TYPE itemType = pkt.itemtype();
 	const auto pos = player->GetCellPos();
-	const bool inRange = _map.id != VillageMap::EunhaMarketId || _map.AtCounter(pos.x, pos.y);
+	const bool inRange = !VillageMap::IsMarket(_map.id) || _map.AtCounter(pos.x, pos.y);
 	const bool wasUnavailable = player->SaveUnavailable();
 	const bool success = _map.merchantX >= 0 && inRange && player->TryBuy(itemType);
 
@@ -845,10 +945,7 @@ void GameRoom::RemoveObject(uint64 id)
 	{
 	case Protocol::OBJECT_TYPE_PLAYER:
 		if (gameObject->info.resting())
-		{
-			_sleeper.reset();
-			_bedHealLeft = 0;
-		}
+			ResetBed();
 		_crossings.erase(id);
 		EndResidentTalk(id, false);
 		_players.erase(id);

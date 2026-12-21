@@ -108,6 +108,15 @@
     <ClInclude Include="..\Common\VillageMap.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
+    <ClInclude Include="..\Common\DayClock.h">
+      <Filter>소스 파일\99. Header</Filter>
+    </ClInclude>
+    <ClInclude Include="WorldClock.h">
+      <Filter>소스 파일\99. Header</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Common\ResidentHomes.h">
+      <Filter>소스 파일\99. Header</Filter>
+    </ClInclude>
     <ClInclude Include="pch.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>

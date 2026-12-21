@@ -1,5 +1,6 @@
 ﻿#include "pch.h"
 #include "Scene.h"
+#include "DayLighting.h"
 #include "Actor.h"
 #include "Creature.h"
 #include "UI.h"
@@ -67,7 +68,7 @@ void Scene::Render(HDC hdc)
 	RenderUI(hdc);
 }
 
-void Scene::RenderWorld(HDC hdc)
+void Scene::RenderWorld(HDC hdc, DayLighting* light)
 {
 	vector<Actor*>& actors = _actors[LAYER_OBJECT];
 	std::stable_sort(actors.begin(), actors.end(), [](Actor* a, Actor* b)
@@ -83,13 +84,21 @@ void Scene::RenderWorld(HDC hdc)
 
 	for (int layer = 0; layer < LAYER_MAXCOUNT; ++layer)
 	{
+		// Leave the labels, HUD and dialogue in their original palette.
+		if (light && layer == LAYER_UI)
+			light->Finish(hdc);
+
 		// Draw world labels above the canopy but below dialogue and the HUD.
 		if (layer == LAYER_EVENT)
 			for (Actor* actor : _actors[LAYER_OBJECT])
 				actor->RenderOverlay(hdc);
 
 		for (Actor* actor : _actors[layer])
+		{
 			actor->Render(hdc);
+			if (light && light->AtHome())
+				light->AfterHomeActor(hdc, actor);
+		}
 	}
 }
 

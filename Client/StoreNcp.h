@@ -10,7 +10,7 @@ class StoreNcp : public Creature
 	using Super = Creature;
 
 public:
-	StoreNcp();
+	explicit StoreNcp(const wstring& appearance);
 	virtual ~StoreNcp() override;
 
 	virtual void BeginPlay() override;
@@ -28,10 +28,6 @@ public:
 protected:
 	Flipbook* _flipbookIdle[4] = {};
 	Flipbook* _flipbookMove[4] = {};
-
-	//Flipbook* _flipbook = nullptr;
-
-	uint8 _alpha = 232; // Original shop opacity.
 
 	vector<Vec2Int> _waypoints;
 	int32 _waypointIdx = 0;		// 현재 향하는 웨이포인트

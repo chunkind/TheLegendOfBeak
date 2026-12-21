@@ -158,6 +158,10 @@
     <ClInclude Include="Defines.h" />
     <ClInclude Include="EventTrigger.h" />
     <ClInclude Include="GameScene.h" />
+    <ClInclude Include="DayClockHud.h" />
+    <ClInclude Include="DayLighting.h" />
+    <ClInclude Include="Weather.h" />
+    <ClInclude Include="RainSound.h" />
     <ClInclude Include="TownResident.h" />
     <ClInclude Include="HomeDoor.h" />
     <ClInclude Include="ResidentDialogue.h" />
@@ -188,6 +192,8 @@
     <ClInclude Include="NetMgr.h" />
     <ClInclude Include="Panel.h" />
     <ClInclude Include="..\Common\VillageMap.h" />
+    <ClInclude Include="..\Common\DayClock.h" />
+    <ClInclude Include="..\Common\ResidentHomes.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="Projectile.h" />
@@ -207,6 +213,7 @@
     <ClInclude Include="WaterShimmer.h" />
     <ClInclude Include="PlacementShadows.h" />
     <ClInclude Include="MapFloor.h" />
+    <ClInclude Include="RooftopResidents.h" />
     <ClInclude Include="StoreNcp.h" />
     <ClInclude Include="Struct.pb.h" />
     <ClInclude Include="targetver.h" />
@@ -235,6 +242,10 @@
     <ClCompile Include="Creature.cpp" />
     <ClCompile Include="EventTrigger.cpp" />
     <ClCompile Include="GameScene.cpp" />
+    <ClCompile Include="DayClockHud.cpp" />
+    <ClCompile Include="DayLighting.cpp" />
+    <ClCompile Include="Rain.cpp" />
+    <ClCompile Include="RainSound.cpp" />
     <ClCompile Include="TownResident.cpp" />
     <ClCompile Include="HomeDoor.cpp" />
     <ClCompile Include="ResidentDialogue.cpp" />
@@ -298,6 +309,7 @@
     <ClCompile Include="WaterShimmer.cpp" />
     <ClCompile Include="PlacementShadows.cpp" />
     <ClCompile Include="MapFloor.cpp" />
+    <ClCompile Include="RooftopResidents.cpp" />
     <ClCompile Include="StoreNcp.cpp" />
     <ClCompile Include="Struct.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>

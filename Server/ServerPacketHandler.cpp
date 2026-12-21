@@ -5,16 +5,73 @@
 #include "GameSession.h"
 #include "GameRoom.h"
 #include "Player.h"
+#include "WorldClock.h"
+
+namespace
+{
+	Protocol::DebugWeather weather = Protocol::WEATHER_AUTO;
+
+	void ApplyDebugWorld(const GameSessionRef& session, const Protocol::C_DebugWorld& request)
+	{
+		// Listener obtains the IPv4 peer from getpeername at accept time.
+		// Title-screen connections and detached players cannot change the world.
+		const auto peer = session->GetAddress().GetSockAddr();
+		const auto room = session->gameRoom.lock();
+		const auto player = session->player.lock();
+		if (!session->IsConnected() || peer.sin_family != AF_INET || (ntohl(peer.sin_addr.s_addr) >> 24) != 127 ||
+			!room || !player || player->session != session || room->FindObject(player->info.objectid()) != player)
+			return;
+
+		const bool setTime = request.has_minute_of_day();
+		if ((setTime && (request.reset_time() || request.minute_of_day() >= 24 * 60)) ||
+			(request.has_weather() && !Protocol::DebugWeather_IsValid(request.weather())) ||
+			(!setTime && !request.reset_time() && !request.has_weather()))
+			return;
+
+		const bool timeChanged = setTime || (request.reset_time() && WorldClock::IsDebugTime());
+		if (setTime)
+			WorldClock::SetDebugMinute(request.minute_of_day());
+		else if (request.reset_time())
+			WorldClock::ResetDebugTime();
+		if (request.has_weather())
+			weather = request.weather();
+
+		Protocol::S_DebugWorld state;
+		state.set_world_ms(WorldClock::Now());
+		state.set_debug_time(WorldClock::IsDebugTime());
+		state.set_weather(weather);
+		auto packet = ServerPacketHandler::MakeSendBuffer(state, S_DebugWorld);
+		for (const auto& entry : GRooms)
+			entry.second->Broadcast(packet);
+
+		if (timeChanged)
+		{
+			const auto home = GRooms.find(VillageMap::HeroHomeId);
+			if (home != GRooms.end())
+				home->second->OnWorldTimeChanged(state.world_ms());
+			GameRoom::RefreshResidentSchedule(DayClock::HourAt(state.world_ms()));
+		}
+	}
+}
 
 void ServerPacketHandler::HandlePacket(GameSessionRef session, BYTE* buffer, int32 len)
 {
 	BufferReader br(buffer, len);
 
 	PacketHeader header;
-	br.Peek(&header);
+	if (!br.Peek(&header))
+		return;
 
 	switch (header.id)
 	{
+	case C_DebugWorld:
+	{
+		Protocol::C_DebugWorld request;
+		constexpr int32 size = sizeof(PacketHeader);
+		if (session && len == header.size && len >= size && request.ParseFromArray(buffer + size, len - size))
+			ApplyDebugWorld(session, request);
+		break;
+	}
 	case C_EnterGame:
 	{
 		Protocol::C_EnterGame pkt;
@@ -202,6 +259,9 @@ SendBufferRef ServerPacketHandler::Make_S_MyPlayer(const Player& player, bool re
 	Protocol::S_MyPlayer pkt;
 	pkt.set_revived(revived);
 	pkt.set_experience_lost(experienceLost);
+	pkt.set_server_unix_ms(WorldClock::Now());
+	pkt.set_debug_time(WorldClock::IsDebugTime());
+	pkt.set_weather(weather);
 	*pkt.mutable_info() = player.info;
 	pkt.set_experience(player.GetExperience());
 	*pkt.mutable_inventory() = player.GetInventory();

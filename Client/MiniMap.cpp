@@ -87,9 +87,9 @@ void MiniMap::RefreshTerrain()
 
 void MiniMap::Render(HDC hdc)
 {
-	// Skip interiors without changing the player's minimap preference.
+	// Skip building maps without changing the player's minimap preference.
 	GameScene* curScene = GET(SceneMgr)->GetGameScene();
-	if (!curScene || VillageMap::IsInterior(curScene->GetMapId()))
+	if (!curScene || VillageMap::IsBuildingMap(curScene->GetMapId()))
 		return;
 	if (_sprite == nullptr || _tm == nullptr)
 		return;

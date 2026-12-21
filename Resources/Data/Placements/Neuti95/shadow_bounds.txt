@@ -1,4 +1,4 @@
-neuti95_buildings 0 416 11 124 225 199
+neuti95_buildings 576 160 10 77 158 127
 neuti95_buildings 224 416 11 124 225 199
 neuti95_buildings 448 416 11 124 225 199
 neuti95_buildings 672 416 11 124 225 199

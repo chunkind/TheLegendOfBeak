@@ -5,6 +5,8 @@
 #include "Scene.h"
 #include "SpriteActor.h"
 #include "TownResident.h"
+#include "../Common/ResidentHomes.h"
+#include "RooftopResidents.h"
 #include "HomeDoor.h"
 #include "WaterShimmer.h"
 #include "PlacementShadows.h"
@@ -87,9 +89,9 @@ namespace GameResources
 			scene.AddActor(actor);
 			return actor->GetSprite();
 		};
-		// Both the editor and the game keep the animated doorway out of the floor tiles.
-		const bool homeDoor = map == VillageMap::HeroHomeId;
-		auto* ground = homeDoor
+		// Only the blue house needs a separate background without its painted door.
+		const bool blueHouse = map == VillageMap::BlueHouseId;
+		auto* ground = blueHouse
 			? addLayer(L"HeroHomeDoorBase", L"hero_home_door_base_a.bmp", LAYER_BACKGROUND)
 			: addLayer(prefix + L"Ground", config.background, LAYER_BACKGROUND);
 
@@ -118,13 +120,15 @@ namespace GameResources
 			floor = new MapFloor(map, *ground, std::move(tiles), draft);
 			scene.AddActor(floor);
 		}
-		if (!editor && ground && !VillageMap::IsInterior(map))
+		if (!editor && ground && !VillageMap::IsBuildingMap(map))
 			scene.AddActor(new WaterShimmer(*ground, floor));
-		if (homeDoor)
+		if (blueHouse || map == VillageMap::HeroHomeId)
 			scene.AddActor(new HomeDoor(HomeDoor::Kind::Inside, { 304.f, 336.f }));
+		else if (!editor && map == VillageMap::OldHouseRoofId)
+			scene.AddActor(new HomeDoor(HomeDoor::Kind::RoofOutside, { 560.f, 256.f }));
 		PlacementShadows* shadows = nullptr;
-		if (ground && (floor || !layout.offsets.empty() || !layout.removed.empty() || !layout.added.empty())
-			&& (map == VillageMap::Neuti95Id || map == VillageMap::NorthForestId))
+		if (ground && !VillageMap::IsBuildingMap(map) &&
+			(floor || !layout.offsets.empty() || !layout.removed.empty() || !layout.added.empty()))
 		{
 			shadows = new PlacementShadows(map, *ground, floor);
 			scene.AddActor(shadows);
@@ -156,10 +160,12 @@ namespace GameResources
 			applyOverrides(prop, key);
 		};
 
+		RooftopResidents* streetView = nullptr;
 		vector<SpriteActor*> props;
-		auto place = [&](Sprite* sprite, float cellX, int cellY, Vec2Int pivot, bool alpha)
+		auto place = [&](Sprite* sprite, float cellX, int cellY, Vec2Int pivot, bool alpha,
+			SpriteActor* prop = nullptr)
 		{
-			auto* prop = new SpriteActor();
+			if (!prop) prop = new SpriteActor();
 			prop->SetSprite(sprite);
 			prop->SetPivot(pivot);
 			prop->SetAlpha(alpha);
@@ -169,18 +175,28 @@ namespace GameResources
 			return prop;
 		};
 
+		// Wait for the first server snapshot so entering at night never flashes a daytime crowd.
+		auto addResident = [&](uint32 id, int column, Vec2Int cell, Vec2Int pivot)
+		{
+			auto* resident = new TownResident(id, column, cell, pivot);
+			resident->SetLayer(LAYER_OBJECT);
+			resident->SetPlacementHidden(!editor);
+			props.push_back(resident);
+		};
+
 		// The order in Maps.txt breaks ties between props anchored on the same row.
 		for (const auto& art : config.layers)
 		{
 			if (art.kind == "foreground")
 				continue;
 
-			const auto key = prefix + L"Props_" + art.name;
+			// Maps sharing a physical atlas also share its texture and sprite rectangles.
+			const auto& key = art.spritePath;
 			std::ifstream placements(config.PlacementFile(art.name).c_str());
 			if (!placements)
 				continue;
 
-			auto* sheet = resources->LoadTexture(key, config.SpritePath(art.name + L".bmp"));
+			auto* sheet = resources->LoadTexture(key, art.spritePath);
 			const auto size = sheet->GetSize();
 			unsigned placement = 0;
 			if (art.kind == "lanterns")
@@ -211,9 +227,10 @@ namespace GameResources
 				if (x < 0 || y < 0 || w <= 0 || h <= 0 || x > size.x - w || y > size.y - h)
 					continue;
 
-				const bool town = !editor && map == VillageMap::Neuti95Id;
+				// Identify the original gate and house by their shared atlas rectangles, independent of map position.
 				const Vec2 anchor{ (cellX + 0.5f) * GPixcelWidth, (cellY + 0.5f) * GPixcelHeight };
-				if (town && art.name == L"neuti95_props" && cellX == 20 && cellY == 33 && w == 96 && h == 64)
+				if (!editor && VillageMap::HasYardGate(map) && art.name == L"neuti95_props" &&
+					x == 128 && y == 256 && w == 96 && h == 64)
 				{
 					auto* gate = new HomeDoor(HomeDoor::Kind::Gate, anchor);
 					bindPlacement(gate, art.name, id, x, y);
@@ -226,9 +243,7 @@ namespace GameResources
 				{
 					if (id == VillageMap::GicheolId && VillageMap::HasMap(VillageMap::ArcadeId))
 						continue;
-					auto* resident = new TownResident(id, x / 32, { static_cast<int>(cellX), cellY }, { pivotX, pivotY });
-					resident->SetLayer(LAYER_OBJECT);
-					props.push_back(resident);
+					addResident(id, x / 32, { static_cast<int>(cellX), cellY }, { pivotX, pivotY });
 					continue;
 				}
 
@@ -236,10 +251,17 @@ namespace GameResources
 				const auto spriteKey = map == VillageMap::HeroHomeId && art.name == L"hero_home_bed"
 					? L"HeroHomeBed" : std::format(L"{}_{}_{}_{}_{}", key, x, y, w, h);
 				auto* sprite = resources->CreateSprite(spriteKey, sheet, x, y, w, h);
-				auto* prop = place(sprite, cellX, cellY, { pivotX, pivotY }, true);
+				// The first placement in hill_roofroom is the original window. Its
+				// anchor and sort order can be changed in the editor like other props.
+				const bool window = !editor && map == VillageMap::HeroHomeId &&
+					art.name == L"hill_roofroom" && id == 0 && w == 160 && h == 64;
+				if (window)
+					streetView = new RooftopResidents(map);
+				auto* prop = place(sprite, cellX, cellY, { pivotX, pivotY }, true, window ? streetView : nullptr);
 				bindPlacement(prop, art.name, id, x, y);
 				// Same sort anchor as the house so its door stays behind every closer actor.
-				if (town && !prop->IsPlacementHidden() && art.name == L"neuti95_buildings" && cellX == 20 && cellY == 28)
+				if (!editor && map == VillageMap::HillVillageId && !prop->IsPlacementHidden() &&
+					art.name == L"neuti95_buildings" && x == 0 && y == 416 && w == 224 && h == 192)
 				{
 					auto* door = new HomeDoor(HomeDoor::Kind::Outside, prop->GetPos());
 					door->SetDrawOrder(prop->GetDrawOrder());
@@ -249,31 +271,53 @@ namespace GameResources
 		}
 
 		// In the editor the residents stay on their starting cells. In play the server sends steps.
-		for (const auto& person : config.indoorResidents)
+		for (const auto& person : config.residents)
 		{
-			auto* resident = new TownResident(person.id, person.column, { person.x, person.y }, { 16, 48 });
-			resident->SetLayer(LAYER_OBJECT);
-			props.push_back(resident);
+			const auto& home = person.stops.front();
+			addResident(person.id, person.column, { home.x, home.y }, { 16, 48 });
+		}
+
+		// Reuse the street cast indoors. Neuti frames are keyed by ID, hill frames by patrol column.
+		if (!editor && VillageMap::IsNeighborHome(map))
+		{
+			for (uint32 id = 0; id < VillageMap::FirstSchoolResident; ++id)
+				if (ResidentHomes::House(id) == map)
+					addResident(id, 0, {}, { 16, 48 });
+			for (const auto& person : VillageMap::Map(VillageMap::HillVillageId).residents)
+				if (ResidentHomes::House(person.id) == map)
+					addResident(person.id, person.column, {}, { 16, 48 });
 		}
 
 		// Keep the booth behind its counter and place the boy on top of the racing stool.
-		if (map == VillageMap::ArcadeId)
+		if (VillageMap::IsArcade(map))
 		{
 			resources->LoadTexture(L"ArcadeRps", L"Sprite\\UI\\Arcade\\ui_rps_a.bmp");
 			for (const auto* cue : { L"RpsStart", L"RpsRoll", L"RpsWin", L"RpsDraw", L"RpsLose" })
 				resources->LoadSound(cue, std::format(L"Sound\\Arcade\\{}.wav", cue));
 
-			auto* owner = resources->CreateSprite(L"ArcadeOwner",
-				resources->LoadTexture(L"ArcadeOwner", VillageMap::Art::ArcadeOwner));
-			auto* boy = resources->CreateSprite(L"ArcadeBoy",
-				resources->LoadTexture(L"ArcadeBoy", VillageMap::Art::ArcadeBoy));
-			auto* cast = resources->LoadTexture(L"NeutiCast", VillageMap::Art::Town);
-			auto* portrait = resources->CreateSprite(L"ArcadeBoyPortrait", cast,
-				VillageMap::GicheolId * 32, 0, 32, 64);
+			const bool hill = map == VillageMap::HillArcadeId;
+			Sprite *owner, *boy, *portrait;
+			if (hill)
+			{
+				auto* cast = resources->LoadTexture(L"HillArcadePeople", VillageMap::Art::HillArcade);
+				owner = resources->CreateSprite(L"HillArcadeOwner", cast, 0, 0, 32, 64);
+				boy = resources->CreateSprite(L"HillArcadeBoy", cast, 32, 0, 32, 64);
+				portrait = resources->CreateSprite(L"HillArcadePortrait", cast, 64, 0, 32, 64);
+			}
+			else
+			{
+				owner = resources->CreateSprite(L"ArcadeOwner",
+					resources->LoadTexture(L"ArcadeOwner", VillageMap::Art::ArcadeOwner));
+				boy = resources->CreateSprite(L"ArcadeBoy",
+					resources->LoadTexture(L"ArcadeBoy", VillageMap::Art::ArcadeBoy));
+				auto* cast = resources->LoadTexture(L"NeutiCast", VillageMap::Art::Town);
+				portrait = resources->CreateSprite(L"ArcadeBoyPortrait", cast,
+					VillageMap::GicheolId * 32, 0, 32, 64);
+			}
 
-			auto* clerk = new TownResident(VillageMap::ArcadeOwnerId,
+			auto* clerk = new TownResident(hill ? VillageMap::HillArcadeOwnerId : VillageMap::ArcadeOwnerId,
 				{ VillageMap::ArcadeOwnerX, VillageMap::ArcadeOwnerY }, { 16, 48 }, owner, owner);
-			auto* gamer = new TownResident(VillageMap::GicheolId,
+			auto* gamer = new TownResident(hill ? VillageMap::HillArcadeBoyId : VillageMap::GicheolId,
 				{ VillageMap::ArcadeSeatX, VillageMap::ArcadeSeatY }, { 16, 69 }, boy, portrait);
 			for (auto* person : { clerk, gamer })
 			{
@@ -302,7 +346,12 @@ namespace GameResources
 				addLayer(prefix + L"Foreground_" + art.name, art.name + L".bmp",
 					LAYER_FOREGROUND);
 		}
-		return { floor, shadows };
+		if (!editor && map == VillageMap::OldHouseRoofId)
+		{
+			streetView = new RooftopResidents(map);
+			scene.AddActor(streetView);
+		}
+		return { floor, shadows, streetView };
 	}
 
 	void LoadTextures()
@@ -315,9 +364,6 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"PlayerHariBow", L"Sprite\\Player\\Hari\\hari_bow_a.bmp");
 		GET(ResMgr)->LoadTexture(L"PlayerHariGear", L"Sprite\\Player\\Hari\\hari_gear_a.bmp");
 
-		GET(ResMgr)->LoadTexture(L"StoreNcpIdle", L"Sprite\\NPC\\Jungha\\lady001_idle.bmp");
-		GET(ResMgr)->LoadTexture(L"StoreNcpMove", L"Sprite\\NPC\\Jungha\\lady001_move.bmp");
-		GET(ResMgr)->LoadTexture(L"NeutiShop", VillageMap::Art::Shop);
 		for (const wchar_t* motion : { L"idle", L"move", L"peck", L"hurt", L"death" })
 		{
 			const wstring key = wstring(L"chicken_") + motion;
@@ -424,14 +470,19 @@ namespace GameResources
 	void LoadNpc()
 	{
 		const wchar_t* directions[] = { L"Up", L"Down", L"Left", L"Right" };
-		for (int row = 0; row < 4; ++row)
+		auto loadShop = [&](const wstring& key, const wchar_t* file)
 		{
-			const auto dir = directions[row];
-			CreateFlipbook(std::format(L"FB_StoreNcpIdle{}", dir), L"StoreNcpIdle", { 64, 64 }, 0, 6, row, 0.5f);
-			CreateFlipbook(std::format(L"FB_StoreNcpMove{}", dir), L"StoreNcpMove", { 64, 64 }, 0, 6, row, 0.5f);
-			CreateFlipbook(std::format(L"FB_NeutiShopIdle{}", dir), L"NeutiShop", { 32, 64 }, 0, 11, row, 2.4f);
-			CreateFlipbook(std::format(L"FB_NeutiShopMove{}", dir), L"NeutiShop", { 32, 64 }, 0, 3, row + 4, 0.7f);
-		}
+			GET(ResMgr)->LoadTexture(key, file);
+			for (int row = 0; row < 4; ++row)
+			{
+				const auto dir = directions[row];
+				CreateFlipbook(std::format(L"FB_{}Idle{}", key, dir), key, { 32, 64 }, 0, 11, row, 2.4f);
+				CreateFlipbook(std::format(L"FB_{}Move{}", key, dir), key, { 32, 64 }, 0, 3, row + 4, 0.7f);
+			}
+		};
+		loadShop(L"NeutiShop", VillageMap::Art::Shop);
+		if (VillageMap::HasMap(VillageMap::HillMarketId))
+			loadShop(L"HillCashier", VillageMap::Art::HillCashier);
 	}
 
 	void LoadMonster()

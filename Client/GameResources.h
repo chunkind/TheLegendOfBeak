@@ -7,6 +7,7 @@ class Actor;
 class SpriteActor;
 class PlacementShadows;
 class MapFloor;
+class RooftopResidents;
 
 // Game resource registration (textures, sprites, flipbooks, sounds).
 // ResMgr only loads/caches; what the game uses is decided here.
@@ -24,6 +25,7 @@ namespace GameResources
 	{
 		MapFloor* floor = nullptr;
 		PlacementShadows* shadows = nullptr;
+		RooftopResidents* streetView = nullptr;
 	};
 	MapLayers AddMap(Scene& scene, VillageMap::Id map, PropIndex* editor = nullptr,
 		const VillageMap::FloorTiles* draft = nullptr);

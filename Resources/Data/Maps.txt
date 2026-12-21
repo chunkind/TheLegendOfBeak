@@ -1,50 +1,61 @@
-﻿# UTF-8. Coordinates are zero-based 32px cells. Maps 1-3 are 100 x 100. North Forest (9) is 48 x 32. Homes and shops (4, 7, 8, 10-20) are 19 x 12. School floors (5, 6) are 43 x 22.
+﻿# UTF-8. Coordinates are zero-based 32px cells. Maps 1-3 are 100 x 100. North Forest (9) is 48 x 32. Radio house roof (37) is 25 x 19. Homes and shops (4, 7, 8, 10-36, 38) are 19 x 12. School floors (5, 6) are 43 x 22.
 # start  mapID  x  y
-start 3 20 30
+start 38 4 8
 
 # map  id  "name"  background.bmp  collision.txt  monsterCount  [folder]
-map 1 "마을" main01.bmp Tilemap_01.txt 75 Main01
-merchant 17 20
+map 1 "절벽마을" main01.bmp Tilemap_01.txt 0 Main01
+merchant 17 47
 # Layers are drawn in this order for equal anchor rows.
-layer atlas main01_bridges
-layer atlas main01_dock
-layer atlas main01_walls
-layer lanterns main01_lanterns
-layer atlas main01_buildings
-layer atlas main01_pavilion
-layer atlas main01_wells_jars
-layer atlas main01_jumak_furniture
-layer atlas main01_jumak_stove
-layer atlas main01_rocks_shrubs
-layer atlas main01_trees
-# Inclusive rectangles: safe excludes all monsters, no_spawn applies at spawn only.
-safe     0  0 48 32
-no_spawn 31 82 43 87
-no_spawn 0 88  5 91
-no_spawn 21 30 26 39
-no_spawn 46 24 53 29
-no_spawn 46 74 53 79
-no_spawn 53 29 80 51
-no_spawn 63  8 88 24
-no_spawn  8 43 21 55
-no_spawn 34 38 43 50
-no_spawn 56 58 69 70
-no_spawn 80 56 91 66
+layer atlas main01_oldhouse
+layer atlas neuti95_buildings Neuti95
+layer atlas neuti95_nature Neuti95
+layer atlas neuti95_props Neuti95
+layer atlas main01_garden
+layer atlas main01_stairs
+# The entire village, including the river and fields, is safe.
+safe 0 0 99 99
+# Hill village patrols. Each x y pauseMs triplet is a corner, including the start.
+# patrol id sprite stepMs    x y pauseMs ... (the last stop connects back to the start)
+patrol 47 30 535   8 89 960   15 89 0   15 88 1930   6 88 0   6 89 600
+patrol 48 31 568   14 67 2010   24 67 1200   26 67 0   26 66 1850   23 66 0   23 67 0
+patrol 49 32 332   34 60 630   34 51 0   37 51 1820   37 50 0   35 50 0   35 58 0   35 60 830
+patrol 50 33 410   47 67 1150   58 67 740   64 67 0   64 59 1380   63 59 0   63 68 0   60 68 0   60 67 0
+patrol 51 34 290   81 60 700   86 60 450   86 63 0   82 63 880   82 61 0   81 61 0
+patrol 52 35 682   88 49 2740   81 49 1800   77 49 0   77 50 1420   80 50 0   80 49 0
+patrol 53 36 470   69 58 1550   69 51 0   74 51 1170   74 50 0   68 50 820   68 58 0
+patrol 54 37 418   21 49 1460   11 49 0   11 48 1970   14 48 0   14 49 0   25 49 0   25 48 1050   21 48 0
+patrol 55 38 345   33 48 1900   29 48 0   29 40 600   26 40 810   28 40 0   28 49 0   33 49 0
+patrol 56 39 550   41 45 1390   41 35 0   46 35 2100   46 34 0   42 34 0   42 46 0   41 46 0
+patrol 57 40 398   16 40 1280   16 35 0   9 35 1450   9 34 0   15 34 0   15 40 0
+patrol 58 41 623   29 35 2180   20 35 0   20 17 0   24 17 2470   24 16 0   19 16 0   19 36 0   29 36 0
+patrol 59 42 365   75 45 780   75 34 0   85 34 1270   85 35 0   76 35 0   76 45 0
+patrol 60 43 464   49 34 1670   49 28 0   51 28 0   51 18 0   53 18 1800   53 17 0   46 17 0   46 20 1550   46 18 0   50 18 0   50 21 0   47 21 1450   50 21 0   50 29 0   48 29 0   48 34 0
+# The park walker stops above the stone wall before returning to the bench.
+patrol 61 44 665   40 20 620   45 20 1950   45 16 1200   37 16 0   37 17 700   41 17 0   41 20 0
+patrol 62 45 350   81 28 1080   81 16 0   74 16 1550   74 15 0   80 15 0   80 28 0
 
 map 2 "숲" main02.bmp Tilemap_02.txt 25 Main02
-layer atlas main02_props
-no_spawn 94 88 99 91
-no_spawn 61 54 66 57
+layer atlas neuti95_nature Neuti95
+layer atlas neuti95_props Neuti95
+layer atlas northforest_objects NorthForest
+# West to Neuti95, southeast to the cliff village and the player home.
+safe 0 63 6 69
+safe 93 86 99 93
+# Keep the two decks and narrow stepping stones clear of monster spawns.
+no_spawn 18 37 24 46
+safe 37 39 37 45
+no_spawn 35 38 39 46
+no_spawn 71 37 77 46
 
-# Neuti95. The town and the river crossings are safe.
-map 3 "느티마을" neuti95_ground.bmp Tilemap_Neuti95.txt 100 Neuti95
+# Neuti95. The entire village is safe.
+map 3 "느티나무 마을" neuti95_ground.bmp Tilemap_Neuti95.txt 0 Neuti95
 layer atlas neuti95_buildings
 layer atlas neuti95_nature
 layer atlas neuti95_props
 layer atlas neuti95_people
-safe 0 0 99 83
+safe 0 0 99 99
 
-map 4 "주인공의 집" hero_home_base_a.bmp Tilemap_HeroHome_Large.txt 0 HeroHome
+map 4 "푸른 지붕집" hero_home_base_a.bmp Tilemap_HeroHome_Large.txt 0 HeroHome
 layer atlas hero_home_furniture
 layer atlas hero_home_bed
 safe 0 0 18 11
@@ -157,4 +168,92 @@ safe 0 0 18 11
 map 20 "재현이네 집" Neighbor_River_base_a.bmp Tilemap_Neighbor_River.txt 0 Neighbors
 layer atlas neighbor_river
 resident 46 29 6 5 6 7 590 3800
+safe 0 0 18 11
+
+# Hill village. Homes on the lower, middle and upper lanes, then the four storefronts.
+map 21 "연희네 집" Hill_Laundry_base_a.bmp Tilemap_Hill_Laundry.txt 0 HillVillage
+layer atlas hill_laundry
+resident 63 46 8 4 10 4 540 4650
+safe 0 0 18 11
+
+map 22 "동규네 집" Hill_Steps_base_a.bmp Tilemap_Hill_Steps.txt 0 HillVillage
+layer atlas hill_steps
+resident 64 47 6 4 8 4 570 5000
+safe 0 0 18 11
+
+map 23 "미래네 집" Hill_Song_base_a.bmp Tilemap_Hill_Song.txt 0 HillVillage
+layer atlas hill_song
+resident 65 48 11 4 13 4 600 5350
+safe 0 0 18 11
+
+map 24 "옥자 이모네 집" Hill_Flowers_base_a.bmp Tilemap_Hill_Flowers.txt 0 HillVillage
+layer atlas hill_flowers
+resident 66 49 9 5 11 5 630 3600
+safe 0 0 18 11
+
+map 25 "진수네 집" Hill_Delivery_base_a.bmp Tilemap_Hill_Delivery.txt 0 HillVillage
+layer atlas hill_delivery
+resident 67 50 6 5 8 5 510 3950
+safe 0 0 18 11
+
+map 26 "다혜네 집" Hill_Letters_base_a.bmp Tilemap_Hill_Letters.txt 0 HillVillage
+layer atlas hill_letters
+resident 68 51 11 5 13 5 540 4300
+safe 0 0 18 11
+
+map 27 "방앗간 집" Hill_Mill_base_a.bmp Tilemap_Hill_Mill.txt 0 HillVillage
+layer atlas hill_mill
+resident 69 52 9 4 11 4 570 4650
+safe 0 0 18 11
+
+map 28 "책마루 집" Hill_Books_base_a.bmp Tilemap_Hill_Books.txt 0 HillVillage
+layer atlas hill_books
+resident 70 53 9 4 11 4 600 5000
+safe 0 0 18 11
+
+map 29 "찬수네 집" Hill_Sports_base_a.bmp Tilemap_Hill_Sports.txt 0 HillVillage
+layer atlas hill_sports
+resident 71 54 7 5 9 5 630 5350
+safe 0 0 18 11
+
+map 30 "유경이네 집" Hill_View_base_a.bmp Tilemap_Hill_View.txt 0 HillVillage
+layer atlas hill_view
+resident 72 55 6 4 8 4 510 3600
+safe 0 0 18 11
+
+map 31 "언덕 이발관" Hill_Barber_base_a.bmp Tilemap_Hill_Barber.txt 0 HillVillage
+layer atlas hill_barber
+resident 73 56 11 5 11 5 540 3950
+safe 0 0 18 11
+
+map 32 "언덕 은하슈퍼" Hill_Market_base_a.bmp Tilemap_Hill_Market.txt 0 HillVillage
+merchant 13 3
+layer atlas hill_market
+safe 0 0 18 11
+
+map 33 "언덕 문방구" Hill_Stationery_base_a.bmp Tilemap_Hill_Stationery.txt 0 HillVillage
+layer atlas hill_stationery
+resident 74 57 9 3 9 3 600 4650
+safe 0 0 18 11
+
+map 34 "언덕 오락실" Hill_Arcade_base_a.bmp Tilemap_Hill_Arcade.txt 0 HillVillage
+layer atlas hill_arcade
+safe 0 0 18 11
+
+map 35 "라디오집 1층" Hill_OldHouse1F_base_a.bmp Tilemap_Hill_OldHouse1F.txt 0 HillVillage
+layer atlas hill_oldhouse1f
+resident 77 58 8 4 10 4 610 4650
+safe 0 0 18 11
+
+map 36 "라디오집 2층" Hill_OldHouse2F_base_a.bmp Tilemap_Hill_OldHouse2F.txt 0 HillVillage
+layer atlas hill_oldhouse2f
+safe 0 0 18 11
+
+map 37 "라디오집 옥상" Hill_Rooftop_base_a.bmp Tilemap_Hill_Rooftop.txt 0 HillVillage
+layer atlas hill_rooftop
+safe 0 0 24 18
+
+map 38 "주인공의 옥탑방" Hill_RoofRoom_base_a.bmp Tilemap_Hill_RoofRoom.txt 0 HillVillage
+layer atlas hill_roofroom
+layer atlas hero_home_bed HeroHome
 safe 0 0 18 11

@@ -43,7 +43,7 @@ const std::vector<DWORD>& MapFloor::CleanTerrain()
 	if (!_checked)
 	{
 		_checked = true;
-		if (_map == VillageMap::Neuti95Id || _map == VillageMap::NorthForestId)
+		if (!VillageMap::IsBuildingMap(_map))
 		{
 			const auto path = VillageMap::ResourceRoot() + VillageMap::Map(_map).SpritePath(L"terrain_base.png");
 			if (!ReadLayer(path, _source.GetSize(), _base))

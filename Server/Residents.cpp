@@ -2,13 +2,74 @@
 #include "GameRoom.h"
 #include "GameSession.h"
 #include "Player.h"
+#include "../Common/ResidentHomes.h"
+#include "../Common/DayClock.h"
 #include <algorithm>
 #include <fstream>
 
 namespace
 {
 	// IDs are placement rows in neuti95_people.txt, including the seated woman.
-	constexpr uint32 Ball = 4;
+	constexpr uint32 Grandma = 1, Ball = 4;
+	// Travel is staggered, but everyone turns in together at 23:00.
+	constexpr double SleepHour = 23.0;
+	double DepartureOffset(uint32 id) { return (id * 7 % 10) / 60.0; }
+
+	bool AtHomeTime(uint32 id, double hour)
+	{
+		return hour >= 19 + DepartureOffset(id) || hour < DayClock::WakeHour + DepartureOffset(id);
+	}
+
+	bool Bedtime(uint32 id, double hour)
+	{
+		return hour >= SleepHour || hour < DayClock::WakeHour + DepartureOffset(id);
+	}
+
+	// Foot cells in ascending resident ID order, then one spare per home.
+	// A floor quilt extends one tile north. Keep both tiles off the host's
+	// route and leave an open path from the entrance around the bedding.
+	const std::map<VillageMap::Id, vector<Vec2Int>> Bedding = {
+		{ 4, { {5,9}, {3,5} } },
+		{ 12, { {3,7}, {5,7}, {3,4} } },
+		{ 13, { {13,5}, {13,8}, {4,6} } },
+		{ 14, { {5,6}, {4,7} } },
+		{ 15, { {2,6}, {5,8} } },
+		{ 16, { {9,6}, {11,6}, {3,4} } },
+		{ 17, { {8,7}, {10,7}, {2,4} } },
+		{ 18, { {15,5}, {15,8}, {12,4} } },
+		{ 19, { {1,5}, {3,5}, {3,8}, {1,8} } },
+		{ 20, { {4,7}, {1,4}, {12,5} } },
+		{ 21, { {15,5}, {8,7}, {6,5} } },
+		{ 22, { {15,6}, {3,4} } },
+		{ 23, { {13,6}, {15,4} } },
+		{ 24, { {1,8}, {15,5} } },
+		{ 25, { {3,7}, {5,7} } },
+		{ 26, { {13,8}, {15,8}, {3,6} } },
+		{ 27, { {13,5}, {17,6} } },
+		{ 28, { {13,5}, {15,5}, {12,8} } },
+		{ 29, { {15,4}, {12,5} } },
+		{ 30, { {4,8}, {4,4} } },
+		{ 35, { {15,7}, {17,7}, {12,8} } },
+	};
+
+	// If a player is standing in front of a door, either side of the
+	// approach or one more step down the lane can serve as the meeting point.
+	bool Reached(Vec2Int cell, Vec2Int goal, bool occupiedEntrance)
+	{
+		if (!occupiedEntrance)
+			return cell == goal;
+		return cell.y >= goal.y && abs(cell.x - goal.x) + (cell.y - goal.y) == 1;
+	}
+
+	void Stand(Protocol::ResidentStep& s, Vec2Int cell)
+	{
+		s.set_x(cell.x);
+		s.set_y(cell.y);
+		s.set_to_x(cell.x);
+		s.set_to_y(cell.y);
+		s.set_duration_ms(0);
+	}
+
 	constexpr uint32 LeftPlayer = 2, RightPlayer = 3, TopPlayer = 5;
 	constexpr uint32 Kickers[] = { RightPlayer, TopPlayer, LeftPlayer };
 
@@ -46,7 +107,7 @@ namespace
 void GameRoom::InitResidents()
 {
 	const auto now = ::GetTickCount64();
-	auto patrol = [&](uint32 id, Vec2Int home, uint32 ms, uint32 delay, std::initializer_list<Stop> stops)
+	auto patrol = [&](uint32 id, Vec2Int home, uint32 ms, uint32 delay, const vector<Stop>& stops)
 	{
 		auto& r = _residents[id];
 		r.step.set_id(id);
@@ -83,15 +144,21 @@ void GameRoom::InitResidents()
 		r.route.front().pauseMs = delay;
 	};
 
-	if (!_map.indoorResidents.empty())
+	if (!_map.residents.empty())
 	{
-		for (const auto& person : _map.indoorResidents)
+		for (const auto& person : _map.residents)
 		{
-			const auto wait = static_cast<uint32>(person.pauseMs);
-			patrol(person.id, { person.x, person.y }, person.stepMs, wait,
-				{ { { person.endX, person.endY }, wait / 2 } });
-			_residents.at(person.id).faceFrontAtRest = !VillageMap::IsSchool(_map.id) ||
-				person.column < VillageMap::FirstSchoolColumn + VillageMap::TeacherColumns;
+			const auto& home = person.stops.front();
+			vector<Stop> stops;
+			for (size_t i = 1; i < person.stops.size(); ++i)
+			{
+				const auto& s = person.stops[i];
+				stops.push_back({ { s.x, s.y }, static_cast<uint32>(s.pauseMs) });
+			}
+			patrol(person.id, { home.x, home.y }, person.stepMs, home.pauseMs, stops);
+			_residents.at(person.id).faceFrontAtRest = _map.id != VillageMap::HillVillageId &&
+				(!VillageMap::IsSchool(_map.id) ||
+					person.column < VillageMap::FirstSchoolColumn + VillageMap::TeacherColumns);
 		}
 		return;
 	}
@@ -104,13 +171,15 @@ void GameRoom::InitResidents()
 	if (homes.size() != VillageMap::FirstSchoolResident)
 		throw std::runtime_error("Expected 19 Neuti95 placements for the resident routes");
 
-	auto add = [&](uint32 id, uint32 ms, uint32 delay, std::initializer_list<Stop> stops)
+	auto add = [&](uint32 id, uint32 ms, uint32 delay, const vector<Stop>& stops)
 	{
 		patrol(id, homes.at(id), ms, delay, stops);
 	};
 
 	// Milliseconds per tile, pause back at home, then corners and their pauses.
 	add(0, 425, 440, { {{25,35},920}, {{25,36},0}, {{16,36},1250}, {{16,35},0} });
+
+	add(Grandma, 550, 1000, {});
 
 	// Three players take turns receiving the ball. The two spectators stay by the gate.
 	add(LeftPlayer, 290, 520, { {{41,30},350}, {{41,28},0}, {{43,28},500} });
@@ -138,13 +207,402 @@ void GameRoom::InitResidents()
 	add(18, 445, 870, { {{61,58},1200}, {{58,58},0}, {{58,56},0}, {{61,56},560} });
 }
 
+void GameRoom::InitResidentHomes(double hour)
+{
+	if (VillageMap::IsNeighborHome(_map.id))
+	{
+		size_t bedIndex = 0;
+		for (unsigned id = 0; id < VillageMap::FirstHillHost; ++id)
+		{
+			if (ResidentHomes::House(id) != _map.id)
+				continue;
+			auto& guest = _residents[id];
+			guest.journey = Journey::Guest;
+			guest.index = bedIndex++;
+			guest.step.set_id(id);
+			guest.step.set_dir(DIR_DOWN);
+			guest.step.set_hidden(true);
+			// The outside rooms are loaded first. Use their actual state if
+			// startup happens to straddle a departure minute.
+			auto street = GRooms.find(id < VillageMap::FirstSchoolResident ?
+				VillageMap::Neuti95Id : VillageMap::HillVillageId);
+			if (street != GRooms.end())
+			{
+				const auto& walkers = street->second->_residents;
+				auto walker = walkers.find(id);
+				if (walker != walkers.end() && walker->second.step.hidden())
+					SetGuestVisible(id, true, Bedtime(id, hour));
+			}
+		}
+		return;
+	}
+
+	for (auto& item : _residents)
+	{
+		auto& r = item.second;
+		const auto id = item.first;
+		if (id == Ball)
+		{
+			r.step.set_hidden(DayClock::IsNight(hour));
+			continue;
+		}
+		const auto house = ResidentHomes::House(id);
+		if (!house)
+			continue;
+		const auto& doors = VillageMap::Data().portals;
+		auto door = std::find_if(doors.begin(), doors.end(), [&](const VillageMap::Portal& p) {
+			return p.from == _map.id && p.to == house && p.direction == 'U';
+		});
+		// The map editor can unlink a house. Keep the regular patrol until
+		// there is a walkable approach outside the player's portal again.
+		r.step.set_seated(id == Grandma);
+		if (door == doors.end())
+			continue;
+		const Vec2Int approach{ door->x, door->y + 1 };
+		const auto* tile = _tilemap.GetTileAt(approach);
+		if (!tile || tile->value == 1 || VillageMap::IsPortalCell(_map.id, approach.x, approach.y))
+			continue;
+		r.doorstep = approach;
+		if (AtHomeTime(id, hour))
+		{
+			r.journey = Journey::Inside;
+			r.step.set_hidden(true);
+			r.step.set_seated(false);
+		}
+	}
+}
+
+void GameRoom::RefreshResidentSchedule(double hour)
+{
+	// Explicit clock changes can skip either commute or rewind past bedtime.
+	// Exterior room IDs precede houses, just as they do during startup.
+	const auto now = ::GetTickCount64();
+	for (const auto& item : GRooms)
+	{
+		if (VillageMap::HasYardGate(item.first))
+			item.second->FinishNightJourneys(hour);
+		else if (!VillageMap::IsNeighborHome(item.first))
+			continue;
+		item.second->UpdateResidents(now, hour);
+	}
+}
+
+void GameRoom::FinishNightJourneys(double hour)
+{
+	// The overnight skip uses midnight to complete the trip before sunrise.
+	// Debug clock jumps use the actual target hour instead.
+	Protocol::S_ResidentSteps changes;
+	changes.set_map_id(_map.id);
+	for (auto& item : _residents)
+	{
+		auto& r = item.second;
+		auto& s = r.step;
+		if (s.id() == Ball)
+		{
+			if (s.hidden() || !DayClock::IsNight(hour))
+				continue;
+		}
+		else
+		{
+			if (r.doorstep.x < 0 || r.talker || !AtHomeTime(s.id(), hour))
+				continue;
+			auto home = GRooms.find(ResidentHomes::House(s.id()));
+			if (home == GRooms.end() || !home->second->SetGuestVisible(s.id(), true, Bedtime(s.id(), hour)))
+				continue;
+			if (s.hidden())
+				continue;
+			r.journey = Journey::Inside;
+			r.path.clear();
+			Stand(s, r.doorstep);
+			s.set_seated(false);
+		}
+		s.set_hidden(true);
+		s.set_duration_ms(0);
+		*changes.add_steps() = s;
+	}
+	_nextResidentUpdate = 0;
+	BroadcastResidentSteps(changes);
+}
+
+bool GameRoom::SetGuestVisible(uint32 id, bool visible, bool sleeping)
+{
+	auto& r = _residents.at(id);
+	auto& s = r.step;
+	if (visible == !s.hidden() && sleeping == s.sleeping())
+		return true;
+	if (r.talker)
+		return false;
+
+	if (visible && (s.hidden() || sleeping))
+	{
+		auto vacant = [&](Vec2Int foot) {
+			const Vec2Int head{ foot.x, foot.y - 1 };
+			// The guest already occupies the foot cell while awake.
+			const bool own = !s.hidden() && foot.x == s.x() && foot.y == s.y();
+			if ((!own && !ResidentCanEnter(foot)) || !ResidentCanEnter(head))
+				return false;
+			for (const auto& item : _residents)
+				for (const auto& stop : item.second.route)
+					if (foot == stop.cell || (head.x == stop.cell.x && head.y == stop.cell.y))
+						return false;
+			return true;
+		};
+
+		// Keep the same spot at bedtime unless someone is on the pillow.
+		// Prefer the spare before borrowing another family member's place.
+		Vec2Int foot{ s.x(), s.y() };
+		if (s.hidden() || !vacant(foot))
+		{
+			const auto& spots = Bedding.at(_map.id);
+			foot = spots.at(r.index);
+			if (!vacant(foot))
+			{
+				auto spot = std::find_if(spots.rbegin(), spots.rend(), vacant);
+				if (spot == spots.rend())
+					return false;
+				foot = *spot;
+			}
+		}
+		Stand(s, foot);
+		s.set_dir(DIR_DOWN);
+	}
+	s.set_sleeping(sleeping);
+	s.set_hidden(!visible);
+	Protocol::S_ResidentSteps pkt;
+	pkt.set_map_id(_map.id);
+	*pkt.add_steps() = s;
+	BroadcastResidentSteps(pkt);
+	return true;
+}
+
+bool GameRoom::ResidentCanEnter(Vec2Int cell)
+{
+	const auto& world = VillageMap::Data();
+	return IsWalkable(cell) && !GetGameObjectAt(cell) && !_map.AtCounter(cell.x, cell.y) &&
+		!(_map.id == world.startMap && cell.x == world.spawnX && cell.y == world.spawnY) &&
+		!VillageMap::IsPortalCell(_map.id, cell.x, cell.y);
+}
+
+// The monster pathfinder forbids safe zones. Villagers instead use the town
+// grid, with a snapshot of occupied cells and both ends of every portal.
+bool GameRoom::PlanJourney(Resident& r, Vec2Int from, Vec2Int goal, bool occupiedEntrance)
+{
+	constexpr int W = VillageMap::Width, H = VillageMap::Height;
+	auto index = [](Vec2Int p) { return p.y * W + p.x; };
+	auto inside = [](Vec2Int p) { return p.x >= 0 && p.y >= 0 && p.x < W && p.y < H; };
+	r.path.clear();
+	if (!inside(goal))
+		return false;
+	std::array<int, W * H> prev;
+	prev.fill(-1);
+	auto block = [&](Vec2Int p) { if (inside(p)) prev[index(p)] = -2; };
+	const auto& world = VillageMap::Data();
+	for (const auto& p : world.portals)
+	{
+		if (p.from == _map.id) block({p.x, p.y});
+		if (p.to == _map.id) block({p.destX, p.destY});
+	}
+	if (world.startMap == _map.id) block({world.spawnX, world.spawnY});
+	block({_map.merchantX, _map.merchantY});
+	for (const auto& player : _players) block(player.second->GetCellPos());
+	for (const auto& item : _residents)
+	{
+		const auto& s = item.second.step;
+		if (s.hidden() || s.id() == Ball)
+			continue;
+		block({s.x(), s.y()});
+		block({s.to_x(), s.to_y()});
+	}
+	if (!occupiedEntrance && prev[index(goal)] != -1)
+		return false;
+
+	std::queue<Vec2Int> cells;
+	cells.push(from);
+	prev[index(from)] = index(from);
+	const Vec2Int neighbors[] = { {0,-1}, {-1,0}, {1,0}, {0,1} };
+	while (!cells.empty())
+	{
+		auto pos = cells.front();
+		cells.pop();
+		for (const auto& offset : neighbors)
+		{
+			auto next = pos + offset;
+			if (!inside(next) || prev[index(next)] != -1 || _map.grid[next.y][next.x] == '1' ||
+				_map.AtCounter(next.x, next.y))
+				continue;
+			prev[index(next)] = index(pos);
+			if (Reached(next, goal, occupiedEntrance))
+			{
+				for (int n = index(next); n != index(from); n = prev[n])
+					r.path.push_back({n % W, n / W});
+				return true;
+			}
+			cells.push(next);
+		}
+	}
+	return false;
+}
+
+bool GameRoom::UpdateJourney(Resident& r, uint64 now, double hour, Protocol::S_ResidentSteps& pkt)
+{
+	auto& s = r.step;
+	const auto id = s.id();
+	const bool night = AtHomeTime(id, hour);
+	if ((r.journey == Journey::Patrol && !night) || (r.journey == Journey::Inside && night))
+		return s.hidden();
+
+	auto retry = [&]() {
+		_nextResidentUpdate = (std::min)(_nextResidentUpdate, now + 350);
+		return true;
+	};
+	auto home = GRooms.find(ResidentHomes::House(id));
+	if (home == GRooms.end())
+		return retry();
+
+	const bool occupied = GetGameObjectAt(r.doorstep) != nullptr;
+	if (r.journey == Journey::Inside)
+	{
+		auto entrance = r.doorstep;
+		if (occupied || ResidentCell(entrance))
+		{
+			// Search from the street, so a free cell behind a wall cannot
+			// become the only exit from the house.
+			auto origin = r.route.front().cell;
+			if (id == Grandma)
+				++origin.y;
+			if (!PlanJourney(r, origin, entrance, true))
+				return retry();
+			entrance = r.path.front();
+			r.path.clear();
+		}
+		// Indoor conversations finish before the morning departure.
+		if (!ResidentCanEnter(entrance) || !home->second->SetGuestVisible(id, false))
+			return retry();
+		s.set_hidden(false);
+		Stand(s, entrance);
+		s.set_dir(DIR_DOWN);
+		r.journey = Journey::Returning;
+		r.ready = now + 350;
+		r.index = 0;
+		*pkt.add_steps() = s;
+		return retry();
+	}
+
+	const auto journey = night ? Journey::GoingHome : Journey::Returning;
+	if (r.journey != journey)
+	{
+		r.journey = journey;
+		r.ready = now;
+		r.index = 0;
+		r.path.clear();
+	}
+	const bool walked = s.duration_ms() != 0;
+	Vec2Int pos{ s.to_x(), s.to_y() };
+	Stand(s, pos);
+	auto goal = r.doorstep;
+	if (!night)
+	{
+		// If someone is standing at the first stop, rejoin the ring at a free stop.
+		if (pos == r.route[r.index].cell || s.seated())
+			goal = pos;
+		else if (id == Grandma)
+			goal = r.route.front().cell + Vec2Int{0, 1};
+		else
+		{
+			for (size_t i = 0; i < r.route.size(); ++i)
+			{
+				if (ResidentCanEnter(r.route[r.index].cell))
+					break;
+				r.index = (r.index + 1) % r.route.size();
+			}
+			goal = r.route[r.index].cell;
+		}
+	}
+
+	// The bench has just one approach. Walk up to it and wait there
+	// when it's blocked, leaving the shared doorstep free for others.
+	const bool waitForBench = !night && id == Grandma && !(pos == goal) && !ResidentCanEnter(goal);
+	const bool adjacent = (night && occupied) || waitForBench;
+	if (Reached(pos, goal, adjacent))
+	{
+		if (waitForBench)
+		{
+			if (walked)
+				*pkt.add_steps() = s;
+			return retry();
+		}
+		if (night)
+		{
+			if (walked)
+			{
+				s.set_dir(DIR_UP);
+				r.ready = now + 350;
+				*pkt.add_steps() = s;
+			}
+			if (now < r.ready || !home->second->SetGuestVisible(id, true, Bedtime(id, hour)))
+				return retry();
+			r.journey = Journey::Inside;
+			s.set_hidden(true);
+		}
+		else
+		{
+			r.journey = Journey::Patrol;
+			s.set_seated(id == Grandma);
+			Stand(s, r.route[r.index].cell);
+			s.set_dir(RestFacing(id, DIR_DOWN));
+			r.ready = now + r.route[r.index].pauseMs;
+			_nextResidentUpdate = (std::min)(_nextResidentUpdate, r.ready);
+		}
+		r.path.clear();
+		*pkt.add_steps() = s;
+		return true;
+	}
+
+	if (now < r.ready)
+	{
+		_nextResidentUpdate = (std::min)(_nextResidentUpdate, r.ready);
+		return true;
+	}
+	// Only replan when another walker cuts across this route.
+	if (s.seated())
+	{
+		auto below = pos + Vec2Int{0, 1};
+		if (!ResidentCanEnter(below))
+			return retry();
+		r.path.assign(1, below);
+		s.set_seated(false);
+	}
+	else if (r.path.empty() || !Reached(r.path.front(), goal, adjacent) || !ResidentCanEnter(r.path.back()))
+	{
+		if (!PlanJourney(r, pos, goal, adjacent))
+		{
+			if (walked)
+				*pkt.add_steps() = s;
+			return retry();
+		}
+	}
+
+	auto target = r.path.back();
+	r.path.pop_back();
+	s.set_to_x(target.x);
+	s.set_to_y(target.y);
+	s.set_dir(Facing(pos, target));
+	s.set_duration_ms((std::min)(r.walkMs, 375u));
+	r.started = now;
+	_nextResidentUpdate = (std::min)(_nextResidentUpdate, now + s.duration_ms());
+	*pkt.add_steps() = s;
+	return true;
+}
+
 bool GameRoom::ResidentCell(Vec2Int cell)
 {
 	for (const auto& item : _residents)
 	{
 		const auto& s = item.second.step;
-		if (s.id() != Ball && ((cell.x == s.x() && cell.y == s.y()) ||
-			(cell.x == s.to_x() && cell.y == s.to_y())))
+		if (s.hidden() || s.id() == Ball)
+			continue;
+		if ((cell.x == s.x() && (cell.y == s.y() || (s.sleeping() && cell.y == s.y() - 1))) ||
+			(cell.x == s.to_x() && cell.y == s.to_y()))
 			return true;
 	}
 	return false;
@@ -165,13 +623,41 @@ void GameRoom::SendResidents(GameSessionRef session)
 	session->Send(ServerPacketHandler::MakeSendBuffer(pkt, S_ResidentSteps));
 }
 
+void GameRoom::BroadcastResidentSteps(const Protocol::S_ResidentSteps& steps)
+{
+	if (steps.steps_size() == 0)
+		return;
+
+	// Keep the source map ID and serialize once, only if someone can see the steps.
+	SendBufferRef buffer;
+	auto sendTo = [&](GameRoom& room)
+	{
+		if (room._players.empty())
+			return;
+		if (!buffer)
+			buffer = ServerPacketHandler::MakeSendBuffer(steps, S_ResidentSteps);
+		room.Broadcast(buffer);
+	};
+
+	sendTo(*this);
+	if (_map.id != VillageMap::HillVillageId)
+		return;
+
+	for (const auto mapId : VillageMap::StreetViewMaps)
+	{
+		const auto it = GRooms.find(mapId);
+		if (it != GRooms.end())
+			sendTo(*it->second);
+	}
+}
+
 void GameRoom::Handle_C_ResidentTalk(GameSessionRef session, const Protocol::C_ResidentTalk& pkt)
 {
 	const auto player = session->player.lock();
 	const auto id = pkt.resident_id();
 	auto it = _residents.find(id);
 	if (!player || session->gameRoom.lock().get() != this ||
-		id == Ball || it == _residents.end())
+		id == Ball || it == _residents.end() || it->second.step.hidden() || it->second.step.sleeping())
 	{
 		SendTalk(session, id, false);
 		return;
@@ -214,18 +700,17 @@ void GameRoom::Handle_C_ResidentTalk(GameSessionRef session, const Protocol::C_R
 		return;
 	}
 
-	if (origin < target)
+	if (origin < target && r.journey == Journey::Patrol)
 	{
 		// A walk advances the route index on departure. Undo it if stopped at the origin.
 		const auto n = r.route.size();
 		r.index = (r.index + (r.reverse ? 1 : n - 1)) % n;
 	}
-	const auto cell = r.route[r.index].cell;
-	s.set_x(cell.x);
-	s.set_y(cell.y);
-	s.set_to_x(cell.x);
-	s.set_to_y(cell.y);
-	s.set_duration_ms(0);
+	// A commute is independent of the patrol ring. Resume from the cell
+	// actually selected for the conversation, recalculating the remaining path.
+	const Vec2Int cell = origin < target ? Vec2Int{ s.x(), s.y() } : Vec2Int{ s.to_x(), s.to_y() };
+	r.path.clear();
+	Stand(s, cell);
 	s.set_dir(Facing(cell, pos));
 	r.talker = playerId;
 	r.ready = ::GetTickCount64() + 90000;
@@ -234,8 +719,7 @@ void GameRoom::Handle_C_ResidentTalk(GameSessionRef session, const Protocol::C_R
 	Protocol::S_ResidentSteps update;
 	update.set_map_id(_map.id);
 	*update.add_steps() = s;
-	auto buf = ServerPacketHandler::MakeSendBuffer(update, S_ResidentSteps);
-	Broadcast(buf);
+	BroadcastResidentSteps(update);
 	if (session->IsConnected())
 		SendTalk(session, id, true);
 }
@@ -261,10 +745,15 @@ void GameRoom::EndResidentTalk(uint64 playerId, bool notify)
 	}
 }
 
-void GameRoom::UpdateResidents()
+void GameRoom::UpdateResidents(uint64 now, double hour)
 {
-	const auto now = ::GetTickCount64();
 	_nextResidentUpdate = now + 1000;
+	// An idle room might otherwise miss lights-out by half a game minute.
+	if (VillageMap::IsNeighborHome(_map.id) && hour < SleepHour)
+	{
+		const auto ms = static_cast<uint64>((SleepHour - hour) * DayClock::HourMs + 0.5);
+		_nextResidentUpdate = (std::min)(_nextResidentUpdate, now + ms);
+	}
 	Protocol::S_ResidentSteps pkt;
 	pkt.set_map_id(_map.id);
 	for (auto& item : _residents)
@@ -280,19 +769,48 @@ void GameRoom::UpdateResidents()
 			}
 			EndResidentTalk(r.talker, true);
 		}
-		if (r.route.size() == 1)
-		{
-			if (s.dir() != DIR_DOWN)
-			{
-				s.set_dir(DIR_DOWN);
-				*pkt.add_steps() = s;
-			}
-			continue;
-		}
 		const bool walking = s.duration_ms() != 0;
 		if (walking && now < r.started + s.duration_ms())
 		{
 			_nextResidentUpdate = (std::min)(_nextResidentUpdate, r.started + s.duration_ms());
+			continue;
+		}
+
+		if (s.id() == Ball)
+		{
+			// Pack up at dusk. Only restart play once all three have returned.
+			const bool hide = DayClock::IsNight(hour) ||
+				std::any_of(std::begin(Kickers), std::end(Kickers), [&](uint32 id) {
+					return _residents.at(id).journey != Journey::Patrol;
+				});
+			if (s.hidden() != hide)
+			{
+				s.set_hidden(hide);
+				const auto& kicker = _residents.at(LeftPlayer).step;
+				Stand(s, { kicker.to_x() + 1, kicker.to_y() });
+				r.index = 0;
+				r.ready = now + 360;
+				*pkt.add_steps() = s;
+			}
+			if (hide)
+				continue;
+		}
+		else if (r.doorstep.x >= 0 && UpdateJourney(r, now, hour, pkt))
+			continue;
+		if (r.journey == Journey::Guest && !s.hidden() && s.sleeping() != Bedtime(s.id(), hour))
+		{
+			// An ongoing conversation is handled above. If the bedding is
+			// occupied, keep standing and retry on the next resident tick.
+			SetGuestVisible(s.id(), true, Bedtime(s.id(), hour));
+			continue;
+		}
+		if (r.journey == Journey::Guest || r.route.size() == 1)
+		{
+			if (!s.hidden() && s.dir() != DIR_DOWN)
+			{
+				s.set_dir(DIR_DOWN);
+				*pkt.add_steps() = s;
+			}
 			continue;
 		}
 
@@ -338,11 +856,7 @@ void GameRoom::UpdateResidents()
 				const auto n = r.route.size();
 				const auto next = (r.index + (r.reverse ? n - 1 : 1)) % n;
 				target = r.route[next].cell;
-				const auto& world = VillageMap::Data();
-				if (!IsWalkable(target) || GetGameObjectAt(target) ||
-					_map.AtCounter(target.x, target.y) ||
-					(_map.id == world.startMap && target.x == world.spawnX && target.y == world.spawnY) ||
-					VillageMap::IsPortalCell(_map.id, target.x, target.y))
+				if (!ResidentCanEnter(target))
 				{
 					r.reverse = !r.reverse;
 					r.ready = now + 450;
@@ -371,9 +885,5 @@ void GameRoom::UpdateResidents()
 			*pkt.add_steps() = s;
 	}
 
-	if (!_players.empty() && pkt.steps_size() > 0)
-	{
-		auto buf = ServerPacketHandler::MakeSendBuffer(pkt, S_ResidentSteps);
-		Broadcast(buf);
-	}
+	BroadcastResidentSteps(pkt);
 }

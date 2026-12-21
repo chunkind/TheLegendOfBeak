@@ -1,6 +1,7 @@
 ﻿#pragma once
 
 class Actor;
+class DayLighting;
 class Creature;
 class EventTrigger;
 class UI;
@@ -29,7 +30,7 @@ public:
 	UI* GetUIByName(string name);
 
 protected:
-	void RenderWorld(HDC hdc);
+	void RenderWorld(HDC hdc, DayLighting* light = nullptr);
 	void RenderUI(HDC hdc);
 
 public:

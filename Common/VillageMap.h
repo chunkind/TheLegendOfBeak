@@ -13,8 +13,10 @@ namespace VillageMap
 	constexpr int Width = 100;
 	constexpr int Height = 100;
 	using Id = unsigned;
+	constexpr Id HillVillageId = 1;
 	constexpr Id Neuti95Id = 3;
-	constexpr Id HeroHomeId = 4;
+	constexpr Id BlueHouseId = 4;
+	constexpr bool HasYardGate(Id id) { return id == HillVillageId || id == Neuti95Id; }
 	constexpr int HomeWidth = 19;
 	constexpr int HomeHeight = 12;
 	constexpr Id SchoolFirstId = 5;
@@ -24,6 +26,17 @@ namespace VillageMap
 	constexpr Id NorthForestId = 9;
 	constexpr Id StationeryId = 10, BarberId = 11;
 	constexpr Id FirstNeighborHome = 12, LastNeighborHome = 20;
+	constexpr Id FirstHillHome = 21, LastHillHome = 30;
+	constexpr Id HillBarberId = 31, HillMarketId = 32, HillStationeryId = 33, HillArcadeId = 34;
+	constexpr Id OldHouseFirstId = 35, OldHouseSecondId = 36, OldHouseRoofId = 37;
+	constexpr Id HeroHomeId = 38; // Hari lives in the room on the radio house roof.
+	constexpr Id StreetViewMaps[]{ OldHouseRoofId, HeroHomeId };
+	constexpr bool HasStreetView(Id id)
+	{
+		for (Id map : StreetViewMaps)
+			if (map == id) return true;
+		return false;
+	}
 	constexpr int NorthForestWidth = 48;
 	constexpr int NorthForestHeight = 32;
 	constexpr int ShopWidth = 19;
@@ -31,9 +44,21 @@ namespace VillageMap
 	constexpr int SchoolWidth = 43;
 	constexpr int SchoolHeight = 22;
 	constexpr bool IsSchool(Id id) { return id == SchoolFirstId || id == SchoolSecondId; }
-	constexpr bool IsNeighborHome(Id id) { return id >= FirstNeighborHome && id <= LastNeighborHome; }
-	constexpr bool IsShopInterior(Id id) { return id == EunhaMarketId || id == ArcadeId || id == StationeryId || id == BarberId; }
+	constexpr bool IsOldHouse(Id id) { return id == OldHouseFirstId || id == OldHouseSecondId; }
+	constexpr bool IsHillHome(Id id) { return id == BlueHouseId || (id >= FirstHillHome && id <= LastHillHome) || IsOldHouse(id); }
+	constexpr bool IsNeighborHome(Id id) { return (id >= FirstNeighborHome && id <= LastNeighborHome) || IsHillHome(id); }
+	constexpr bool IsHillHostMap(Id id) { return IsHillHome(id) || id == HillBarberId || id == HillStationeryId; }
+	constexpr bool IsMarket(Id id) { return id == EunhaMarketId || id == HillMarketId; }
+	constexpr bool IsArcade(Id id) { return id == ArcadeId || id == HillArcadeId; }
+	constexpr bool IsShopInterior(Id id)
+	{
+		return IsMarket(id) || IsArcade(id) || id == StationeryId || id == BarberId ||
+			id == HillStationeryId || id == HillBarberId;
+	}
 	constexpr bool IsInterior(Id id) { return id == HeroHomeId || IsSchool(id) || IsShopInterior(id) || IsNeighborHome(id); }
+
+	// The roof is outside, but belongs to the house for landing, minimap and floor logic.
+	constexpr bool IsBuildingMap(Id id) { return IsInterior(id) || id == OldHouseRoofId; }
 
 	// Door animation on both maps. Cross only after the last opening frame.
 	constexpr unsigned DoorOpenMs = 330;
@@ -46,20 +71,22 @@ namespace VillageMap
 	// The editor and pathfinder share a fixed grid. Only the playable rectangle is stored.
 	constexpr int Columns(Id id)
 	{
+		if (id == OldHouseRoofId) return 25;
 		if (id == NorthForestId) return NorthForestWidth;
 		if (IsShopInterior(id)) return ShopWidth;
 		return (id == HeroHomeId || IsNeighborHome(id)) ? HomeWidth : IsSchool(id) ? SchoolWidth : Width;
 	}
 	constexpr int Rows(Id id)
 	{
+		if (id == OldHouseRoofId) return 19;
 		if (id == NorthForestId) return NorthForestHeight;
 		if (IsShopInterior(id)) return ShopHeight;
 		return (id == HeroHomeId || IsNeighborHome(id)) ? HomeHeight : IsSchool(id) ? SchoolHeight : Height;
 	}
 
 	// The indoor clerk stands behind two rows of counter furniture.
-	constexpr int MerchantOffset(Id id) { return id == EunhaMarketId ? 3 : 1; }
-	constexpr int CounterRadius(Id id) { return id == EunhaMarketId ? 1 : 0; }
+	constexpr int MerchantOffset(Id id) { return IsMarket(id) ? 3 : 1; }
+	constexpr int CounterRadius(Id id) { return IsMarket(id) ? 1 : 0; }
 	constexpr bool ValidMerchant(Id id, int x, int y)
 	{
 		return x >= CounterRadius(id) && x < Columns(id) - CounterRadius(id) &&
@@ -81,6 +108,7 @@ namespace VillageMap
 	{
 		std::string kind;
 		std::wstring name;
+		std::wstring spritePath; // Only the bitmap may be shared. Placements belong to this map.
 	};
 
 	// IDs are shared with the dialogue table. Columns 0..6 are town residents in neuti95_cast.
@@ -90,6 +118,20 @@ namespace VillageMap
 	constexpr unsigned ArcadeOwnerId = FirstSchoolResident + SchoolResidentCount;
 	constexpr unsigned FirstNeighborResident = ArcadeOwnerId + 1;
 	constexpr unsigned NeighborCount = LastNeighborHome - FirstNeighborHome + 1 + 2; // Homes and two shops.
+	constexpr unsigned FirstHillResident = FirstNeighborResident + NeighborCount;
+	constexpr unsigned HillResidentCount = 16;
+	constexpr unsigned FirstHillHost = FirstHillResident + HillResidentCount;
+	constexpr unsigned HillHostCount = LastHillHome - FirstHillHome + 1 + 2; // Homes, barber and stationery.
+	constexpr unsigned HillArcadeOwnerId = FirstHillHost + HillHostCount;
+	constexpr unsigned HillArcadeBoyId = HillArcadeOwnerId + 1;
+	constexpr unsigned RepairmanId = HillArcadeBoyId + 1;
+	// The two fixed arcade portraits have dialogue IDs but no columns on the walking sheet.
+	constexpr int HillHostColumns = int(HillHostCount) + 1;
+	constexpr bool IsHillHostId(unsigned id)
+	{
+		return (id >= FirstHillHost && id < FirstHillHost + HillHostCount) || id == RepairmanId;
+	}
+	constexpr bool IsArcadeOwner(unsigned id) { return id == ArcadeOwnerId || id == HillArcadeOwnerId; }
 	constexpr int ArcadeSeatX = 4, ArcadeSeatY = 5;
 	constexpr int ArcadeOwnerX = 14, ArcadeOwnerY = 3;
 	constexpr int ArcadeAisleY = 6;
@@ -100,7 +142,7 @@ namespace VillageMap
 	// The stool in front of each cabinet marks its only playable cell.
 	constexpr bool IsArcadeMachine(Id map, int x, int y)
 	{
-		if (map != ArcadeId)
+		if (!IsArcade(map))
 			return false;
 		if (y == ArcadeAisleY)
 			return x >= 2 && x <= 10 && x % 2 == 0 && x != ArcadeSeatX;
@@ -111,21 +153,30 @@ namespace VillageMap
 	constexpr int TeacherColumns = 5;
 	constexpr int SchoolColumns = TeacherColumns + 7;
 	constexpr int FirstNeighborColumn = FirstSchoolColumn + SchoolColumns;
-	struct IndoorResident
+	constexpr int FirstHillColumn = FirstNeighborColumn + int(NeighborCount);
+	constexpr int FirstHillHostColumn = FirstHillColumn + int(HillResidentCount);
+	struct ResidentRoute
 	{
+		struct Stop { int x, y, pauseMs; };
 		unsigned id;
-		int column, x, y, endX, endY;
-		int stepMs, pauseMs;
+		int column, stepMs;
+		std::vector<Stop> stops; // Starts at home. The final leg returns there.
 	};
 
 	// Shared sheets can be used in several maps, independent of the active map folder.
 	namespace Art
 	{
 		constexpr auto Town = L"Sprite\\NPC\\Neuti95\\neuti95_cast.bmp";
+		constexpr auto Sleepers = L"Sprite\\NPC\\Neuti95\\town_sleepers.bmp";
+		constexpr auto Umbrellas = L"Sprite\\NPC\\Neuti95\\town_umbrellas.bmp";
 		constexpr auto Shadows = L"Sprite\\NPC\\Neuti95\\neuti95_shadows.bmp";
 		constexpr auto Shop = L"Sprite\\NPC\\Neuti95\\neuti95_shop.bmp";
 		constexpr auto School = L"Sprite\\NPC\\School\\school_people.bmp";
 		constexpr auto Neighbors = L"Sprite\\NPC\\Neighbors\\neighbors_cast.bmp";
+		constexpr auto Hill = L"Sprite\\NPC\\Main01\\main01_cast.bmp";
+		constexpr auto HillHosts = L"Sprite\\NPC\\HillVillage\\hill_hosts.bmp";
+		constexpr auto HillCashier = L"Sprite\\NPC\\HillVillage\\hill_cashier.bmp";
+		constexpr auto HillArcade = L"Sprite\\NPC\\HillVillage\\hill_arcade_people.bmp";
 		constexpr auto ArcadeOwner = L"Sprite\\NPC\\Arcade\\arcade_owner.bmp";
 		constexpr auto ArcadeBoy = L"Sprite\\NPC\\Arcade\\arcade_boy.bmp";
 		inline std::wstring Door(const std::wstring& sheet) { return L"Sprite\\Map\\HeroHome\\" + sheet + L".bmp"; }
@@ -139,7 +190,7 @@ namespace VillageMap
 		int monsters = 0;
 		int merchantX = -1, merchantY = -1;
 		std::vector<Layer> layers;
-		std::vector<IndoorResident> indoorResidents;
+		std::vector<ResidentRoute> residents;
 		std::vector<Rect> safeZones, noSpawn;
 		Grid grid;
 
@@ -165,11 +216,17 @@ namespace VillageMap
 		int destX, destY;
 	};
 
+	constexpr bool IsHomeEntrance(Id outside, Id inside)
+	{
+		return (outside == HillVillageId && inside == BlueHouseId) ||
+			(outside == OldHouseRoofId && inside == HeroHomeId);
+	}
+
 	inline bool IsHomeDoor(const Portal& p)
 	{
 		// Only the indoor threshold is fixed. The outdoor landing follows the edited portals.
-		const bool entering = p.from == Neuti95Id && p.to == HeroHomeId && p.direction == 'U';
-		const bool leaving = p.from == HeroHomeId && p.to == Neuti95Id && p.direction == 'D';
+		const bool entering = IsHomeEntrance(p.from, p.to) && p.direction == 'U';
+		const bool leaving = IsHomeEntrance(p.to, p.from) && p.direction == 'D';
 		return (entering || leaving) && (entering ? p.destX : p.x) == HomeWidth / 2 &&
 			(entering ? p.destY : p.y) == HomeHeight - 2;
 	}

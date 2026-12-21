@@ -8,6 +8,10 @@
 #include "Actor.h"
 #include "SpriteActor.h"
 #include "TownResident.h"
+#include "RooftopResidents.h"
+#include "DayLighting.h"
+#include "DayClockHud.h"
+#include "../Common/DayClock.h"
 #include "HomeDoor.h"
 #include "Player.h"
 #include "UI.h"
@@ -27,6 +31,7 @@
 #include "Inven.h"
 #include "TopPanel.h"
 #include "Button.h"
+#include <algorithm>
 #include <map>
 #include <string_view>
 
@@ -35,7 +40,67 @@ struct GameScene::DebugGrid
 {
 	static constexpr int PanelLeft = 172;
 	static constexpr int PanelWidth = 350;
-	static constexpr int PanelHeight = 42;
+	static constexpr int StatsHeight = 42;
+	static constexpr int PanelHeight = 97;
+	enum class Change { Adjust, Preset, Reset, Weather };
+	struct Control
+	{
+		int x, y, width;
+		const wchar_t* label;
+		Change change;
+		int value;
+
+		RECT Bounds(int top) const
+		{
+			return { PanelLeft + x, top + y, PanelLeft + x + width, top + y + 21 };
+		}
+	};
+	static constexpr Control Controls[] = {
+		{ 91, 45, 48, L"-1시간", Change::Adjust, -60 },
+		{ 143, 45, 48, L"+1시간", Change::Adjust, 60 },
+		{ 195, 45, 38, L"-1분", Change::Adjust, -1 },
+		{ 237, 45, 38, L"+1분", Change::Adjust, 1 },
+		{ 279, 45, 62, L"원래 시간", Change::Reset, 0 },
+		{ 44, 70, 36, L"자동", Change::Weather, Protocol::WEATHER_AUTO },
+		{ 84, 70, 36, L"맑음", Change::Weather, Protocol::WEATHER_CLEAR },
+		{ 124, 70, 29, L"비", Change::Weather, Protocol::WEATHER_RAIN },
+		{ 223, 70, 36, L"06시", Change::Preset, 6 * 60 },
+		{ 263, 70, 36, L"19시", Change::Preset, 19 * 60 },
+		{ 303, 70, 38, L"23시", Change::Preset, 23 * 60 },
+	};
+	int controlsTop = -1; // Hit-test exactly where the last frame drew the panel.
+
+	static int Minute()
+	{
+		return int((DayClock::WorldMillis() % DayClock::DayMs) / (DayClock::HourMs / 60));
+	}
+
+	static const Control* Hovered(int top)
+	{
+		const auto* input = GET(InputMgr);
+		if (top < 0 || !input->IsMouseInViewport()) return nullptr;
+		for (const auto& control : Controls)
+		{
+			const auto rect = control.Bounds(top);
+			if (::PtInRect(&rect, input->GetMousePos())) return &control;
+		}
+		return nullptr;
+	}
+
+	void Click() const
+	{
+		const auto* button = Hovered(controlsTop);
+		if (!button) return;
+		Protocol::C_DebugWorld pkt;
+		switch (button->change)
+		{
+		case Change::Adjust: pkt.set_minute_of_day((Minute() + button->value + 1440) % 1440); break;
+		case Change::Preset: pkt.set_minute_of_day(button->value); break;
+		case Change::Reset: pkt.set_reset_time(true); break;
+		case Change::Weather: pkt.set_weather(static_cast<Protocol::DebugWeather>(button->value)); break;
+		}
+		GET(NetMgr)->RegisterPacket(ClientPacketHandler::MakeSendBuffer(pkt, C_DebugWorld));
+	}
 
 	explicit DebugGrid(HDC target)
 	{
@@ -89,8 +154,10 @@ struct GameScene::DebugGrid
 		::TextOut(target, x, y + 18, text.c_str(), static_cast<int>(text.size()));
 	}
 
-	void DrawPanel(HDC dc, const GameScene& scene, std::optional<Vec2Int> mouseCell, int top) const
+	void DrawPanel(HDC dc, const GameScene& scene, std::optional<Vec2Int> mouseCell, int top, bool controls)
 	{
+		controlsTop = controls ? top : -1;
+		const int height = controls ? PanelHeight : StatsHeight;
 		constexpr int left = PanelLeft;
 		constexpr COLORREF beige = RGB(228, 191, 146);
 		constexpr COLORREF ivory = RGB(255, 246, 227);
@@ -102,17 +169,17 @@ struct GameScene::DebugGrid
 
 		// Draw the panel from the same cached bitmap as the collision colors.
 		constexpr BLENDFUNCTION shade{ AC_SRC_OVER, 0, 204, 0 };
-		::AlphaBlend(dc, left, top, PanelWidth, PanelHeight, colors, 0, GPixcelHeight,
-			PanelWidth, PanelHeight, shade);
+		::AlphaBlend(dc, left, top, PanelWidth, height, colors, 0, GPixcelHeight,
+			PanelWidth, height, shade);
 		::SelectObject(dc, ::GetStockObject(DC_PEN));
 		::SelectObject(dc, ::GetStockObject(NULL_BRUSH));
 		::SetDCPenColor(dc, RGB(192, 141, 89));
-		::RoundRect(dc, left, top, left + PanelWidth, top + PanelHeight, 5, 5);
+		::RoundRect(dc, left, top, left + PanelWidth, top + height, 5, 5);
 		::SetDCPenColor(dc, RGB(174, 120, 85));
 		for (int x : { 118, 236 })
 		{
 			::MoveToEx(dc, left + x, top + 7, nullptr);
-			::LineTo(dc, left + x, top + PanelHeight - 7);
+			::LineTo(dc, left + x, top + StatsHeight - 7);
 		}
 
 		if (panelFont)
@@ -148,6 +215,43 @@ struct GameScene::DebugGrid
 		text(171, 1, 55, mouseCell ? point(*mouseCell) : L"-", ivory, DT_RIGHT);
 		text(247, 1, 28, L"픽셀", beige);
 		text(278, 1, 61, input->IsMouseInViewport() ? point(input->GetMousePos()) : L"-", ivory, DT_RIGHT);
+		if (controls)
+		{
+			::MoveToEx(dc, left + 9, top + 40, nullptr);
+			::LineTo(dc, left + PanelWidth - 9, top + 40);
+			::MoveToEx(dc, left + 161, top + 72, nullptr);
+			::LineTo(dc, left + 161, top + 89);
+
+			// Use acknowledged values so all clients show the same active settings.
+			const int minute = Minute();
+			const bool manual = DayClock::DebugTimeActive();
+			const auto weather = DayClock::DebugWeather();
+			const auto* hover = Hovered(top);
+			const auto brush = static_cast<HBRUSH>(::GetStockObject(DC_BRUSH));
+			auto label = [&](RECT rect, const wchar_t* value, COLORREF color)
+			{
+				::SetTextColor(dc, color);
+				::DrawTextW(dc, value, -1, &rect, DT_SINGLELINE | DT_CENTER | DT_VCENTER | DT_NOPREFIX);
+			};
+			label({ left + 8, top + 45, left + 38, top + 66 }, L"시간", beige);
+			const auto clock = std::format(L"{:02}:{:02}", minute / 60, minute % 60);
+			label({ left + 42, top + 45, left + 86, top + 66 }, clock.c_str(), manual ? gold : ivory);
+			label({ left + 8, top + 70, left + 38, top + 91 }, L"날씨", beige);
+			label({ left + 165, top + 70, left + 219, top + 91 }, L"바로가기", beige);
+			for (const auto& button : Controls)
+			{
+				const bool active = (button.change == Change::Reset && !manual) ||
+					(button.change == Change::Preset && manual && button.value == minute) ||
+					(button.change == Change::Weather && unsigned(button.value) == weather);
+				const bool hot = hover == &button;
+				const RECT r = button.Bounds(top);
+				::SetDCBrushColor(dc, active ? gold : hot ? RGB(132, 80, 62) : RGB(80, 51, 56));
+				::FillRect(dc, &r, brush);
+				::SetDCBrushColor(dc, hot ? ivory : active ? RGB(229, 171, 89) : RGB(174, 120, 85));
+				::FrameRect(dc, &r, brush);
+				label(r, button.label, active ? RGB(52, 29, 33) : ivory);
+			}
+		}
 		::RestoreDC(dc, saved);
 	}
 
@@ -231,6 +335,11 @@ void GameScene::Update()
 		return;
 	}
 
+	// These controls use only the left mouse button. Movement and hotkeys stay live.
+	if (_debugGrid && action == GameMenuUI::Action::Pass &&
+		GET(InputMgr)->GetButtonDown(KeyType::LeftMouse) && CanAdjustWorld())
+		_debugGrid->Click();
+
 	// Keep the world and the connection live while a modal owns input.
 	GET(InputMgr)->SetCaptured(action == GameMenuUI::Action::Consume);
 	_quickSlots.Update(action == GameMenuUI::Action::Pass ? QuickSlotPlayer() : nullptr);
@@ -250,7 +359,17 @@ void GameScene::Render(HDC hdc)
 		::SetDCBrushColor(hdc, previous);
 	}
 
-	RenderWorld(hdc);
+	const auto weather = Weather::At(DayClock::WorldMillis(), DayClock::DebugWeather());
+	const double hour = weather.timeMs ? DayClock::HourAt(weather.timeMs) : 12.;
+	const bool raining = weather.intensity > .02f;
+	// Residents visiting their homes stay dry. Only the view outside uses the street weather.
+	if (_mapId == VillageMap::Neuti95Id || _mapId == VillageMap::HillVillageId)
+		for (const auto& [id, person] : _residents)
+			person->SetRaining(raining);
+	if (_streetView) _streetView->SetRaining(raining);
+	_rainSound.Update(weather.intensity, VillageMap::IsInterior(_mapId));
+	if (_lighting) _lighting->Begin(hour, weather);
+	RenderWorld(hdc, _lighting.get());
 	if (_arcade.IsOpen())
 	{
 		_arcade.Render(hdc);
@@ -262,13 +381,17 @@ void GameScene::Render(HDC hdc)
 	if (_arcade.IsOpen())
 		return;
 
-	if (_mapId == VillageMap::HeroHomeId)
-		RenderBedHint(hdc);
-	else if (!_door || !_door->IsMoving())
-		RenderTravelHint(hdc);
+	RenderTravelHint(hdc);
 	RenderMonsterReward(hdc);
 	auto* owner = QuickSlotPlayer();
 	if (owner) _quickSlots.Render(hdc, *owner);
+	if (GET(SceneMgr)->GetMyPlayer() && !_progressUnavailable && !_quickSlots.SaveUnavailable())
+		DrawDayClock(hdc, hour, raining);
+	if (_mapId == VillageMap::HeroHomeId)
+	{
+		if (_sleep) RenderSleep(hdc);
+		RenderBedHint(hdc);
+	}
 	RenderUI(hdc);
 	if (owner) _quickSlots.RenderDrag(hdc, *owner);
 	RenderInteraction(hdc);
@@ -317,13 +440,13 @@ GameScene::Interaction GameScene::NearbyInteraction(MyPlayer& player)
 	for (const auto& entry : _residents)
 	{
 		auto* r = entry.second;
-		if (r->GetId() == VillageMap::ArcadeOwnerId)
+		if (VillageMap::IsArcadeOwner(r->GetId()))
 		{
 			// Speak across the counter from any of the three cells in front of the clerk.
 			if (here.y == VillageMap::ArcadeAisleY && abs(here.x - VillageMap::ArcadeOwnerX) <= 1)
 				return { r, nullptr, { here.x, VillageMap::ArcadeOwnerY } };
 		}
-		else if (r->CanTalk())
+		else if (r->CanTalk() || r->IsSleeping())
 			consider({ r, nullptr, r->TalkCell(here) });
 	}
 	if (map.merchantX >= 0)
@@ -341,6 +464,8 @@ bool GameScene::TryInteract(MyPlayer& player)
 	const auto target = NearbyInteraction(player);
 	if (!target.resident && !target.shop && !target.machine)
 		return false;
+	if (target.resident && target.resident->IsSleeping())
+		return true; // No conversation or accidental attack beside a sleeper.
 
 	// Report a turn as an idle step, never as an attack or a shop event.
 	const auto dir = player.GetLookAtDir(target.cell);
@@ -465,6 +590,82 @@ void GameScene::RenderMonsterReward(HDC hdc)
 	::SetTextAlign(hdc, align);
 }
 
+// Only a server-confirmed overnight rest changes the view. A revival uses the same bed.
+void GameScene::OnSleep(uint32 durationMs, bool morning)
+{
+	const auto* player = GET(SceneMgr)->GetMyPlayer();
+	if (_mapId != VillageMap::HeroHomeId || !player || (!morning && !player->info.resting()))
+		return;
+
+	// A second player can join or leave mid-fade. Start from the current brightness.
+	const auto now = ::GetTickCount64();
+	const BYTE shade = _sleep ? _sleep->Shade(now) : 0;
+	_sleep = SleepView{ now, durationMs, morning, shade };
+}
+
+BYTE GameScene::SleepView::Shade(uint64 now) const
+{
+	const float t = std::clamp(float(now - started) / 900.f, 0.f, 1.f);
+	const float target = durationMs && !morning ? 184.f : 0.f;
+	return BYTE(initialShade + (target - initialShade) * t * t * (3.f - 2.f * t));
+}
+
+void GameScene::RenderSleep(HDC hdc)
+{
+	const auto* player = GET(SceneMgr)->GetMyPlayer();
+	const auto now = ::GetTickCount64();
+	const auto& view = *_sleep;
+	const auto elapsed = now - view.started;
+	// Movement and Space both cancel via S_Move. Never hold a dark screen on a lost connection.
+	if (!player || (view.morning ? elapsed >= 2200 : !player->info.resting() ||
+		(view.durationMs && elapsed > uint64(view.durationMs) + 2000)))
+	{
+		_sleep.reset();
+		return;
+	}
+
+	constexpr float x = GWinSizeX / 2.f;
+	if (const BYTE shade = view.Shade(now))
+		Utils::DrawRectAlpha(hdc, { x, GWinSizeY / 2.f }, GWinSizeX, GWinSizeY, RGB(18, 20, 38), shade);
+
+	// The upper margin is clear of the window and pillow. Keep the wake key and vitals below.
+	constexpr COLORREF gold = RGB(255, 213, 123);
+	constexpr COLORREF cream = RGB(255, 236, 192);
+	const auto align = ::SetTextAlign(hdc, TA_CENTER | TA_TOP);
+	if (view.morning)
+	{
+		Utils::DrawText(hdc, { x, 74.f }, std::format(L"{:02}:00   아침이 밝았어요", DayClock::WakeHour),
+			true, 17, gold);
+	}
+	else
+	{
+		Utils::DrawText(hdc, { x, 63.f }, std::format(L"아침 {}시까지 자는 중", DayClock::WakeHour), true, 17, cream);
+		if (view.durationMs)
+		{
+			constexpr int width = 160, left = (GWinSizeX - width) / 2;
+			const int tip = left + int((std::min)(elapsed, uint64(view.durationMs)) * width / view.durationMs);
+			const auto brush = static_cast<HBRUSH>(::GetStockObject(DC_BRUSH));
+			const auto oldColor = ::SetDCBrushColor(hdc, RGB(74, 80, 106));
+			RECT track{ left, 100, left + width, 102 };
+			::FillRect(hdc, &track, brush);
+			track.right = tip;
+			::SetDCBrushColor(hdc, gold);
+			::FillRect(hdc, &track, brush);
+			::SetDCBrushColor(hdc, cream);
+			for (int dy = -3; dy <= 3; ++dy)
+			{
+				const int radius = 3 - abs(dy);
+				const RECT row{ tip - radius, 100 + dy, tip + radius + 1, 101 + dy };
+				::FillRect(hdc, &row, brush);
+			}
+			::SetDCBrushColor(hdc, oldColor);
+		}
+		else
+			Utils::DrawText(hdc, { x, 91.f }, L"다른 플레이어가 있어 시간이 평소대로 흘러요.", false, 14, RGB(183, 207, 225));
+	}
+	::SetTextAlign(hdc, align);
+}
+
 void GameScene::RenderBedHint(HDC hdc)
 {
 	if (::GetTickCount64() < _reviveUntil)
@@ -511,10 +712,14 @@ void GameScene::RenderBedHint(HDC hdc)
 			Utils::DrawText(hdc, { center + 32, top }, std::format(L"마나  {} / {}", stat.mp, stat.maxMp),
 				true, 16, RGB(144, 199, 255));
 		}
-		const float keyX = resting ? center + 142 : center - 46;
+		const bool overnight = !resting && DayClock::IsNight(DayClock::Hour());
+		const float keyX = resting ? center + 142 : overnight ? center - 71 : center - 46;
 		Utils::DrawRectColored(hdc, { keyX, top + 10 }, 60, 24, cream);
 		Utils::DrawText(hdc, { keyX, top + 1 }, L"Space", true, 15, RGB(57, 35, 29));
-		Utils::DrawText(hdc, { keyX + (resting ? 70 : 84), top }, resting ? L"일어나기" : L"침대에 눕기", true, 16, cream);
+		if (overnight)
+			Utils::DrawText(hdc, { center + 36, top }, std::format(L"아침 {}시까지 자기", DayClock::WakeHour), true, 16, cream);
+		else
+			Utils::DrawText(hdc, { keyX + (resting ? 70 : 84), top }, resting ? L"일어나기" : L"침대에 눕기", true, 16, cream);
 	}
 	::SetTextAlign(hdc, oldAlign);
 }
@@ -522,46 +727,60 @@ void GameScene::RenderBedHint(HDC hdc)
 void GameScene::RenderTravelHint(HDC hdc)
 {
 	auto* player = GET(SceneMgr)->GetMyPlayer();
-	if (!player || player->info.state() != IDLE || _dialogue.HasSpeaker() || _menu.IsOpen())
+	if (!player || player->info.state() != IDLE || player->info.resting() || _dialogue.HasSpeaker() || _menu.IsOpen())
 		return;
 
 	const auto pos = player->GetCellPos();
 	for (const auto& p : VillageMap::Data().portals)
 	{
-		if (p.from != _mapId || p.x != pos.x || p.y != pos.y ||
-			(p.from != VillageMap::Neuti95Id && p.to != VillageMap::Neuti95Id && !VillageMap::IsSchool(p.from)))
+		if (p.from != _mapId || p.x != pos.x || p.y != pos.y)
+			continue;
+		if (_door && _door->IsMoving() && VillageMap::IsHomeDoor(p))
 			continue;
 		const wchar_t key = p.direction == 'U' ? L'W' : p.direction == 'D' ? L'S' : p.direction == 'L' ? L'A' : L'D';
 		wstring action;
 		if (p.to == VillageMap::HeroHomeId)
-			action = L"집에 들어가기";
-		else if (p.to == VillageMap::EunhaMarketId)
-			action = L"은하슈퍼 들어가기";
-		else if (p.to == VillageMap::ArcadeId)
-			action = L"오락실 들어가기";
-		else if (p.to == VillageMap::StationeryId || p.to == VillageMap::BarberId || VillageMap::IsNeighborHome(p.to))
-			action = std::format(L"{} 들어가기", VillageMap::Map(p.to).name);
-		else if ((VillageMap::IsShopInterior(p.from) || VillageMap::IsNeighborHome(p.from)) && p.to == VillageMap::Neuti95Id)
-			action = L"마을로 나가기";
-		else if (p.from == VillageMap::Neuti95Id && p.to == VillageMap::SchoolFirstId)
-			action = L"학교에 들어가기";
+			action = L"옥탑방 들어가기";
+		else if (p.from == VillageMap::HeroHomeId && p.to == VillageMap::OldHouseRoofId)
+			action = L"옥상으로 나가기";
 		else if (p.from == VillageMap::SchoolFirstId && p.to == VillageMap::SchoolSecondId)
 			action = L"2층으로 올라가기";
 		else if (p.from == VillageMap::SchoolSecondId && p.to == VillageMap::SchoolFirstId)
 			action = L"1층으로 내려가기";
+		else if (p.to == VillageMap::OldHouseRoofId)
+			action = L"옥상으로 올라가기";
+		else if (p.from == VillageMap::OldHouseRoofId)
+			action = L"계단으로 내려가기";
+		else if (p.from == VillageMap::OldHouseSecondId)
+			action = L"바깥 계단으로 나가기";
+		else if (VillageMap::IsShopInterior(p.to) || VillageMap::IsNeighborHome(p.to))
+			action = std::format(L"{} 들어가기", VillageMap::Map(p.to).name);
+		else if (p.from == VillageMap::Neuti95Id && p.to == VillageMap::SchoolFirstId)
+			action = L"학교에 들어가기";
 		else if (p.from == VillageMap::SchoolFirstId && p.to == VillageMap::Neuti95Id)
 			action = L"운동장으로 나가기";
 		else
-			action = std::format(L"{}로 이동", VillageMap::Map(p.to).name);
+		{
+			const auto& name = VillageMap::Map(p.to).name;
+			// Hangul syllables take 으로 after a final consonant except ㄹ (index 8).
+			const auto last = name.empty() ? L' ' : name.back();
+			const int coda = last >= L'가' && last <= L'힣' ? (last - L'가') % 28 : 0;
+			const auto verb = VillageMap::IsInterior(p.from) && !VillageMap::IsInterior(p.to) ? L"나가기" : L"이동";
+			action = std::format(L"{}{} {}", name, coda == 0 || coda == 8 ? L"로" : L"으로", verb);
+		}
 
 		// At the south edge the camera stops before the player does.
 		const bool nearBottom = VillageMap::IsSchool(_mapId) || _mapId == VillageMap::NorthForestId;
 		float hintY = nearBottom ? GWinSizeY * 0.75f : float(QuickSlots::HintY);
-		if (_mapId == VillageMap::Neuti95Id && NearbyInteraction(*player).resident)
-			hintY -= 42.f;
+		if (_mapId == VillageMap::Neuti95Id || _mapId == VillageMap::HillVillageId)
+		{
+			const auto nearby = NearbyInteraction(*player);
+			if (nearby.resident || nearby.shop)
+				hintY -= 42.f;
+		}
 		const auto text = std::format(L"[{}]  {}", key, action);
 		const auto align = ::SetTextAlign(hdc, TA_CENTER | TA_TOP);
-		const int hintWidth = VillageMap::IsNeighborHome(p.to) ? 256 : 216;
+		const int hintWidth = VillageMap::IsNeighborHome(p.to) || VillageMap::IsShopInterior(p.to) || p.to == VillageMap::Neuti95Id ? 256 : 216;
 		Utils::DrawRectAlpha(hdc, { GWinSizeX / 2.f, hintY }, hintWidth, 34, RGB(34, 30, 40), 220);
 		Utils::DrawText(hdc, { GWinSizeX / 2.f, hintY - 11.f }, text, true, 16, RGB(255, 234, 193));
 		::SetTextAlign(hdc, align);
@@ -590,6 +809,16 @@ std::optional<Vec2Int> GameScene::GetMouseCell() const
 	return Vec2Int{ world.x / GPixcelWidth, world.y / GPixcelHeight };
 }
 
+bool GameScene::CanAdjustWorld()
+{
+	auto* player = GET(SceneMgr)->GetMyPlayer();
+	if (!player || player->info.resting() || _sleep || _menu.IsOpen() || _arcade.IsOpen() || _dialogue.HasSpeaker())
+		return false;
+	for (const auto* name : { "Inven", "ShopUI" })
+		if (auto* window = GetUIByName(name); window && window->IsVisible()) return false;
+	return DayClock::WorldMillis() != 0;
+}
+
 void GameScene::RenderDebugger(HDC hdc)
 {
 	if (!_debugGrid)
@@ -601,6 +830,8 @@ void GameScene::RenderDebugger(HDC hdc)
 	const auto now = ::GetTickCount64();
 	const bool reward = now < _rewardUntil;
 	const int top = reward && _rewardLevel ? 110 : (reward || now < _reviveUntil) ? 56 : 11;
+	const bool controls = CanAdjustWorld();
+	const int height = controls ? DebugGrid::PanelHeight : DebugGrid::StatsHeight;
 	const auto mouseCell = GetMouseCell();
 	if (!_arcade.IsOpen())
 	{
@@ -608,12 +839,12 @@ void GameScene::RenderDebugger(HDC hdc)
 		{
 			// Show the world through the translucent panel without a second layer of numbers.
 			::ExcludeClipRect(hdc, DebugGrid::PanelLeft, top,
-				DebugGrid::PanelLeft + DebugGrid::PanelWidth, top + DebugGrid::PanelHeight);
+				DebugGrid::PanelLeft + DebugGrid::PanelWidth, top + height);
 			RenderDebugGrid(hdc, mouseCell);
 			::RestoreDC(hdc, saved);
 		}
 	}
-	_debugGrid->DrawPanel(hdc, *this, mouseCell, top);
+	_debugGrid->DrawPanel(hdc, *this, mouseCell, top, controls);
 }
 
 void GameScene::RenderDebugGrid(HDC hdc, std::optional<Vec2Int> mouseCell)
@@ -729,6 +960,9 @@ bool GameScene::RemoveActor(Actor* actor)
 		_dialogue.Close();
 	if (auto* resident = dynamic_cast<TownResident*>(actor))
 		_residents.erase(resident->GetId());
+	if (_lighting) _lighting->Forget(actor);
+	if (actor == _streetView)
+		_streetView = nullptr;
 	if (actor == _door)
 		_door = nullptr;
 	if (actor == _tilemapActor)
@@ -756,6 +990,11 @@ void GameScene::SyncHomeDoor(uint32 elapsedMs)
 
 void GameScene::Handle_S_ResidentSteps(const Protocol::S_ResidentSteps& pkt)
 {
+	if (_streetView && pkt.map_id() == VillageMap::HillVillageId)
+	{
+		_streetView->Apply(pkt);
+		return;
+	}
 	if (_mapId != pkt.map_id())
 		return;
 	for (const auto& step : pkt.steps())
@@ -772,14 +1011,17 @@ void GameScene::LoadMap(VillageMap::Id map, bool revived, uint32 experienceLost)
 	if (!revived && _tilemapActor && _mapId == map)
 		return;
 
+	_sleep.reset();
 	// Carry the open pose across the map change even when the next snapshot
 	// arrives in a later network tick.
-	const bool crossing = !revived && _door && _door->IsMoving();
+	const bool crossing = !revived && _door && _door->IsMoving() &&
+		(VillageMap::IsHomeEntrance(_mapId, map) || VillageMap::IsHomeEntrance(map, _mapId));
 	_dialogue.Close();
 	_arcade.Close();
 	// A transfer keeps the local player, HUD and tilemap. All other actors belong to the old room.
 	auto* tm = GET(ResMgr)->CreateTilemap(L"ActiveMap");
 	VillageMap::LoadMap(*tm, map);
+	_lighting.reset();
 	if (_tilemapActor)
 	{
 		if (auto* shop = dynamic_cast<ShopUI*>(GetUIByName("ShopUI")); shop && shop->IsOpen())
@@ -817,13 +1059,15 @@ void GameScene::LoadMap(VillageMap::Id map, bool revived, uint32 experienceLost)
 	_mapId = map;
 	_reviveUntil = revived ? ::GetTickCount64() + 2400 : 0;
 	_reviveExperienceLost = experienceLost;
-	GameResources::AddMap(*this, map);
+	_streetView = GameResources::AddMap(*this, map).streetView;
+	_lighting = std::make_unique<DayLighting>(*this, map, _streetView);
 	if (crossing)
 		SyncHomeDoor(VillageMap::DoorCrossMs);
 	const auto& config = VillageMap::Map(map);
 	if (config.merchantX >= 0 && config.merchantY >= 0)
 	{
-		auto* merchant = SpawnObject<StoreNcp>({ config.merchantX, config.merchantY });
+		auto* merchant = SpawnObject<StoreNcp>({ config.merchantX, config.merchantY },
+			map == VillageMap::HillMarketId ? L"HillCashier" : L"NeutiShop");
 		merchant->SetDir(DIR_DOWN);
 		merchant->SetState(IDLE);
 	}
@@ -943,7 +1187,7 @@ void GameScene::Handle_S_AddObject(Protocol::S_AddObject& pkt)
 			event->SetSprite(sprite);
 
 			// 상점 목록 (일단 하드코딩)
-			event->SetShop(_mapId == VillageMap::EunhaMarketId ? L"은하슈퍼" : L"포션 상점", {
+			event->SetShop(VillageMap::IsMarket(_mapId) ? VillageMap::Map(_mapId).name : L"포션 상점", {
 				{ Protocol::ITEM_TYPE_HP_POTION, L"HP 포션", 50, L"HP를 30 회복합니다." },
 				{ Protocol::ITEM_TYPE_MP_POTION, L"MP 포션", 50, L"MP를 30 회복합니다." },
 			});

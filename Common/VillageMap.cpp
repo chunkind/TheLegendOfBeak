@@ -54,6 +54,15 @@ namespace VillageMap
 			return Wide(field);
 		}
 
+		std::wstring OptionalFolder(std::istringstream& row, const std::wstring& fallback)
+		{
+			if (!row.eof()) row >> std::ws;
+			if (row.eof() || row.peek() == '#') return fallback;
+			std::string folder;
+			row >> folder;
+			return FileName(folder, "") + L"\\";
+		}
+
 		bool Inside(int x, int y)
 		{
 			return x >= 0 && x < Width && y >= 0 && y < Height;
@@ -180,16 +189,7 @@ namespace VillageMap
 					map.background = FileName(background, ".bmp");
 					map.collision = FileName(collision, ".txt");
 					// The optional last field groups all three resource types by location.
-					if (!row.eof())
-					{
-						row >> std::ws;
-						if (!row.eof() && row.peek() != '#')
-						{
-							std::string folder;
-							row >> folder;
-							map.folder = FileName(folder, "") + L"\\";
-						}
-					}
+					map.folder = OptionalFolder(row, L"");
 					for (const auto& previous : data.maps)
 					{
 						if (map.id == previous.id)
@@ -212,26 +212,53 @@ namespace VillageMap
 				}
 				else if (key == "resident")
 				{
-					IndoorResident r{};
+					ResidentRoute r{};
+					int x, y, endX, endY, pauseMs;
 					const bool school = IsSchool(map.id);
-					const bool neighbor = IsNeighborHome(map.id) || map.id == StationeryId || map.id == BarberId;
+					const bool hill = IsHillHostMap(map.id);
+					const bool neighbor = hill || IsNeighborHome(map.id) || map.id == StationeryId || map.id == BarberId;
 					const auto firstId = school ? FirstSchoolResident : FirstNeighborResident;
-					const auto firstColumn = school ? FirstSchoolColumn : FirstNeighborColumn;
-					if ((!school && !neighbor) || !(row >> r.id >> r.column >> r.x >> r.y >> r.endX >> r.endY >> r.stepMs >> r.pauseMs) ||
-						r.id < firstId || r.id >= firstId + (school ? SchoolResidentCount : NeighborCount) ||
-						r.column < firstColumn || r.column >= firstColumn + (school ? SchoolColumns : int(NeighborCount)) ||
-						r.stepMs <= 0 || r.pauseMs < 0)
+					const auto endId = firstId + (school ? SchoolResidentCount : NeighborCount);
+					const auto firstColumn = hill ? FirstHillHostColumn : school ? FirstSchoolColumn : FirstNeighborColumn;
+					if ((!school && !neighbor) || !(row >> r.id >> r.column >> x >> y >> endX >> endY >> r.stepMs >> pauseMs) ||
+						(hill ? !IsHillHostId(r.id) : (r.id < firstId || r.id >= endId)) ||
+						r.column < firstColumn || r.column >= firstColumn + (hill ? HillHostColumns : school ? SchoolColumns : int(NeighborCount)) ||
+						r.stepMs <= 0 || pauseMs < 0)
 						throw std::runtime_error("Invalid indoor resident ID, sprite, route or timing");
-					if ((school && r.x == r.endX && r.y == r.endY) || (r.x != r.endX && r.y != r.endY))
-						throw std::runtime_error("Resident route must be horizontal or vertical");
-					map.indoorResidents.push_back(r);
+					if (school && x == endX && y == endY)
+						throw std::runtime_error("School residents must walk");
+					r.stops = { {x, y, pauseMs}, {endX, endY, pauseMs / 2} };
+					map.residents.push_back(std::move(r));
+				}
+				else if (key == "patrol")
+				{
+					ResidentRoute r{};
+					if (map.id != HillVillageId || !(row >> r.id >> r.column >> r.stepMs) ||
+						r.id < FirstHillResident || r.id >= FirstHillResident + HillResidentCount ||
+						r.column < FirstHillColumn || r.column >= FirstHillColumn + int(HillResidentCount) ||
+						r.stepMs <= 0)
+						throw std::runtime_error("Invalid hill resident ID, sprite or step duration");
+					while (!row.eof())
+					{
+						row >> std::ws;
+						if (row.eof() || row.peek() == '#') break;
+						ResidentRoute::Stop stop{};
+						if (!(row >> stop.x >> stop.y >> stop.pauseMs) || stop.pauseMs < 0)
+							throw std::runtime_error("Expected patrol stop x y pauseMs");
+						r.stops.push_back(stop);
+					}
+					if (r.stops.size() < 2)
+						throw std::runtime_error("Patrol needs at least two stops");
+					map.residents.push_back(std::move(r));
 				}
 				else if (key == "layer")
 				{
 					std::string kind, name;
 					if (!(row >> kind >> name) || (kind != "atlas" && kind != "foreground" && kind != "lanterns"))
 						throw std::runtime_error("Expected layer atlas/foreground/lanterns fileStem");
-					map.layers.push_back({ kind, FileName(name, "") });
+					const auto sheet = FileName(name, "");
+					const auto folder = kind == "atlas" ? OptionalFolder(row, map.folder) : map.folder;
+					map.layers.push_back({ kind, sheet, L"Sprite\\Map\\" + folder + sheet + L".bmp" });
 				}
 				else if (key == "safe" || key == "no_spawn")
 				{
@@ -276,7 +303,7 @@ namespace VillageMap
 			for (const auto& map : data.maps)
 			{
 				// The seated boy and the operator are fixed sprites on blocked scenery.
-				if (map.id == ArcadeId)
+				if (IsArcade(map.id))
 				{
 					if (map.grid[ArcadeSeatY][ArcadeSeatX] != '1' || map.grid[ArcadeOwnerY][ArcadeOwnerX] != '1')
 						throw std::runtime_error("Arcade seat and booth must be blocked");
@@ -287,7 +314,7 @@ namespace VillageMap
 				if (map.merchantX < 0)
 					continue;
 				// The shopkeeper is drawn over a blocked cupboard tile, outside the customer area.
-				if (map.id != EunhaMarketId && map.grid[map.merchantY][map.merchantX] != '0')
+				if (!IsMarket(map.id) && map.grid[map.merchantY][map.merchantX] != '0')
 					throw std::runtime_error("Invalid merchant location");
 				const int radius = CounterRadius(map.id);
 				for (int x = map.merchantX - radius; x <= map.merchantX + radius; ++x)
@@ -295,25 +322,35 @@ namespace VillageMap
 			}
 
 			std::set<unsigned> residentIds;
-			std::set<std::tuple<Id, int, int>> routes;
+			std::map<std::tuple<Id, int, int>, unsigned> routes;
 			for (const auto& map : data.maps)
 			{
-				for (const auto& r : map.indoorResidents)
+				for (const auto& r : map.residents)
 				{
 					if (!residentIds.insert(r.id).second)
-						throw std::runtime_error("Duplicate indoor resident ID " + std::to_string(r.id));
-					check(map.id, r.endX, r.endY, "Resident destination");
-					int x = r.x, y = r.y;
-					for (;;)
+						throw std::runtime_error("Duplicate resident ID " + std::to_string(r.id));
+					// Validate every tile including the closing leg. One walker may
+					// retrace a stretch, but two different routes must never overlap.
+					int x = r.stops.back().x, y = r.stops.back().y;
+					for (const auto& stop : r.stops)
 					{
-						check(map.id, x, y, "Resident route");
-						if (!routes.emplace(map.id, x, y).second ||
-							(map.id == data.startMap && x == data.spawnX && y == data.spawnY))
-							throw std::runtime_error("Overlapping resident route or spawn on map " + std::to_string(map.id));
-						if (x == r.endX && y == r.endY)
-							break;
-						x += (x < r.endX) - (x > r.endX);
-						y += (y < r.endY) - (y > r.endY);
+						if ((x != stop.x && y != stop.y) ||
+							(map.id == HillVillageId && x == stop.x && y == stop.y))
+							throw std::runtime_error("Invalid route segment for resident " + std::to_string(r.id));
+						for (;;)
+						{
+							check(map.id, x, y, "Resident " + std::to_string(r.id));
+							const auto owner = routes.emplace(std::make_tuple(map.id, x, y), r.id);
+							const bool safe = map.id != HillVillageId || std::any_of(map.safeZones.begin(),
+								map.safeZones.end(), [=](const Rect& area) { return area.Contains(x, y); });
+							if (owner.first->second != r.id || !safe || map.AtCounter(x, y) ||
+								(map.id == data.startMap && x == data.spawnX && y == data.spawnY))
+								throw std::runtime_error("Conflict on resident route " + std::to_string(r.id) +
+									" at (" + std::to_string(x) + "," + std::to_string(y) + ")");
+							if (x == stop.x && y == stop.y) break;
+							x += (x < stop.x) - (x > stop.x);
+							y += (y < stop.y) - (y > stop.y);
+						}
 					}
 				}
 			}
@@ -324,7 +361,7 @@ namespace VillageMap
 				check(p.from, p.x, p.y, "Portal source");
 				check(p.to, p.destX, p.destY, "Portal destination");
 				if (routes.count({ p.from, p.x, p.y }) || routes.count({ p.to, p.destX, p.destY }))
-					throw std::runtime_error("An indoor resident route crosses a portal");
+					throw std::runtime_error("A resident route crosses a portal");
 				if (p.direction != 'L' && p.direction != 'R' && p.direction != 'U' && p.direction != 'D')
 					throw std::runtime_error("Portals.txt direction must be L, R, U or D");
 				if (p.from == p.to && p.x == p.destX && p.y == p.destY)
@@ -628,32 +665,41 @@ namespace VillageMap
 					throw std::runtime_error("Missing or invalid map bitmap for map " + std::to_string(map.id));
 			};
 			bitmap(map.SpritePath(map.background), true);
-			if (map.id == Neuti95Id || !map.indoorResidents.empty())
+			if (map.id == Neuti95Id || !map.residents.empty())
 				bitmap(Art::Shadows, false);
-			if (!map.indoorResidents.empty())
-				bitmap(IsSchool(map.id) ? Art::School : Art::Neighbors, false);
-			if (map.id == Neuti95Id || map.id == EunhaMarketId)
-				bitmap(Art::Shop, false);
-			if (map.id == ArcadeId)
+			if (!map.residents.empty())
+				bitmap(map.id == HillVillageId ? Art::Hill : IsHillHostMap(map.id) ? Art::HillHosts :
+					IsSchool(map.id) ? Art::School : Art::Neighbors, false);
+			if (map.merchantX >= 0)
+				bitmap(map.id == HillMarketId ? Art::HillCashier : Art::Shop, false);
+			if (map.id == HillArcadeId)
+				bitmap(Art::HillArcade, false);
+			else if (map.id == ArcadeId)
 			{
 				bitmap(Art::ArcadeOwner, false);
 				bitmap(Art::ArcadeBoy, false);
 				bitmap(Art::Town, false);
 			}
 			if (map.id == Neuti95Id)
-			{
 				bitmap(Art::Town, false);
+			if (IsNeighborHome(map.id))
+				bitmap(Art::Sleepers, false);
+			if (map.id == HillVillageId)
 				bitmap(Art::Door(L"hero_door_outer"), false);
-				bitmap(Art::Door(L"hero_gate"), false);
-			}
-			if (map.id == HeroHomeId)
+			if (map.id == OldHouseRoofId)
+				bitmap(Art::Door(L"roof_door_outer"), false);
+			if (HasYardGate(map.id))
 			{
-				bitmap(map.SpritePath(L"hero_home_door_base_a.bmp"), true);
-				bitmap(Art::Door(L"hero_door_inner"), false);
+				bitmap(Art::Door(L"hero_gate"), false);
+				bitmap(Art::Umbrellas, false);
 			}
+			if (map.id == BlueHouseId)
+				bitmap(map.SpritePath(L"hero_home_door_base_a.bmp"), true);
+			if (map.id == BlueHouseId || map.id == HeroHomeId)
+				bitmap(Art::Door(L"hero_door_inner"), false);
 			for (const auto& layer : map.layers)
 			{
-				bitmap(map.SpritePath(layer.name + L".bmp"), layer.kind == "foreground");
+				bitmap(layer.spritePath, layer.kind == "foreground");
 				if (layer.kind != "foreground" && !std::ifstream(map.PlacementFile(layer.name).c_str()))
 					throw std::runtime_error("Missing object placements for map " + std::to_string(map.id));
 			}
@@ -688,7 +734,7 @@ namespace VillageMap
 	bool IsSharedLanding(Id id, int x, int y)
 	{
 		for (const auto& p : Data().portals)
-			if (p.to == id && p.destX == x && p.destY == y && (IsInterior(p.from) || IsInterior(p.to)))
+			if (p.to == id && p.destX == x && p.destY == y && (IsBuildingMap(p.from) || IsBuildingMap(p.to)))
 				return true;
 		return false;
 	}
