@@ -532,7 +532,7 @@ bool GameScene::TryInteract(MyPlayer& player)
 		player.SetState(EVENT);
 	}
 	else
-		_dialogue.Start(*target.resident);
+		_dialogue.Start(*target.resident, _mapId, _weather.storm);
 	return true;
 }
 

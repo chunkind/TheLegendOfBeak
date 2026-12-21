@@ -1,4 +1,5 @@
 #pragma once
+#include <array>
 
 class TownResident;
 
@@ -8,7 +9,7 @@ public:
 	bool HasSpeaker() const { return _speaker != nullptr; }
 	bool IsTalking() const { return HasSpeaker() && !_pending; }
 	TownResident* Speaker() const { return _speaker; }
-	void Start(TownResident& speaker);
+	void Start(TownResident& speaker, uint32 mapId, bool storm);
 	void OnReply(const Protocol::S_ResidentTalk& reply);
 	void Close();
 	void Update();
@@ -19,7 +20,8 @@ private:
 
 	TownResident* _speaker = nullptr; // Cleared by GameScene before actor removal.
 	bool _pending = false;
-	int _page = 0;
+	std::array<const wchar_t*, 2> _pages{};
+	size_t _page = 0;
 	const wchar_t* _notice = nullptr;
 	uint64 _deadline = 0;
 };
