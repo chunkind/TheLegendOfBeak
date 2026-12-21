@@ -22,6 +22,28 @@ message InventoryItem
 	uint32 count = 2;
 }
 
+// Debug changes are local-server session settings, independent of saved progress.
+enum DebugWeather
+{
+	WEATHER_AUTO = 0;
+	WEATHER_CLEAR = 1;
+	WEATHER_RAIN = 2;
+}
+
+message C_DebugWorld
+{
+	optional uint32 minute_of_day = 1; // 0..1439, including midnight.
+	bool reset_time = 2;
+	optional DebugWeather weather = 3;
+}
+
+message S_DebugWorld
+{
+	uint64 world_ms = 1;
+	bool debug_time = 2;
+	DebugWeather weather = 3;
+}
+
 message S_MyPlayer
 {
 	ObjectInfo info = 1;
@@ -29,6 +51,9 @@ message S_MyPlayer
 	uint32 experience = 3;
 	bool revived = 4; // Full respawn snapshot, even when the room is unchanged.
 	uint32 experience_lost = 5; // Amount already deducted from experience on this revival.
+	uint64 server_unix_ms = 6; // Server world time including completed nights.
+	bool debug_time = 7;
+	DebugWeather weather = 8;
 }
 
 message S_AddObject
@@ -115,6 +140,14 @@ message S_Buy
 	repeated InventoryItem inventory = 4;
 }
 
+// Sent on voluntary night sleep, a change in how time progresses, or wake-up.
+message S_Sleep
+{
+	uint32 duration_ms = 1; // Zero while waiting for the regular sunrise.
+	bool morning = 2;
+	uint64 world_ms = 3;
+}
+
 message S_BedHeal
 {
 	int32 amount = 1;
@@ -131,6 +164,9 @@ message ResidentStep
 	DIR_TYPE dir = 6;
 	uint32 duration_ms = 7;
 	uint32 elapsed_ms = 8;
+	bool hidden = 9; // Also releases both cells on the map the resident left.
+	bool seated = 10;
+	bool sleeping = 11; // At home on a floor quilt. (x, y) is the lower of its two tiles.
 }
 
 message S_ResidentSteps

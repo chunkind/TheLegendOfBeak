@@ -75,5 +75,8 @@ enum
 	S_Equipment = 33,
 	C_Skill = 34,
 	S_SkillState = 35,
-	S_SkillCast = 36
+	S_SkillCast = 36,
+	S_Sleep = 37,
+	C_DebugWorld = 38,
+	S_DebugWorld = 39
 };

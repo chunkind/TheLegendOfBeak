@@ -63,6 +63,9 @@ extern C_Attack_ArrowDefaultTypeInternal _C_Attack_Arrow_default_instance_;
 class C_Buy;
 struct C_BuyDefaultTypeInternal;
 extern C_BuyDefaultTypeInternal _C_Buy_default_instance_;
+class C_DebugWorld;
+struct C_DebugWorldDefaultTypeInternal;
+extern C_DebugWorldDefaultTypeInternal _C_DebugWorld_default_instance_;
 class C_EnterGame;
 struct C_EnterGameDefaultTypeInternal;
 extern C_EnterGameDefaultTypeInternal _C_EnterGame_default_instance_;
@@ -108,6 +111,9 @@ extern S_BedHealDefaultTypeInternal _S_BedHeal_default_instance_;
 class S_Buy;
 struct S_BuyDefaultTypeInternal;
 extern S_BuyDefaultTypeInternal _S_Buy_default_instance_;
+class S_DebugWorld;
+struct S_DebugWorldDefaultTypeInternal;
+extern S_DebugWorldDefaultTypeInternal _S_DebugWorld_default_instance_;
 class S_EnterGame;
 struct S_EnterGameDefaultTypeInternal;
 extern S_EnterGameDefaultTypeInternal _S_EnterGame_default_instance_;
@@ -147,6 +153,9 @@ extern S_SkillCastDefaultTypeInternal _S_SkillCast_default_instance_;
 class S_SkillState;
 struct S_SkillStateDefaultTypeInternal;
 extern S_SkillStateDefaultTypeInternal _S_SkillState_default_instance_;
+class S_Sleep;
+struct S_SleepDefaultTypeInternal;
+extern S_SleepDefaultTypeInternal _S_Sleep_default_instance_;
 class S_UseItem;
 struct S_UseItemDefaultTypeInternal;
 extern S_UseItemDefaultTypeInternal _S_UseItem_default_instance_;
@@ -160,6 +169,7 @@ template<> ::Protocol::C_ArcadePlay* Arena::CreateMaybeMessage<::Protocol::C_Arc
 template<> ::Protocol::C_Attack* Arena::CreateMaybeMessage<::Protocol::C_Attack>(Arena*);
 template<> ::Protocol::C_Attack_Arrow* Arena::CreateMaybeMessage<::Protocol::C_Attack_Arrow>(Arena*);
 template<> ::Protocol::C_Buy* Arena::CreateMaybeMessage<::Protocol::C_Buy>(Arena*);
+template<> ::Protocol::C_DebugWorld* Arena::CreateMaybeMessage<::Protocol::C_DebugWorld>(Arena*);
 template<> ::Protocol::C_EnterGame* Arena::CreateMaybeMessage<::Protocol::C_EnterGame>(Arena*);
 template<> ::Protocol::C_Equip* Arena::CreateMaybeMessage<::Protocol::C_Equip>(Arena*);
 template<> ::Protocol::C_Move* Arena::CreateMaybeMessage<::Protocol::C_Move>(Arena*);
@@ -175,6 +185,7 @@ template<> ::Protocol::S_Attack* Arena::CreateMaybeMessage<::Protocol::S_Attack>
 template<> ::Protocol::S_Attack_Arrow* Arena::CreateMaybeMessage<::Protocol::S_Attack_Arrow>(Arena*);
 template<> ::Protocol::S_BedHeal* Arena::CreateMaybeMessage<::Protocol::S_BedHeal>(Arena*);
 template<> ::Protocol::S_Buy* Arena::CreateMaybeMessage<::Protocol::S_Buy>(Arena*);
+template<> ::Protocol::S_DebugWorld* Arena::CreateMaybeMessage<::Protocol::S_DebugWorld>(Arena*);
 template<> ::Protocol::S_EnterGame* Arena::CreateMaybeMessage<::Protocol::S_EnterGame>(Arena*);
 template<> ::Protocol::S_Equipment* Arena::CreateMaybeMessage<::Protocol::S_Equipment>(Arena*);
 template<> ::Protocol::S_HomeDoor* Arena::CreateMaybeMessage<::Protocol::S_HomeDoor>(Arena*);
@@ -188,11 +199,38 @@ template<> ::Protocol::S_ResidentSteps* Arena::CreateMaybeMessage<::Protocol::S_
 template<> ::Protocol::S_ResidentTalk* Arena::CreateMaybeMessage<::Protocol::S_ResidentTalk>(Arena*);
 template<> ::Protocol::S_SkillCast* Arena::CreateMaybeMessage<::Protocol::S_SkillCast>(Arena*);
 template<> ::Protocol::S_SkillState* Arena::CreateMaybeMessage<::Protocol::S_SkillState>(Arena*);
+template<> ::Protocol::S_Sleep* Arena::CreateMaybeMessage<::Protocol::S_Sleep>(Arena*);
 template<> ::Protocol::S_UseItem* Arena::CreateMaybeMessage<::Protocol::S_UseItem>(Arena*);
 template<> ::Protocol::SkillProgress* Arena::CreateMaybeMessage<::Protocol::SkillProgress>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace Protocol {
 
+enum DebugWeather : int {
+  WEATHER_AUTO = 0,
+  WEATHER_CLEAR = 1,
+  WEATHER_RAIN = 2,
+  DebugWeather_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  DebugWeather_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool DebugWeather_IsValid(int value);
+constexpr DebugWeather DebugWeather_MIN = WEATHER_AUTO;
+constexpr DebugWeather DebugWeather_MAX = WEATHER_RAIN;
+constexpr int DebugWeather_ARRAYSIZE = DebugWeather_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* DebugWeather_descriptor();
+template<typename T>
+inline const std::string& DebugWeather_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, DebugWeather>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function DebugWeather_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    DebugWeather_descriptor(), enum_t_value);
+}
+inline bool DebugWeather_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, DebugWeather* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<DebugWeather>(
+    DebugWeather_descriptor(), name, value);
+}
 enum ArcadeHand : int {
   ARCADE_NONE = 0,
   ARCADE_SCISSORS = 1,
@@ -693,6 +731,355 @@ class InventoryItem final :
 };
 // -------------------------------------------------------------------
 
+class C_DebugWorld final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_DebugWorld) */ {
+ public:
+  inline C_DebugWorld() : C_DebugWorld(nullptr) {}
+  ~C_DebugWorld() override;
+  explicit PROTOBUF_CONSTEXPR C_DebugWorld(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  C_DebugWorld(const C_DebugWorld& from);
+  C_DebugWorld(C_DebugWorld&& from) noexcept
+    : C_DebugWorld() {
+    *this = ::std::move(from);
+  }
+
+  inline C_DebugWorld& operator=(const C_DebugWorld& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_DebugWorld& operator=(C_DebugWorld&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const C_DebugWorld& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const C_DebugWorld* internal_default_instance() {
+    return reinterpret_cast<const C_DebugWorld*>(
+               &_C_DebugWorld_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    3;
+
+  friend void swap(C_DebugWorld& a, C_DebugWorld& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_DebugWorld* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_DebugWorld* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  C_DebugWorld* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<C_DebugWorld>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const C_DebugWorld& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const C_DebugWorld& from) {
+    C_DebugWorld::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_DebugWorld* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_DebugWorld";
+  }
+  protected:
+  explicit C_DebugWorld(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kMinuteOfDayFieldNumber = 1,
+    kResetTimeFieldNumber = 2,
+    kWeatherFieldNumber = 3,
+  };
+  // optional uint32 minute_of_day = 1;
+  bool has_minute_of_day() const;
+  private:
+  bool _internal_has_minute_of_day() const;
+  public:
+  void clear_minute_of_day();
+  uint32_t minute_of_day() const;
+  void set_minute_of_day(uint32_t value);
+  private:
+  uint32_t _internal_minute_of_day() const;
+  void _internal_set_minute_of_day(uint32_t value);
+  public:
+
+  // bool reset_time = 2;
+  void clear_reset_time();
+  bool reset_time() const;
+  void set_reset_time(bool value);
+  private:
+  bool _internal_reset_time() const;
+  void _internal_set_reset_time(bool value);
+  public:
+
+  // optional .Protocol.DebugWeather weather = 3;
+  bool has_weather() const;
+  private:
+  bool _internal_has_weather() const;
+  public:
+  void clear_weather();
+  ::Protocol::DebugWeather weather() const;
+  void set_weather(::Protocol::DebugWeather value);
+  private:
+  ::Protocol::DebugWeather _internal_weather() const;
+  void _internal_set_weather(::Protocol::DebugWeather value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_DebugWorld)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    uint32_t minute_of_day_;
+    bool reset_time_;
+    int weather_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_DebugWorld final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_DebugWorld) */ {
+ public:
+  inline S_DebugWorld() : S_DebugWorld(nullptr) {}
+  ~S_DebugWorld() override;
+  explicit PROTOBUF_CONSTEXPR S_DebugWorld(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  S_DebugWorld(const S_DebugWorld& from);
+  S_DebugWorld(S_DebugWorld&& from) noexcept
+    : S_DebugWorld() {
+    *this = ::std::move(from);
+  }
+
+  inline S_DebugWorld& operator=(const S_DebugWorld& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_DebugWorld& operator=(S_DebugWorld&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const S_DebugWorld& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const S_DebugWorld* internal_default_instance() {
+    return reinterpret_cast<const S_DebugWorld*>(
+               &_S_DebugWorld_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    4;
+
+  friend void swap(S_DebugWorld& a, S_DebugWorld& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_DebugWorld* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_DebugWorld* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  S_DebugWorld* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<S_DebugWorld>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const S_DebugWorld& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const S_DebugWorld& from) {
+    S_DebugWorld::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_DebugWorld* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_DebugWorld";
+  }
+  protected:
+  explicit S_DebugWorld(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kWorldMsFieldNumber = 1,
+    kDebugTimeFieldNumber = 2,
+    kWeatherFieldNumber = 3,
+  };
+  // uint64 world_ms = 1;
+  void clear_world_ms();
+  uint64_t world_ms() const;
+  void set_world_ms(uint64_t value);
+  private:
+  uint64_t _internal_world_ms() const;
+  void _internal_set_world_ms(uint64_t value);
+  public:
+
+  // bool debug_time = 2;
+  void clear_debug_time();
+  bool debug_time() const;
+  void set_debug_time(bool value);
+  private:
+  bool _internal_debug_time() const;
+  void _internal_set_debug_time(bool value);
+  public:
+
+  // .Protocol.DebugWeather weather = 3;
+  void clear_weather();
+  ::Protocol::DebugWeather weather() const;
+  void set_weather(::Protocol::DebugWeather value);
+  private:
+  ::Protocol::DebugWeather _internal_weather() const;
+  void _internal_set_weather(::Protocol::DebugWeather value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_DebugWorld)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    uint64_t world_ms_;
+    bool debug_time_;
+    int weather_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
 class S_MyPlayer final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_MyPlayer) */ {
  public:
@@ -741,7 +1128,7 @@ class S_MyPlayer final :
                &_S_MyPlayer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    3;
+    5;
 
   friend void swap(S_MyPlayer& a, S_MyPlayer& b) {
     a.Swap(&b);
@@ -817,8 +1204,11 @@ class S_MyPlayer final :
     kInventoryFieldNumber = 2,
     kInfoFieldNumber = 1,
     kExperienceFieldNumber = 3,
-    kRevivedFieldNumber = 4,
     kExperienceLostFieldNumber = 5,
+    kServerUnixMsFieldNumber = 6,
+    kRevivedFieldNumber = 4,
+    kDebugTimeFieldNumber = 7,
+    kWeatherFieldNumber = 8,
   };
   // repeated .Protocol.InventoryItem inventory = 2;
   int inventory_size() const;
@@ -865,6 +1255,24 @@ class S_MyPlayer final :
   void _internal_set_experience(uint32_t value);
   public:
 
+  // uint32 experience_lost = 5;
+  void clear_experience_lost();
+  uint32_t experience_lost() const;
+  void set_experience_lost(uint32_t value);
+  private:
+  uint32_t _internal_experience_lost() const;
+  void _internal_set_experience_lost(uint32_t value);
+  public:
+
+  // uint64 server_unix_ms = 6;
+  void clear_server_unix_ms();
+  uint64_t server_unix_ms() const;
+  void set_server_unix_ms(uint64_t value);
+  private:
+  uint64_t _internal_server_unix_ms() const;
+  void _internal_set_server_unix_ms(uint64_t value);
+  public:
+
   // bool revived = 4;
   void clear_revived();
   bool revived() const;
@@ -874,13 +1282,22 @@ class S_MyPlayer final :
   void _internal_set_revived(bool value);
   public:
 
-  // uint32 experience_lost = 5;
-  void clear_experience_lost();
-  uint32_t experience_lost() const;
-  void set_experience_lost(uint32_t value);
+  // bool debug_time = 7;
+  void clear_debug_time();
+  bool debug_time() const;
+  void set_debug_time(bool value);
   private:
-  uint32_t _internal_experience_lost() const;
-  void _internal_set_experience_lost(uint32_t value);
+  bool _internal_debug_time() const;
+  void _internal_set_debug_time(bool value);
+  public:
+
+  // .Protocol.DebugWeather weather = 8;
+  void clear_weather();
+  ::Protocol::DebugWeather weather() const;
+  void set_weather(::Protocol::DebugWeather value);
+  private:
+  ::Protocol::DebugWeather _internal_weather() const;
+  void _internal_set_weather(::Protocol::DebugWeather value);
   public:
 
   // @@protoc_insertion_point(class_scope:Protocol.S_MyPlayer)
@@ -894,8 +1311,11 @@ class S_MyPlayer final :
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem > inventory_;
     ::Protocol::ObjectInfo* info_;
     uint32_t experience_;
-    bool revived_;
     uint32_t experience_lost_;
+    uint64_t server_unix_ms_;
+    bool revived_;
+    bool debug_time_;
+    int weather_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -951,7 +1371,7 @@ class S_AddObject final :
                &_S_AddObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    6;
 
   friend void swap(S_AddObject& a, S_AddObject& b) {
     a.Swap(&b);
@@ -1108,7 +1528,7 @@ class S_RemoveObject final :
                &_S_RemoveObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    7;
 
   friend void swap(S_RemoveObject& a, S_RemoveObject& b) {
     a.Swap(&b);
@@ -1270,7 +1690,7 @@ class C_RemoveObject final :
                &_C_RemoveObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    8;
 
   friend void swap(C_RemoveObject& a, C_RemoveObject& b) {
     a.Swap(&b);
@@ -1432,7 +1852,7 @@ class C_Move final :
                &_C_Move_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    9;
 
   friend void swap(C_Move& a, C_Move& b) {
     a.Swap(&b);
@@ -1589,7 +2009,7 @@ class S_Move final :
                &_S_Move_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    10;
 
   friend void swap(S_Move& a, S_Move& b) {
     a.Swap(&b);
@@ -1746,7 +2166,7 @@ class C_Attack final :
                &_C_Attack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    11;
 
   friend void swap(C_Attack& a, C_Attack& b) {
     a.Swap(&b);
@@ -1903,7 +2323,7 @@ class S_Attack final :
                &_S_Attack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    12;
 
   friend void swap(S_Attack& a, S_Attack& b) {
     a.Swap(&b);
@@ -2071,7 +2491,7 @@ class C_Attack_Arrow final :
                &_C_Attack_Arrow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    13;
 
   friend void swap(C_Attack_Arrow& a, C_Attack_Arrow& b) {
     a.Swap(&b);
@@ -2228,7 +2648,7 @@ class S_Attack_Arrow final :
                &_S_Attack_Arrow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    14;
 
   friend void swap(S_Attack_Arrow& a, S_Attack_Arrow& b) {
     a.Swap(&b);
@@ -2385,7 +2805,7 @@ class A_ObjectWeaponChange final :
                &_A_ObjectWeaponChange_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    15;
 
   friend void swap(A_ObjectWeaponChange& a, A_ObjectWeaponChange& b) {
     a.Swap(&b);
@@ -2544,7 +2964,7 @@ class C_Buy final :
                &_C_Buy_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    16;
 
   friend void swap(C_Buy& a, C_Buy& b) {
     a.Swap(&b);
@@ -2692,7 +3112,7 @@ class C_UseItem final :
                &_C_UseItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    17;
 
   friend void swap(C_UseItem& a, C_UseItem& b) {
     a.Swap(&b);
@@ -2840,7 +3260,7 @@ class S_UseItem final :
                &_S_UseItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    18;
 
   friend void swap(S_UseItem& a, S_UseItem& b) {
     a.Swap(&b);
@@ -3019,7 +3439,7 @@ class S_PlayerHeal final :
                &_S_PlayerHeal_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    19;
 
   friend void swap(S_PlayerHeal& a, S_PlayerHeal& b) {
     a.Swap(&b);
@@ -3178,7 +3598,7 @@ class S_Buy final :
                &_S_Buy_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    20;
 
   friend void swap(S_Buy& a, S_Buy& b) {
     a.Swap(&b);
@@ -3320,6 +3740,176 @@ class S_Buy final :
 };
 // -------------------------------------------------------------------
 
+class S_Sleep final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_Sleep) */ {
+ public:
+  inline S_Sleep() : S_Sleep(nullptr) {}
+  ~S_Sleep() override;
+  explicit PROTOBUF_CONSTEXPR S_Sleep(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  S_Sleep(const S_Sleep& from);
+  S_Sleep(S_Sleep&& from) noexcept
+    : S_Sleep() {
+    *this = ::std::move(from);
+  }
+
+  inline S_Sleep& operator=(const S_Sleep& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_Sleep& operator=(S_Sleep&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const S_Sleep& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const S_Sleep* internal_default_instance() {
+    return reinterpret_cast<const S_Sleep*>(
+               &_S_Sleep_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    21;
+
+  friend void swap(S_Sleep& a, S_Sleep& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_Sleep* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_Sleep* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  S_Sleep* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<S_Sleep>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const S_Sleep& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const S_Sleep& from) {
+    S_Sleep::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_Sleep* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_Sleep";
+  }
+  protected:
+  explicit S_Sleep(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kDurationMsFieldNumber = 1,
+    kMorningFieldNumber = 2,
+    kWorldMsFieldNumber = 3,
+  };
+  // uint32 duration_ms = 1;
+  void clear_duration_ms();
+  uint32_t duration_ms() const;
+  void set_duration_ms(uint32_t value);
+  private:
+  uint32_t _internal_duration_ms() const;
+  void _internal_set_duration_ms(uint32_t value);
+  public:
+
+  // bool morning = 2;
+  void clear_morning();
+  bool morning() const;
+  void set_morning(bool value);
+  private:
+  bool _internal_morning() const;
+  void _internal_set_morning(bool value);
+  public:
+
+  // uint64 world_ms = 3;
+  void clear_world_ms();
+  uint64_t world_ms() const;
+  void set_world_ms(uint64_t value);
+  private:
+  uint64_t _internal_world_ms() const;
+  void _internal_set_world_ms(uint64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_Sleep)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    uint32_t duration_ms_;
+    bool morning_;
+    uint64_t world_ms_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
 class S_BedHeal final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_BedHeal) */ {
  public:
@@ -3368,7 +3958,7 @@ class S_BedHeal final :
                &_S_BedHeal_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    22;
 
   friend void swap(S_BedHeal& a, S_BedHeal& b) {
     a.Swap(&b);
@@ -3516,7 +4106,7 @@ class ResidentStep final :
                &_ResidentStep_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    23;
 
   friend void swap(ResidentStep& a, ResidentStep& b) {
     a.Swap(&b);
@@ -3597,6 +4187,9 @@ class ResidentStep final :
     kDirFieldNumber = 6,
     kDurationMsFieldNumber = 7,
     kElapsedMsFieldNumber = 8,
+    kHiddenFieldNumber = 9,
+    kSeatedFieldNumber = 10,
+    kSleepingFieldNumber = 11,
   };
   // uint32 id = 1;
   void clear_id();
@@ -3670,6 +4263,33 @@ class ResidentStep final :
   void _internal_set_elapsed_ms(uint32_t value);
   public:
 
+  // bool hidden = 9;
+  void clear_hidden();
+  bool hidden() const;
+  void set_hidden(bool value);
+  private:
+  bool _internal_hidden() const;
+  void _internal_set_hidden(bool value);
+  public:
+
+  // bool seated = 10;
+  void clear_seated();
+  bool seated() const;
+  void set_seated(bool value);
+  private:
+  bool _internal_seated() const;
+  void _internal_set_seated(bool value);
+  public:
+
+  // bool sleeping = 11;
+  void clear_sleeping();
+  bool sleeping() const;
+  void set_sleeping(bool value);
+  private:
+  bool _internal_sleeping() const;
+  void _internal_set_sleeping(bool value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.ResidentStep)
  private:
   class _Internal;
@@ -3686,6 +4306,9 @@ class ResidentStep final :
     int dir_;
     uint32_t duration_ms_;
     uint32_t elapsed_ms_;
+    bool hidden_;
+    bool seated_;
+    bool sleeping_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -3741,7 +4364,7 @@ class S_ResidentSteps final :
                &_S_ResidentSteps_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    24;
 
   friend void swap(S_ResidentSteps& a, S_ResidentSteps& b) {
     a.Swap(&b);
@@ -3909,7 +4532,7 @@ class C_ResidentTalk final :
                &_C_ResidentTalk_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    25;
 
   friend void swap(C_ResidentTalk& a, C_ResidentTalk& b) {
     a.Swap(&b);
@@ -4068,7 +4691,7 @@ class S_ResidentTalk final :
                &_S_ResidentTalk_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    26;
 
   friend void swap(S_ResidentTalk& a, S_ResidentTalk& b) {
     a.Swap(&b);
@@ -4238,7 +4861,7 @@ class S_HomeDoor final :
                &_S_HomeDoor_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    27;
 
   friend void swap(S_HomeDoor& a, S_HomeDoor& b) {
     a.Swap(&b);
@@ -4386,7 +5009,7 @@ class C_ArcadePlay final :
                &_C_ArcadePlay_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    28;
 
   friend void swap(C_ArcadePlay& a, C_ArcadePlay& b) {
     a.Swap(&b);
@@ -4556,7 +5179,7 @@ class S_ArcadePlay final :
                &_S_ArcadePlay_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    29;
 
   friend void swap(S_ArcadePlay& a, S_ArcadePlay& b) {
     a.Swap(&b);
@@ -4781,7 +5404,7 @@ class S_MonsterReward final :
                &_S_MonsterReward_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    30;
 
   friend void swap(S_MonsterReward& a, S_MonsterReward& b) {
     a.Swap(&b);
@@ -4951,7 +5574,7 @@ class S_LevelUp final :
                &_S_LevelUp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    31;
 
   friend void swap(S_LevelUp& a, S_LevelUp& b) {
     a.Swap(&b);
@@ -5116,7 +5739,7 @@ class C_Equip final :
                &_C_Equip_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    32;
 
   friend void swap(C_Equip& a, C_Equip& b) {
     a.Swap(&b);
@@ -5296,7 +5919,7 @@ class S_Equipment final :
                &_S_Equipment_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    33;
 
   friend void swap(S_Equipment& a, S_Equipment& b) {
     a.Swap(&b);
@@ -5488,7 +6111,7 @@ class C_Skill final :
                &_C_Skill_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    34;
 
   friend void swap(C_Skill& a, C_Skill& b) {
     a.Swap(&b);
@@ -5658,7 +6281,7 @@ class S_SkillState final :
                &_S_SkillState_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    35;
 
   friend void swap(S_SkillState& a, S_SkillState& b) {
     a.Swap(&b);
@@ -5878,7 +6501,7 @@ class SkillProgress final :
                &_SkillProgress_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    36;
 
   friend void swap(SkillProgress& a, SkillProgress& b) {
     a.Swap(&b);
@@ -6243,7 +6866,7 @@ class S_SkillCast final :
                &_S_SkillCast_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    37;
 
   friend void swap(S_SkillCast& a, S_SkillCast& b) {
     a.Swap(&b);
@@ -6525,6 +7148,150 @@ inline void InventoryItem::set_count(uint32_t value) {
 
 // -------------------------------------------------------------------
 
+// C_DebugWorld
+
+// optional uint32 minute_of_day = 1;
+inline bool C_DebugWorld::_internal_has_minute_of_day() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool C_DebugWorld::has_minute_of_day() const {
+  return _internal_has_minute_of_day();
+}
+inline void C_DebugWorld::clear_minute_of_day() {
+  _impl_.minute_of_day_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint32_t C_DebugWorld::_internal_minute_of_day() const {
+  return _impl_.minute_of_day_;
+}
+inline uint32_t C_DebugWorld::minute_of_day() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_DebugWorld.minute_of_day)
+  return _internal_minute_of_day();
+}
+inline void C_DebugWorld::_internal_set_minute_of_day(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.minute_of_day_ = value;
+}
+inline void C_DebugWorld::set_minute_of_day(uint32_t value) {
+  _internal_set_minute_of_day(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_DebugWorld.minute_of_day)
+}
+
+// bool reset_time = 2;
+inline void C_DebugWorld::clear_reset_time() {
+  _impl_.reset_time_ = false;
+}
+inline bool C_DebugWorld::_internal_reset_time() const {
+  return _impl_.reset_time_;
+}
+inline bool C_DebugWorld::reset_time() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_DebugWorld.reset_time)
+  return _internal_reset_time();
+}
+inline void C_DebugWorld::_internal_set_reset_time(bool value) {
+
+  _impl_.reset_time_ = value;
+}
+inline void C_DebugWorld::set_reset_time(bool value) {
+  _internal_set_reset_time(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_DebugWorld.reset_time)
+}
+
+// optional .Protocol.DebugWeather weather = 3;
+inline bool C_DebugWorld::_internal_has_weather() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000002u) != 0;
+  return value;
+}
+inline bool C_DebugWorld::has_weather() const {
+  return _internal_has_weather();
+}
+inline void C_DebugWorld::clear_weather() {
+  _impl_.weather_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000002u;
+}
+inline ::Protocol::DebugWeather C_DebugWorld::_internal_weather() const {
+  return static_cast< ::Protocol::DebugWeather >(_impl_.weather_);
+}
+inline ::Protocol::DebugWeather C_DebugWorld::weather() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_DebugWorld.weather)
+  return _internal_weather();
+}
+inline void C_DebugWorld::_internal_set_weather(::Protocol::DebugWeather value) {
+  _impl_._has_bits_[0] |= 0x00000002u;
+  _impl_.weather_ = value;
+}
+inline void C_DebugWorld::set_weather(::Protocol::DebugWeather value) {
+  _internal_set_weather(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_DebugWorld.weather)
+}
+
+// -------------------------------------------------------------------
+
+// S_DebugWorld
+
+// uint64 world_ms = 1;
+inline void S_DebugWorld::clear_world_ms() {
+  _impl_.world_ms_ = uint64_t{0u};
+}
+inline uint64_t S_DebugWorld::_internal_world_ms() const {
+  return _impl_.world_ms_;
+}
+inline uint64_t S_DebugWorld::world_ms() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_DebugWorld.world_ms)
+  return _internal_world_ms();
+}
+inline void S_DebugWorld::_internal_set_world_ms(uint64_t value) {
+
+  _impl_.world_ms_ = value;
+}
+inline void S_DebugWorld::set_world_ms(uint64_t value) {
+  _internal_set_world_ms(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_DebugWorld.world_ms)
+}
+
+// bool debug_time = 2;
+inline void S_DebugWorld::clear_debug_time() {
+  _impl_.debug_time_ = false;
+}
+inline bool S_DebugWorld::_internal_debug_time() const {
+  return _impl_.debug_time_;
+}
+inline bool S_DebugWorld::debug_time() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_DebugWorld.debug_time)
+  return _internal_debug_time();
+}
+inline void S_DebugWorld::_internal_set_debug_time(bool value) {
+
+  _impl_.debug_time_ = value;
+}
+inline void S_DebugWorld::set_debug_time(bool value) {
+  _internal_set_debug_time(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_DebugWorld.debug_time)
+}
+
+// .Protocol.DebugWeather weather = 3;
+inline void S_DebugWorld::clear_weather() {
+  _impl_.weather_ = 0;
+}
+inline ::Protocol::DebugWeather S_DebugWorld::_internal_weather() const {
+  return static_cast< ::Protocol::DebugWeather >(_impl_.weather_);
+}
+inline ::Protocol::DebugWeather S_DebugWorld::weather() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_DebugWorld.weather)
+  return _internal_weather();
+}
+inline void S_DebugWorld::_internal_set_weather(::Protocol::DebugWeather value) {
+
+  _impl_.weather_ = value;
+}
+inline void S_DebugWorld::set_weather(::Protocol::DebugWeather value) {
+  _internal_set_weather(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_DebugWorld.weather)
+}
+
+// -------------------------------------------------------------------
+
 // S_MyPlayer
 
 // .Protocol.ObjectInfo info = 1;
@@ -6710,6 +7477,66 @@ inline void S_MyPlayer::_internal_set_experience_lost(uint32_t value) {
 inline void S_MyPlayer::set_experience_lost(uint32_t value) {
   _internal_set_experience_lost(value);
   // @@protoc_insertion_point(field_set:Protocol.S_MyPlayer.experience_lost)
+}
+
+// uint64 server_unix_ms = 6;
+inline void S_MyPlayer::clear_server_unix_ms() {
+  _impl_.server_unix_ms_ = uint64_t{0u};
+}
+inline uint64_t S_MyPlayer::_internal_server_unix_ms() const {
+  return _impl_.server_unix_ms_;
+}
+inline uint64_t S_MyPlayer::server_unix_ms() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_MyPlayer.server_unix_ms)
+  return _internal_server_unix_ms();
+}
+inline void S_MyPlayer::_internal_set_server_unix_ms(uint64_t value) {
+
+  _impl_.server_unix_ms_ = value;
+}
+inline void S_MyPlayer::set_server_unix_ms(uint64_t value) {
+  _internal_set_server_unix_ms(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_MyPlayer.server_unix_ms)
+}
+
+// bool debug_time = 7;
+inline void S_MyPlayer::clear_debug_time() {
+  _impl_.debug_time_ = false;
+}
+inline bool S_MyPlayer::_internal_debug_time() const {
+  return _impl_.debug_time_;
+}
+inline bool S_MyPlayer::debug_time() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_MyPlayer.debug_time)
+  return _internal_debug_time();
+}
+inline void S_MyPlayer::_internal_set_debug_time(bool value) {
+
+  _impl_.debug_time_ = value;
+}
+inline void S_MyPlayer::set_debug_time(bool value) {
+  _internal_set_debug_time(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_MyPlayer.debug_time)
+}
+
+// .Protocol.DebugWeather weather = 8;
+inline void S_MyPlayer::clear_weather() {
+  _impl_.weather_ = 0;
+}
+inline ::Protocol::DebugWeather S_MyPlayer::_internal_weather() const {
+  return static_cast< ::Protocol::DebugWeather >(_impl_.weather_);
+}
+inline ::Protocol::DebugWeather S_MyPlayer::weather() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_MyPlayer.weather)
+  return _internal_weather();
+}
+inline void S_MyPlayer::_internal_set_weather(::Protocol::DebugWeather value) {
+
+  _impl_.weather_ = value;
+}
+inline void S_MyPlayer::set_weather(::Protocol::DebugWeather value) {
+  _internal_set_weather(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_MyPlayer.weather)
 }
 
 // -------------------------------------------------------------------
@@ -7735,6 +8562,70 @@ S_Buy::inventory() const {
 
 // -------------------------------------------------------------------
 
+// S_Sleep
+
+// uint32 duration_ms = 1;
+inline void S_Sleep::clear_duration_ms() {
+  _impl_.duration_ms_ = 0u;
+}
+inline uint32_t S_Sleep::_internal_duration_ms() const {
+  return _impl_.duration_ms_;
+}
+inline uint32_t S_Sleep::duration_ms() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Sleep.duration_ms)
+  return _internal_duration_ms();
+}
+inline void S_Sleep::_internal_set_duration_ms(uint32_t value) {
+
+  _impl_.duration_ms_ = value;
+}
+inline void S_Sleep::set_duration_ms(uint32_t value) {
+  _internal_set_duration_ms(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Sleep.duration_ms)
+}
+
+// bool morning = 2;
+inline void S_Sleep::clear_morning() {
+  _impl_.morning_ = false;
+}
+inline bool S_Sleep::_internal_morning() const {
+  return _impl_.morning_;
+}
+inline bool S_Sleep::morning() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Sleep.morning)
+  return _internal_morning();
+}
+inline void S_Sleep::_internal_set_morning(bool value) {
+
+  _impl_.morning_ = value;
+}
+inline void S_Sleep::set_morning(bool value) {
+  _internal_set_morning(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Sleep.morning)
+}
+
+// uint64 world_ms = 3;
+inline void S_Sleep::clear_world_ms() {
+  _impl_.world_ms_ = uint64_t{0u};
+}
+inline uint64_t S_Sleep::_internal_world_ms() const {
+  return _impl_.world_ms_;
+}
+inline uint64_t S_Sleep::world_ms() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Sleep.world_ms)
+  return _internal_world_ms();
+}
+inline void S_Sleep::_internal_set_world_ms(uint64_t value) {
+
+  _impl_.world_ms_ = value;
+}
+inline void S_Sleep::set_world_ms(uint64_t value) {
+  _internal_set_world_ms(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Sleep.world_ms)
+}
+
+// -------------------------------------------------------------------
+
 // S_BedHeal
 
 // int32 amount = 1;
@@ -7919,6 +8810,66 @@ inline void ResidentStep::_internal_set_elapsed_ms(uint32_t value) {
 inline void ResidentStep::set_elapsed_ms(uint32_t value) {
   _internal_set_elapsed_ms(value);
   // @@protoc_insertion_point(field_set:Protocol.ResidentStep.elapsed_ms)
+}
+
+// bool hidden = 9;
+inline void ResidentStep::clear_hidden() {
+  _impl_.hidden_ = false;
+}
+inline bool ResidentStep::_internal_hidden() const {
+  return _impl_.hidden_;
+}
+inline bool ResidentStep::hidden() const {
+  // @@protoc_insertion_point(field_get:Protocol.ResidentStep.hidden)
+  return _internal_hidden();
+}
+inline void ResidentStep::_internal_set_hidden(bool value) {
+
+  _impl_.hidden_ = value;
+}
+inline void ResidentStep::set_hidden(bool value) {
+  _internal_set_hidden(value);
+  // @@protoc_insertion_point(field_set:Protocol.ResidentStep.hidden)
+}
+
+// bool seated = 10;
+inline void ResidentStep::clear_seated() {
+  _impl_.seated_ = false;
+}
+inline bool ResidentStep::_internal_seated() const {
+  return _impl_.seated_;
+}
+inline bool ResidentStep::seated() const {
+  // @@protoc_insertion_point(field_get:Protocol.ResidentStep.seated)
+  return _internal_seated();
+}
+inline void ResidentStep::_internal_set_seated(bool value) {
+
+  _impl_.seated_ = value;
+}
+inline void ResidentStep::set_seated(bool value) {
+  _internal_set_seated(value);
+  // @@protoc_insertion_point(field_set:Protocol.ResidentStep.seated)
+}
+
+// bool sleeping = 11;
+inline void ResidentStep::clear_sleeping() {
+  _impl_.sleeping_ = false;
+}
+inline bool ResidentStep::_internal_sleeping() const {
+  return _impl_.sleeping_;
+}
+inline bool ResidentStep::sleeping() const {
+  // @@protoc_insertion_point(field_get:Protocol.ResidentStep.sleeping)
+  return _internal_sleeping();
+}
+inline void ResidentStep::_internal_set_sleeping(bool value) {
+
+  _impl_.sleeping_ = value;
+}
+inline void ResidentStep::set_sleeping(bool value) {
+  _internal_set_sleeping(value);
+  // @@protoc_insertion_point(field_set:Protocol.ResidentStep.sleeping)
 }
 
 // -------------------------------------------------------------------
@@ -9453,6 +10404,12 @@ inline void S_SkillCast::set_duration_ms(uint32_t value) {
 
 // -------------------------------------------------------------------
 
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 
 // @@protoc_insertion_point(namespace_scope)
 
@@ -9460,6 +10417,11 @@ inline void S_SkillCast::set_duration_ms(uint32_t value) {
 
 PROTOBUF_NAMESPACE_OPEN
 
+template <> struct is_proto_enum< ::Protocol::DebugWeather> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::DebugWeather>() {
+  return ::Protocol::DebugWeather_descriptor();
+}
 template <> struct is_proto_enum< ::Protocol::ArcadeHand> : ::std::true_type {};
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::ArcadeHand>() {
