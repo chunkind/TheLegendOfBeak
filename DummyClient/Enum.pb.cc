@@ -44,13 +44,17 @@ const char descriptor_table_protodef_Enum_2eproto[] PROTOBUF_SECTION_VARIABLE(pr
   "_RIGHT\020\003*\211\001\n\022OBJECT_WEAPON_TYPE\022\033\n\027OBJEC"
   "T_WEAPON_TYPE_NONE\020\000\022\034\n\030OBJECT_WEAPON_TY"
   "PE_SWORD\020\001\022\034\n\030OBJECT_WEAPON_TYPE_STAFF\020\002"
-  "\022\032\n\026OBJECT_WEAPON_TYPE_BOW\020\003*Q\n\tITEM_TYP"
-  "E\022\022\n\016ITEM_TYPE_NONE\020\000\022\027\n\023ITEM_TYPE_HP_PO"
-  "TION\020\001\022\027\n\023ITEM_TYPE_MP_POTION\020\002b\006proto3"
+  "\022\032\n\026OBJECT_WEAPON_TYPE_BOW\020\003*\323\001\n\tITEM_TY"
+  "PE\022\022\n\016ITEM_TYPE_NONE\020\000\022\027\n\023ITEM_TYPE_HP_P"
+  "OTION\020\001\022\027\n\023ITEM_TYPE_MP_POTION\020\002\022\021\n\rITEM"
+  "_TYPE_ROD\020\003\022\025\n\021ITEM_TYPE_CRUCIAN\020\004\022\022\n\016IT"
+  "EM_TYPE_CARP\020\005\022\025\n\021ITEM_TYPE_CATFISH\020\006\022\023\n"
+  "\017ITEM_TYPE_SMELT\020\007\022\026\n\022ITEM_TYPE_MANDARIN"
+  "\020\010b\006proto3"
   ;
 static ::_pbi::once_flag descriptor_table_Enum_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_Enum_2eproto = {
-    false, false, 719, descriptor_table_protodef_Enum_2eproto,
+    false, false, 850, descriptor_table_protodef_Enum_2eproto,
     "Enum.proto",
     &descriptor_table_Enum_2eproto_once, nullptr, 0, 0,
     schemas, file_default_instances, TableStruct_Enum_2eproto::offsets,
@@ -154,6 +158,12 @@ bool ITEM_TYPE_IsValid(int value) {
     case 0:
     case 1:
     case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
       return true;
     default:
       return false;

@@ -49,6 +49,22 @@ struct C_EnterGameDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 C_EnterGameDefaultTypeInternal _C_EnterGame_default_instance_;
+PROTOBUF_CONSTEXPR FishRecord::FishRecord(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.item_)*/0
+  , /*decltype(_impl_.count_)*/0u
+  , /*decltype(_impl_.best_cm_)*/0u
+  , /*decltype(_impl_.imported_)*/0u
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct FishRecordDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR FishRecordDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~FishRecordDefaultTypeInternal() {}
+  union {
+    FishRecord _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 FishRecordDefaultTypeInternal _FishRecord_default_instance_;
 PROTOBUF_CONSTEXPR InventoryItem::InventoryItem(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.item_type_)*/0
@@ -86,7 +102,9 @@ PROTOBUF_CONSTEXPR S_Weather::S_Weather(
     /*decltype(_impl_.world_ms_)*/uint64_t{0u}
   , /*decltype(_impl_.cloud_permille_)*/0u
   , /*decltype(_impl_.intensity_permille_)*/0u
+  , /*decltype(_impl_.lightning_ms_)*/uint64_t{0u}
   , /*decltype(_impl_.snow_)*/false
+  , /*decltype(_impl_.storm_)*/false
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct S_WeatherDefaultTypeInternal {
   PROTOBUF_CONSTEXPR S_WeatherDefaultTypeInternal()
@@ -120,6 +138,7 @@ PROTOBUF_CONSTEXPR S_MyPlayer::S_MyPlayer(
     /*decltype(_impl_._has_bits_)*/{}
   , /*decltype(_impl_._cached_size_)*/{}
   , /*decltype(_impl_.inventory_)*/{}
+  , /*decltype(_impl_.fish_records_)*/{}
   , /*decltype(_impl_.info_)*/nullptr
   , /*decltype(_impl_.conditions_)*/nullptr
   , /*decltype(_impl_.experience_)*/0u
@@ -275,6 +294,7 @@ PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORIT
 PROTOBUF_CONSTEXPR C_Buy::C_Buy(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_.itemtype_)*/0
+  , /*decltype(_impl_.sell_)*/false
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct C_BuyDefaultTypeInternal {
   PROTOBUF_CONSTEXPR C_BuyDefaultTypeInternal()
@@ -592,6 +612,7 @@ PROTOBUF_CONSTEXPR SkillProgress::SkillProgress(
   , /*decltype(_impl_.ready_at_ms_)*/{}
   , /*decltype(_impl_._ready_at_ms_cached_byte_size_)*/{0}
   , /*decltype(_impl_.inventory_)*/{}
+  , /*decltype(_impl_.fish_records_)*/{}
   , /*decltype(_impl_.version_)*/0u
   , /*decltype(_impl_.experience_)*/0u
   , /*decltype(_impl_.money_)*/0
@@ -695,9 +716,63 @@ struct S_WorldDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 S_WorldDefaultTypeInternal _S_World_default_instance_;
+PROTOBUF_CONSTEXPR C_Fish::C_Fish(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.cast_id_)*/uint64_t{0u}
+  , /*decltype(_impl_.action_)*/0
+  , /*decltype(_impl_.dir_)*/0
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct C_FishDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR C_FishDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~C_FishDefaultTypeInternal() {}
+  union {
+    C_Fish _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 C_FishDefaultTypeInternal _C_Fish_default_instance_;
+PROTOBUF_CONSTEXPR S_Fish::S_Fish(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.player_id_)*/uint64_t{0u}
+  , /*decltype(_impl_.cast_id_)*/uint64_t{0u}
+  , /*decltype(_impl_.phase_)*/0
+  , /*decltype(_impl_.x_)*/0
+  , /*decltype(_impl_.y_)*/0
+  , /*decltype(_impl_.dir_)*/0
+  , /*decltype(_impl_.remaining_ms_)*/0u
+  , /*decltype(_impl_.item_)*/0
+  , /*decltype(_impl_.length_cm_)*/0u
+  , /*decltype(_impl_.together_)*/false
+  , /*decltype(_impl_.ice_)*/false
+  , /*decltype(_impl_.shadow_size_)*/0u
+  , /*decltype(_impl_.wait_ms_)*/0u
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct S_FishDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR S_FishDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~S_FishDefaultTypeInternal() {}
+  union {
+    S_Fish _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 S_FishDefaultTypeInternal _S_Fish_default_instance_;
+PROTOBUF_CONSTEXPR S_Catch::S_Catch(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.inventory_)*/{}
+  , /*decltype(_impl_.fish_records_)*/{}
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct S_CatchDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR S_CatchDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~S_CatchDefaultTypeInternal() {}
+  union {
+    S_Catch _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 S_CatchDefaultTypeInternal _S_Catch_default_instance_;
 }  // namespace Protocol
-static ::_pb::Metadata file_level_metadata_Protocol_2eproto[43];
-static const ::_pb::EnumDescriptor* file_level_enum_descriptors_Protocol_2eproto[4];
+static ::_pb::Metadata file_level_metadata_Protocol_2eproto[47];
+static const ::_pb::EnumDescriptor* file_level_enum_descriptors_Protocol_2eproto[6];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_Protocol_2eproto = nullptr;
 
 const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
@@ -717,6 +792,16 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::Protocol::C_EnterGame, _impl_.profile_id_),
   PROTOBUF_FIELD_OFFSET(::Protocol::C_EnterGame, _impl_.character_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::FishRecord, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::Protocol::FishRecord, _impl_.item_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::FishRecord, _impl_.count_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::FishRecord, _impl_.best_cm_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::FishRecord, _impl_.imported_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::InventoryItem, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -751,6 +836,8 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Weather, _impl_.cloud_permille_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Weather, _impl_.intensity_permille_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Weather, _impl_.snow_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Weather, _impl_.storm_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Weather, _impl_.lightning_ms_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_DebugWorld, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_DebugWorld, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -783,6 +870,7 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   PROTOBUF_FIELD_OFFSET(::Protocol::S_MyPlayer, _impl_.weather_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_MyPlayer, _impl_.day_of_year_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_MyPlayer, _impl_.conditions_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_MyPlayer, _impl_.fish_records_),
   ~0u,
   ~0u,
   ~0u,
@@ -792,6 +880,7 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   ~0u,
   ~0u,
   0,
+  ~0u,
   ~0u,
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::S_AddObject, _internal_metadata_),
@@ -872,6 +961,7 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   ~0u,  // no _weak_field_map_
   ~0u,  // no _inlined_string_donated_
   PROTOBUF_FIELD_OFFSET(::Protocol::C_Buy, _impl_.itemtype_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::C_Buy, _impl_.sell_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::C_UseItem, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1082,6 +1172,7 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   PROTOBUF_FIELD_OFFSET(::Protocol::SkillProgress, _impl_.mp_),
   PROTOBUF_FIELD_OFFSET(::Protocol::SkillProgress, _impl_.legacy_outfit_),
   PROTOBUF_FIELD_OFFSET(::Protocol::SkillProgress, _impl_.bottom_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::SkillProgress, _impl_.fish_records_),
   ~0u,
   ~0u,
   ~0u,
@@ -1098,6 +1189,7 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   8,
   9,
   10,
+  ~0u,
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::S_SkillCast, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1149,56 +1241,97 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   PROTOBUF_FIELD_OFFSET(::Protocol::S_World, _impl_.capacity_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_World, _impl_.host_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_World, _impl_.response_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::C_Fish, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::Protocol::C_Fish, _impl_.action_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::C_Fish, _impl_.cast_id_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::C_Fish, _impl_.dir_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.player_id_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.cast_id_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.phase_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.x_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.y_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.dir_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.remaining_ms_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.item_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.length_cm_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.together_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.ice_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.shadow_size_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.wait_ms_),
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Catch, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Catch, _impl_.inventory_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Catch, _impl_.fish_records_),
 };
 static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) = {
   { 0, -1, -1, sizeof(::Protocol::S_EnterGame)},
   { 8, -1, -1, sizeof(::Protocol::C_EnterGame)},
-  { 16, -1, -1, sizeof(::Protocol::InventoryItem)},
-  { 24, 35, -1, sizeof(::Protocol::C_DebugWorld)},
-  { 40, -1, -1, sizeof(::Protocol::S_Weather)},
-  { 50, 61, -1, sizeof(::Protocol::S_DebugWorld)},
-  { 66, 82, -1, sizeof(::Protocol::S_MyPlayer)},
-  { 92, -1, -1, sizeof(::Protocol::S_AddObject)},
-  { 99, -1, -1, sizeof(::Protocol::S_RemoveObject)},
-  { 106, -1, -1, sizeof(::Protocol::C_RemoveObject)},
-  { 113, -1, -1, sizeof(::Protocol::C_Move)},
-  { 120, -1, -1, sizeof(::Protocol::S_Move)},
-  { 127, -1, -1, sizeof(::Protocol::C_Attack)},
-  { 134, -1, -1, sizeof(::Protocol::S_Attack)},
-  { 142, -1, -1, sizeof(::Protocol::C_Attack_Arrow)},
-  { 149, -1, -1, sizeof(::Protocol::S_Attack_Arrow)},
-  { 156, -1, -1, sizeof(::Protocol::A_ObjectWeaponChange)},
-  { 164, -1, -1, sizeof(::Protocol::C_Buy)},
-  { 171, -1, -1, sizeof(::Protocol::C_UseItem)},
-  { 178, -1, -1, sizeof(::Protocol::S_UseItem)},
-  { 187, -1, -1, sizeof(::Protocol::S_PlayerHeal)},
-  { 195, -1, -1, sizeof(::Protocol::S_Buy)},
-  { 205, 216, -1, sizeof(::Protocol::S_Sleep)},
-  { 221, -1, -1, sizeof(::Protocol::S_BedHeal)},
-  { 228, -1, -1, sizeof(::Protocol::ResidentStep)},
-  { 245, -1, -1, sizeof(::Protocol::S_ResidentSteps)},
-  { 253, -1, -1, sizeof(::Protocol::C_ResidentTalk)},
-  { 261, -1, -1, sizeof(::Protocol::S_ResidentTalk)},
-  { 270, -1, -1, sizeof(::Protocol::S_HomeDoor)},
-  { 277, -1, -1, sizeof(::Protocol::C_ArcadePlay)},
-  { 286, -1, -1, sizeof(::Protocol::S_ArcadePlay)},
-  { 300, -1, -1, sizeof(::Protocol::S_MonsterReward)},
-  { 309, -1, -1, sizeof(::Protocol::S_LevelUp)},
-  { 317, -1, -1, sizeof(::Protocol::C_Equip)},
-  { 327, -1, -1, sizeof(::Protocol::S_Equipment)},
-  { 339, -1, -1, sizeof(::Protocol::C_Skill)},
-  { 348, -1, -1, sizeof(::Protocol::S_SkillState)},
-  { 359, 381, -1, sizeof(::Protocol::SkillProgress)},
-  { 397, -1, -1, sizeof(::Protocol::S_SkillCast)},
-  { 407, -1, -1, sizeof(::Protocol::C_CharacterPreview)},
-  { 415, -1, -1, sizeof(::Protocol::S_CharacterPreview)},
-  { 427, -1, -1, sizeof(::Protocol::C_World)},
-  { 435, -1, -1, sizeof(::Protocol::S_World)},
+  { 16, -1, -1, sizeof(::Protocol::FishRecord)},
+  { 26, -1, -1, sizeof(::Protocol::InventoryItem)},
+  { 34, 45, -1, sizeof(::Protocol::C_DebugWorld)},
+  { 50, -1, -1, sizeof(::Protocol::S_Weather)},
+  { 62, 73, -1, sizeof(::Protocol::S_DebugWorld)},
+  { 78, 95, -1, sizeof(::Protocol::S_MyPlayer)},
+  { 106, -1, -1, sizeof(::Protocol::S_AddObject)},
+  { 113, -1, -1, sizeof(::Protocol::S_RemoveObject)},
+  { 120, -1, -1, sizeof(::Protocol::C_RemoveObject)},
+  { 127, -1, -1, sizeof(::Protocol::C_Move)},
+  { 134, -1, -1, sizeof(::Protocol::S_Move)},
+  { 141, -1, -1, sizeof(::Protocol::C_Attack)},
+  { 148, -1, -1, sizeof(::Protocol::S_Attack)},
+  { 156, -1, -1, sizeof(::Protocol::C_Attack_Arrow)},
+  { 163, -1, -1, sizeof(::Protocol::S_Attack_Arrow)},
+  { 170, -1, -1, sizeof(::Protocol::A_ObjectWeaponChange)},
+  { 178, -1, -1, sizeof(::Protocol::C_Buy)},
+  { 186, -1, -1, sizeof(::Protocol::C_UseItem)},
+  { 193, -1, -1, sizeof(::Protocol::S_UseItem)},
+  { 202, -1, -1, sizeof(::Protocol::S_PlayerHeal)},
+  { 210, -1, -1, sizeof(::Protocol::S_Buy)},
+  { 220, 231, -1, sizeof(::Protocol::S_Sleep)},
+  { 236, -1, -1, sizeof(::Protocol::S_BedHeal)},
+  { 243, -1, -1, sizeof(::Protocol::ResidentStep)},
+  { 260, -1, -1, sizeof(::Protocol::S_ResidentSteps)},
+  { 268, -1, -1, sizeof(::Protocol::C_ResidentTalk)},
+  { 276, -1, -1, sizeof(::Protocol::S_ResidentTalk)},
+  { 285, -1, -1, sizeof(::Protocol::S_HomeDoor)},
+  { 292, -1, -1, sizeof(::Protocol::C_ArcadePlay)},
+  { 301, -1, -1, sizeof(::Protocol::S_ArcadePlay)},
+  { 315, -1, -1, sizeof(::Protocol::S_MonsterReward)},
+  { 324, -1, -1, sizeof(::Protocol::S_LevelUp)},
+  { 332, -1, -1, sizeof(::Protocol::C_Equip)},
+  { 342, -1, -1, sizeof(::Protocol::S_Equipment)},
+  { 354, -1, -1, sizeof(::Protocol::C_Skill)},
+  { 363, -1, -1, sizeof(::Protocol::S_SkillState)},
+  { 374, 397, -1, sizeof(::Protocol::SkillProgress)},
+  { 414, -1, -1, sizeof(::Protocol::S_SkillCast)},
+  { 424, -1, -1, sizeof(::Protocol::C_CharacterPreview)},
+  { 432, -1, -1, sizeof(::Protocol::S_CharacterPreview)},
+  { 444, -1, -1, sizeof(::Protocol::C_World)},
+  { 452, -1, -1, sizeof(::Protocol::S_World)},
+  { 465, -1, -1, sizeof(::Protocol::C_Fish)},
+  { 474, -1, -1, sizeof(::Protocol::S_Fish)},
+  { 493, -1, -1, sizeof(::Protocol::S_Catch)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
   &::Protocol::_S_EnterGame_default_instance_._instance,
   &::Protocol::_C_EnterGame_default_instance_._instance,
+  &::Protocol::_FishRecord_default_instance_._instance,
   &::Protocol::_InventoryItem_default_instance_._instance,
   &::Protocol::_C_DebugWorld_default_instance_._instance,
   &::Protocol::_S_Weather_default_instance_._instance,
@@ -1240,6 +1373,9 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::Protocol::_S_CharacterPreview_default_instance_._instance,
   &::Protocol::_C_World_default_instance_._instance,
   &::Protocol::_S_World_default_instance_._instance,
+  &::Protocol::_C_Fish_default_instance_._instance,
+  &::Protocol::_S_Fish_default_instance_._instance,
+  &::Protocol::_S_Catch_default_instance_._instance,
 };
 
 const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABLE(protodesc_cold) =
@@ -1247,130 +1383,155 @@ const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABL
   "Struct.proto\"1\n\013S_EnterGame\022\017\n\007success\030\001"
   " \001(\010\022\021\n\taccountId\030\002 \001(\004\"O\n\013C_EnterGame\022\022"
   "\n\nprofile_id\030\001 \001(\014\022,\n\tcharacter\030\002 \001(\0162\031."
-  "Protocol.PlayerCharacter\"F\n\rInventoryIte"
-  "m\022&\n\titem_type\030\001 \001(\0162\023.Protocol.ITEM_TYP"
-  "E\022\r\n\005count\030\002 \001(\r\"\340\001\n\014C_DebugWorld\022\032\n\rmin"
-  "ute_of_day\030\001 \001(\rH\000\210\001\001\022\022\n\nreset_time\030\002 \001("
-  "\010\022,\n\007weather\030\003 \001(\0162\026.Protocol.DebugWeath"
-  "erH\001\210\001\001\022\030\n\013day_of_year\030\004 \001(\rH\002\210\001\001\022\031\n\014min"
-  "ute_delta\030\005 \001(\021H\003\210\001\001B\020\n\016_minute_of_dayB\n"
-  "\n\010_weatherB\016\n\014_day_of_yearB\017\n\r_minute_de"
-  "lta\"_\n\tS_Weather\022\020\n\010world_ms\030\001 \001(\004\022\026\n\016cl"
-  "oud_permille\030\002 \001(\r\022\032\n\022intensity_permille"
-  "\030\003 \001(\r\022\014\n\004snow\030\004 \001(\010\"\260\001\n\014S_DebugWorld\022\020\n"
-  "\010world_ms\030\001 \001(\004\022\022\n\ndebug_time\030\002 \001(\010\022\'\n\007w"
-  "eather\030\003 \001(\0162\026.Protocol.DebugWeather\022\030\n\013"
-  "day_of_year\030\004 \001(\rH\000\210\001\001\022\'\n\nconditions\030\005 \001"
-  "(\0132\023.Protocol.S_WeatherB\016\n\014_day_of_year\""
-  "\302\002\n\nS_MyPlayer\022\"\n\004info\030\001 \001(\0132\024.Protocol."
-  "ObjectInfo\022*\n\tinventory\030\002 \003(\0132\027.Protocol"
-  ".InventoryItem\022\022\n\nexperience\030\003 \001(\r\022\017\n\007re"
-  "vived\030\004 \001(\010\022\027\n\017experience_lost\030\005 \001(\r\022\026\n\016"
-  "server_unix_ms\030\006 \001(\004\022\022\n\ndebug_time\030\007 \001(\010"
-  "\022\'\n\007weather\030\010 \001(\0162\026.Protocol.DebugWeathe"
-  "r\022\030\n\013day_of_year\030\t \001(\rH\000\210\001\001\022\'\n\ncondition"
-  "s\030\n \001(\0132\023.Protocol.S_WeatherB\016\n\014_day_of_"
-  "year\"4\n\013S_AddObject\022%\n\007objects\030\001 \003(\0132\024.P"
-  "rotocol.ObjectInfo\"\035\n\016S_RemoveObject\022\013\n\003"
-  "ids\030\001 \003(\004\"\035\n\016C_RemoveObject\022\013\n\003ids\030\001 \003(\004"
-  "\",\n\006C_Move\022\"\n\004info\030\001 \001(\0132\024.Protocol.Obje"
-  "ctInfo\",\n\006S_Move\022\"\n\004info\030\001 \001(\0132\024.Protoco"
-  "l.ObjectInfo\".\n\010C_Attack\022\"\n\004info\030\001 \001(\0132\024"
-  ".Protocol.AttackInfo\"C\n\010S_Attack\022\"\n\004info"
-  "\030\001 \001(\0132\024.Protocol.ObjectInfo\022\023\n\013monster_"
-  "hit\030\002 \001(\010\"9\n\016C_Attack_Arrow\022\'\n\004info\030\001 \001("
-  "\0132\031.Protocol.AttackArrowInfo\"9\n\016S_Attack"
-  "_Arrow\022\'\n\004info\030\001 \001(\0132\031.Protocol.AttackAr"
-  "rowInfo\"U\n\024A_ObjectWeaponChange\022\020\n\010objec"
-  "tId\030\001 \001(\004\022+\n\005state\030\002 \001(\0162\034.Protocol.OBJE"
-  "CT_WEAPON_TYPE\".\n\005C_Buy\022%\n\010itemType\030\001 \001("
-  "\0162\023.Protocol.ITEM_TYPE\"\036\n\tC_UseItem\022\021\n\ts"
-  "lotIndex\030\001 \001(\r\"o\n\tS_UseItem\022\017\n\007success\030\001"
-  " \001(\010\022%\n\010itemType\030\002 \001(\0162\023.Protocol.ITEM_T"
-  "YPE\022*\n\tinventory\030\003 \003(\0132\027.Protocol.Invent"
-  "oryItem\"0\n\014S_PlayerHeal\022\020\n\010objectId\030\001 \001("
-  "\004\022\016\n\006amount\030\002 \001(\005\"z\n\005S_Buy\022\017\n\007success\030\001 "
-  "\001(\010\022%\n\010itemType\030\002 \001(\0162\023.Protocol.ITEM_TY"
-  "PE\022\r\n\005money\030\003 \001(\005\022*\n\tinventory\030\004 \003(\0132\027.P"
-  "rotocol.InventoryItem\"\224\001\n\007S_Sleep\022\023\n\013dur"
-  "ation_ms\030\001 \001(\r\022\017\n\007morning\030\002 \001(\010\022\020\n\010world"
-  "_ms\030\003 \001(\004\022\030\n\013day_of_year\030\004 \001(\rH\000\210\001\001\022\'\n\nc"
-  "onditions\030\005 \001(\0132\023.Protocol.S_WeatherB\016\n\014"
-  "_day_of_year\"\033\n\tS_BedHeal\022\016\n\006amount\030\001 \001("
-  "\005\"\310\001\n\014ResidentStep\022\n\n\002id\030\001 \001(\r\022\t\n\001x\030\002 \001("
-  "\005\022\t\n\001y\030\003 \001(\005\022\014\n\004to_x\030\004 \001(\005\022\014\n\004to_y\030\005 \001(\005"
-  "\022\037\n\003dir\030\006 \001(\0162\022.Protocol.DIR_TYPE\022\023\n\013dur"
-  "ation_ms\030\007 \001(\r\022\022\n\nelapsed_ms\030\010 \001(\r\022\016\n\006hi"
-  "dden\030\t \001(\010\022\016\n\006seated\030\n \001(\010\022\020\n\010sleeping\030\013"
-  " \001(\010\"H\n\017S_ResidentSteps\022\016\n\006map_id\030\001 \001(\r\022"
-  "%\n\005steps\030\002 \003(\0132\026.Protocol.ResidentStep\"4"
-  "\n\016C_ResidentTalk\022\023\n\013resident_id\030\001 \001(\r\022\r\n"
-  "\005close\030\002 \001(\010\"C\n\016S_ResidentTalk\022\023\n\013reside"
-  "nt_id\030\001 \001(\r\022\016\n\006active\030\002 \001(\010\022\014\n\004busy\030\003 \001("
-  "\010\" \n\nS_HomeDoor\022\022\n\nelapsed_ms\030\001 \001(\r\"U\n\014C"
-  "_ArcadePlay\022\022\n\nrequest_id\030\001 \001(\004\022\r\n\005round"
-  "\030\002 \001(\r\022\"\n\004hand\030\003 \001(\0162\024.Protocol.ArcadeHa"
-  "nd\"\247\001\n\014S_ArcadePlay\022\022\n\nrequest_id\030\001 \001(\004\022"
-  "\017\n\007success\030\002 \001(\010\022\r\n\005money\030\003 \001(\005\022\r\n\005round"
-  "\030\004 \001(\r\022&\n\010cpu_hand\030\005 \001(\0162\024.Protocol.Arca"
-  "deHand\022\014\n\004wins\030\006 \001(\r\022\016\n\006losses\030\007 \001(\r\022\016\n\006"
-  "reward\030\010 \001(\005\"G\n\017S_MonsterReward\022\021\n\tplaye"
-  "r_id\030\001 \001(\004\022\022\n\nexperience\030\002 \001(\r\022\r\n\005money\030"
-  "\003 \001(\005\"-\n\tS_LevelUp\022\021\n\tplayer_id\030\001 \001(\004\022\r\n"
-  "\005level\030\002 \001(\r\"\206\001\n\007C_Equip\022$\n\006weapon\030\001 \001(\016"
-  "2\022.Protocol.GearItemH\000\022!\n\003top\030\002 \001(\0162\022.Pr"
-  "otocol.GearItemH\000\022$\n\006bottom\030\004 \001(\0162\022.Prot"
-  "ocol.GearItemH\000B\006\n\004slotJ\004\010\003\020\004\"\260\001\n\013S_Equi"
-  "pment\022\021\n\tplayer_id\030\001 \001(\004\022\"\n\006weapon\030\002 \001(\016"
-  "2\022.Protocol.GearItem\022\037\n\003top\030\003 \001(\0162\022.Prot"
-  "ocol.GearItem\022\016\n\006attack\030\004 \001(\005\022\017\n\007defence"
-  "\030\005 \001(\005\022\"\n\006bottom\030\007 \001(\0162\022.Protocol.GearIt"
-  "emJ\004\010\006\020\007\"J\n\007C_Skill\022\r\n\005skill\030\001 \001(\r\022\017\n\007up"
-  "grade\030\002 \001(\010\022\037\n\003dir\030\003 \001(\0162\022.Protocol.DIR_"
-  "TYPE\"i\n\014S_SkillState\022\n\n\002mp\030\001 \001(\005\022\r\n\005rank"
-  "s\030\002 \003(\r\022\024\n\014remaining_ms\030\003 \003(\r\022\016\n\006points\030"
-  "\004 \001(\005\022\030\n\020save_unavailable\030\005 \001(\010\"\264\004\n\rSkil"
-  "lProgress\022\017\n\007version\030\001 \001(\r\022\022\n\nexperience"
-  "\030\002 \001(\r\022\r\n\005ranks\030\003 \003(\r\022\023\n\013ready_at_ms\030\004 \003"
-  "(\004\022\022\n\005money\030\005 \001(\005H\000\210\001\001\022*\n\tinventory\030\006 \003("
-  "\0132\027.Protocol.InventoryItem\022\'\n\006weapon\030\007 \001"
-  "(\0162\022.Protocol.GearItemH\001\210\001\001\022$\n\003top\030\010 \001(\016"
-  "2\022.Protocol.GearItemH\002\210\001\001\022\023\n\006map_id\030\t \001("
-  "\rH\003\210\001\001\022\022\n\005pos_x\030\n \001(\005H\004\210\001\001\022\022\n\005pos_y\030\013 \001("
-  "\005H\005\210\001\001\022$\n\003dir\030\014 \001(\0162\022.Protocol.DIR_TYPEH"
-  "\006\210\001\001\022\017\n\002hp\030\r \001(\005H\007\210\001\001\022\017\n\002mp\030\016 \001(\005H\010\210\001\001\022."
-  "\n\rlegacy_outfit\030\017 \001(\0162\022.Protocol.GearIte"
-  "mH\t\210\001\001\022\'\n\006bottom\030\020 \001(\0162\022.Protocol.GearIt"
-  "emH\n\210\001\001B\010\n\006_moneyB\t\n\007_weaponB\006\n\004_topB\t\n\007"
-  "_map_idB\010\n\006_pos_xB\010\n\006_pos_yB\006\n\004_dirB\005\n\003_"
-  "hpB\005\n\003_mpB\020\n\016_legacy_outfitB\t\n\007_bottom\"e"
-  "\n\013S_SkillCast\022\021\n\tplayer_id\030\001 \001(\004\022\r\n\005skil"
-  "l\030\002 \001(\r\022\037\n\003dir\030\003 \001(\0162\022.Protocol.DIR_TYPE"
-  "\022\023\n\013duration_ms\030\004 \001(\r\"V\n\022C_CharacterPrev"
-  "iew\022\022\n\nprofile_id\030\001 \001(\014\022,\n\tcharacter\030\002 \001"
-  "(\0162\031.Protocol.PlayerCharacter\"\315\001\n\022S_Char"
-  "acterPreview\022,\n\tcharacter\030\001 \001(\0162\031.Protoc"
-  "ol.PlayerCharacter\022\r\n\005level\030\002 \001(\r\022\"\n\006wea"
-  "pon\030\003 \001(\0162\022.Protocol.GearItem\022\037\n\003top\030\004 \001"
-  "(\0162\022.Protocol.GearItem\022\"\n\006bottom\030\005 \001(\0162\022"
-  ".Protocol.GearItem\022\021\n\tavailable\030\006 \001(\010\">\n"
-  "\007C_World\022%\n\006action\030\001 \001(\0162\025.Protocol.Worl"
-  "dAction\022\014\n\004code\030\002 \001(\t\"\256\001\n\007S_World\022\020\n\010vis"
-  "iting\030\001 \001(\010\022\014\n\004code\030\002 \001(\t\022\017\n\007players\030\003 \001"
-  "(\r\022%\n\006result\030\004 \001(\0162\025.Protocol.WorldResul"
-  "t\022\020\n\010capacity\030\005 \001(\r\022\'\n\004host\030\006 \001(\0162\031.Prot"
-  "ocol.PlayerCharacter\022\020\n\010response\030\007 \001(\010*W"
-  "\n\014DebugWeather\022\020\n\014WEATHER_AUTO\020\000\022\021\n\rWEAT"
-  "HER_CLEAR\020\001\022\020\n\014WEATHER_RAIN\020\002\022\020\n\014WEATHER"
-  "_SNOW\020\003*U\n\nArcadeHand\022\017\n\013ARCADE_NONE\020\000\022\023"
-  "\n\017ARCADE_SCISSORS\020\001\022\017\n\013ARCADE_ROCK\020\002\022\020\n\014"
-  "ARCADE_PAPER\020\003*c\n\013WorldAction\022\021\n\rWORLD_U"
-  "NKNOWN\020\000\022\016\n\nWORLD_OPEN\020\001\022\017\n\013WORLD_CLOSE\020"
-  "\002\022\016\n\nWORLD_JOIN\020\003\022\020\n\014WORLD_RETURN\020\004*\213\001\n\013"
-  "WorldResult\022\014\n\010WORLD_OK\020\000\022\021\n\rWORLD_INVAL"
-  "ID\020\001\022\016\n\nWORLD_FULL\020\002\022\016\n\nWORLD_BUSY\020\003\022\023\n\017"
-  "WORLD_HOST_LEFT\020\004\022\017\n\013WORLD_RETRY\020\005\022\025\n\021WO"
-  "RLD_UNAVAILABLE\020\006b\006proto3"
+  "Protocol.PlayerCharacter\"a\n\nFishRecord\022!"
+  "\n\004item\030\001 \001(\0162\023.Protocol.ITEM_TYPE\022\r\n\005cou"
+  "nt\030\002 \001(\r\022\017\n\007best_cm\030\003 \001(\r\022\020\n\010imported\030\004 "
+  "\001(\r\"F\n\rInventoryItem\022&\n\titem_type\030\001 \001(\0162"
+  "\023.Protocol.ITEM_TYPE\022\r\n\005count\030\002 \001(\r\"\340\001\n\014"
+  "C_DebugWorld\022\032\n\rminute_of_day\030\001 \001(\rH\000\210\001\001"
+  "\022\022\n\nreset_time\030\002 \001(\010\022,\n\007weather\030\003 \001(\0162\026."
+  "Protocol.DebugWeatherH\001\210\001\001\022\030\n\013day_of_yea"
+  "r\030\004 \001(\rH\002\210\001\001\022\031\n\014minute_delta\030\005 \001(\021H\003\210\001\001B"
+  "\020\n\016_minute_of_dayB\n\n\010_weatherB\016\n\014_day_of"
+  "_yearB\017\n\r_minute_delta\"\204\001\n\tS_Weather\022\020\n\010"
+  "world_ms\030\001 \001(\004\022\026\n\016cloud_permille\030\002 \001(\r\022\032"
+  "\n\022intensity_permille\030\003 \001(\r\022\014\n\004snow\030\004 \001(\010"
+  "\022\r\n\005storm\030\005 \001(\010\022\024\n\014lightning_ms\030\006 \001(\004\"\260\001"
+  "\n\014S_DebugWorld\022\020\n\010world_ms\030\001 \001(\004\022\022\n\ndebu"
+  "g_time\030\002 \001(\010\022\'\n\007weather\030\003 \001(\0162\026.Protocol"
+  ".DebugWeather\022\030\n\013day_of_year\030\004 \001(\rH\000\210\001\001\022"
+  "\'\n\nconditions\030\005 \001(\0132\023.Protocol.S_Weather"
+  "B\016\n\014_day_of_year\"\356\002\n\nS_MyPlayer\022\"\n\004info\030"
+  "\001 \001(\0132\024.Protocol.ObjectInfo\022*\n\tinventory"
+  "\030\002 \003(\0132\027.Protocol.InventoryItem\022\022\n\nexper"
+  "ience\030\003 \001(\r\022\017\n\007revived\030\004 \001(\010\022\027\n\017experien"
+  "ce_lost\030\005 \001(\r\022\026\n\016server_unix_ms\030\006 \001(\004\022\022\n"
+  "\ndebug_time\030\007 \001(\010\022\'\n\007weather\030\010 \001(\0162\026.Pro"
+  "tocol.DebugWeather\022\030\n\013day_of_year\030\t \001(\rH"
+  "\000\210\001\001\022\'\n\nconditions\030\n \001(\0132\023.Protocol.S_We"
+  "ather\022*\n\014fish_records\030\013 \003(\0132\024.Protocol.F"
+  "ishRecordB\016\n\014_day_of_year\"4\n\013S_AddObject"
+  "\022%\n\007objects\030\001 \003(\0132\024.Protocol.ObjectInfo\""
+  "\035\n\016S_RemoveObject\022\013\n\003ids\030\001 \003(\004\"\035\n\016C_Remo"
+  "veObject\022\013\n\003ids\030\001 \003(\004\",\n\006C_Move\022\"\n\004info\030"
+  "\001 \001(\0132\024.Protocol.ObjectInfo\",\n\006S_Move\022\"\n"
+  "\004info\030\001 \001(\0132\024.Protocol.ObjectInfo\".\n\010C_A"
+  "ttack\022\"\n\004info\030\001 \001(\0132\024.Protocol.AttackInf"
+  "o\"C\n\010S_Attack\022\"\n\004info\030\001 \001(\0132\024.Protocol.O"
+  "bjectInfo\022\023\n\013monster_hit\030\002 \001(\010\"9\n\016C_Atta"
+  "ck_Arrow\022\'\n\004info\030\001 \001(\0132\031.Protocol.Attack"
+  "ArrowInfo\"9\n\016S_Attack_Arrow\022\'\n\004info\030\001 \001("
+  "\0132\031.Protocol.AttackArrowInfo\"U\n\024A_Object"
+  "WeaponChange\022\020\n\010objectId\030\001 \001(\004\022+\n\005state\030"
+  "\002 \001(\0162\034.Protocol.OBJECT_WEAPON_TYPE\"<\n\005C"
+  "_Buy\022%\n\010itemType\030\001 \001(\0162\023.Protocol.ITEM_T"
+  "YPE\022\014\n\004sell\030\002 \001(\010\"\036\n\tC_UseItem\022\021\n\tslotIn"
+  "dex\030\001 \001(\r\"o\n\tS_UseItem\022\017\n\007success\030\001 \001(\010\022"
+  "%\n\010itemType\030\002 \001(\0162\023.Protocol.ITEM_TYPE\022*"
+  "\n\tinventory\030\003 \003(\0132\027.Protocol.InventoryIt"
+  "em\"0\n\014S_PlayerHeal\022\020\n\010objectId\030\001 \001(\004\022\016\n\006"
+  "amount\030\002 \001(\005\"z\n\005S_Buy\022\017\n\007success\030\001 \001(\010\022%"
+  "\n\010itemType\030\002 \001(\0162\023.Protocol.ITEM_TYPE\022\r\n"
+  "\005money\030\003 \001(\005\022*\n\tinventory\030\004 \003(\0132\027.Protoc"
+  "ol.InventoryItem\"\224\001\n\007S_Sleep\022\023\n\013duration"
+  "_ms\030\001 \001(\r\022\017\n\007morning\030\002 \001(\010\022\020\n\010world_ms\030\003"
+  " \001(\004\022\030\n\013day_of_year\030\004 \001(\rH\000\210\001\001\022\'\n\ncondit"
+  "ions\030\005 \001(\0132\023.Protocol.S_WeatherB\016\n\014_day_"
+  "of_year\"\033\n\tS_BedHeal\022\016\n\006amount\030\001 \001(\005\"\310\001\n"
+  "\014ResidentStep\022\n\n\002id\030\001 \001(\r\022\t\n\001x\030\002 \001(\005\022\t\n\001"
+  "y\030\003 \001(\005\022\014\n\004to_x\030\004 \001(\005\022\014\n\004to_y\030\005 \001(\005\022\037\n\003d"
+  "ir\030\006 \001(\0162\022.Protocol.DIR_TYPE\022\023\n\013duration"
+  "_ms\030\007 \001(\r\022\022\n\nelapsed_ms\030\010 \001(\r\022\016\n\006hidden\030"
+  "\t \001(\010\022\016\n\006seated\030\n \001(\010\022\020\n\010sleeping\030\013 \001(\010\""
+  "H\n\017S_ResidentSteps\022\016\n\006map_id\030\001 \001(\r\022%\n\005st"
+  "eps\030\002 \003(\0132\026.Protocol.ResidentStep\"4\n\016C_R"
+  "esidentTalk\022\023\n\013resident_id\030\001 \001(\r\022\r\n\005clos"
+  "e\030\002 \001(\010\"C\n\016S_ResidentTalk\022\023\n\013resident_id"
+  "\030\001 \001(\r\022\016\n\006active\030\002 \001(\010\022\014\n\004busy\030\003 \001(\010\" \n\n"
+  "S_HomeDoor\022\022\n\nelapsed_ms\030\001 \001(\r\"U\n\014C_Arca"
+  "dePlay\022\022\n\nrequest_id\030\001 \001(\004\022\r\n\005round\030\002 \001("
+  "\r\022\"\n\004hand\030\003 \001(\0162\024.Protocol.ArcadeHand\"\247\001"
+  "\n\014S_ArcadePlay\022\022\n\nrequest_id\030\001 \001(\004\022\017\n\007su"
+  "ccess\030\002 \001(\010\022\r\n\005money\030\003 \001(\005\022\r\n\005round\030\004 \001("
+  "\r\022&\n\010cpu_hand\030\005 \001(\0162\024.Protocol.ArcadeHan"
+  "d\022\014\n\004wins\030\006 \001(\r\022\016\n\006losses\030\007 \001(\r\022\016\n\006rewar"
+  "d\030\010 \001(\005\"G\n\017S_MonsterReward\022\021\n\tplayer_id\030"
+  "\001 \001(\004\022\022\n\nexperience\030\002 \001(\r\022\r\n\005money\030\003 \001(\005"
+  "\"-\n\tS_LevelUp\022\021\n\tplayer_id\030\001 \001(\004\022\r\n\005leve"
+  "l\030\002 \001(\r\"\206\001\n\007C_Equip\022$\n\006weapon\030\001 \001(\0162\022.Pr"
+  "otocol.GearItemH\000\022!\n\003top\030\002 \001(\0162\022.Protoco"
+  "l.GearItemH\000\022$\n\006bottom\030\004 \001(\0162\022.Protocol."
+  "GearItemH\000B\006\n\004slotJ\004\010\003\020\004\"\260\001\n\013S_Equipment"
+  "\022\021\n\tplayer_id\030\001 \001(\004\022\"\n\006weapon\030\002 \001(\0162\022.Pr"
+  "otocol.GearItem\022\037\n\003top\030\003 \001(\0162\022.Protocol."
+  "GearItem\022\016\n\006attack\030\004 \001(\005\022\017\n\007defence\030\005 \001("
+  "\005\022\"\n\006bottom\030\007 \001(\0162\022.Protocol.GearItemJ\004\010"
+  "\006\020\007\"J\n\007C_Skill\022\r\n\005skill\030\001 \001(\r\022\017\n\007upgrade"
+  "\030\002 \001(\010\022\037\n\003dir\030\003 \001(\0162\022.Protocol.DIR_TYPE\""
+  "i\n\014S_SkillState\022\n\n\002mp\030\001 \001(\005\022\r\n\005ranks\030\002 \003"
+  "(\r\022\024\n\014remaining_ms\030\003 \003(\r\022\016\n\006points\030\004 \001(\005"
+  "\022\030\n\020save_unavailable\030\005 \001(\010\"\340\004\n\rSkillProg"
+  "ress\022\017\n\007version\030\001 \001(\r\022\022\n\nexperience\030\002 \001("
+  "\r\022\r\n\005ranks\030\003 \003(\r\022\023\n\013ready_at_ms\030\004 \003(\004\022\022\n"
+  "\005money\030\005 \001(\005H\000\210\001\001\022*\n\tinventory\030\006 \003(\0132\027.P"
+  "rotocol.InventoryItem\022\'\n\006weapon\030\007 \001(\0162\022."
+  "Protocol.GearItemH\001\210\001\001\022$\n\003top\030\010 \001(\0162\022.Pr"
+  "otocol.GearItemH\002\210\001\001\022\023\n\006map_id\030\t \001(\rH\003\210\001"
+  "\001\022\022\n\005pos_x\030\n \001(\005H\004\210\001\001\022\022\n\005pos_y\030\013 \001(\005H\005\210\001"
+  "\001\022$\n\003dir\030\014 \001(\0162\022.Protocol.DIR_TYPEH\006\210\001\001\022"
+  "\017\n\002hp\030\r \001(\005H\007\210\001\001\022\017\n\002mp\030\016 \001(\005H\010\210\001\001\022.\n\rleg"
+  "acy_outfit\030\017 \001(\0162\022.Protocol.GearItemH\t\210\001"
+  "\001\022\'\n\006bottom\030\020 \001(\0162\022.Protocol.GearItemH\n\210"
+  "\001\001\022*\n\014fish_records\030\021 \003(\0132\024.Protocol.Fish"
+  "RecordB\010\n\006_moneyB\t\n\007_weaponB\006\n\004_topB\t\n\007_"
+  "map_idB\010\n\006_pos_xB\010\n\006_pos_yB\006\n\004_dirB\005\n\003_h"
+  "pB\005\n\003_mpB\020\n\016_legacy_outfitB\t\n\007_bottom\"e\n"
+  "\013S_SkillCast\022\021\n\tplayer_id\030\001 \001(\004\022\r\n\005skill"
+  "\030\002 \001(\r\022\037\n\003dir\030\003 \001(\0162\022.Protocol.DIR_TYPE\022"
+  "\023\n\013duration_ms\030\004 \001(\r\"V\n\022C_CharacterPrevi"
+  "ew\022\022\n\nprofile_id\030\001 \001(\014\022,\n\tcharacter\030\002 \001("
+  "\0162\031.Protocol.PlayerCharacter\"\315\001\n\022S_Chara"
+  "cterPreview\022,\n\tcharacter\030\001 \001(\0162\031.Protoco"
+  "l.PlayerCharacter\022\r\n\005level\030\002 \001(\r\022\"\n\006weap"
+  "on\030\003 \001(\0162\022.Protocol.GearItem\022\037\n\003top\030\004 \001("
+  "\0162\022.Protocol.GearItem\022\"\n\006bottom\030\005 \001(\0162\022."
+  "Protocol.GearItem\022\021\n\tavailable\030\006 \001(\010\">\n\007"
+  "C_World\022%\n\006action\030\001 \001(\0162\025.Protocol.World"
+  "Action\022\014\n\004code\030\002 \001(\t\"\256\001\n\007S_World\022\020\n\010visi"
+  "ting\030\001 \001(\010\022\014\n\004code\030\002 \001(\t\022\017\n\007players\030\003 \001("
+  "\r\022%\n\006result\030\004 \001(\0162\025.Protocol.WorldResult"
+  "\022\020\n\010capacity\030\005 \001(\r\022\'\n\004host\030\006 \001(\0162\031.Proto"
+  "col.PlayerCharacter\022\020\n\010response\030\007 \001(\010\"`\n"
+  "\006C_Fish\022$\n\006action\030\001 \001(\0162\024.Protocol.FishA"
+  "ction\022\017\n\007cast_id\030\002 \001(\004\022\037\n\003dir\030\003 \001(\0162\022.Pr"
+  "otocol.DIR_TYPE\"\230\002\n\006S_Fish\022\021\n\tplayer_id\030"
+  "\001 \001(\004\022\017\n\007cast_id\030\002 \001(\004\022\"\n\005phase\030\003 \001(\0162\023."
+  "Protocol.FishPhase\022\t\n\001x\030\004 \001(\005\022\t\n\001y\030\005 \001(\005"
+  "\022\037\n\003dir\030\006 \001(\0162\022.Protocol.DIR_TYPE\022\024\n\014rem"
+  "aining_ms\030\007 \001(\r\022!\n\004item\030\010 \001(\0162\023.Protocol"
+  ".ITEM_TYPE\022\021\n\tlength_cm\030\t \001(\r\022\020\n\010togethe"
+  "r\030\n \001(\010\022\013\n\003ice\030\013 \001(\010\022\023\n\013shadow_size\030\014 \001("
+  "\r\022\017\n\007wait_ms\030\r \001(\r\"a\n\007S_Catch\022*\n\tinvento"
+  "ry\030\001 \003(\0132\027.Protocol.InventoryItem\022*\n\014fis"
+  "h_records\030\002 \003(\0132\024.Protocol.FishRecord*j\n"
+  "\014DebugWeather\022\020\n\014WEATHER_AUTO\020\000\022\021\n\rWEATH"
+  "ER_CLEAR\020\001\022\020\n\014WEATHER_RAIN\020\002\022\020\n\014WEATHER_"
+  "SNOW\020\003\022\021\n\rWEATHER_STORM\020\004*U\n\nArcadeHand\022"
+  "\017\n\013ARCADE_NONE\020\000\022\023\n\017ARCADE_SCISSORS\020\001\022\017\n"
+  "\013ARCADE_ROCK\020\002\022\020\n\014ARCADE_PAPER\020\003*c\n\013Worl"
+  "dAction\022\021\n\rWORLD_UNKNOWN\020\000\022\016\n\nWORLD_OPEN"
+  "\020\001\022\017\n\013WORLD_CLOSE\020\002\022\016\n\nWORLD_JOIN\020\003\022\020\n\014W"
+  "ORLD_RETURN\020\004*\213\001\n\013WorldResult\022\014\n\010WORLD_O"
+  "K\020\000\022\021\n\rWORLD_INVALID\020\001\022\016\n\nWORLD_FULL\020\002\022\016"
+  "\n\nWORLD_BUSY\020\003\022\023\n\017WORLD_HOST_LEFT\020\004\022\017\n\013W"
+  "ORLD_RETRY\020\005\022\025\n\021WORLD_UNAVAILABLE\020\006*J\n\nF"
+  "ishAction\022\r\n\tFISH_NONE\020\000\022\r\n\tFISH_CAST\020\001\022"
+  "\r\n\tFISH_REEL\020\002\022\017\n\013FISH_CANCEL\020\003*\257\001\n\tFish"
+  "Phase\022\r\n\tFISH_IDLE\020\000\022\r\n\tFISH_WAIT\020\001\022\r\n\tF"
+  "ISH_BITE\020\002\022\017\n\013FISH_CAUGHT\020\003\022\017\n\013FISH_MISS"
+  "ED\020\004\022\016\n\nFISH_EARLY\020\005\022\017\n\013FISH_NO_ROD\020\006\022\021\n"
+  "\rFISH_NO_WATER\020\007\022\r\n\tFISH_FULL\020\010\022\020\n\014FISH_"
+  "STOPPED\020\tb\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_Protocol_2eproto_deps[2] = {
   &::descriptor_table_Enum_2eproto,
@@ -1378,9 +1539,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_Protocol_2eproto_de
 };
 static ::_pbi::once_flag descriptor_table_Protocol_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_Protocol_2eproto = {
-    false, false, 5105, descriptor_table_protodef_Protocol_2eproto,
+    false, false, 6097, descriptor_table_protodef_Protocol_2eproto,
     "Protocol.proto",
-    &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 43,
+    &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 47,
     schemas, file_default_instances, TableStruct_Protocol_2eproto::offsets,
     file_level_metadata_Protocol_2eproto, file_level_enum_descriptors_Protocol_2eproto,
     file_level_service_descriptors_Protocol_2eproto,
@@ -1402,6 +1563,7 @@ bool DebugWeather_IsValid(int value) {
     case 1:
     case 2:
     case 3:
+    case 4:
       return true;
     default:
       return false;
@@ -1454,6 +1616,44 @@ bool WorldResult_IsValid(int value) {
     case 4:
     case 5:
     case 6:
+      return true;
+    default:
+      return false;
+  }
+}
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FishAction_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_Protocol_2eproto);
+  return file_level_enum_descriptors_Protocol_2eproto[4];
+}
+bool FishAction_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+      return true;
+    default:
+      return false;
+  }
+}
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FishPhase_descriptor() {
+  ::PROTOBUF_NAMESPACE_ID::internal::AssignDescriptors(&descriptor_table_Protocol_2eproto);
+  return file_level_enum_descriptors_Protocol_2eproto[5];
+}
+bool FishPhase_IsValid(int value) {
+  switch (value) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
       return true;
     default:
       return false;
@@ -1902,6 +2102,268 @@ void C_EnterGame::InternalSwap(C_EnterGame* other) {
 
 // ===================================================================
 
+class FishRecord::_Internal {
+ public:
+};
+
+FishRecord::FishRecord(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:Protocol.FishRecord)
+}
+FishRecord::FishRecord(const FishRecord& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  FishRecord* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.item_){}
+    , decltype(_impl_.count_){}
+    , decltype(_impl_.best_cm_){}
+    , decltype(_impl_.imported_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.item_, &from._impl_.item_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.imported_) -
+    reinterpret_cast<char*>(&_impl_.item_)) + sizeof(_impl_.imported_));
+  // @@protoc_insertion_point(copy_constructor:Protocol.FishRecord)
+}
+
+inline void FishRecord::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.item_){0}
+    , decltype(_impl_.count_){0u}
+    , decltype(_impl_.best_cm_){0u}
+    , decltype(_impl_.imported_){0u}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+FishRecord::~FishRecord() {
+  // @@protoc_insertion_point(destructor:Protocol.FishRecord)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void FishRecord::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void FishRecord::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void FishRecord::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.FishRecord)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.item_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.imported_) -
+      reinterpret_cast<char*>(&_impl_.item_)) + sizeof(_impl_.imported_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* FishRecord::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // .Protocol.ITEM_TYPE item = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_item(static_cast<::Protocol::ITEM_TYPE>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 count = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _impl_.count_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 best_cm = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          _impl_.best_cm_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 imported = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
+          _impl_.imported_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* FishRecord::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.FishRecord)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // .Protocol.ITEM_TYPE item = 1;
+  if (this->_internal_item() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      1, this->_internal_item(), target);
+  }
+
+  // uint32 count = 2;
+  if (this->_internal_count() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_count(), target);
+  }
+
+  // uint32 best_cm = 3;
+  if (this->_internal_best_cm() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(3, this->_internal_best_cm(), target);
+  }
+
+  // uint32 imported = 4;
+  if (this->_internal_imported() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(4, this->_internal_imported(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.FishRecord)
+  return target;
+}
+
+size_t FishRecord::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.FishRecord)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // .Protocol.ITEM_TYPE item = 1;
+  if (this->_internal_item() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_item());
+  }
+
+  // uint32 count = 2;
+  if (this->_internal_count() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_count());
+  }
+
+  // uint32 best_cm = 3;
+  if (this->_internal_best_cm() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_best_cm());
+  }
+
+  // uint32 imported = 4;
+  if (this->_internal_imported() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_imported());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData FishRecord::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    FishRecord::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*FishRecord::GetClassData() const { return &_class_data_; }
+
+
+void FishRecord::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<FishRecord*>(&to_msg);
+  auto& from = static_cast<const FishRecord&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:Protocol.FishRecord)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_item() != 0) {
+    _this->_internal_set_item(from._internal_item());
+  }
+  if (from._internal_count() != 0) {
+    _this->_internal_set_count(from._internal_count());
+  }
+  if (from._internal_best_cm() != 0) {
+    _this->_internal_set_best_cm(from._internal_best_cm());
+  }
+  if (from._internal_imported() != 0) {
+    _this->_internal_set_imported(from._internal_imported());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void FishRecord::CopyFrom(const FishRecord& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.FishRecord)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool FishRecord::IsInitialized() const {
+  return true;
+}
+
+void FishRecord::InternalSwap(FishRecord* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(FishRecord, _impl_.imported_)
+      + sizeof(FishRecord::_impl_.imported_)
+      - PROTOBUF_FIELD_OFFSET(FishRecord, _impl_.item_)>(
+          reinterpret_cast<char*>(&_impl_.item_),
+          reinterpret_cast<char*>(&other->_impl_.item_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata FishRecord::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[2]);
+}
+
+// ===================================================================
+
 class InventoryItem::_Internal {
  public:
 };
@@ -2111,7 +2573,7 @@ void InventoryItem::InternalSwap(InventoryItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata InventoryItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[2]);
+      file_level_metadata_Protocol_2eproto[3]);
 }
 
 // ===================================================================
@@ -2431,7 +2893,7 @@ void C_DebugWorld::InternalSwap(C_DebugWorld* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_DebugWorld::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[3]);
+      file_level_metadata_Protocol_2eproto[4]);
 }
 
 // ===================================================================
@@ -2453,13 +2915,15 @@ S_Weather::S_Weather(const S_Weather& from)
       decltype(_impl_.world_ms_){}
     , decltype(_impl_.cloud_permille_){}
     , decltype(_impl_.intensity_permille_){}
+    , decltype(_impl_.lightning_ms_){}
     , decltype(_impl_.snow_){}
+    , decltype(_impl_.storm_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   ::memcpy(&_impl_.world_ms_, &from._impl_.world_ms_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.snow_) -
-    reinterpret_cast<char*>(&_impl_.world_ms_)) + sizeof(_impl_.snow_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.storm_) -
+    reinterpret_cast<char*>(&_impl_.world_ms_)) + sizeof(_impl_.storm_));
   // @@protoc_insertion_point(copy_constructor:Protocol.S_Weather)
 }
 
@@ -2471,7 +2935,9 @@ inline void S_Weather::SharedCtor(
       decltype(_impl_.world_ms_){uint64_t{0u}}
     , decltype(_impl_.cloud_permille_){0u}
     , decltype(_impl_.intensity_permille_){0u}
+    , decltype(_impl_.lightning_ms_){uint64_t{0u}}
     , decltype(_impl_.snow_){false}
+    , decltype(_impl_.storm_){false}
     , /*decltype(_impl_._cached_size_)*/{}
   };
 }
@@ -2500,8 +2966,8 @@ void S_Weather::Clear() {
   (void) cached_has_bits;
 
   ::memset(&_impl_.world_ms_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&_impl_.snow_) -
-      reinterpret_cast<char*>(&_impl_.world_ms_)) + sizeof(_impl_.snow_));
+      reinterpret_cast<char*>(&_impl_.storm_) -
+      reinterpret_cast<char*>(&_impl_.world_ms_)) + sizeof(_impl_.storm_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -2539,6 +3005,22 @@ const char* S_Weather::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx
       case 4:
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
           _impl_.snow_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool storm = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 40)) {
+          _impl_.storm_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint64 lightning_ms = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 48)) {
+          _impl_.lightning_ms_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -2596,6 +3078,18 @@ uint8_t* S_Weather::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteBoolToArray(4, this->_internal_snow(), target);
   }
 
+  // bool storm = 5;
+  if (this->_internal_storm() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(5, this->_internal_storm(), target);
+  }
+
+  // uint64 lightning_ms = 6;
+  if (this->_internal_lightning_ms() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(6, this->_internal_lightning_ms(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -2627,8 +3121,18 @@ size_t S_Weather::ByteSizeLong() const {
     total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_intensity_permille());
   }
 
+  // uint64 lightning_ms = 6;
+  if (this->_internal_lightning_ms() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_lightning_ms());
+  }
+
   // bool snow = 4;
   if (this->_internal_snow() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // bool storm = 5;
+  if (this->_internal_storm() != 0) {
     total_size += 1 + 1;
   }
 
@@ -2659,8 +3163,14 @@ void S_Weather::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROT
   if (from._internal_intensity_permille() != 0) {
     _this->_internal_set_intensity_permille(from._internal_intensity_permille());
   }
+  if (from._internal_lightning_ms() != 0) {
+    _this->_internal_set_lightning_ms(from._internal_lightning_ms());
+  }
   if (from._internal_snow() != 0) {
     _this->_internal_set_snow(from._internal_snow());
+  }
+  if (from._internal_storm() != 0) {
+    _this->_internal_set_storm(from._internal_storm());
   }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
@@ -2680,8 +3190,8 @@ void S_Weather::InternalSwap(S_Weather* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(S_Weather, _impl_.snow_)
-      + sizeof(S_Weather::_impl_.snow_)
+      PROTOBUF_FIELD_OFFSET(S_Weather, _impl_.storm_)
+      + sizeof(S_Weather::_impl_.storm_)
       - PROTOBUF_FIELD_OFFSET(S_Weather, _impl_.world_ms_)>(
           reinterpret_cast<char*>(&_impl_.world_ms_),
           reinterpret_cast<char*>(&other->_impl_.world_ms_));
@@ -2690,7 +3200,7 @@ void S_Weather::InternalSwap(S_Weather* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Weather::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[4]);
+      file_level_metadata_Protocol_2eproto[5]);
 }
 
 // ===================================================================
@@ -3006,7 +3516,7 @@ void S_DebugWorld::InternalSwap(S_DebugWorld* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_DebugWorld::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[5]);
+      file_level_metadata_Protocol_2eproto[6]);
 }
 
 // ===================================================================
@@ -3048,6 +3558,7 @@ S_MyPlayer::S_MyPlayer(const S_MyPlayer& from)
       decltype(_impl_._has_bits_){from._impl_._has_bits_}
     , /*decltype(_impl_._cached_size_)*/{}
     , decltype(_impl_.inventory_){from._impl_.inventory_}
+    , decltype(_impl_.fish_records_){from._impl_.fish_records_}
     , decltype(_impl_.info_){nullptr}
     , decltype(_impl_.conditions_){nullptr}
     , decltype(_impl_.experience_){}
@@ -3079,6 +3590,7 @@ inline void S_MyPlayer::SharedCtor(
       decltype(_impl_._has_bits_){}
     , /*decltype(_impl_._cached_size_)*/{}
     , decltype(_impl_.inventory_){arena}
+    , decltype(_impl_.fish_records_){arena}
     , decltype(_impl_.info_){nullptr}
     , decltype(_impl_.conditions_){nullptr}
     , decltype(_impl_.experience_){0u}
@@ -3103,6 +3615,7 @@ S_MyPlayer::~S_MyPlayer() {
 inline void S_MyPlayer::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
   _impl_.inventory_.~RepeatedPtrField();
+  _impl_.fish_records_.~RepeatedPtrField();
   if (this != internal_default_instance()) delete _impl_.info_;
   if (this != internal_default_instance()) delete _impl_.conditions_;
 }
@@ -3118,6 +3631,7 @@ void S_MyPlayer::Clear() {
   (void) cached_has_bits;
 
   _impl_.inventory_.Clear();
+  _impl_.fish_records_.Clear();
   if (GetArenaForAllocation() == nullptr && _impl_.info_ != nullptr) {
     delete _impl_.info_;
   }
@@ -3228,6 +3742,19 @@ const char* S_MyPlayer::_InternalParse(const char* ptr, ::_pbi::ParseContext* ct
         } else
           goto handle_unusual;
         continue;
+      // repeated .Protocol.FishRecord fish_records = 11;
+      case 11:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 90)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_fish_records(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<90>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -3323,6 +3850,14 @@ uint8_t* S_MyPlayer::_InternalSerialize(
         _Internal::conditions(this).GetCachedSize(), target, stream);
   }
 
+  // repeated .Protocol.FishRecord fish_records = 11;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_fish_records_size()); i < n; i++) {
+    const auto& repfield = this->_internal_fish_records(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(11, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -3342,6 +3877,13 @@ size_t S_MyPlayer::ByteSizeLong() const {
   // repeated .Protocol.InventoryItem inventory = 2;
   total_size += 1UL * this->_internal_inventory_size();
   for (const auto& msg : this->_impl_.inventory_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // repeated .Protocol.FishRecord fish_records = 11;
+  total_size += 1UL * this->_internal_fish_records_size();
+  for (const auto& msg : this->_impl_.fish_records_) {
     total_size +=
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
   }
@@ -3416,6 +3958,7 @@ void S_MyPlayer::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PRO
   (void) cached_has_bits;
 
   _this->_impl_.inventory_.MergeFrom(from._impl_.inventory_);
+  _this->_impl_.fish_records_.MergeFrom(from._impl_.fish_records_);
   if (from._internal_has_info()) {
     _this->_internal_mutable_info()->::Protocol::ObjectInfo::MergeFrom(
         from._internal_info());
@@ -3464,6 +4007,7 @@ void S_MyPlayer::InternalSwap(S_MyPlayer* other) {
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   swap(_impl_._has_bits_[0], other->_impl_._has_bits_[0]);
   _impl_.inventory_.InternalSwap(&other->_impl_.inventory_);
+  _impl_.fish_records_.InternalSwap(&other->_impl_.fish_records_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(S_MyPlayer, _impl_.day_of_year_)
       + sizeof(S_MyPlayer::_impl_.day_of_year_)
@@ -3475,7 +4019,7 @@ void S_MyPlayer::InternalSwap(S_MyPlayer* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_MyPlayer::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[6]);
+      file_level_metadata_Protocol_2eproto[7]);
 }
 
 // ===================================================================
@@ -3663,7 +4207,7 @@ void S_AddObject::InternalSwap(S_AddObject* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_AddObject::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[7]);
+      file_level_metadata_Protocol_2eproto[8]);
 }
 
 // ===================================================================
@@ -3856,7 +4400,7 @@ void S_RemoveObject::InternalSwap(S_RemoveObject* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_RemoveObject::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[8]);
+      file_level_metadata_Protocol_2eproto[9]);
 }
 
 // ===================================================================
@@ -4049,7 +4593,7 @@ void C_RemoveObject::InternalSwap(C_RemoveObject* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_RemoveObject::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[9]);
+      file_level_metadata_Protocol_2eproto[10]);
 }
 
 // ===================================================================
@@ -4248,7 +4792,7 @@ void C_Move::InternalSwap(C_Move* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Move::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[10]);
+      file_level_metadata_Protocol_2eproto[11]);
 }
 
 // ===================================================================
@@ -4447,7 +4991,7 @@ void S_Move::InternalSwap(S_Move* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Move::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[11]);
+      file_level_metadata_Protocol_2eproto[12]);
 }
 
 // ===================================================================
@@ -4646,7 +5190,7 @@ void C_Attack::InternalSwap(C_Attack* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Attack::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[12]);
+      file_level_metadata_Protocol_2eproto[13]);
 }
 
 // ===================================================================
@@ -4876,7 +5420,7 @@ void S_Attack::InternalSwap(S_Attack* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Attack::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[13]);
+      file_level_metadata_Protocol_2eproto[14]);
 }
 
 // ===================================================================
@@ -5075,7 +5619,7 @@ void C_Attack_Arrow::InternalSwap(C_Attack_Arrow* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Attack_Arrow::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[14]);
+      file_level_metadata_Protocol_2eproto[15]);
 }
 
 // ===================================================================
@@ -5274,7 +5818,7 @@ void S_Attack_Arrow::InternalSwap(S_Attack_Arrow* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Attack_Arrow::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[15]);
+      file_level_metadata_Protocol_2eproto[16]);
 }
 
 // ===================================================================
@@ -5488,7 +6032,7 @@ void A_ObjectWeaponChange::InternalSwap(A_ObjectWeaponChange* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata A_ObjectWeaponChange::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[16]);
+      file_level_metadata_Protocol_2eproto[17]);
 }
 
 // ===================================================================
@@ -5508,10 +6052,13 @@ C_Buy::C_Buy(const C_Buy& from)
   C_Buy* const _this = this; (void)_this;
   new (&_impl_) Impl_{
       decltype(_impl_.itemtype_){}
+    , decltype(_impl_.sell_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
-  _this->_impl_.itemtype_ = from._impl_.itemtype_;
+  ::memcpy(&_impl_.itemtype_, &from._impl_.itemtype_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.sell_) -
+    reinterpret_cast<char*>(&_impl_.itemtype_)) + sizeof(_impl_.sell_));
   // @@protoc_insertion_point(copy_constructor:Protocol.C_Buy)
 }
 
@@ -5521,6 +6068,7 @@ inline void C_Buy::SharedCtor(
   (void)is_message_owned;
   new (&_impl_) Impl_{
       decltype(_impl_.itemtype_){0}
+    , decltype(_impl_.sell_){false}
     , /*decltype(_impl_._cached_size_)*/{}
   };
 }
@@ -5548,7 +6096,9 @@ void C_Buy::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
-  _impl_.itemtype_ = 0;
+  ::memset(&_impl_.itemtype_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.sell_) -
+      reinterpret_cast<char*>(&_impl_.itemtype_)) + sizeof(_impl_.sell_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -5564,6 +6114,14 @@ const char* C_Buy::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
           uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
           CHK_(ptr);
           _internal_set_itemtype(static_cast<::Protocol::ITEM_TYPE>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // bool sell = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _impl_.sell_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
         } else
           goto handle_unusual;
         continue;
@@ -5603,6 +6161,12 @@ uint8_t* C_Buy::_InternalSerialize(
       1, this->_internal_itemtype(), target);
   }
 
+  // bool sell = 2;
+  if (this->_internal_sell() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(2, this->_internal_sell(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -5623,6 +6187,11 @@ size_t C_Buy::ByteSizeLong() const {
   if (this->_internal_itemtype() != 0) {
     total_size += 1 +
       ::_pbi::WireFormatLite::EnumSize(this->_internal_itemtype());
+  }
+
+  // bool sell = 2;
+  if (this->_internal_sell() != 0) {
+    total_size += 1 + 1;
   }
 
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
@@ -5646,6 +6215,9 @@ void C_Buy::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF
   if (from._internal_itemtype() != 0) {
     _this->_internal_set_itemtype(from._internal_itemtype());
   }
+  if (from._internal_sell() != 0) {
+    _this->_internal_set_sell(from._internal_sell());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -5663,13 +6235,18 @@ bool C_Buy::IsInitialized() const {
 void C_Buy::InternalSwap(C_Buy* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
-  swap(_impl_.itemtype_, other->_impl_.itemtype_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(C_Buy, _impl_.sell_)
+      + sizeof(C_Buy::_impl_.sell_)
+      - PROTOBUF_FIELD_OFFSET(C_Buy, _impl_.itemtype_)>(
+          reinterpret_cast<char*>(&_impl_.itemtype_),
+          reinterpret_cast<char*>(&other->_impl_.itemtype_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Buy::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[17]);
+      file_level_metadata_Protocol_2eproto[18]);
 }
 
 // ===================================================================
@@ -5847,7 +6424,7 @@ void C_UseItem::InternalSwap(C_UseItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_UseItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[18]);
+      file_level_metadata_Protocol_2eproto[19]);
 }
 
 // ===================================================================
@@ -6095,7 +6672,7 @@ void S_UseItem::InternalSwap(S_UseItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_UseItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[19]);
+      file_level_metadata_Protocol_2eproto[20]);
 }
 
 // ===================================================================
@@ -6306,7 +6883,7 @@ void S_PlayerHeal::InternalSwap(S_PlayerHeal* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_PlayerHeal::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[20]);
+      file_level_metadata_Protocol_2eproto[21]);
 }
 
 // ===================================================================
@@ -6578,7 +7155,7 @@ void S_Buy::InternalSwap(S_Buy* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Buy::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[21]);
+      file_level_metadata_Protocol_2eproto[22]);
 }
 
 // ===================================================================
@@ -6891,7 +7468,7 @@ void S_Sleep::InternalSwap(S_Sleep* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Sleep::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[22]);
+      file_level_metadata_Protocol_2eproto[23]);
 }
 
 // ===================================================================
@@ -7069,7 +7646,7 @@ void S_BedHeal::InternalSwap(S_BedHeal* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_BedHeal::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[23]);
+      file_level_metadata_Protocol_2eproto[24]);
 }
 
 // ===================================================================
@@ -7499,7 +8076,7 @@ void ResidentStep::InternalSwap(ResidentStep* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ResidentStep::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[24]);
+      file_level_metadata_Protocol_2eproto[25]);
 }
 
 // ===================================================================
@@ -7711,7 +8288,7 @@ void S_ResidentSteps::InternalSwap(S_ResidentSteps* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_ResidentSteps::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[25]);
+      file_level_metadata_Protocol_2eproto[26]);
 }
 
 // ===================================================================
@@ -7922,7 +8499,7 @@ void C_ResidentTalk::InternalSwap(C_ResidentTalk* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_ResidentTalk::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[26]);
+      file_level_metadata_Protocol_2eproto[27]);
 }
 
 // ===================================================================
@@ -8157,7 +8734,7 @@ void S_ResidentTalk::InternalSwap(S_ResidentTalk* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_ResidentTalk::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[27]);
+      file_level_metadata_Protocol_2eproto[28]);
 }
 
 // ===================================================================
@@ -8335,7 +8912,7 @@ void S_HomeDoor::InternalSwap(S_HomeDoor* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_HomeDoor::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[28]);
+      file_level_metadata_Protocol_2eproto[29]);
 }
 
 // ===================================================================
@@ -8573,7 +9150,7 @@ void C_ArcadePlay::InternalSwap(C_ArcadePlay* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_ArcadePlay::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[29]);
+      file_level_metadata_Protocol_2eproto[30]);
 }
 
 // ===================================================================
@@ -8931,7 +9508,7 @@ void S_ArcadePlay::InternalSwap(S_ArcadePlay* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_ArcadePlay::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[30]);
+      file_level_metadata_Protocol_2eproto[31]);
 }
 
 // ===================================================================
@@ -9166,7 +9743,7 @@ void S_MonsterReward::InternalSwap(S_MonsterReward* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_MonsterReward::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[31]);
+      file_level_metadata_Protocol_2eproto[32]);
 }
 
 // ===================================================================
@@ -9377,7 +9954,7 @@ void S_LevelUp::InternalSwap(S_LevelUp* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_LevelUp::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[32]);
+      file_level_metadata_Protocol_2eproto[33]);
 }
 
 // ===================================================================
@@ -9668,7 +10245,7 @@ void C_Equip::InternalSwap(C_Equip* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Equip::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[33]);
+      file_level_metadata_Protocol_2eproto[34]);
 }
 
 // ===================================================================
@@ -9984,7 +10561,7 @@ void S_Equipment::InternalSwap(S_Equipment* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Equipment::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[34]);
+      file_level_metadata_Protocol_2eproto[35]);
 }
 
 // ===================================================================
@@ -10222,7 +10799,7 @@ void C_Skill::InternalSwap(C_Skill* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Skill::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[35]);
+      file_level_metadata_Protocol_2eproto[36]);
 }
 
 // ===================================================================
@@ -10541,7 +11118,7 @@ void S_SkillState::InternalSwap(S_SkillState* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_SkillState::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[36]);
+      file_level_metadata_Protocol_2eproto[37]);
 }
 
 // ===================================================================
@@ -10601,6 +11178,7 @@ SkillProgress::SkillProgress(const SkillProgress& from)
     , decltype(_impl_.ready_at_ms_){from._impl_.ready_at_ms_}
     , /*decltype(_impl_._ready_at_ms_cached_byte_size_)*/{0}
     , decltype(_impl_.inventory_){from._impl_.inventory_}
+    , decltype(_impl_.fish_records_){from._impl_.fish_records_}
     , decltype(_impl_.version_){}
     , decltype(_impl_.experience_){}
     , decltype(_impl_.money_){}
@@ -10634,6 +11212,7 @@ inline void SkillProgress::SharedCtor(
     , decltype(_impl_.ready_at_ms_){arena}
     , /*decltype(_impl_._ready_at_ms_cached_byte_size_)*/{0}
     , decltype(_impl_.inventory_){arena}
+    , decltype(_impl_.fish_records_){arena}
     , decltype(_impl_.version_){0u}
     , decltype(_impl_.experience_){0u}
     , decltype(_impl_.money_){0}
@@ -10664,6 +11243,7 @@ inline void SkillProgress::SharedDtor() {
   _impl_.ranks_.~RepeatedField();
   _impl_.ready_at_ms_.~RepeatedField();
   _impl_.inventory_.~RepeatedPtrField();
+  _impl_.fish_records_.~RepeatedPtrField();
 }
 
 void SkillProgress::SetCachedSize(int size) const {
@@ -10679,6 +11259,7 @@ void SkillProgress::Clear() {
   _impl_.ranks_.Clear();
   _impl_.ready_at_ms_.Clear();
   _impl_.inventory_.Clear();
+  _impl_.fish_records_.Clear();
   ::memset(&_impl_.version_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&_impl_.experience_) -
       reinterpret_cast<char*>(&_impl_.version_)) + sizeof(_impl_.experience_));
@@ -10854,6 +11435,19 @@ const char* SkillProgress::_InternalParse(const char* ptr, ::_pbi::ParseContext*
         } else
           goto handle_unusual;
         continue;
+      // repeated .Protocol.FishRecord fish_records = 17;
+      case 17:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 138)) {
+          ptr -= 2;
+          do {
+            ptr += 2;
+            ptr = ctx->ParseMessage(_internal_add_fish_records(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<138>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -10993,6 +11587,14 @@ uint8_t* SkillProgress::_InternalSerialize(
       16, this->_internal_bottom(), target);
   }
 
+  // repeated .Protocol.FishRecord fish_records = 17;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_fish_records_size()); i < n; i++) {
+    const auto& repfield = this->_internal_fish_records(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(17, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -11040,6 +11642,13 @@ size_t SkillProgress::ByteSizeLong() const {
   // repeated .Protocol.InventoryItem inventory = 6;
   total_size += 1UL * this->_internal_inventory_size();
   for (const auto& msg : this->_impl_.inventory_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // repeated .Protocol.FishRecord fish_records = 17;
+  total_size += 2UL * this->_internal_fish_records_size();
+  for (const auto& msg : this->_impl_.fish_records_) {
     total_size +=
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
   }
@@ -11140,6 +11749,7 @@ void SkillProgress::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::
   _this->_impl_.ranks_.MergeFrom(from._impl_.ranks_);
   _this->_impl_.ready_at_ms_.MergeFrom(from._impl_.ready_at_ms_);
   _this->_impl_.inventory_.MergeFrom(from._impl_.inventory_);
+  _this->_impl_.fish_records_.MergeFrom(from._impl_.fish_records_);
   if (from._internal_version() != 0) {
     _this->_internal_set_version(from._internal_version());
   }
@@ -11207,6 +11817,7 @@ void SkillProgress::InternalSwap(SkillProgress* other) {
   _impl_.ranks_.InternalSwap(&other->_impl_.ranks_);
   _impl_.ready_at_ms_.InternalSwap(&other->_impl_.ready_at_ms_);
   _impl_.inventory_.InternalSwap(&other->_impl_.inventory_);
+  _impl_.fish_records_.InternalSwap(&other->_impl_.fish_records_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(SkillProgress, _impl_.bottom_)
       + sizeof(SkillProgress::_impl_.bottom_)
@@ -11218,7 +11829,7 @@ void SkillProgress::InternalSwap(SkillProgress* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SkillProgress::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[37]);
+      file_level_metadata_Protocol_2eproto[38]);
 }
 
 // ===================================================================
@@ -11480,7 +12091,7 @@ void S_SkillCast::InternalSwap(S_SkillCast* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_SkillCast::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[38]);
+      file_level_metadata_Protocol_2eproto[39]);
 }
 
 // ===================================================================
@@ -11708,7 +12319,7 @@ void C_CharacterPreview::InternalSwap(C_CharacterPreview* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_CharacterPreview::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[39]);
+      file_level_metadata_Protocol_2eproto[40]);
 }
 
 // ===================================================================
@@ -12027,7 +12638,7 @@ void S_CharacterPreview::InternalSwap(S_CharacterPreview* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_CharacterPreview::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[40]);
+      file_level_metadata_Protocol_2eproto[41]);
 }
 
 // ===================================================================
@@ -12260,7 +12871,7 @@ void C_World::InternalSwap(C_World* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_World::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[41]);
+      file_level_metadata_Protocol_2eproto[42]);
 }
 
 // ===================================================================
@@ -12625,7 +13236,951 @@ void S_World::InternalSwap(S_World* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_World::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[42]);
+      file_level_metadata_Protocol_2eproto[43]);
+}
+
+// ===================================================================
+
+class C_Fish::_Internal {
+ public:
+};
+
+C_Fish::C_Fish(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:Protocol.C_Fish)
+}
+C_Fish::C_Fish(const C_Fish& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  C_Fish* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.cast_id_){}
+    , decltype(_impl_.action_){}
+    , decltype(_impl_.dir_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.cast_id_, &from._impl_.cast_id_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.dir_) -
+    reinterpret_cast<char*>(&_impl_.cast_id_)) + sizeof(_impl_.dir_));
+  // @@protoc_insertion_point(copy_constructor:Protocol.C_Fish)
+}
+
+inline void C_Fish::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.cast_id_){uint64_t{0u}}
+    , decltype(_impl_.action_){0}
+    , decltype(_impl_.dir_){0}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+C_Fish::~C_Fish() {
+  // @@protoc_insertion_point(destructor:Protocol.C_Fish)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void C_Fish::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void C_Fish::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void C_Fish::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.C_Fish)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.cast_id_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.dir_) -
+      reinterpret_cast<char*>(&_impl_.cast_id_)) + sizeof(_impl_.dir_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* C_Fish::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // .Protocol.FishAction action = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_action(static_cast<::Protocol::FishAction>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // uint64 cast_id = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _impl_.cast_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .Protocol.DIR_TYPE dir = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_dir(static_cast<::Protocol::DIR_TYPE>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* C_Fish::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.C_Fish)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // .Protocol.FishAction action = 1;
+  if (this->_internal_action() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      1, this->_internal_action(), target);
+  }
+
+  // uint64 cast_id = 2;
+  if (this->_internal_cast_id() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(2, this->_internal_cast_id(), target);
+  }
+
+  // .Protocol.DIR_TYPE dir = 3;
+  if (this->_internal_dir() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      3, this->_internal_dir(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.C_Fish)
+  return target;
+}
+
+size_t C_Fish::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.C_Fish)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // uint64 cast_id = 2;
+  if (this->_internal_cast_id() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_cast_id());
+  }
+
+  // .Protocol.FishAction action = 1;
+  if (this->_internal_action() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_action());
+  }
+
+  // .Protocol.DIR_TYPE dir = 3;
+  if (this->_internal_dir() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_dir());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData C_Fish::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    C_Fish::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*C_Fish::GetClassData() const { return &_class_data_; }
+
+
+void C_Fish::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<C_Fish*>(&to_msg);
+  auto& from = static_cast<const C_Fish&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:Protocol.C_Fish)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_cast_id() != 0) {
+    _this->_internal_set_cast_id(from._internal_cast_id());
+  }
+  if (from._internal_action() != 0) {
+    _this->_internal_set_action(from._internal_action());
+  }
+  if (from._internal_dir() != 0) {
+    _this->_internal_set_dir(from._internal_dir());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void C_Fish::CopyFrom(const C_Fish& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.C_Fish)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool C_Fish::IsInitialized() const {
+  return true;
+}
+
+void C_Fish::InternalSwap(C_Fish* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(C_Fish, _impl_.dir_)
+      + sizeof(C_Fish::_impl_.dir_)
+      - PROTOBUF_FIELD_OFFSET(C_Fish, _impl_.cast_id_)>(
+          reinterpret_cast<char*>(&_impl_.cast_id_),
+          reinterpret_cast<char*>(&other->_impl_.cast_id_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata C_Fish::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[44]);
+}
+
+// ===================================================================
+
+class S_Fish::_Internal {
+ public:
+};
+
+S_Fish::S_Fish(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:Protocol.S_Fish)
+}
+S_Fish::S_Fish(const S_Fish& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  S_Fish* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.player_id_){}
+    , decltype(_impl_.cast_id_){}
+    , decltype(_impl_.phase_){}
+    , decltype(_impl_.x_){}
+    , decltype(_impl_.y_){}
+    , decltype(_impl_.dir_){}
+    , decltype(_impl_.remaining_ms_){}
+    , decltype(_impl_.item_){}
+    , decltype(_impl_.length_cm_){}
+    , decltype(_impl_.together_){}
+    , decltype(_impl_.ice_){}
+    , decltype(_impl_.shadow_size_){}
+    , decltype(_impl_.wait_ms_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.player_id_, &from._impl_.player_id_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.wait_ms_) -
+    reinterpret_cast<char*>(&_impl_.player_id_)) + sizeof(_impl_.wait_ms_));
+  // @@protoc_insertion_point(copy_constructor:Protocol.S_Fish)
+}
+
+inline void S_Fish::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.player_id_){uint64_t{0u}}
+    , decltype(_impl_.cast_id_){uint64_t{0u}}
+    , decltype(_impl_.phase_){0}
+    , decltype(_impl_.x_){0}
+    , decltype(_impl_.y_){0}
+    , decltype(_impl_.dir_){0}
+    , decltype(_impl_.remaining_ms_){0u}
+    , decltype(_impl_.item_){0}
+    , decltype(_impl_.length_cm_){0u}
+    , decltype(_impl_.together_){false}
+    , decltype(_impl_.ice_){false}
+    , decltype(_impl_.shadow_size_){0u}
+    , decltype(_impl_.wait_ms_){0u}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+S_Fish::~S_Fish() {
+  // @@protoc_insertion_point(destructor:Protocol.S_Fish)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void S_Fish::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void S_Fish::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void S_Fish::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.S_Fish)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.player_id_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.wait_ms_) -
+      reinterpret_cast<char*>(&_impl_.player_id_)) + sizeof(_impl_.wait_ms_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* S_Fish::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint64 player_id = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.player_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint64 cast_id = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _impl_.cast_id_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .Protocol.FishPhase phase = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_phase(static_cast<::Protocol::FishPhase>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // int32 x = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
+          _impl_.x_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // int32 y = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 40)) {
+          _impl_.y_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .Protocol.DIR_TYPE dir = 6;
+      case 6:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 48)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_dir(static_cast<::Protocol::DIR_TYPE>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 remaining_ms = 7;
+      case 7:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 56)) {
+          _impl_.remaining_ms_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .Protocol.ITEM_TYPE item = 8;
+      case 8:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 64)) {
+          uint64_t val = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+          _internal_set_item(static_cast<::Protocol::ITEM_TYPE>(val));
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 length_cm = 9;
+      case 9:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 72)) {
+          _impl_.length_cm_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool together = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 80)) {
+          _impl_.together_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool ice = 11;
+      case 11:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 88)) {
+          _impl_.ice_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 shadow_size = 12;
+      case 12:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 96)) {
+          _impl_.shadow_size_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 wait_ms = 13;
+      case 13:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 104)) {
+          _impl_.wait_ms_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* S_Fish::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.S_Fish)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint64 player_id = 1;
+  if (this->_internal_player_id() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(1, this->_internal_player_id(), target);
+  }
+
+  // uint64 cast_id = 2;
+  if (this->_internal_cast_id() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(2, this->_internal_cast_id(), target);
+  }
+
+  // .Protocol.FishPhase phase = 3;
+  if (this->_internal_phase() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      3, this->_internal_phase(), target);
+  }
+
+  // int32 x = 4;
+  if (this->_internal_x() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(4, this->_internal_x(), target);
+  }
+
+  // int32 y = 5;
+  if (this->_internal_y() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteInt32ToArray(5, this->_internal_y(), target);
+  }
+
+  // .Protocol.DIR_TYPE dir = 6;
+  if (this->_internal_dir() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      6, this->_internal_dir(), target);
+  }
+
+  // uint32 remaining_ms = 7;
+  if (this->_internal_remaining_ms() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(7, this->_internal_remaining_ms(), target);
+  }
+
+  // .Protocol.ITEM_TYPE item = 8;
+  if (this->_internal_item() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteEnumToArray(
+      8, this->_internal_item(), target);
+  }
+
+  // uint32 length_cm = 9;
+  if (this->_internal_length_cm() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(9, this->_internal_length_cm(), target);
+  }
+
+  // bool together = 10;
+  if (this->_internal_together() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(10, this->_internal_together(), target);
+  }
+
+  // bool ice = 11;
+  if (this->_internal_ice() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(11, this->_internal_ice(), target);
+  }
+
+  // uint32 shadow_size = 12;
+  if (this->_internal_shadow_size() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(12, this->_internal_shadow_size(), target);
+  }
+
+  // uint32 wait_ms = 13;
+  if (this->_internal_wait_ms() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(13, this->_internal_wait_ms(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.S_Fish)
+  return target;
+}
+
+size_t S_Fish::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.S_Fish)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // uint64 player_id = 1;
+  if (this->_internal_player_id() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_player_id());
+  }
+
+  // uint64 cast_id = 2;
+  if (this->_internal_cast_id() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_cast_id());
+  }
+
+  // .Protocol.FishPhase phase = 3;
+  if (this->_internal_phase() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_phase());
+  }
+
+  // int32 x = 4;
+  if (this->_internal_x() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_x());
+  }
+
+  // int32 y = 5;
+  if (this->_internal_y() != 0) {
+    total_size += ::_pbi::WireFormatLite::Int32SizePlusOne(this->_internal_y());
+  }
+
+  // .Protocol.DIR_TYPE dir = 6;
+  if (this->_internal_dir() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_dir());
+  }
+
+  // uint32 remaining_ms = 7;
+  if (this->_internal_remaining_ms() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_remaining_ms());
+  }
+
+  // .Protocol.ITEM_TYPE item = 8;
+  if (this->_internal_item() != 0) {
+    total_size += 1 +
+      ::_pbi::WireFormatLite::EnumSize(this->_internal_item());
+  }
+
+  // uint32 length_cm = 9;
+  if (this->_internal_length_cm() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_length_cm());
+  }
+
+  // bool together = 10;
+  if (this->_internal_together() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // bool ice = 11;
+  if (this->_internal_ice() != 0) {
+    total_size += 1 + 1;
+  }
+
+  // uint32 shadow_size = 12;
+  if (this->_internal_shadow_size() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_shadow_size());
+  }
+
+  // uint32 wait_ms = 13;
+  if (this->_internal_wait_ms() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_wait_ms());
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData S_Fish::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    S_Fish::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*S_Fish::GetClassData() const { return &_class_data_; }
+
+
+void S_Fish::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<S_Fish*>(&to_msg);
+  auto& from = static_cast<const S_Fish&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:Protocol.S_Fish)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_player_id() != 0) {
+    _this->_internal_set_player_id(from._internal_player_id());
+  }
+  if (from._internal_cast_id() != 0) {
+    _this->_internal_set_cast_id(from._internal_cast_id());
+  }
+  if (from._internal_phase() != 0) {
+    _this->_internal_set_phase(from._internal_phase());
+  }
+  if (from._internal_x() != 0) {
+    _this->_internal_set_x(from._internal_x());
+  }
+  if (from._internal_y() != 0) {
+    _this->_internal_set_y(from._internal_y());
+  }
+  if (from._internal_dir() != 0) {
+    _this->_internal_set_dir(from._internal_dir());
+  }
+  if (from._internal_remaining_ms() != 0) {
+    _this->_internal_set_remaining_ms(from._internal_remaining_ms());
+  }
+  if (from._internal_item() != 0) {
+    _this->_internal_set_item(from._internal_item());
+  }
+  if (from._internal_length_cm() != 0) {
+    _this->_internal_set_length_cm(from._internal_length_cm());
+  }
+  if (from._internal_together() != 0) {
+    _this->_internal_set_together(from._internal_together());
+  }
+  if (from._internal_ice() != 0) {
+    _this->_internal_set_ice(from._internal_ice());
+  }
+  if (from._internal_shadow_size() != 0) {
+    _this->_internal_set_shadow_size(from._internal_shadow_size());
+  }
+  if (from._internal_wait_ms() != 0) {
+    _this->_internal_set_wait_ms(from._internal_wait_ms());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void S_Fish::CopyFrom(const S_Fish& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.S_Fish)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool S_Fish::IsInitialized() const {
+  return true;
+}
+
+void S_Fish::InternalSwap(S_Fish* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(S_Fish, _impl_.wait_ms_)
+      + sizeof(S_Fish::_impl_.wait_ms_)
+      - PROTOBUF_FIELD_OFFSET(S_Fish, _impl_.player_id_)>(
+          reinterpret_cast<char*>(&_impl_.player_id_),
+          reinterpret_cast<char*>(&other->_impl_.player_id_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata S_Fish::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[45]);
+}
+
+// ===================================================================
+
+class S_Catch::_Internal {
+ public:
+};
+
+S_Catch::S_Catch(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:Protocol.S_Catch)
+}
+S_Catch::S_Catch(const S_Catch& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  S_Catch* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.inventory_){from._impl_.inventory_}
+    , decltype(_impl_.fish_records_){from._impl_.fish_records_}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  // @@protoc_insertion_point(copy_constructor:Protocol.S_Catch)
+}
+
+inline void S_Catch::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.inventory_){arena}
+    , decltype(_impl_.fish_records_){arena}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+S_Catch::~S_Catch() {
+  // @@protoc_insertion_point(destructor:Protocol.S_Catch)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void S_Catch::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  _impl_.inventory_.~RepeatedPtrField();
+  _impl_.fish_records_.~RepeatedPtrField();
+}
+
+void S_Catch::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void S_Catch::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.S_Catch)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  _impl_.inventory_.Clear();
+  _impl_.fish_records_.Clear();
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* S_Catch::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // repeated .Protocol.InventoryItem inventory = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 10)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_inventory(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<10>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      // repeated .Protocol.FishRecord fish_records = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 18)) {
+          ptr -= 1;
+          do {
+            ptr += 1;
+            ptr = ctx->ParseMessage(_internal_add_fish_records(), ptr);
+            CHK_(ptr);
+            if (!ctx->DataAvailable(ptr)) break;
+          } while (::PROTOBUF_NAMESPACE_ID::internal::ExpectTag<18>(ptr));
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* S_Catch::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.S_Catch)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // repeated .Protocol.InventoryItem inventory = 1;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_inventory_size()); i < n; i++) {
+    const auto& repfield = this->_internal_inventory(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(1, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  // repeated .Protocol.FishRecord fish_records = 2;
+  for (unsigned i = 0,
+      n = static_cast<unsigned>(this->_internal_fish_records_size()); i < n; i++) {
+    const auto& repfield = this->_internal_fish_records(i);
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+        InternalWriteMessage(2, repfield, repfield.GetCachedSize(), target, stream);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.S_Catch)
+  return target;
+}
+
+size_t S_Catch::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.S_Catch)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // repeated .Protocol.InventoryItem inventory = 1;
+  total_size += 1UL * this->_internal_inventory_size();
+  for (const auto& msg : this->_impl_.inventory_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  // repeated .Protocol.FishRecord fish_records = 2;
+  total_size += 1UL * this->_internal_fish_records_size();
+  for (const auto& msg : this->_impl_.fish_records_) {
+    total_size +=
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(msg);
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData S_Catch::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    S_Catch::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*S_Catch::GetClassData() const { return &_class_data_; }
+
+
+void S_Catch::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<S_Catch*>(&to_msg);
+  auto& from = static_cast<const S_Catch&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:Protocol.S_Catch)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  _this->_impl_.inventory_.MergeFrom(from._impl_.inventory_);
+  _this->_impl_.fish_records_.MergeFrom(from._impl_.fish_records_);
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void S_Catch::CopyFrom(const S_Catch& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.S_Catch)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool S_Catch::IsInitialized() const {
+  return true;
+}
+
+void S_Catch::InternalSwap(S_Catch* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  _impl_.inventory_.InternalSwap(&other->_impl_.inventory_);
+  _impl_.fish_records_.InternalSwap(&other->_impl_.fish_records_);
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata S_Catch::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[46]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -12638,6 +14193,10 @@ Arena::CreateMaybeMessage< ::Protocol::S_EnterGame >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::Protocol::C_EnterGame*
 Arena::CreateMaybeMessage< ::Protocol::C_EnterGame >(Arena* arena) {
   return Arena::CreateMessageInternal< ::Protocol::C_EnterGame >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::FishRecord*
+Arena::CreateMaybeMessage< ::Protocol::FishRecord >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::FishRecord >(arena);
 }
 template<> PROTOBUF_NOINLINE ::Protocol::InventoryItem*
 Arena::CreateMaybeMessage< ::Protocol::InventoryItem >(Arena* arena) {
@@ -12802,6 +14361,18 @@ Arena::CreateMaybeMessage< ::Protocol::C_World >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::Protocol::S_World*
 Arena::CreateMaybeMessage< ::Protocol::S_World >(Arena* arena) {
   return Arena::CreateMessageInternal< ::Protocol::S_World >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::C_Fish*
+Arena::CreateMaybeMessage< ::Protocol::C_Fish >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::C_Fish >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::S_Fish*
+Arena::CreateMaybeMessage< ::Protocol::S_Fish >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::S_Fish >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::S_Catch*
+Arena::CreateMaybeMessage< ::Protocol::S_Catch >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::S_Catch >(arena);
 }
 PROTOBUF_NAMESPACE_CLOSE
 

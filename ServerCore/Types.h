@@ -83,5 +83,8 @@ enum
 	S_CharacterPreview = 41,
 	S_Weather = 42,
 	C_World = 43,
-	S_World = 44
+	S_World = 44,
+	C_Fish = 45,
+	S_Fish = 46,
+	S_Catch = 47
 };

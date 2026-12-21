@@ -75,6 +75,9 @@ extern C_EnterGameDefaultTypeInternal _C_EnterGame_default_instance_;
 class C_Equip;
 struct C_EquipDefaultTypeInternal;
 extern C_EquipDefaultTypeInternal _C_Equip_default_instance_;
+class C_Fish;
+struct C_FishDefaultTypeInternal;
+extern C_FishDefaultTypeInternal _C_Fish_default_instance_;
 class C_Move;
 struct C_MoveDefaultTypeInternal;
 extern C_MoveDefaultTypeInternal _C_Move_default_instance_;
@@ -93,6 +96,9 @@ extern C_UseItemDefaultTypeInternal _C_UseItem_default_instance_;
 class C_World;
 struct C_WorldDefaultTypeInternal;
 extern C_WorldDefaultTypeInternal _C_World_default_instance_;
+class FishRecord;
+struct FishRecordDefaultTypeInternal;
+extern FishRecordDefaultTypeInternal _FishRecord_default_instance_;
 class InventoryItem;
 struct InventoryItemDefaultTypeInternal;
 extern InventoryItemDefaultTypeInternal _InventoryItem_default_instance_;
@@ -117,6 +123,9 @@ extern S_BedHealDefaultTypeInternal _S_BedHeal_default_instance_;
 class S_Buy;
 struct S_BuyDefaultTypeInternal;
 extern S_BuyDefaultTypeInternal _S_Buy_default_instance_;
+class S_Catch;
+struct S_CatchDefaultTypeInternal;
+extern S_CatchDefaultTypeInternal _S_Catch_default_instance_;
 class S_CharacterPreview;
 struct S_CharacterPreviewDefaultTypeInternal;
 extern S_CharacterPreviewDefaultTypeInternal _S_CharacterPreview_default_instance_;
@@ -129,6 +138,9 @@ extern S_EnterGameDefaultTypeInternal _S_EnterGame_default_instance_;
 class S_Equipment;
 struct S_EquipmentDefaultTypeInternal;
 extern S_EquipmentDefaultTypeInternal _S_Equipment_default_instance_;
+class S_Fish;
+struct S_FishDefaultTypeInternal;
+extern S_FishDefaultTypeInternal _S_Fish_default_instance_;
 class S_HomeDoor;
 struct S_HomeDoorDefaultTypeInternal;
 extern S_HomeDoorDefaultTypeInternal _S_HomeDoor_default_instance_;
@@ -188,12 +200,14 @@ template<> ::Protocol::C_CharacterPreview* Arena::CreateMaybeMessage<::Protocol:
 template<> ::Protocol::C_DebugWorld* Arena::CreateMaybeMessage<::Protocol::C_DebugWorld>(Arena*);
 template<> ::Protocol::C_EnterGame* Arena::CreateMaybeMessage<::Protocol::C_EnterGame>(Arena*);
 template<> ::Protocol::C_Equip* Arena::CreateMaybeMessage<::Protocol::C_Equip>(Arena*);
+template<> ::Protocol::C_Fish* Arena::CreateMaybeMessage<::Protocol::C_Fish>(Arena*);
 template<> ::Protocol::C_Move* Arena::CreateMaybeMessage<::Protocol::C_Move>(Arena*);
 template<> ::Protocol::C_RemoveObject* Arena::CreateMaybeMessage<::Protocol::C_RemoveObject>(Arena*);
 template<> ::Protocol::C_ResidentTalk* Arena::CreateMaybeMessage<::Protocol::C_ResidentTalk>(Arena*);
 template<> ::Protocol::C_Skill* Arena::CreateMaybeMessage<::Protocol::C_Skill>(Arena*);
 template<> ::Protocol::C_UseItem* Arena::CreateMaybeMessage<::Protocol::C_UseItem>(Arena*);
 template<> ::Protocol::C_World* Arena::CreateMaybeMessage<::Protocol::C_World>(Arena*);
+template<> ::Protocol::FishRecord* Arena::CreateMaybeMessage<::Protocol::FishRecord>(Arena*);
 template<> ::Protocol::InventoryItem* Arena::CreateMaybeMessage<::Protocol::InventoryItem>(Arena*);
 template<> ::Protocol::ResidentStep* Arena::CreateMaybeMessage<::Protocol::ResidentStep>(Arena*);
 template<> ::Protocol::S_AddObject* Arena::CreateMaybeMessage<::Protocol::S_AddObject>(Arena*);
@@ -202,10 +216,12 @@ template<> ::Protocol::S_Attack* Arena::CreateMaybeMessage<::Protocol::S_Attack>
 template<> ::Protocol::S_Attack_Arrow* Arena::CreateMaybeMessage<::Protocol::S_Attack_Arrow>(Arena*);
 template<> ::Protocol::S_BedHeal* Arena::CreateMaybeMessage<::Protocol::S_BedHeal>(Arena*);
 template<> ::Protocol::S_Buy* Arena::CreateMaybeMessage<::Protocol::S_Buy>(Arena*);
+template<> ::Protocol::S_Catch* Arena::CreateMaybeMessage<::Protocol::S_Catch>(Arena*);
 template<> ::Protocol::S_CharacterPreview* Arena::CreateMaybeMessage<::Protocol::S_CharacterPreview>(Arena*);
 template<> ::Protocol::S_DebugWorld* Arena::CreateMaybeMessage<::Protocol::S_DebugWorld>(Arena*);
 template<> ::Protocol::S_EnterGame* Arena::CreateMaybeMessage<::Protocol::S_EnterGame>(Arena*);
 template<> ::Protocol::S_Equipment* Arena::CreateMaybeMessage<::Protocol::S_Equipment>(Arena*);
+template<> ::Protocol::S_Fish* Arena::CreateMaybeMessage<::Protocol::S_Fish>(Arena*);
 template<> ::Protocol::S_HomeDoor* Arena::CreateMaybeMessage<::Protocol::S_HomeDoor>(Arena*);
 template<> ::Protocol::S_LevelUp* Arena::CreateMaybeMessage<::Protocol::S_LevelUp>(Arena*);
 template<> ::Protocol::S_MonsterReward* Arena::CreateMaybeMessage<::Protocol::S_MonsterReward>(Arena*);
@@ -230,12 +246,13 @@ enum DebugWeather : int {
   WEATHER_CLEAR = 1,
   WEATHER_RAIN = 2,
   WEATHER_SNOW = 3,
+  WEATHER_STORM = 4,
   DebugWeather_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   DebugWeather_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool DebugWeather_IsValid(int value);
 constexpr DebugWeather DebugWeather_MIN = WEATHER_AUTO;
-constexpr DebugWeather DebugWeather_MAX = WEATHER_SNOW;
+constexpr DebugWeather DebugWeather_MAX = WEATHER_STORM;
 constexpr int DebugWeather_ARRAYSIZE = DebugWeather_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* DebugWeather_descriptor();
@@ -336,6 +353,66 @@ inline bool WorldResult_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, WorldResult* value) {
   return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<WorldResult>(
     WorldResult_descriptor(), name, value);
+}
+enum FishAction : int {
+  FISH_NONE = 0,
+  FISH_CAST = 1,
+  FISH_REEL = 2,
+  FISH_CANCEL = 3,
+  FishAction_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  FishAction_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool FishAction_IsValid(int value);
+constexpr FishAction FishAction_MIN = FISH_NONE;
+constexpr FishAction FishAction_MAX = FISH_CANCEL;
+constexpr int FishAction_ARRAYSIZE = FishAction_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FishAction_descriptor();
+template<typename T>
+inline const std::string& FishAction_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, FishAction>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function FishAction_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    FishAction_descriptor(), enum_t_value);
+}
+inline bool FishAction_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, FishAction* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<FishAction>(
+    FishAction_descriptor(), name, value);
+}
+enum FishPhase : int {
+  FISH_IDLE = 0,
+  FISH_WAIT = 1,
+  FISH_BITE = 2,
+  FISH_CAUGHT = 3,
+  FISH_MISSED = 4,
+  FISH_EARLY = 5,
+  FISH_NO_ROD = 6,
+  FISH_NO_WATER = 7,
+  FISH_FULL = 8,
+  FISH_STOPPED = 9,
+  FishPhase_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  FishPhase_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool FishPhase_IsValid(int value);
+constexpr FishPhase FishPhase_MIN = FISH_IDLE;
+constexpr FishPhase FishPhase_MAX = FISH_STOPPED;
+constexpr int FishPhase_ARRAYSIZE = FishPhase_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FishPhase_descriptor();
+template<typename T>
+inline const std::string& FishPhase_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, FishPhase>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function FishPhase_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    FishPhase_descriptor(), enum_t_value);
+}
+inline bool FishPhase_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, FishPhase* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<FishPhase>(
+    FishPhase_descriptor(), name, value);
 }
 // ===================================================================
 
@@ -662,6 +739,187 @@ class C_EnterGame final :
 };
 // -------------------------------------------------------------------
 
+class FishRecord final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.FishRecord) */ {
+ public:
+  inline FishRecord() : FishRecord(nullptr) {}
+  ~FishRecord() override;
+  explicit PROTOBUF_CONSTEXPR FishRecord(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  FishRecord(const FishRecord& from);
+  FishRecord(FishRecord&& from) noexcept
+    : FishRecord() {
+    *this = ::std::move(from);
+  }
+
+  inline FishRecord& operator=(const FishRecord& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline FishRecord& operator=(FishRecord&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const FishRecord& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const FishRecord* internal_default_instance() {
+    return reinterpret_cast<const FishRecord*>(
+               &_FishRecord_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    2;
+
+  friend void swap(FishRecord& a, FishRecord& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(FishRecord* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(FishRecord* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  FishRecord* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<FishRecord>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const FishRecord& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const FishRecord& from) {
+    FishRecord::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(FishRecord* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.FishRecord";
+  }
+  protected:
+  explicit FishRecord(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kItemFieldNumber = 1,
+    kCountFieldNumber = 2,
+    kBestCmFieldNumber = 3,
+    kImportedFieldNumber = 4,
+  };
+  // .Protocol.ITEM_TYPE item = 1;
+  void clear_item();
+  ::Protocol::ITEM_TYPE item() const;
+  void set_item(::Protocol::ITEM_TYPE value);
+  private:
+  ::Protocol::ITEM_TYPE _internal_item() const;
+  void _internal_set_item(::Protocol::ITEM_TYPE value);
+  public:
+
+  // uint32 count = 2;
+  void clear_count();
+  uint32_t count() const;
+  void set_count(uint32_t value);
+  private:
+  uint32_t _internal_count() const;
+  void _internal_set_count(uint32_t value);
+  public:
+
+  // uint32 best_cm = 3;
+  void clear_best_cm();
+  uint32_t best_cm() const;
+  void set_best_cm(uint32_t value);
+  private:
+  uint32_t _internal_best_cm() const;
+  void _internal_set_best_cm(uint32_t value);
+  public:
+
+  // uint32 imported = 4;
+  void clear_imported();
+  uint32_t imported() const;
+  void set_imported(uint32_t value);
+  private:
+  uint32_t _internal_imported() const;
+  void _internal_set_imported(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.FishRecord)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    int item_;
+    uint32_t count_;
+    uint32_t best_cm_;
+    uint32_t imported_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
 class InventoryItem final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.InventoryItem) */ {
  public:
@@ -710,7 +968,7 @@ class InventoryItem final :
                &_InventoryItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    2;
+    3;
 
   friend void swap(InventoryItem& a, InventoryItem& b) {
     a.Swap(&b);
@@ -869,7 +1127,7 @@ class C_DebugWorld final :
                &_C_DebugWorld_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    3;
+    4;
 
   friend void swap(C_DebugWorld& a, C_DebugWorld& b) {
     a.Swap(&b);
@@ -1078,7 +1336,7 @@ class S_Weather final :
                &_S_Weather_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    5;
 
   friend void swap(S_Weather& a, S_Weather& b) {
     a.Swap(&b);
@@ -1154,7 +1412,9 @@ class S_Weather final :
     kWorldMsFieldNumber = 1,
     kCloudPermilleFieldNumber = 2,
     kIntensityPermilleFieldNumber = 3,
+    kLightningMsFieldNumber = 6,
     kSnowFieldNumber = 4,
+    kStormFieldNumber = 5,
   };
   // uint64 world_ms = 1;
   void clear_world_ms();
@@ -1183,6 +1443,15 @@ class S_Weather final :
   void _internal_set_intensity_permille(uint32_t value);
   public:
 
+  // uint64 lightning_ms = 6;
+  void clear_lightning_ms();
+  uint64_t lightning_ms() const;
+  void set_lightning_ms(uint64_t value);
+  private:
+  uint64_t _internal_lightning_ms() const;
+  void _internal_set_lightning_ms(uint64_t value);
+  public:
+
   // bool snow = 4;
   void clear_snow();
   bool snow() const;
@@ -1190,6 +1459,15 @@ class S_Weather final :
   private:
   bool _internal_snow() const;
   void _internal_set_snow(bool value);
+  public:
+
+  // bool storm = 5;
+  void clear_storm();
+  bool storm() const;
+  void set_storm(bool value);
+  private:
+  bool _internal_storm() const;
+  void _internal_set_storm(bool value);
   public:
 
   // @@protoc_insertion_point(class_scope:Protocol.S_Weather)
@@ -1203,7 +1481,9 @@ class S_Weather final :
     uint64_t world_ms_;
     uint32_t cloud_permille_;
     uint32_t intensity_permille_;
+    uint64_t lightning_ms_;
     bool snow_;
+    bool storm_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -1259,7 +1539,7 @@ class S_DebugWorld final :
                &_S_DebugWorld_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    6;
 
   friend void swap(S_DebugWorld& a, S_DebugWorld& b) {
     a.Swap(&b);
@@ -1465,7 +1745,7 @@ class S_MyPlayer final :
                &_S_MyPlayer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    7;
 
   friend void swap(S_MyPlayer& a, S_MyPlayer& b) {
     a.Swap(&b);
@@ -1539,6 +1819,7 @@ class S_MyPlayer final :
 
   enum : int {
     kInventoryFieldNumber = 2,
+    kFishRecordsFieldNumber = 11,
     kInfoFieldNumber = 1,
     kConditionsFieldNumber = 10,
     kExperienceFieldNumber = 3,
@@ -1566,6 +1847,24 @@ class S_MyPlayer final :
   ::Protocol::InventoryItem* add_inventory();
   const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >&
       inventory() const;
+
+  // repeated .Protocol.FishRecord fish_records = 11;
+  int fish_records_size() const;
+  private:
+  int _internal_fish_records_size() const;
+  public:
+  void clear_fish_records();
+  ::Protocol::FishRecord* mutable_fish_records(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >*
+      mutable_fish_records();
+  private:
+  const ::Protocol::FishRecord& _internal_fish_records(int index) const;
+  ::Protocol::FishRecord* _internal_add_fish_records();
+  public:
+  const ::Protocol::FishRecord& fish_records(int index) const;
+  ::Protocol::FishRecord* add_fish_records();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >&
+      fish_records() const;
 
   // .Protocol.ObjectInfo info = 1;
   bool has_info() const;
@@ -1681,6 +1980,7 @@ class S_MyPlayer final :
     ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem > inventory_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord > fish_records_;
     ::Protocol::ObjectInfo* info_;
     ::Protocol::S_Weather* conditions_;
     uint32_t experience_;
@@ -1744,7 +2044,7 @@ class S_AddObject final :
                &_S_AddObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    8;
 
   friend void swap(S_AddObject& a, S_AddObject& b) {
     a.Swap(&b);
@@ -1901,7 +2201,7 @@ class S_RemoveObject final :
                &_S_RemoveObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    9;
 
   friend void swap(S_RemoveObject& a, S_RemoveObject& b) {
     a.Swap(&b);
@@ -2063,7 +2363,7 @@ class C_RemoveObject final :
                &_C_RemoveObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    10;
 
   friend void swap(C_RemoveObject& a, C_RemoveObject& b) {
     a.Swap(&b);
@@ -2225,7 +2525,7 @@ class C_Move final :
                &_C_Move_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    11;
 
   friend void swap(C_Move& a, C_Move& b) {
     a.Swap(&b);
@@ -2382,7 +2682,7 @@ class S_Move final :
                &_S_Move_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    12;
 
   friend void swap(S_Move& a, S_Move& b) {
     a.Swap(&b);
@@ -2539,7 +2839,7 @@ class C_Attack final :
                &_C_Attack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    13;
 
   friend void swap(C_Attack& a, C_Attack& b) {
     a.Swap(&b);
@@ -2696,7 +2996,7 @@ class S_Attack final :
                &_S_Attack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    14;
 
   friend void swap(S_Attack& a, S_Attack& b) {
     a.Swap(&b);
@@ -2864,7 +3164,7 @@ class C_Attack_Arrow final :
                &_C_Attack_Arrow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    15;
 
   friend void swap(C_Attack_Arrow& a, C_Attack_Arrow& b) {
     a.Swap(&b);
@@ -3021,7 +3321,7 @@ class S_Attack_Arrow final :
                &_S_Attack_Arrow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    16;
 
   friend void swap(S_Attack_Arrow& a, S_Attack_Arrow& b) {
     a.Swap(&b);
@@ -3178,7 +3478,7 @@ class A_ObjectWeaponChange final :
                &_A_ObjectWeaponChange_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    17;
 
   friend void swap(A_ObjectWeaponChange& a, A_ObjectWeaponChange& b) {
     a.Swap(&b);
@@ -3337,7 +3637,7 @@ class C_Buy final :
                &_C_Buy_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(C_Buy& a, C_Buy& b) {
     a.Swap(&b);
@@ -3411,6 +3711,7 @@ class C_Buy final :
 
   enum : int {
     kItemTypeFieldNumber = 1,
+    kSellFieldNumber = 2,
   };
   // .Protocol.ITEM_TYPE itemType = 1;
   void clear_itemtype();
@@ -3419,6 +3720,15 @@ class C_Buy final :
   private:
   ::Protocol::ITEM_TYPE _internal_itemtype() const;
   void _internal_set_itemtype(::Protocol::ITEM_TYPE value);
+  public:
+
+  // bool sell = 2;
+  void clear_sell();
+  bool sell() const;
+  void set_sell(bool value);
+  private:
+  bool _internal_sell() const;
+  void _internal_set_sell(bool value);
   public:
 
   // @@protoc_insertion_point(class_scope:Protocol.C_Buy)
@@ -3430,6 +3740,7 @@ class C_Buy final :
   typedef void DestructorSkippable_;
   struct Impl_ {
     int itemtype_;
+    bool sell_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -3485,7 +3796,7 @@ class C_UseItem final :
                &_C_UseItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    19;
 
   friend void swap(C_UseItem& a, C_UseItem& b) {
     a.Swap(&b);
@@ -3633,7 +3944,7 @@ class S_UseItem final :
                &_S_UseItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    20;
 
   friend void swap(S_UseItem& a, S_UseItem& b) {
     a.Swap(&b);
@@ -3812,7 +4123,7 @@ class S_PlayerHeal final :
                &_S_PlayerHeal_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    21;
 
   friend void swap(S_PlayerHeal& a, S_PlayerHeal& b) {
     a.Swap(&b);
@@ -3971,7 +4282,7 @@ class S_Buy final :
                &_S_Buy_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    22;
 
   friend void swap(S_Buy& a, S_Buy& b) {
     a.Swap(&b);
@@ -4161,7 +4472,7 @@ class S_Sleep final :
                &_S_Sleep_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    23;
 
   friend void swap(S_Sleep& a, S_Sleep& b) {
     a.Swap(&b);
@@ -4367,7 +4678,7 @@ class S_BedHeal final :
                &_S_BedHeal_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    24;
 
   friend void swap(S_BedHeal& a, S_BedHeal& b) {
     a.Swap(&b);
@@ -4515,7 +4826,7 @@ class ResidentStep final :
                &_ResidentStep_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    25;
 
   friend void swap(ResidentStep& a, ResidentStep& b) {
     a.Swap(&b);
@@ -4773,7 +5084,7 @@ class S_ResidentSteps final :
                &_S_ResidentSteps_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    26;
 
   friend void swap(S_ResidentSteps& a, S_ResidentSteps& b) {
     a.Swap(&b);
@@ -4941,7 +5252,7 @@ class C_ResidentTalk final :
                &_C_ResidentTalk_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    27;
 
   friend void swap(C_ResidentTalk& a, C_ResidentTalk& b) {
     a.Swap(&b);
@@ -5100,7 +5411,7 @@ class S_ResidentTalk final :
                &_S_ResidentTalk_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    28;
 
   friend void swap(S_ResidentTalk& a, S_ResidentTalk& b) {
     a.Swap(&b);
@@ -5270,7 +5581,7 @@ class S_HomeDoor final :
                &_S_HomeDoor_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    29;
 
   friend void swap(S_HomeDoor& a, S_HomeDoor& b) {
     a.Swap(&b);
@@ -5418,7 +5729,7 @@ class C_ArcadePlay final :
                &_C_ArcadePlay_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    30;
 
   friend void swap(C_ArcadePlay& a, C_ArcadePlay& b) {
     a.Swap(&b);
@@ -5588,7 +5899,7 @@ class S_ArcadePlay final :
                &_S_ArcadePlay_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    31;
 
   friend void swap(S_ArcadePlay& a, S_ArcadePlay& b) {
     a.Swap(&b);
@@ -5813,7 +6124,7 @@ class S_MonsterReward final :
                &_S_MonsterReward_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    32;
 
   friend void swap(S_MonsterReward& a, S_MonsterReward& b) {
     a.Swap(&b);
@@ -5983,7 +6294,7 @@ class S_LevelUp final :
                &_S_LevelUp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    33;
 
   friend void swap(S_LevelUp& a, S_LevelUp& b) {
     a.Swap(&b);
@@ -6149,7 +6460,7 @@ class C_Equip final :
                &_C_Equip_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    34;
 
   friend void swap(C_Equip& a, C_Equip& b) {
     a.Swap(&b);
@@ -6345,7 +6656,7 @@ class S_Equipment final :
                &_S_Equipment_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    35;
 
   friend void swap(S_Equipment& a, S_Equipment& b) {
     a.Swap(&b);
@@ -6548,7 +6859,7 @@ class C_Skill final :
                &_C_Skill_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    36;
 
   friend void swap(C_Skill& a, C_Skill& b) {
     a.Swap(&b);
@@ -6718,7 +7029,7 @@ class S_SkillState final :
                &_S_SkillState_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    36;
+    37;
 
   friend void swap(S_SkillState& a, S_SkillState& b) {
     a.Swap(&b);
@@ -6938,7 +7249,7 @@ class SkillProgress final :
                &_SkillProgress_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    38;
 
   friend void swap(SkillProgress& a, SkillProgress& b) {
     a.Swap(&b);
@@ -7014,6 +7325,7 @@ class SkillProgress final :
     kRanksFieldNumber = 3,
     kReadyAtMsFieldNumber = 4,
     kInventoryFieldNumber = 6,
+    kFishRecordsFieldNumber = 17,
     kVersionFieldNumber = 1,
     kExperienceFieldNumber = 2,
     kMoneyFieldNumber = 5,
@@ -7089,6 +7401,24 @@ class SkillProgress final :
   ::Protocol::InventoryItem* add_inventory();
   const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >&
       inventory() const;
+
+  // repeated .Protocol.FishRecord fish_records = 17;
+  int fish_records_size() const;
+  private:
+  int _internal_fish_records_size() const;
+  public:
+  void clear_fish_records();
+  ::Protocol::FishRecord* mutable_fish_records(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >*
+      mutable_fish_records();
+  private:
+  const ::Protocol::FishRecord& _internal_fish_records(int index) const;
+  ::Protocol::FishRecord* _internal_add_fish_records();
+  public:
+  const ::Protocol::FishRecord& fish_records(int index) const;
+  ::Protocol::FishRecord* add_fish_records();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >&
+      fish_records() const;
 
   // uint32 version = 1;
   void clear_version();
@@ -7266,6 +7596,7 @@ class SkillProgress final :
     ::PROTOBUF_NAMESPACE_ID::RepeatedField< uint64_t > ready_at_ms_;
     mutable std::atomic<int> _ready_at_ms_cached_byte_size_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem > inventory_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord > fish_records_;
     uint32_t version_;
     uint32_t experience_;
     int32_t money_;
@@ -7333,7 +7664,7 @@ class S_SkillCast final :
                &_S_SkillCast_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    39;
 
   friend void swap(S_SkillCast& a, S_SkillCast& b) {
     a.Swap(&b);
@@ -7514,7 +7845,7 @@ class C_CharacterPreview final :
                &_C_CharacterPreview_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    40;
 
   friend void swap(C_CharacterPreview& a, C_CharacterPreview& b) {
     a.Swap(&b);
@@ -7678,7 +8009,7 @@ class S_CharacterPreview final :
                &_S_CharacterPreview_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    40;
+    41;
 
   friend void swap(S_CharacterPreview& a, S_CharacterPreview& b) {
     a.Swap(&b);
@@ -7881,7 +8212,7 @@ class C_World final :
                &_C_World_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    41;
+    42;
 
   friend void swap(C_World& a, C_World& b) {
     a.Swap(&b);
@@ -8045,7 +8376,7 @@ class S_World final :
                &_S_World_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    42;
+    43;
 
   friend void swap(S_World& a, S_World& b) {
     a.Swap(&b);
@@ -8214,6 +8545,633 @@ class S_World final :
   union { Impl_ _impl_; };
   friend struct ::TableStruct_Protocol_2eproto;
 };
+// -------------------------------------------------------------------
+
+class C_Fish final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_Fish) */ {
+ public:
+  inline C_Fish() : C_Fish(nullptr) {}
+  ~C_Fish() override;
+  explicit PROTOBUF_CONSTEXPR C_Fish(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  C_Fish(const C_Fish& from);
+  C_Fish(C_Fish&& from) noexcept
+    : C_Fish() {
+    *this = ::std::move(from);
+  }
+
+  inline C_Fish& operator=(const C_Fish& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_Fish& operator=(C_Fish&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const C_Fish& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const C_Fish* internal_default_instance() {
+    return reinterpret_cast<const C_Fish*>(
+               &_C_Fish_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    44;
+
+  friend void swap(C_Fish& a, C_Fish& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_Fish* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_Fish* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  C_Fish* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<C_Fish>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const C_Fish& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const C_Fish& from) {
+    C_Fish::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_Fish* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_Fish";
+  }
+  protected:
+  explicit C_Fish(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kCastIdFieldNumber = 2,
+    kActionFieldNumber = 1,
+    kDirFieldNumber = 3,
+  };
+  // uint64 cast_id = 2;
+  void clear_cast_id();
+  uint64_t cast_id() const;
+  void set_cast_id(uint64_t value);
+  private:
+  uint64_t _internal_cast_id() const;
+  void _internal_set_cast_id(uint64_t value);
+  public:
+
+  // .Protocol.FishAction action = 1;
+  void clear_action();
+  ::Protocol::FishAction action() const;
+  void set_action(::Protocol::FishAction value);
+  private:
+  ::Protocol::FishAction _internal_action() const;
+  void _internal_set_action(::Protocol::FishAction value);
+  public:
+
+  // .Protocol.DIR_TYPE dir = 3;
+  void clear_dir();
+  ::Protocol::DIR_TYPE dir() const;
+  void set_dir(::Protocol::DIR_TYPE value);
+  private:
+  ::Protocol::DIR_TYPE _internal_dir() const;
+  void _internal_set_dir(::Protocol::DIR_TYPE value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_Fish)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    uint64_t cast_id_;
+    int action_;
+    int dir_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_Fish final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_Fish) */ {
+ public:
+  inline S_Fish() : S_Fish(nullptr) {}
+  ~S_Fish() override;
+  explicit PROTOBUF_CONSTEXPR S_Fish(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  S_Fish(const S_Fish& from);
+  S_Fish(S_Fish&& from) noexcept
+    : S_Fish() {
+    *this = ::std::move(from);
+  }
+
+  inline S_Fish& operator=(const S_Fish& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_Fish& operator=(S_Fish&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const S_Fish& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const S_Fish* internal_default_instance() {
+    return reinterpret_cast<const S_Fish*>(
+               &_S_Fish_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    45;
+
+  friend void swap(S_Fish& a, S_Fish& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_Fish* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_Fish* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  S_Fish* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<S_Fish>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const S_Fish& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const S_Fish& from) {
+    S_Fish::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_Fish* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_Fish";
+  }
+  protected:
+  explicit S_Fish(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kPlayerIdFieldNumber = 1,
+    kCastIdFieldNumber = 2,
+    kPhaseFieldNumber = 3,
+    kXFieldNumber = 4,
+    kYFieldNumber = 5,
+    kDirFieldNumber = 6,
+    kRemainingMsFieldNumber = 7,
+    kItemFieldNumber = 8,
+    kLengthCmFieldNumber = 9,
+    kTogetherFieldNumber = 10,
+    kIceFieldNumber = 11,
+    kShadowSizeFieldNumber = 12,
+    kWaitMsFieldNumber = 13,
+  };
+  // uint64 player_id = 1;
+  void clear_player_id();
+  uint64_t player_id() const;
+  void set_player_id(uint64_t value);
+  private:
+  uint64_t _internal_player_id() const;
+  void _internal_set_player_id(uint64_t value);
+  public:
+
+  // uint64 cast_id = 2;
+  void clear_cast_id();
+  uint64_t cast_id() const;
+  void set_cast_id(uint64_t value);
+  private:
+  uint64_t _internal_cast_id() const;
+  void _internal_set_cast_id(uint64_t value);
+  public:
+
+  // .Protocol.FishPhase phase = 3;
+  void clear_phase();
+  ::Protocol::FishPhase phase() const;
+  void set_phase(::Protocol::FishPhase value);
+  private:
+  ::Protocol::FishPhase _internal_phase() const;
+  void _internal_set_phase(::Protocol::FishPhase value);
+  public:
+
+  // int32 x = 4;
+  void clear_x();
+  int32_t x() const;
+  void set_x(int32_t value);
+  private:
+  int32_t _internal_x() const;
+  void _internal_set_x(int32_t value);
+  public:
+
+  // int32 y = 5;
+  void clear_y();
+  int32_t y() const;
+  void set_y(int32_t value);
+  private:
+  int32_t _internal_y() const;
+  void _internal_set_y(int32_t value);
+  public:
+
+  // .Protocol.DIR_TYPE dir = 6;
+  void clear_dir();
+  ::Protocol::DIR_TYPE dir() const;
+  void set_dir(::Protocol::DIR_TYPE value);
+  private:
+  ::Protocol::DIR_TYPE _internal_dir() const;
+  void _internal_set_dir(::Protocol::DIR_TYPE value);
+  public:
+
+  // uint32 remaining_ms = 7;
+  void clear_remaining_ms();
+  uint32_t remaining_ms() const;
+  void set_remaining_ms(uint32_t value);
+  private:
+  uint32_t _internal_remaining_ms() const;
+  void _internal_set_remaining_ms(uint32_t value);
+  public:
+
+  // .Protocol.ITEM_TYPE item = 8;
+  void clear_item();
+  ::Protocol::ITEM_TYPE item() const;
+  void set_item(::Protocol::ITEM_TYPE value);
+  private:
+  ::Protocol::ITEM_TYPE _internal_item() const;
+  void _internal_set_item(::Protocol::ITEM_TYPE value);
+  public:
+
+  // uint32 length_cm = 9;
+  void clear_length_cm();
+  uint32_t length_cm() const;
+  void set_length_cm(uint32_t value);
+  private:
+  uint32_t _internal_length_cm() const;
+  void _internal_set_length_cm(uint32_t value);
+  public:
+
+  // bool together = 10;
+  void clear_together();
+  bool together() const;
+  void set_together(bool value);
+  private:
+  bool _internal_together() const;
+  void _internal_set_together(bool value);
+  public:
+
+  // bool ice = 11;
+  void clear_ice();
+  bool ice() const;
+  void set_ice(bool value);
+  private:
+  bool _internal_ice() const;
+  void _internal_set_ice(bool value);
+  public:
+
+  // uint32 shadow_size = 12;
+  void clear_shadow_size();
+  uint32_t shadow_size() const;
+  void set_shadow_size(uint32_t value);
+  private:
+  uint32_t _internal_shadow_size() const;
+  void _internal_set_shadow_size(uint32_t value);
+  public:
+
+  // uint32 wait_ms = 13;
+  void clear_wait_ms();
+  uint32_t wait_ms() const;
+  void set_wait_ms(uint32_t value);
+  private:
+  uint32_t _internal_wait_ms() const;
+  void _internal_set_wait_ms(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_Fish)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    uint64_t player_id_;
+    uint64_t cast_id_;
+    int phase_;
+    int32_t x_;
+    int32_t y_;
+    int dir_;
+    uint32_t remaining_ms_;
+    int item_;
+    uint32_t length_cm_;
+    bool together_;
+    bool ice_;
+    uint32_t shadow_size_;
+    uint32_t wait_ms_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_Catch final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_Catch) */ {
+ public:
+  inline S_Catch() : S_Catch(nullptr) {}
+  ~S_Catch() override;
+  explicit PROTOBUF_CONSTEXPR S_Catch(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  S_Catch(const S_Catch& from);
+  S_Catch(S_Catch&& from) noexcept
+    : S_Catch() {
+    *this = ::std::move(from);
+  }
+
+  inline S_Catch& operator=(const S_Catch& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_Catch& operator=(S_Catch&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const S_Catch& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const S_Catch* internal_default_instance() {
+    return reinterpret_cast<const S_Catch*>(
+               &_S_Catch_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    46;
+
+  friend void swap(S_Catch& a, S_Catch& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_Catch* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_Catch* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  S_Catch* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<S_Catch>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const S_Catch& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const S_Catch& from) {
+    S_Catch::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_Catch* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_Catch";
+  }
+  protected:
+  explicit S_Catch(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kInventoryFieldNumber = 1,
+    kFishRecordsFieldNumber = 2,
+  };
+  // repeated .Protocol.InventoryItem inventory = 1;
+  int inventory_size() const;
+  private:
+  int _internal_inventory_size() const;
+  public:
+  void clear_inventory();
+  ::Protocol::InventoryItem* mutable_inventory(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >*
+      mutable_inventory();
+  private:
+  const ::Protocol::InventoryItem& _internal_inventory(int index) const;
+  ::Protocol::InventoryItem* _internal_add_inventory();
+  public:
+  const ::Protocol::InventoryItem& inventory(int index) const;
+  ::Protocol::InventoryItem* add_inventory();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >&
+      inventory() const;
+
+  // repeated .Protocol.FishRecord fish_records = 2;
+  int fish_records_size() const;
+  private:
+  int _internal_fish_records_size() const;
+  public:
+  void clear_fish_records();
+  ::Protocol::FishRecord* mutable_fish_records(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >*
+      mutable_fish_records();
+  private:
+  const ::Protocol::FishRecord& _internal_fish_records(int index) const;
+  ::Protocol::FishRecord* _internal_add_fish_records();
+  public:
+  const ::Protocol::FishRecord& fish_records(int index) const;
+  ::Protocol::FishRecord* add_fish_records();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >&
+      fish_records() const;
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_Catch)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem > inventory_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord > fish_records_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
 // ===================================================================
 
 
@@ -8331,12 +9289,96 @@ inline ::Protocol::PlayerCharacter C_EnterGame::character() const {
   return _internal_character();
 }
 inline void C_EnterGame::_internal_set_character(::Protocol::PlayerCharacter value) {
-  
+
   _impl_.character_ = value;
 }
 inline void C_EnterGame::set_character(::Protocol::PlayerCharacter value) {
   _internal_set_character(value);
   // @@protoc_insertion_point(field_set:Protocol.C_EnterGame.character)
+}
+
+// -------------------------------------------------------------------
+
+// FishRecord
+
+// .Protocol.ITEM_TYPE item = 1;
+inline void FishRecord::clear_item() {
+  _impl_.item_ = 0;
+}
+inline ::Protocol::ITEM_TYPE FishRecord::_internal_item() const {
+  return static_cast< ::Protocol::ITEM_TYPE >(_impl_.item_);
+}
+inline ::Protocol::ITEM_TYPE FishRecord::item() const {
+  // @@protoc_insertion_point(field_get:Protocol.FishRecord.item)
+  return _internal_item();
+}
+inline void FishRecord::_internal_set_item(::Protocol::ITEM_TYPE value) {
+
+  _impl_.item_ = value;
+}
+inline void FishRecord::set_item(::Protocol::ITEM_TYPE value) {
+  _internal_set_item(value);
+  // @@protoc_insertion_point(field_set:Protocol.FishRecord.item)
+}
+
+// uint32 count = 2;
+inline void FishRecord::clear_count() {
+  _impl_.count_ = 0u;
+}
+inline uint32_t FishRecord::_internal_count() const {
+  return _impl_.count_;
+}
+inline uint32_t FishRecord::count() const {
+  // @@protoc_insertion_point(field_get:Protocol.FishRecord.count)
+  return _internal_count();
+}
+inline void FishRecord::_internal_set_count(uint32_t value) {
+
+  _impl_.count_ = value;
+}
+inline void FishRecord::set_count(uint32_t value) {
+  _internal_set_count(value);
+  // @@protoc_insertion_point(field_set:Protocol.FishRecord.count)
+}
+
+// uint32 best_cm = 3;
+inline void FishRecord::clear_best_cm() {
+  _impl_.best_cm_ = 0u;
+}
+inline uint32_t FishRecord::_internal_best_cm() const {
+  return _impl_.best_cm_;
+}
+inline uint32_t FishRecord::best_cm() const {
+  // @@protoc_insertion_point(field_get:Protocol.FishRecord.best_cm)
+  return _internal_best_cm();
+}
+inline void FishRecord::_internal_set_best_cm(uint32_t value) {
+
+  _impl_.best_cm_ = value;
+}
+inline void FishRecord::set_best_cm(uint32_t value) {
+  _internal_set_best_cm(value);
+  // @@protoc_insertion_point(field_set:Protocol.FishRecord.best_cm)
+}
+
+// uint32 imported = 4;
+inline void FishRecord::clear_imported() {
+  _impl_.imported_ = 0u;
+}
+inline uint32_t FishRecord::_internal_imported() const {
+  return _impl_.imported_;
+}
+inline uint32_t FishRecord::imported() const {
+  // @@protoc_insertion_point(field_get:Protocol.FishRecord.imported)
+  return _internal_imported();
+}
+inline void FishRecord::_internal_set_imported(uint32_t value) {
+
+  _impl_.imported_ = value;
+}
+inline void FishRecord::set_imported(uint32_t value) {
+  _internal_set_imported(value);
+  // @@protoc_insertion_point(field_set:Protocol.FishRecord.imported)
 }
 
 // -------------------------------------------------------------------
@@ -8601,6 +9643,46 @@ inline void S_Weather::_internal_set_snow(bool value) {
 inline void S_Weather::set_snow(bool value) {
   _internal_set_snow(value);
   // @@protoc_insertion_point(field_set:Protocol.S_Weather.snow)
+}
+
+// bool storm = 5;
+inline void S_Weather::clear_storm() {
+  _impl_.storm_ = false;
+}
+inline bool S_Weather::_internal_storm() const {
+  return _impl_.storm_;
+}
+inline bool S_Weather::storm() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Weather.storm)
+  return _internal_storm();
+}
+inline void S_Weather::_internal_set_storm(bool value) {
+
+  _impl_.storm_ = value;
+}
+inline void S_Weather::set_storm(bool value) {
+  _internal_set_storm(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Weather.storm)
+}
+
+// uint64 lightning_ms = 6;
+inline void S_Weather::clear_lightning_ms() {
+  _impl_.lightning_ms_ = uint64_t{0u};
+}
+inline uint64_t S_Weather::_internal_lightning_ms() const {
+  return _impl_.lightning_ms_;
+}
+inline uint64_t S_Weather::lightning_ms() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Weather.lightning_ms)
+  return _internal_lightning_ms();
+}
+inline void S_Weather::_internal_set_lightning_ms(uint64_t value) {
+
+  _impl_.lightning_ms_ = value;
+}
+inline void S_Weather::set_lightning_ms(uint64_t value) {
+  _internal_set_lightning_ms(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Weather.lightning_ms)
 }
 
 // -------------------------------------------------------------------
@@ -9150,6 +10232,46 @@ inline void S_MyPlayer::set_allocated_conditions(::Protocol::S_Weather* conditio
   }
   _impl_.conditions_ = conditions;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_MyPlayer.conditions)
+}
+
+// repeated .Protocol.FishRecord fish_records = 11;
+inline int S_MyPlayer::_internal_fish_records_size() const {
+  return _impl_.fish_records_.size();
+}
+inline int S_MyPlayer::fish_records_size() const {
+  return _internal_fish_records_size();
+}
+inline void S_MyPlayer::clear_fish_records() {
+  _impl_.fish_records_.Clear();
+}
+inline ::Protocol::FishRecord* S_MyPlayer::mutable_fish_records(int index) {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_MyPlayer.fish_records)
+  return _impl_.fish_records_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >*
+S_MyPlayer::mutable_fish_records() {
+  // @@protoc_insertion_point(field_mutable_list:Protocol.S_MyPlayer.fish_records)
+  return &_impl_.fish_records_;
+}
+inline const ::Protocol::FishRecord& S_MyPlayer::_internal_fish_records(int index) const {
+  return _impl_.fish_records_.Get(index);
+}
+inline const ::Protocol::FishRecord& S_MyPlayer::fish_records(int index) const {
+  // @@protoc_insertion_point(field_get:Protocol.S_MyPlayer.fish_records)
+  return _internal_fish_records(index);
+}
+inline ::Protocol::FishRecord* S_MyPlayer::_internal_add_fish_records() {
+  return _impl_.fish_records_.Add();
+}
+inline ::Protocol::FishRecord* S_MyPlayer::add_fish_records() {
+  ::Protocol::FishRecord* _add = _internal_add_fish_records();
+  // @@protoc_insertion_point(field_add:Protocol.S_MyPlayer.fish_records)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >&
+S_MyPlayer::fish_records() const {
+  // @@protoc_insertion_point(field_list:Protocol.S_MyPlayer.fish_records)
+  return _impl_.fish_records_;
 }
 
 // -------------------------------------------------------------------
@@ -9915,6 +11037,26 @@ inline void C_Buy::_internal_set_itemtype(::Protocol::ITEM_TYPE value) {
 inline void C_Buy::set_itemtype(::Protocol::ITEM_TYPE value) {
   _internal_set_itemtype(value);
   // @@protoc_insertion_point(field_set:Protocol.C_Buy.itemType)
+}
+
+// bool sell = 2;
+inline void C_Buy::clear_sell() {
+  _impl_.sell_ = false;
+}
+inline bool C_Buy::_internal_sell() const {
+  return _impl_.sell_;
+}
+inline bool C_Buy::sell() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Buy.sell)
+  return _internal_sell();
+}
+inline void C_Buy::_internal_set_sell(bool value) {
+
+  _impl_.sell_ = value;
+}
+inline void C_Buy::set_sell(bool value) {
+  _internal_set_sell(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Buy.sell)
 }
 
 // -------------------------------------------------------------------
@@ -12094,6 +13236,46 @@ inline void SkillProgress::set_bottom(::Protocol::GearItem value) {
   // @@protoc_insertion_point(field_set:Protocol.SkillProgress.bottom)
 }
 
+// repeated .Protocol.FishRecord fish_records = 17;
+inline int SkillProgress::_internal_fish_records_size() const {
+  return _impl_.fish_records_.size();
+}
+inline int SkillProgress::fish_records_size() const {
+  return _internal_fish_records_size();
+}
+inline void SkillProgress::clear_fish_records() {
+  _impl_.fish_records_.Clear();
+}
+inline ::Protocol::FishRecord* SkillProgress::mutable_fish_records(int index) {
+  // @@protoc_insertion_point(field_mutable:Protocol.SkillProgress.fish_records)
+  return _impl_.fish_records_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >*
+SkillProgress::mutable_fish_records() {
+  // @@protoc_insertion_point(field_mutable_list:Protocol.SkillProgress.fish_records)
+  return &_impl_.fish_records_;
+}
+inline const ::Protocol::FishRecord& SkillProgress::_internal_fish_records(int index) const {
+  return _impl_.fish_records_.Get(index);
+}
+inline const ::Protocol::FishRecord& SkillProgress::fish_records(int index) const {
+  // @@protoc_insertion_point(field_get:Protocol.SkillProgress.fish_records)
+  return _internal_fish_records(index);
+}
+inline ::Protocol::FishRecord* SkillProgress::_internal_add_fish_records() {
+  return _impl_.fish_records_.Add();
+}
+inline ::Protocol::FishRecord* SkillProgress::add_fish_records() {
+  ::Protocol::FishRecord* _add = _internal_add_fish_records();
+  // @@protoc_insertion_point(field_add:Protocol.SkillProgress.fish_records)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >&
+SkillProgress::fish_records() const {
+  // @@protoc_insertion_point(field_list:Protocol.SkillProgress.fish_records)
+  return _impl_.fish_records_;
+}
+
 // -------------------------------------------------------------------
 
 // S_SkillCast
@@ -12624,9 +13806,429 @@ inline void S_World::set_response(bool value) {
   // @@protoc_insertion_point(field_set:Protocol.S_World.response)
 }
 
+// -------------------------------------------------------------------
+
+// C_Fish
+
+// .Protocol.FishAction action = 1;
+inline void C_Fish::clear_action() {
+  _impl_.action_ = 0;
+}
+inline ::Protocol::FishAction C_Fish::_internal_action() const {
+  return static_cast< ::Protocol::FishAction >(_impl_.action_);
+}
+inline ::Protocol::FishAction C_Fish::action() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Fish.action)
+  return _internal_action();
+}
+inline void C_Fish::_internal_set_action(::Protocol::FishAction value) {
+
+  _impl_.action_ = value;
+}
+inline void C_Fish::set_action(::Protocol::FishAction value) {
+  _internal_set_action(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Fish.action)
+}
+
+// uint64 cast_id = 2;
+inline void C_Fish::clear_cast_id() {
+  _impl_.cast_id_ = uint64_t{0u};
+}
+inline uint64_t C_Fish::_internal_cast_id() const {
+  return _impl_.cast_id_;
+}
+inline uint64_t C_Fish::cast_id() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Fish.cast_id)
+  return _internal_cast_id();
+}
+inline void C_Fish::_internal_set_cast_id(uint64_t value) {
+
+  _impl_.cast_id_ = value;
+}
+inline void C_Fish::set_cast_id(uint64_t value) {
+  _internal_set_cast_id(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Fish.cast_id)
+}
+
+// .Protocol.DIR_TYPE dir = 3;
+inline void C_Fish::clear_dir() {
+  _impl_.dir_ = 0;
+}
+inline ::Protocol::DIR_TYPE C_Fish::_internal_dir() const {
+  return static_cast< ::Protocol::DIR_TYPE >(_impl_.dir_);
+}
+inline ::Protocol::DIR_TYPE C_Fish::dir() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Fish.dir)
+  return _internal_dir();
+}
+inline void C_Fish::_internal_set_dir(::Protocol::DIR_TYPE value) {
+
+  _impl_.dir_ = value;
+}
+inline void C_Fish::set_dir(::Protocol::DIR_TYPE value) {
+  _internal_set_dir(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Fish.dir)
+}
+
+// -------------------------------------------------------------------
+
+// S_Fish
+
+// uint64 player_id = 1;
+inline void S_Fish::clear_player_id() {
+  _impl_.player_id_ = uint64_t{0u};
+}
+inline uint64_t S_Fish::_internal_player_id() const {
+  return _impl_.player_id_;
+}
+inline uint64_t S_Fish::player_id() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.player_id)
+  return _internal_player_id();
+}
+inline void S_Fish::_internal_set_player_id(uint64_t value) {
+
+  _impl_.player_id_ = value;
+}
+inline void S_Fish::set_player_id(uint64_t value) {
+  _internal_set_player_id(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.player_id)
+}
+
+// uint64 cast_id = 2;
+inline void S_Fish::clear_cast_id() {
+  _impl_.cast_id_ = uint64_t{0u};
+}
+inline uint64_t S_Fish::_internal_cast_id() const {
+  return _impl_.cast_id_;
+}
+inline uint64_t S_Fish::cast_id() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.cast_id)
+  return _internal_cast_id();
+}
+inline void S_Fish::_internal_set_cast_id(uint64_t value) {
+
+  _impl_.cast_id_ = value;
+}
+inline void S_Fish::set_cast_id(uint64_t value) {
+  _internal_set_cast_id(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.cast_id)
+}
+
+// .Protocol.FishPhase phase = 3;
+inline void S_Fish::clear_phase() {
+  _impl_.phase_ = 0;
+}
+inline ::Protocol::FishPhase S_Fish::_internal_phase() const {
+  return static_cast< ::Protocol::FishPhase >(_impl_.phase_);
+}
+inline ::Protocol::FishPhase S_Fish::phase() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.phase)
+  return _internal_phase();
+}
+inline void S_Fish::_internal_set_phase(::Protocol::FishPhase value) {
+
+  _impl_.phase_ = value;
+}
+inline void S_Fish::set_phase(::Protocol::FishPhase value) {
+  _internal_set_phase(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.phase)
+}
+
+// int32 x = 4;
+inline void S_Fish::clear_x() {
+  _impl_.x_ = 0;
+}
+inline int32_t S_Fish::_internal_x() const {
+  return _impl_.x_;
+}
+inline int32_t S_Fish::x() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.x)
+  return _internal_x();
+}
+inline void S_Fish::_internal_set_x(int32_t value) {
+
+  _impl_.x_ = value;
+}
+inline void S_Fish::set_x(int32_t value) {
+  _internal_set_x(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.x)
+}
+
+// int32 y = 5;
+inline void S_Fish::clear_y() {
+  _impl_.y_ = 0;
+}
+inline int32_t S_Fish::_internal_y() const {
+  return _impl_.y_;
+}
+inline int32_t S_Fish::y() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.y)
+  return _internal_y();
+}
+inline void S_Fish::_internal_set_y(int32_t value) {
+
+  _impl_.y_ = value;
+}
+inline void S_Fish::set_y(int32_t value) {
+  _internal_set_y(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.y)
+}
+
+// .Protocol.DIR_TYPE dir = 6;
+inline void S_Fish::clear_dir() {
+  _impl_.dir_ = 0;
+}
+inline ::Protocol::DIR_TYPE S_Fish::_internal_dir() const {
+  return static_cast< ::Protocol::DIR_TYPE >(_impl_.dir_);
+}
+inline ::Protocol::DIR_TYPE S_Fish::dir() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.dir)
+  return _internal_dir();
+}
+inline void S_Fish::_internal_set_dir(::Protocol::DIR_TYPE value) {
+
+  _impl_.dir_ = value;
+}
+inline void S_Fish::set_dir(::Protocol::DIR_TYPE value) {
+  _internal_set_dir(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.dir)
+}
+
+// uint32 remaining_ms = 7;
+inline void S_Fish::clear_remaining_ms() {
+  _impl_.remaining_ms_ = 0u;
+}
+inline uint32_t S_Fish::_internal_remaining_ms() const {
+  return _impl_.remaining_ms_;
+}
+inline uint32_t S_Fish::remaining_ms() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.remaining_ms)
+  return _internal_remaining_ms();
+}
+inline void S_Fish::_internal_set_remaining_ms(uint32_t value) {
+
+  _impl_.remaining_ms_ = value;
+}
+inline void S_Fish::set_remaining_ms(uint32_t value) {
+  _internal_set_remaining_ms(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.remaining_ms)
+}
+
+// .Protocol.ITEM_TYPE item = 8;
+inline void S_Fish::clear_item() {
+  _impl_.item_ = 0;
+}
+inline ::Protocol::ITEM_TYPE S_Fish::_internal_item() const {
+  return static_cast< ::Protocol::ITEM_TYPE >(_impl_.item_);
+}
+inline ::Protocol::ITEM_TYPE S_Fish::item() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.item)
+  return _internal_item();
+}
+inline void S_Fish::_internal_set_item(::Protocol::ITEM_TYPE value) {
+
+  _impl_.item_ = value;
+}
+inline void S_Fish::set_item(::Protocol::ITEM_TYPE value) {
+  _internal_set_item(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.item)
+}
+
+// uint32 length_cm = 9;
+inline void S_Fish::clear_length_cm() {
+  _impl_.length_cm_ = 0u;
+}
+inline uint32_t S_Fish::_internal_length_cm() const {
+  return _impl_.length_cm_;
+}
+inline uint32_t S_Fish::length_cm() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.length_cm)
+  return _internal_length_cm();
+}
+inline void S_Fish::_internal_set_length_cm(uint32_t value) {
+
+  _impl_.length_cm_ = value;
+}
+inline void S_Fish::set_length_cm(uint32_t value) {
+  _internal_set_length_cm(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.length_cm)
+}
+
+// bool together = 10;
+inline void S_Fish::clear_together() {
+  _impl_.together_ = false;
+}
+inline bool S_Fish::_internal_together() const {
+  return _impl_.together_;
+}
+inline bool S_Fish::together() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.together)
+  return _internal_together();
+}
+inline void S_Fish::_internal_set_together(bool value) {
+
+  _impl_.together_ = value;
+}
+inline void S_Fish::set_together(bool value) {
+  _internal_set_together(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.together)
+}
+
+// bool ice = 11;
+inline void S_Fish::clear_ice() {
+  _impl_.ice_ = false;
+}
+inline bool S_Fish::_internal_ice() const {
+  return _impl_.ice_;
+}
+inline bool S_Fish::ice() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.ice)
+  return _internal_ice();
+}
+inline void S_Fish::_internal_set_ice(bool value) {
+
+  _impl_.ice_ = value;
+}
+inline void S_Fish::set_ice(bool value) {
+  _internal_set_ice(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.ice)
+}
+
+// uint32 shadow_size = 12;
+inline void S_Fish::clear_shadow_size() {
+  _impl_.shadow_size_ = 0u;
+}
+inline uint32_t S_Fish::_internal_shadow_size() const {
+  return _impl_.shadow_size_;
+}
+inline uint32_t S_Fish::shadow_size() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.shadow_size)
+  return _internal_shadow_size();
+}
+inline void S_Fish::_internal_set_shadow_size(uint32_t value) {
+
+  _impl_.shadow_size_ = value;
+}
+inline void S_Fish::set_shadow_size(uint32_t value) {
+  _internal_set_shadow_size(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.shadow_size)
+}
+
+// uint32 wait_ms = 13;
+inline void S_Fish::clear_wait_ms() {
+  _impl_.wait_ms_ = 0u;
+}
+inline uint32_t S_Fish::_internal_wait_ms() const {
+  return _impl_.wait_ms_;
+}
+inline uint32_t S_Fish::wait_ms() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.wait_ms)
+  return _internal_wait_ms();
+}
+inline void S_Fish::_internal_set_wait_ms(uint32_t value) {
+
+  _impl_.wait_ms_ = value;
+}
+inline void S_Fish::set_wait_ms(uint32_t value) {
+  _internal_set_wait_ms(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.wait_ms)
+}
+
+// -------------------------------------------------------------------
+
+// S_Catch
+
+// repeated .Protocol.InventoryItem inventory = 1;
+inline int S_Catch::_internal_inventory_size() const {
+  return _impl_.inventory_.size();
+}
+inline int S_Catch::inventory_size() const {
+  return _internal_inventory_size();
+}
+inline void S_Catch::clear_inventory() {
+  _impl_.inventory_.Clear();
+}
+inline ::Protocol::InventoryItem* S_Catch::mutable_inventory(int index) {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_Catch.inventory)
+  return _impl_.inventory_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >*
+S_Catch::mutable_inventory() {
+  // @@protoc_insertion_point(field_mutable_list:Protocol.S_Catch.inventory)
+  return &_impl_.inventory_;
+}
+inline const ::Protocol::InventoryItem& S_Catch::_internal_inventory(int index) const {
+  return _impl_.inventory_.Get(index);
+}
+inline const ::Protocol::InventoryItem& S_Catch::inventory(int index) const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Catch.inventory)
+  return _internal_inventory(index);
+}
+inline ::Protocol::InventoryItem* S_Catch::_internal_add_inventory() {
+  return _impl_.inventory_.Add();
+}
+inline ::Protocol::InventoryItem* S_Catch::add_inventory() {
+  ::Protocol::InventoryItem* _add = _internal_add_inventory();
+  // @@protoc_insertion_point(field_add:Protocol.S_Catch.inventory)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem >&
+S_Catch::inventory() const {
+  // @@protoc_insertion_point(field_list:Protocol.S_Catch.inventory)
+  return _impl_.inventory_;
+}
+
+// repeated .Protocol.FishRecord fish_records = 2;
+inline int S_Catch::_internal_fish_records_size() const {
+  return _impl_.fish_records_.size();
+}
+inline int S_Catch::fish_records_size() const {
+  return _internal_fish_records_size();
+}
+inline void S_Catch::clear_fish_records() {
+  _impl_.fish_records_.Clear();
+}
+inline ::Protocol::FishRecord* S_Catch::mutable_fish_records(int index) {
+  // @@protoc_insertion_point(field_mutable:Protocol.S_Catch.fish_records)
+  return _impl_.fish_records_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >*
+S_Catch::mutable_fish_records() {
+  // @@protoc_insertion_point(field_mutable_list:Protocol.S_Catch.fish_records)
+  return &_impl_.fish_records_;
+}
+inline const ::Protocol::FishRecord& S_Catch::_internal_fish_records(int index) const {
+  return _impl_.fish_records_.Get(index);
+}
+inline const ::Protocol::FishRecord& S_Catch::fish_records(int index) const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Catch.fish_records)
+  return _internal_fish_records(index);
+}
+inline ::Protocol::FishRecord* S_Catch::_internal_add_fish_records() {
+  return _impl_.fish_records_.Add();
+}
+inline ::Protocol::FishRecord* S_Catch::add_fish_records() {
+  ::Protocol::FishRecord* _add = _internal_add_fish_records();
+  // @@protoc_insertion_point(field_add:Protocol.S_Catch.fish_records)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >&
+S_Catch::fish_records() const {
+  // @@protoc_insertion_point(field_list:Protocol.S_Catch.fish_records)
+  return _impl_.fish_records_;
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
@@ -12737,6 +14339,16 @@ template <> struct is_proto_enum< ::Protocol::WorldResult> : ::std::true_type {}
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::WorldResult>() {
   return ::Protocol::WorldResult_descriptor();
+}
+template <> struct is_proto_enum< ::Protocol::FishAction> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::FishAction>() {
+  return ::Protocol::FishAction_descriptor();
+}
+template <> struct is_proto_enum< ::Protocol::FishPhase> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::FishPhase>() {
+  return ::Protocol::FishPhase_descriptor();
 }
 
 PROTOBUF_NAMESPACE_CLOSE

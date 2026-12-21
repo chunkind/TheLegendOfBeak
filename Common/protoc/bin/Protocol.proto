@@ -17,6 +17,15 @@ message C_EnterGame
 	PlayerCharacter character = 2;
 }
 
+// One persistent entry per discovered species. Old bags have no measured lengths.
+message FishRecord
+{
+	ITEM_TYPE item = 1;
+	uint32 count = 2;
+	uint32 best_cm = 3;
+	uint32 imported = 4; // Included in count. These fish predate length records.
+}
+
 message InventoryItem
 {
 	ITEM_TYPE item_type = 1;
@@ -30,6 +39,7 @@ enum DebugWeather
 	WEATHER_CLEAR = 1;
 	WEATHER_RAIN = 2;
 	WEATHER_SNOW = 3;
+	WEATHER_STORM = 4;
 }
 
 message C_DebugWorld
@@ -49,6 +59,8 @@ message S_Weather
 	uint32 cloud_permille = 2;
 	uint32 intensity_permille = 3;
 	bool snow = 4;
+	bool storm = 5;
+	uint64 lightning_ms = 6; // World time of the upcoming or just-seen bolt. Zero outside a storm.
 }
 
 message S_DebugWorld
@@ -72,6 +84,7 @@ message S_MyPlayer
 	DebugWeather weather = 8;
 	optional uint32 day_of_year = 9;
 	S_Weather conditions = 10;
+	repeated FishRecord fish_records = 11;
 }
 
 message S_AddObject
@@ -129,6 +142,7 @@ message A_ObjectWeaponChange
 message C_Buy
 {
 	ITEM_TYPE itemType = 1;
+	bool sell = 2;
 }
 
 message C_UseItem
@@ -329,6 +343,7 @@ message SkillProgress
 
 	// Version 6. Each clothing slot can be cleared independently.
 	optional GearItem bottom = 16;
+	repeated FishRecord fish_records = 17;
 }
 
 // Public animation only. Damage and healing use the normal combat events.
@@ -394,4 +409,57 @@ message S_World
 	uint32 capacity = 5;
 	PlayerCharacter host = 6;
 	bool response = 7; // False for initial state, occupancy and host exit.
+}
+
+enum FishAction
+{
+	FISH_NONE = 0;
+	FISH_CAST = 1;
+	FISH_REEL = 2;
+	FISH_CANCEL = 3;
+}
+
+enum FishPhase
+{
+	FISH_IDLE = 0;
+	FISH_WAIT = 1;
+	FISH_BITE = 2;
+	FISH_CAUGHT = 3;
+	FISH_MISSED = 4;
+	FISH_EARLY = 5;
+	FISH_NO_ROD = 6;
+	FISH_NO_WATER = 7;
+	FISH_FULL = 8;
+	FISH_STOPPED = 9;
+}
+
+message C_Fish
+{
+	FishAction action = 1;
+	uint64 cast_id = 2; // Server-issued id for reel and cancel.
+	DIR_TYPE dir = 3;
+}
+
+// Map-visible line, strike and catch. Inventory is private to the angler.
+message S_Fish
+{
+	uint64 player_id = 1;
+	uint64 cast_id = 2;
+	FishPhase phase = 3;
+	int32 x = 4;
+	int32 y = 5;
+	DIR_TYPE dir = 6;
+	uint32 remaining_ms = 7;
+	ITEM_TYPE item = 8;
+	uint32 length_cm = 9;
+	bool together = 10;
+	bool ice = 11;
+	uint32 shadow_size = 12; // Length band. The actual catch is only revealed on success.
+	uint32 wait_ms = 13; // Original wait duration. Late observers join the same animation.
+}
+
+message S_Catch
+{
+	repeated InventoryItem inventory = 1;
+	repeated FishRecord fish_records = 2;
 }
