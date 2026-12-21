@@ -2,14 +2,14 @@
 #include "Player.h"
 #include "../Common/DayClock.h"
 
-void Player::LoadProgress(const std::string& profileId)
+bool Player::LoadProgress(const std::string& profileId)
 {
 	auto record = CharacterStore::Load(profileId, info.character(), CharacterStore::Access::Play);
 	if (record.status == CharacterStore::Status::Unavailable)
 		std::cerr << "Cannot open character progress. Playing without saving.\n";
 
 	_writer = std::move(record.writer);
-	if (record.status != CharacterStore::Status::Loaded) return;
+	if (record.status != CharacterStore::Status::Loaded) return false;
 	const auto& data = record.data;
 	if (data.has_money())
 	{
@@ -49,12 +49,13 @@ void Player::LoadProgress(const std::string& profileId)
 		if (due > utc)
 			_skillReady[i] = now + (std::min)(due - utc, uint64(Skills::CooldownMs(id)));
 	}
+	return true;
 }
 
 void Player::RecordPosition()
 {
 	// A bed is a temporary pose on blocked furniture. Keep the last standing cell.
-	if (!_writer || !info.map_id() || info.resting()) return;
+	if (_visiting || !_writer || !info.map_id() || info.resting()) return;
 	const auto cell = GetCellPos();
 	const auto dir = Protocol::DIR_TYPE_IsValid(info.dir()) ? info.dir() : DIR_UP;
 	if (_location.mapId == info.map_id() && _location.cell == cell && _location.facing == dir)

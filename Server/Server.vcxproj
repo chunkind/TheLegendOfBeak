@@ -171,6 +171,7 @@
     </ClCompile>
     <ClCompile Include="Player.cpp" />
     <ClCompile Include="CharacterStore.cpp" />
+    <ClCompile Include="GameWorld.cpp" />
     <ClCompile Include="WorldWeather.cpp" />
     <ClCompile Include="SkillProgress.cpp" />
     <ClCompile Include="Protocol.pb.cc">
@@ -201,6 +202,7 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
     <ClInclude Include="CharacterStore.h" />
+    <ClInclude Include="GameWorld.h" />
     <ClInclude Include="WorldWeather.h" />
     <ClInclude Include="WorldClockStore.h" />
     <ClInclude Include="Protocol.pb.h" />

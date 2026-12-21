@@ -1,8 +1,6 @@
 #include "pch.h"
 #include "WorldWeather.h"
 #include "WorldClock.h"
-#include "GameRoom.h"
-#include "ServerPacketHandler.h"
 #include <algorithm>
 #include <cmath>
 #include <random>
@@ -10,8 +8,6 @@
 namespace
 {
 	constexpr std::uint64_t IntervalMs = 250;
-	Protocol::DebugWeather overrideMode = Protocol::WEATHER_AUTO;
-	Protocol::S_Weather current;
 
 	struct Sample
 	{
@@ -23,7 +19,7 @@ namespace
 
 	// One precipitation cycle per four game hours. Offset the intervals so that a
 	// storm can continue across midnight. No local random state or timers.
-	Sample Evaluate(std::uint64_t worldMs, Protocol::DebugWeather mode)
+	Sample Evaluate(const WorldClock& clock, std::uint64_t worldMs, Protocol::DebugWeather mode)
 	{
 		if (!worldMs) return {};
 		if (mode == Protocol::WEATHER_CLEAR) return { worldMs, 0.f, 0.f };
@@ -32,11 +28,11 @@ namespace
 			return { worldMs, 1.f, .85f + .1f * std::sin(float(worldMs % 20'000) * .00031415927f) };
 		constexpr std::uint64_t period = 480'000;
 		const auto time = worldMs + period / 2;
-		std::minstd_rand sequence(static_cast<unsigned>(time / period) + 5297u);
+		std::minstd_rand sequence(static_cast<unsigned>(time / period) + clock.WeatherSeed());
 		auto fraction = [&]() { return float(sequence() % 10000) / 10000.f; };
 		// Discard the first value: sequential seeds give correlated first outputs.
 		sequence.discard(1);
-		const auto season = Seasons::At(WorldClock::DayOfYear(worldMs));
+		const auto season = Seasons::At(clock.DayOfYear(worldMs));
 		const bool winter = season == Seasons::Season::Winter;
 		const float duration = winter ? 130 + 80 * fraction() : 90 + 90 * fraction();
 		const float start = 45 + (390 - duration) * fraction();
@@ -59,47 +55,37 @@ namespace
 		}
 		return result;
 	}
-
-	bool Refresh(std::uint64_t worldMs)
-	{
-		const auto sample = Evaluate(worldMs, overrideMode);
-		const auto clouds = static_cast<uint32>(std::lround(sample.clouds * 1000.f));
-		const auto intensity = static_cast<uint32>(std::lround(sample.intensity * 1000.f));
-		const bool snow = sample.snow && intensity != 0;
-		const bool changed = clouds != current.cloud_permille() ||
-			intensity != current.intensity_permille() || snow != current.snow();
-		current.set_world_ms(sample.timeMs);
-		current.set_cloud_permille(clouds);
-		current.set_intensity_permille(intensity);
-		current.set_snow(snow);
-		return changed;
-	}
 }
 
-Protocol::DebugWeather WorldWeather::Mode()
+WorldWeather::WorldWeather(const WorldClock& clock) : _clock(clock)
 {
-	return overrideMode;
+	Refresh(_clock.Now());
 }
 
-const Protocol::S_Weather& WorldWeather::Current()
+bool WorldWeather::Refresh(std::uint64_t worldMs)
 {
-	return current;
+	const auto sample = Evaluate(_clock, worldMs, _mode);
+	const auto clouds = static_cast<uint32>(std::lround(sample.clouds * 1000.f));
+	const auto intensity = static_cast<uint32>(std::lround(sample.intensity * 1000.f));
+	const bool snow = sample.snow && intensity != 0;
+	const bool changed = clouds != _current.cloud_permille() ||
+		intensity != _current.intensity_permille() || snow != _current.snow();
+	_current.set_world_ms(sample.timeMs);
+	_current.set_cloud_permille(clouds);
+	_current.set_intensity_permille(intensity);
+	_current.set_snow(snow);
+	return changed;
 }
 
 void WorldWeather::Reset(std::uint64_t worldMs, Protocol::DebugWeather mode)
 {
-	overrideMode = mode;
+	_mode = mode;
 	Refresh(worldMs);
 }
 
-void WorldWeather::Update()
+bool WorldWeather::Update()
 {
-	const auto now = WorldClock::Now();
-	if (now >= current.world_ms() && now - current.world_ms() < IntervalMs) return;
-	if (!Refresh(now)) return;
-
-	// Only players already in a room should receive world updates.
-	auto packet = ServerPacketHandler::MakeSendBuffer(current, S_Weather);
-	for (const auto& entry : GRooms)
-		entry.second->Broadcast(packet);
+	const auto now = _clock.Now();
+	if (now >= _current.world_ms() && now - _current.world_ms() < IntervalMs) return false;
+	return Refresh(now);
 }

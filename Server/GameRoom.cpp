@@ -6,18 +6,15 @@
 #include "CoreUtil.h"
 #include "EventTrigger.h"
 #include "../Common/PlayerStats.h"
-#include "WorldClock.h"
-#include "WorldWeather.h"
+#include "GameWorld.h"
 
 #include <algorithm>
 #include <random>
 
-map<VillageMap::Id, GameRoomRef> GRooms;
-
 constexpr uint32 SleepMs = 3000;
 constexpr uint64 MonsterRespawnMs = 10'000;
 
-GameRoom::GameRoom(VillageMap::Id mapId) : _map(VillageMap::Map(mapId))
+GameRoom::GameRoom(GameWorld& world, VillageMap::Id mapId) : _world(world), _map(VillageMap::Map(mapId))
 {
 }
 
@@ -34,7 +31,7 @@ void GameRoom::Init()
 	if (_map.id == VillageMap::Neuti95Id || !_map.residents.empty())
 		InitResidents();
 	if (VillageMap::HasYardGate(_map.id) || VillageMap::IsNeighborHome(_map.id))
-		InitResidentHomes(DayClock::HourAt(WorldClock::Now()));
+		InitResidentHomes(DayClock::HourAt(_world.clock.Now()));
 	InitMonsters();
 
 	if (_map.merchantX < 0)
@@ -160,7 +157,7 @@ void GameRoom::UpdateMonsterRespawns()
 
 void GameRoom::Update()
 {
-	if (!_players.empty() && _map.ice.any() && !WorldClock::IsWinter())
+	if (!_players.empty() && _map.ice.any() && !_world.clock.IsWinter())
 		ReturnToShore();
 
 	if (!_crossings.empty())
@@ -168,7 +165,7 @@ void GameRoom::Update()
 
 	const auto now = ::GetTickCount64();
 	if (!_residents.empty() && now >= _nextResidentUpdate)
-		UpdateResidents(now, DayClock::HourAt(WorldClock::Now()));
+		UpdateResidents(now, DayClock::HourAt(_world.clock.Now()));
 
 	// Sending a heal may disconnect its recipient. Do this outside the player loop.
 	if (_bedHealLeft > 0 || _morningMs)
@@ -199,28 +196,20 @@ void GameRoom::Update()
 		UpdateMonsterRespawns();
 }
 
-void GameRoom::EnterRoom(GameSessionRef session, const Protocol::C_EnterGame& request)
-{
-	auto player = GameObject::CreatePlayer();
-	player->info.set_character(request.character());
-	player->LoadProgress(request.profile_id());
-	SpawnPlayer(session, player);
-}
-
 void GameRoom::SpawnPlayer(GameSessionRef session, PlayerRef player)
 {
 	// Both a live defeat and an interrupted revival use the same destination.
 	// Resolve the standing cell before publishing any room or character data.
 	const auto& last = player->LastLocation();
 	const bool defeated = player->info.hp() == 0;
-	const auto room = GRooms.find(defeated ? VillageMap::HeroHomeId : last.mapId);
+	const auto room = _world.rooms.find(defeated ? VillageMap::HeroHomeId : last.mapId);
 	Vec2Int spawn;
-	if (room != GRooms.end())
+	if (room != _world.rooms.end())
 	{
 		auto& destination = *room->second;
 		const auto bed = VillageMap::BedCell();
 		const Vec2Int origin = defeated ? Vec2Int{ bed.x + 2, bed.y } : last.cell;
-		if (destination.FindOpenCell(origin, spawn, WorldClock::IsWinter()))
+		if (destination.FindOpenCell(origin, spawn, _world.clock.IsWinter()))
 		{
 			player->SetDir(defeated ? DIR_LEFT : last.facing);
 			destination.AttachPlayer(session, player, spawn);
@@ -229,7 +218,7 @@ void GameRoom::SpawnPlayer(GameSessionRef session, PlayerRef player)
 	}
 
 	const auto& world = VillageMap::Data();
-	auto& start = *GRooms.at(world.startMap);
+	auto& start = *_world.rooms.at(world.startMap);
 	if (!start.FindOpenCell({ world.spawnX, world.spawnY }, spawn))
 	{
 		session->Disconnect(L"No available spawn cell");
@@ -314,7 +303,7 @@ void GameRoom::AttachPlayer(GameSessionRef session, PlayerRef player, Vec2Int sp
 
 	// The client needs the new map and local position before the room snapshot.
 	{
-		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_MyPlayer(*player, revived, experienceLost);
+		SendBufferRef sendBuffer = ServerPacketHandler::Make_S_MyPlayer(_world, *player, revived, experienceLost);
 		session->Send(sendBuffer);
 		player->SendSkillState();
 	}
@@ -358,8 +347,8 @@ void GameRoom::AttachPlayer(GameSessionRef session, PlayerRef player, Vec2Int sp
 	// The roof and its room only observe the street. Collision and dialogue stay local.
 	if (session->IsConnected() && VillageMap::HasStreetView(_map.id))
 	{
-		const auto street = GRooms.find(VillageMap::HillVillageId);
-		if (street != GRooms.end() && !street->second->_residents.empty())
+		const auto street = _world.rooms.find(VillageMap::HillVillageId);
+		if (street != _world.rooms.end() && !street->second->_residents.empty())
 			street->second->SendResidents(session);
 	}
 
@@ -438,7 +427,7 @@ bool GameRoom::ToggleBed(PlayerRef player)
 
 		StartRest(player);
 		// A revival uses StartRest directly and never advances the world clock.
-		const auto world = WorldClock::Now();
+		const auto world = _world.clock.Now();
 		if (DayClock::IsNight(DayClock::HourAt(world)))
 		{
 			_morningMs = DayClock::NextMorning(world);
@@ -480,7 +469,7 @@ bool GameRoom::CanSkipNight() const
 {
 	// Only count characters in the world. A client on the title screen
 	// does not share a running game yet.
-	for (const auto& room : GRooms)
+	for (const auto& room : _world.rooms)
 		if (room.second.get() != this && !room.second->_players.empty())
 			return false;
 	return _players.size() == 1;
@@ -491,9 +480,9 @@ void GameRoom::SendSleep(PlayerRef player, bool morning)
 	Protocol::S_Sleep sleep;
 	sleep.set_duration_ms(!morning && _skipAt ? SleepMs : 0);
 	sleep.set_morning(morning);
-	sleep.set_world_ms(WorldClock::Now());
-	sleep.set_day_of_year(WorldClock::DayOfYear(sleep.world_ms()));
-	*sleep.mutable_conditions() = WorldWeather::Current();
+	sleep.set_world_ms(_world.clock.Now());
+	sleep.set_day_of_year(_world.clock.DayOfYear(sleep.world_ms()));
+	*sleep.mutable_conditions() = _world.weather.Current();
 	player->session->Send(ServerPacketHandler::MakeSendBuffer(sleep, S_Sleep));
 }
 
@@ -526,16 +515,16 @@ void GameRoom::UpdateBed(uint64 now)
 		// Recheck even during the fade: another player can join or leave
 		// between the bedtime request and the scheduled time change.
 		const bool alone = CanSkipNight();
-		const bool sunrise = WorldClock::Now() >= _morningMs;
+		const bool sunrise = _world.clock.Now() >= _morningMs;
 		if (sunrise || (alone && _skipAt && now >= _skipAt))
 		{
 			if (!sunrise)
 			{
-				WorldClock::AdvanceTo(_morningMs);
+				_world.clock.AdvanceTo(_morningMs);
 				// Only one player can skip the night. SendSleep carries the new sky.
-				WorldWeather::Reset(WorldClock::Now(), WorldWeather::Mode());
+				_world.weather.Reset(_world.clock.Now(), _world.weather.Mode());
 				// A night skipped during the evening walk must still end at home.
-				for (auto& room : GRooms)
+				for (auto& room : _world.rooms)
 					if (VillageMap::HasYardGate(room.first))
 						room.second->FinishNightJourneys();
 			}
@@ -596,7 +585,7 @@ void GameRoom::StartHomeDoor(PlayerRef player, const VillageMap::Portal& portal)
 		else
 			elapsed = (DoorEndMs - age) * DoorOpenMs / (DoorEndMs - DoorCloseMs);
 	}
-	auto& other = *GRooms.at(portal.to);
+	auto& other = *_world.rooms.at(portal.to);
 	_doorStarted = other._doorStarted = now - elapsed;
 	_crossings.emplace(player->info.objectid(), portal);
 
@@ -633,7 +622,7 @@ void GameRoom::UpdateHomeDoor()
 void GameRoom::CrossPortal(PlayerRef player, const VillageMap::Portal& portal)
 {
 	const auto session = player->session;
-	const auto& destination = GRooms.at(portal.to);
+	const auto& destination = _world.rooms.at(portal.to);
 	const Vec2Int entrance{ portal.destX, portal.destY };
 	// Check occupancy at crossing time, after any door animation.
 	const auto occupant = destination->GetGameObjectAt(entrance);
@@ -716,7 +705,7 @@ void GameRoom::Handle_C_Move(GameSessionRef session, const Protocol::C_Move& pkt
 		return;
 	}
 
-	const bool onIce = _map.IsIce(to.x, to.y) && WorldClock::IsWinter();
+	const bool onIce = _map.IsIce(to.x, to.y) && _world.clock.IsWinter();
 	if (!Protocol::DIR_TYPE_IsValid(request.dir()) || !IsWalkable(to, onIce) ||
 		abs(to.x - from.x) + abs(to.y - from.y) > 1 || (onIce && (from.x != to.x || from.y != to.y) && GetGameObjectAt(to)))
 	{
@@ -835,7 +824,7 @@ void GameRoom::AttackInFront(Player& player, int32 range, int32 bonusAttack)
 {
 	auto cell = player.GetCellPos();
 	const auto step = player.GetFrontCellPos() - cell;
-	const bool winter = WorldClock::IsWinter();
+	const bool winter = _world.clock.IsWinter();
 	for (int32 i = 0; i < range; ++i)
 	{
 		cell += step;

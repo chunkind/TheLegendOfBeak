@@ -14,18 +14,20 @@ struct PQNode
 	Vec2Int pos;
 };
 
+class GameWorld;
+
 class GameRoom : public enable_shared_from_this<GameRoom>
 {
 public:
-	explicit GameRoom(VillageMap::Id mapId);
+	GameRoom(GameWorld& world, VillageMap::Id mapId);
+	GameWorld& World() const { return _world; }
 	virtual ~GameRoom();
 
 	void Init();
 	void Update();
-	static void RefreshResidentSchedule(double hour);
+	void RefreshResidentSchedule(double hour);
 	void OnWorldTimeChanged(uint64 worldMs);
 
-	void EnterRoom(GameSessionRef session, const Protocol::C_EnterGame& request);
 	void LeaveRoom(GameSessionRef session);
 	GameObjectRef FindObject(uint64 id);
 	GameRoomRef GetRoomRef() { return shared_from_this(); }
@@ -56,7 +58,9 @@ public:
 	GameObjectRef GetGameObjectAt(Vec2Int cellPos);
 
 private:
-	static void SpawnPlayer(GameSessionRef session, PlayerRef player);
+	friend class GameWorld;
+	GameWorld& _world;
+	void SpawnPlayer(GameSessionRef session, PlayerRef player);
 	bool FindOpenCell(Vec2Int origin, Vec2Int& result, bool winter = false);
 	void MarkPermanentLand();
 	void ReturnToShore();
@@ -145,5 +149,3 @@ private:
 	map<uint64, EventTriggerRef> _eventTrigger;
 	Tilemap _tilemap;
 };
-
-extern map<VillageMap::Id, GameRoomRef> GRooms;

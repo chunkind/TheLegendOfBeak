@@ -27,7 +27,9 @@ public:
 	const Location& LastLocation() const { return _location; }
 	void RecordPosition();
 	bool FlushPosition(bool force);
-	void LoadProgress(const std::string& profileId);
+	bool LoadProgress(const std::string& profileId);
+	bool IsVisiting() const { return _visiting; }
+	void SetVisiting(bool visiting) { _visiting = visiting; }
 	bool SaveUnavailable() const { return !_writer || _saveFailed; }
 	void SendSkillState() const;
 	void TryUpgradeSkill(Skills::Id id);
@@ -48,7 +50,8 @@ private:
 	void SaveProgress();
 	std::unique_ptr<CharacterStore::Writer> _writer;
 	bool _saveFailed = false;
-	Location _location;
+	Location _location; // Standing cell in the personal world.
+	bool _visiting = false;
 	uint64 _positionDue = 0;
 	uint64 _positionLimit = 0;
 

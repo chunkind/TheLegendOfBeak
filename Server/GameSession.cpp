@@ -3,6 +3,7 @@
 #include "GameSessionManager.h"
 #include "ServerPacketHandler.h"
 #include "GameRoom.h"
+#include "GameWorld.h"
 #include "CharacterStore.h"
 #include "../Common/PlayerStats.h"
 
@@ -41,7 +42,7 @@ void GameSession::EnterGame(const Protocol::C_EnterGame& request)
 {
 	if (!IsConnected() || _entered) return;
 	_entered = true;
-	GRooms.at(VillageMap::Data().startMap)->EnterRoom(GetSessionRef(), request);
+	GameWorld::Enter(GetSessionRef(), request);
 }
 
 void GameSession::OnDisconnected()

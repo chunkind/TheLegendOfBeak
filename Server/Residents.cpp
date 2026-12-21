@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "GameRoom.h"
+#include "GameWorld.h"
 #include "GameSession.h"
 #include "Player.h"
 #include "../Common/ResidentHomes.h"
@@ -224,9 +225,9 @@ void GameRoom::InitResidentHomes(double hour)
 			guest.step.set_hidden(true);
 			// The outside rooms are loaded first. Use their actual state if
 			// startup happens to straddle a departure minute.
-			auto street = GRooms.find(id < VillageMap::FirstSchoolResident ?
+			auto street = _world.rooms.find(id < VillageMap::FirstSchoolResident ?
 				VillageMap::Neuti95Id : VillageMap::HillVillageId);
-			if (street != GRooms.end())
+			if (street != _world.rooms.end())
 			{
 				const auto& walkers = street->second->_residents;
 				auto walker = walkers.find(id);
@@ -277,7 +278,7 @@ void GameRoom::RefreshResidentSchedule(double hour)
 	// Explicit clock changes can skip either commute or rewind past bedtime.
 	// Exterior room IDs precede houses, just as they do during startup.
 	const auto now = ::GetTickCount64();
-	for (const auto& item : GRooms)
+	for (const auto& item : _world.rooms)
 	{
 		if (VillageMap::HasYardGate(item.first))
 			item.second->FinishNightJourneys(hour);
@@ -306,8 +307,8 @@ void GameRoom::FinishNightJourneys(double hour)
 		{
 			if (r.doorstep.x < 0 || r.talker || !AtHomeTime(s.id(), hour))
 				continue;
-			auto home = GRooms.find(ResidentHomes::House(s.id()));
-			if (home == GRooms.end() || !home->second->SetGuestVisible(s.id(), true, Bedtime(s.id(), hour)))
+			auto home = _world.rooms.find(ResidentHomes::House(s.id()));
+			if (home == _world.rooms.end() || !home->second->SetGuestVisible(s.id(), true, Bedtime(s.id(), hour)))
 				continue;
 			if (s.hidden())
 				continue;
@@ -455,8 +456,8 @@ bool GameRoom::UpdateJourney(Resident& r, uint64 now, double hour, Protocol::S_R
 		_nextResidentUpdate = (std::min)(_nextResidentUpdate, now + 350);
 		return true;
 	};
-	auto home = GRooms.find(ResidentHomes::House(id));
-	if (home == GRooms.end())
+	auto home = _world.rooms.find(ResidentHomes::House(id));
+	if (home == _world.rooms.end())
 		return retry();
 
 	const bool occupied = GetGameObjectAt(r.doorstep) != nullptr;
@@ -645,8 +646,8 @@ void GameRoom::BroadcastResidentSteps(const Protocol::S_ResidentSteps& steps)
 
 	for (const auto mapId : VillageMap::StreetViewMaps)
 	{
-		const auto it = GRooms.find(mapId);
-		if (it != GRooms.end())
+		const auto it = _world.rooms.find(mapId);
+		if (it != _world.rooms.end())
 			sendTo(*it->second);
 	}
 }

@@ -1,6 +1,7 @@
 #pragma once
 
 class Player;
+class GameWorld;
 
 class ServerPacketHandler
 {
@@ -18,7 +19,7 @@ public:
 
 	// 보내기
 	static SendBufferRef Make_S_EnterGame();
-	static SendBufferRef Make_S_MyPlayer(const Player& player, bool revived, uint32 experienceLost);
+	static SendBufferRef Make_S_MyPlayer(GameWorld& world, const Player& player, bool revived, uint32 experienceLost);
 	static SendBufferRef Make_S_AddObject(const Protocol::S_AddObject& pkt);
 	static SendBufferRef Make_S_RemoveObject(const Protocol::S_RemoveObject& pkt);
 	static SendBufferRef Make_S_Move(const Protocol::ObjectInfo& info);

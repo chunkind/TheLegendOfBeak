@@ -1,14 +1,23 @@
 #pragma once
 #include "Protocol.pb.h"
+#include <cstdint>
 
-namespace WorldWeather
+class WorldClock;
+
+class WorldWeather
 {
-	// All rooms read the same snapshot on the single world update thread.
-	Protocol::DebugWeather Mode();
-	const Protocol::S_Weather& Current();
-	void Update();
+public:
+	explicit WorldWeather(const WorldClock& clock);
+	Protocol::DebugWeather Mode() const { return _mode; }
+	const Protocol::S_Weather& Current() const { return _current; }
+	bool Update(); // Broadcast only when this world's visible conditions change.
 
-	// For a clock jump or manual override, the caller sends the new
-	// conditions in the same packet as the updated clock.
+	// A manual override or clock jump sends conditions with the clock packet.
 	void Reset(std::uint64_t worldMs, Protocol::DebugWeather mode);
-}
+
+private:
+	bool Refresh(std::uint64_t worldMs);
+	const WorldClock& _clock;
+	Protocol::DebugWeather _mode = Protocol::WEATHER_AUTO;
+	Protocol::S_Weather _current;
+};

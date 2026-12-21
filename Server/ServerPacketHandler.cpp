@@ -5,8 +5,7 @@
 #include "GameSession.h"
 #include "GameRoom.h"
 #include "Player.h"
-#include "WorldClock.h"
-#include "WorldWeather.h"
+#include "GameWorld.h"
 
 namespace
 {
@@ -18,9 +17,10 @@ namespace
 		const auto room = session->gameRoom.lock();
 		const auto player = session->player.lock();
 		if (!session->IsConnected() || peer.sin_family != AF_INET || (ntohl(peer.sin_addr.s_addr) >> 24) != 127 ||
-			!room || !player || player->session != session || room->FindObject(player->info.objectid()) != player)
+			!room || !player || player->IsVisiting() || player->session != session || room->FindObject(player->info.objectid()) != player)
 			return;
 
+		auto& world = room->World();
 		const bool setDate = request.has_day_of_year();
 		const bool setTime = request.has_minute_of_day();
 		const bool adjust = request.has_minute_delta();
@@ -33,46 +33,46 @@ namespace
 			(preview && request.reset_time()) || (!preview && !request.reset_time() && !request.has_weather()))
 			return;
 
-		const bool timeChanged = preview || (request.reset_time() && WorldClock::IsDebugTime());
+		const bool timeChanged = preview || (request.reset_time() && world.clock.IsDebugTime());
 		if (preview)
 		{
 			// Adjust the shared clock itself so that midnight, weather and
 			// later joins all follow the selected day. The save keeps running.
-			const auto now = WorldClock::Now();
+			const auto now = world.clock.Now();
 			constexpr std::int64_t minuteMs = DayClock::HourMs / 60;
 			constexpr std::int64_t dayMs = DayClock::DayMs;
 			auto target = static_cast<std::int64_t>(now);
 			if (setDate)
-				target += (std::int64_t(request.day_of_year()) - WorldClock::DayOfYear(now)) * dayMs;
+				target += (std::int64_t(request.day_of_year()) - world.clock.DayOfYear(now)) * dayMs;
 			if (setTime)
 				target = target - target % dayMs + request.minute_of_day() * minuteMs;
 			if (adjust)
 				target = target - target % minuteMs + request.minute_delta() * minuteMs;
 			if (target <= 0)
 				return;
-			WorldClock::SetDebugTime(static_cast<std::uint64_t>(target));
+			world.clock.SetDebugTime(static_cast<std::uint64_t>(target));
 		}
 		else if (request.reset_time())
-			WorldClock::ResetDebugTime();
+			world.clock.ResetDebugTime();
 
 		Protocol::S_DebugWorld state;
-		state.set_world_ms(WorldClock::Now());
-		WorldWeather::Reset(state.world_ms(), request.has_weather() ? request.weather() : WorldWeather::Mode());
-		state.set_day_of_year(WorldClock::DayOfYear(state.world_ms()));
-		state.set_debug_time(WorldClock::IsDebugTime());
-		state.set_weather(WorldWeather::Mode());
-		*state.mutable_conditions() = WorldWeather::Current();
+		state.set_world_ms(world.clock.Now());
+		world.weather.Reset(state.world_ms(), request.has_weather() ? request.weather() : world.weather.Mode());
+		state.set_day_of_year(world.clock.DayOfYear(state.world_ms()));
+		state.set_debug_time(world.clock.IsDebugTime());
+		state.set_weather(world.weather.Mode());
+		*state.mutable_conditions() = world.weather.Current();
 		auto packet = ServerPacketHandler::MakeSendBuffer(state, S_DebugWorld);
-		for (const auto& entry : GRooms)
+		for (const auto& entry : world.rooms)
 			entry.second->Broadcast(packet);
 
 		if (timeChanged)
 		{
-			const auto home = GRooms.find(VillageMap::HeroHomeId);
-			if (home != GRooms.end())
+			const auto home = world.rooms.find(VillageMap::HeroHomeId);
+			if (home != world.rooms.end())
 				home->second->OnWorldTimeChanged(state.world_ms());
 			if (!setDate || setTime)
-				GameRoom::RefreshResidentSchedule(DayClock::HourAt(state.world_ms()));
+				room->RefreshResidentSchedule(DayClock::HourAt(state.world_ms()));
 		}
 	}
 }
@@ -87,6 +87,15 @@ void ServerPacketHandler::HandlePacket(GameSessionRef session, BYTE* buffer, int
 
 	switch (header.id)
 	{
+	case C_World:
+	{
+		Protocol::C_World request;
+		constexpr int32 size = sizeof(PacketHeader);
+		if (session && len == header.size && len >= size && request.ParseFromArray(buffer + size, len - size))
+			if (auto room = session->gameRoom.lock())
+				room->World().Handle(session, request);
+		break;
+	}
 	case C_DebugWorld:
 	{
 		Protocol::C_DebugWorld request;
@@ -286,16 +295,16 @@ SendBufferRef ServerPacketHandler::Make_S_EnterGame()
 	return MakeSendBuffer(pkt, S_EnterGame);
 }
 
-SendBufferRef ServerPacketHandler::Make_S_MyPlayer(const Player& player, bool revived, uint32 experienceLost)
+SendBufferRef ServerPacketHandler::Make_S_MyPlayer(GameWorld& world, const Player& player, bool revived, uint32 experienceLost)
 {
 	Protocol::S_MyPlayer pkt;
 	pkt.set_revived(revived);
 	pkt.set_experience_lost(experienceLost);
-	pkt.set_server_unix_ms(WorldClock::Now());
-	pkt.set_day_of_year(WorldClock::DayOfYear(pkt.server_unix_ms()));
-	pkt.set_debug_time(WorldClock::IsDebugTime());
-	pkt.set_weather(WorldWeather::Mode());
-	*pkt.mutable_conditions() = WorldWeather::Current();
+	pkt.set_server_unix_ms(world.clock.Now());
+	pkt.set_day_of_year(world.clock.DayOfYear(pkt.server_unix_ms()));
+	pkt.set_debug_time(world.clock.IsDebugTime());
+	pkt.set_weather(world.weather.Mode());
+	*pkt.mutable_conditions() = world.weather.Current();
 	*pkt.mutable_info() = player.info;
 	pkt.set_experience(player.GetExperience());
 	*pkt.mutable_inventory() = player.GetInventory();

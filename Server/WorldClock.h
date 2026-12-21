@@ -1,92 +1,89 @@
 #pragma once
-#include "../Common/DayClock.h"
 #include "WorldClockStore.h"
 #include <iostream>
 
-// All rooms share this world clock. Sleeping advances the calendar and
-// time of day, leaving UTC, respawns and skill cooldowns untouched.
-namespace WorldClock
+// Each owner's rooms share one running clock. Store only the UTC offset and
+// reference day so the calendar also advances while the owner is offline.
+class WorldClock
 {
-	// The server loop serializes joins, movement, sleep and resident updates.
-	inline std::uint64_t& Offset()
+public:
+	// The character save lease protects the matching world file. Pass an empty
+	// key for a temporary session without write access.
+	WorldClock(const std::wstring& key, bool existingCharacter)
 	{
-		static std::uint64_t offset = [] {
-			std::uint64_t saved = 0;
-			WorldClockStore::Read(WorldClockStore::Key::Offset, saved);
-			return saved;
-		}();
-		return offset;
+		const auto utc = DayClock::UtcMillis();
+		constexpr auto dawn = DayClock::WakeHour * DayClock::HourMs;
+		_state.offset = (DayClock::DayMs + dawn - utc % DayClock::DayMs) % DayClock::DayMs;
+		_state.summerStart = (utc + _state.offset) / DayClock::DayMs;
+		if (key.empty()) return;
+
+		// A stable weather sequence across restarts, independent of invitation codes.
+		for (const auto ch : key) _seed = _seed * 31u + ch;
+		const auto root = SaveFile::Directory(L"Server");
+		if (root.empty()) return;
+		_path = root + key + L".world";
+		const auto status = WorldClockStore::Read(_path, _state);
+		if (status == SaveFile::Result::Ok) return;
+		if (status == SaveFile::Result::Error)
+		{
+			// Never replace a damaged or newer world with defaults.
+			_path.clear();
+			std::cerr << "Cannot read personal calendar. Using a temporary clock.\n";
+			return;
+		}
+		if (existingCharacter) _state = WorldClockStore::Legacy(root, utc);
+		Save();
 	}
 
-	// Existing saves retain their hour and begin on summer day 1. Store
-	// one reference day so the seasons also advance while the server is off.
-	inline std::uint64_t SummerStartDay()
-	{
-		static const auto day = [] {
-			const auto key = WorldClockStore::Key::SummerStart;
-			std::uint64_t first = 0;
-			if (WorldClockStore::Read(key, first) && first <= 1'000'000'000'000'000'000ULL / DayClock::DayMs)
-				return first;
-			first = (DayClock::UtcMillis() + Offset()) / DayClock::DayMs;
-			if (!WorldClockStore::Write(key, first))
-				std::cerr << "Could not persist the village calendar for the next server start.\n";
-			return first;
-		}();
-		return day;
-	}
-
-	inline unsigned DayOfYear(std::uint64_t worldMs)
+	unsigned WeatherSeed() const { return _seed; }
+	std::uint64_t SummerStartDay() const { return _state.summerStart; }
+	unsigned DayOfYear(std::uint64_t worldMs) const
 	{
 		return Seasons::DayFrom(worldMs / DayClock::DayMs, SummerStartDay(), Seasons::SummerStart);
 	}
 
-	// Keep the saved clock running underneath a temporary time override.
-	struct TimePreview
+	bool IsDebugTime() const { return _preview.worldMs != 0; }
+	std::uint64_t Now() const
 	{
-		std::uint64_t worldMs = 0;
-		std::uint64_t startTick = 0;
-	};
-
-	inline TimePreview& Preview()
-	{
-		static TimePreview preview;
-		return preview;
+		if (IsDebugTime())
+			return _preview.worldMs + (::GetTickCount64() - _preview.startTick);
+		return DayClock::UtcMillis() + _state.offset;
 	}
 
-	inline bool IsDebugTime() { return Preview().worldMs != 0; }
-
-	inline std::uint64_t Now()
-	{
-		const auto& preview = Preview();
-		if (preview.worldMs)
-			return preview.worldMs + (::GetTickCount64() - preview.startTick);
-		return DayClock::UtcMillis() + Offset();
-	}
-
-	inline bool IsWinter()
+	bool IsWinter() const
 	{
 		return Seasons::At(DayOfYear(Now())) == Seasons::Season::Winter;
 	}
 
-	inline void SetDebugTime(std::uint64_t worldMs)
-	{
-		Preview() = { worldMs, ::GetTickCount64() };
-	}
+	void SetDebugTime(std::uint64_t worldMs) { _preview = { worldMs, ::GetTickCount64() }; }
+	void ResetDebugTime() { _preview = {}; }
 
-	inline void ResetDebugTime() { Preview() = {}; }
-
-	inline void AdvanceTo(std::uint64_t morning)
+	void AdvanceTo(std::uint64_t morning)
 	{
 		const auto now = Now();
 		if (morning <= now) return;
 		if (IsDebugTime())
 		{
-			Preview().worldMs += morning - now;
+			_preview.worldMs += morning - now;
 			return;
 		}
-		// Preserve the day number as well as the hour for the weather schedule.
-		Offset() += morning - now;
-		if (!WorldClockStore::Write(WorldClockStore::Key::Offset, Offset()))
-			std::cerr << "Could not persist the village clock for the next server start.\n";
+		_state.offset += morning - now;
+		Save();
 	}
-}
+
+private:
+	void Save() const
+	{
+		if (!_path.empty() && !WorldClockStore::Write(_path, _state))
+			std::cerr << "Could not persist the personal calendar for the next visit.\n";
+	}
+
+	WorldClockStore::State _state;
+	std::wstring _path;
+	unsigned _seed = 5297;
+	struct TimePreview
+	{
+		std::uint64_t worldMs = 0;
+		std::uint64_t startTick = 0;
+	} _preview;
+};

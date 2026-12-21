@@ -12,9 +12,7 @@ using namespace std;
 #include "GameSession.h"
 #include "GameSessionManager.h"
 #include "ServerPacketHandler.h"
-#include "GameRoom.h"
-#include "WorldClock.h"
-#include "WorldWeather.h"
+#include "GameWorld.h"
 
 namespace
 {
@@ -49,17 +47,13 @@ int wmain(int argc, wchar_t** argv)
 	SocketUtils::Init();
 	try
 	{
-		for (const auto& info : VillageMap::Data().maps)
-		{
-			auto room = make_shared<GameRoom>(info.id);
-			room->Init();
-			GRooms.emplace(info.id, room);
-		}
+		// Validate shared configuration once. Dynamic rooms belong to owners.
+		VillageMap::Data();
+		VillageMap::BedOffset();
 	}
 	catch (const std::exception& error)
 	{
 		cerr << "Map initialization failed (" << error.what() << ")" << endl;
-		GRooms.clear();
 		SocketUtils::Clear();
 		return 1;
 	}
@@ -73,19 +67,17 @@ int wmain(int argc, wchar_t** argv)
 	::SetConsoleCtrlHandler(RequestStop, TRUE);
 	const bool started = service->Start();
 	if (started)
-		WorldClock::SummerStartDay();
+		wcout << L"Listening on " << address << L":8989" << endl;
 	while (started && !stopRequested.load())
 	{
-		WorldWeather::Update();
 		service->GetIocpCore()->Dispatch(10);
-		for (const auto& entry : GRooms)
-			entry.second->Update();
+		GameWorld::UpdateAll();
 	}
 
 	GThreadManager->Join();
 	service->CloseService();
 	service.reset();
-	GRooms.clear();
+	GameWorld::Clear();
 	::SetConsoleCtrlHandler(RequestStop, FALSE);
 
 	// 윈속 종료
