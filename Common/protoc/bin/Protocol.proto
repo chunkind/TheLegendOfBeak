@@ -420,6 +420,7 @@ enum FishAction
 	FISH_CAST = 1;
 	FISH_REEL = 2;
 	FISH_CANCEL = 3;
+	FISH_REEL_EARLY = 4; // Pressed before seeing the raised float, even if the packet arrives later.
 }
 
 enum FishPhase
@@ -461,8 +462,9 @@ message S_Fish
 	bool together = 10;
 	bool ice = 11;
 	uint32 shadow_size = 12; // Length band. The actual catch is only revealed on success.
-	uint32 wait_ms = 13; // Original wait duration. Late observers join the same animation.
+	uint32 wait_ms = 13; // Fish approach duration, before the float starts rising.
 	ITEM_TYPE bait = 14;
+	uint32 rise_ms = 15; // Included in WAIT remaining_ms. BITE starts when the float is up.
 }
 
 message S_Catch

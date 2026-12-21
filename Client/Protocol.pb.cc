@@ -751,6 +751,7 @@ PROTOBUF_CONSTEXPR S_Fish::S_Fish(
   , /*decltype(_impl_.shadow_size_)*/0u
   , /*decltype(_impl_.wait_ms_)*/0u
   , /*decltype(_impl_.bait_)*/0
+  , /*decltype(_impl_.rise_ms_)*/0u
   , /*decltype(_impl_._cached_size_)*/{}} {}
 struct S_FishDefaultTypeInternal {
   PROTOBUF_CONSTEXPR S_FishDefaultTypeInternal()
@@ -1340,6 +1341,7 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.shadow_size_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.wait_ms_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.bait_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Fish, _impl_.rise_ms_),
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Catch, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1433,11 +1435,11 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 456, -1, -1, sizeof(::Protocol::S_World)},
   { 469, -1, -1, sizeof(::Protocol::C_Fish)},
   { 479, -1, -1, sizeof(::Protocol::S_Fish)},
-  { 499, -1, -1, sizeof(::Protocol::S_Catch)},
-  { 507, -1, -1, sizeof(::Protocol::AquariumFish)},
-  { 516, 524, -1, sizeof(::Protocol::AquariumState)},
-  { 526, -1, -1, sizeof(::Protocol::C_Aquarium)},
-  { 535, -1, -1, sizeof(::Protocol::S_Aquarium)},
+  { 500, -1, -1, sizeof(::Protocol::S_Catch)},
+  { 508, -1, -1, sizeof(::Protocol::AquariumFish)},
+  { 517, 525, -1, sizeof(::Protocol::AquariumState)},
+  { 527, -1, -1, sizeof(::Protocol::C_Aquarium)},
+  { 536, -1, -1, sizeof(::Protocol::S_Aquarium)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -1623,7 +1625,7 @@ const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABL
   "\001(\010\"\203\001\n\006C_Fish\022$\n\006action\030\001 \001(\0162\024.Protoco"
   "l.FishAction\022\017\n\007cast_id\030\002 \001(\004\022\037\n\003dir\030\003 \001"
   "(\0162\022.Protocol.DIR_TYPE\022!\n\004bait\030\004 \001(\0162\023.P"
-  "rotocol.ITEM_TYPE\"\273\002\n\006S_Fish\022\021\n\tplayer_i"
+  "rotocol.ITEM_TYPE\"\314\002\n\006S_Fish\022\021\n\tplayer_i"
   "d\030\001 \001(\004\022\017\n\007cast_id\030\002 \001(\004\022\"\n\005phase\030\003 \001(\0162"
   "\023.Protocol.FishPhase\022\t\n\001x\030\004 \001(\005\022\t\n\001y\030\005 \001"
   "(\005\022\037\n\003dir\030\006 \001(\0162\022.Protocol.DIR_TYPE\022\024\n\014r"
@@ -1631,44 +1633,45 @@ const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABL
   "ol.ITEM_TYPE\022\021\n\tlength_cm\030\t \001(\r\022\020\n\010toget"
   "her\030\n \001(\010\022\013\n\003ice\030\013 \001(\010\022\023\n\013shadow_size\030\014 "
   "\001(\r\022\017\n\007wait_ms\030\r \001(\r\022!\n\004bait\030\016 \001(\0162\023.Pro"
-  "tocol.ITEM_TYPE\"a\n\007S_Catch\022*\n\tinventory\030"
-  "\001 \003(\0132\027.Protocol.InventoryItem\022*\n\014fish_r"
-  "ecords\030\002 \003(\0132\024.Protocol.FishRecord\"O\n\014Aq"
-  "uariumFish\022\014\n\004slot\030\001 \001(\r\022!\n\004item\030\002 \001(\0162\023"
-  ".Protocol.ITEM_TYPE\022\016\n\006growth\030\003 \001(\r\"a\n\rA"
-  "quariumState\022$\n\004fish\030\001 \003(\0132\026.Protocol.Aq"
-  "uariumFish\022\031\n\014last_fed_day\030\002 \001(\004H\000\210\001\001B\017\n"
-  "\r_last_fed_day\"g\n\nC_Aquarium\022(\n\006action\030\001"
-  " \001(\0162\030.Protocol.AquariumAction\022\014\n\004slot\030\002"
-  " \001(\r\022!\n\004item\030\003 \001(\0162\023.Protocol.ITEM_TYPE\""
-  "p\n\nS_Aquarium\022%\n\004tank\030\001 \001(\0132\027.Protocol.A"
-  "quariumState\022\021\n\tread_only\030\002 \001(\010\022(\n\006resul"
-  "t\030\003 \001(\0162\030.Protocol.AquariumResult*j\n\014Deb"
-  "ugWeather\022\020\n\014WEATHER_AUTO\020\000\022\021\n\rWEATHER_C"
-  "LEAR\020\001\022\020\n\014WEATHER_RAIN\020\002\022\020\n\014WEATHER_SNOW"
-  "\020\003\022\021\n\rWEATHER_STORM\020\004*U\n\nArcadeHand\022\017\n\013A"
-  "RCADE_NONE\020\000\022\023\n\017ARCADE_SCISSORS\020\001\022\017\n\013ARC"
-  "ADE_ROCK\020\002\022\020\n\014ARCADE_PAPER\020\003*c\n\013WorldAct"
-  "ion\022\021\n\rWORLD_UNKNOWN\020\000\022\016\n\nWORLD_OPEN\020\001\022\017"
-  "\n\013WORLD_CLOSE\020\002\022\016\n\nWORLD_JOIN\020\003\022\020\n\014WORLD"
-  "_RETURN\020\004*\213\001\n\013WorldResult\022\014\n\010WORLD_OK\020\000\022"
-  "\021\n\rWORLD_INVALID\020\001\022\016\n\nWORLD_FULL\020\002\022\016\n\nWO"
-  "RLD_BUSY\020\003\022\023\n\017WORLD_HOST_LEFT\020\004\022\017\n\013WORLD"
-  "_RETRY\020\005\022\025\n\021WORLD_UNAVAILABLE\020\006*J\n\nFishA"
-  "ction\022\r\n\tFISH_NONE\020\000\022\r\n\tFISH_CAST\020\001\022\r\n\tF"
-  "ISH_REEL\020\002\022\017\n\013FISH_CANCEL\020\003*\327\001\n\tFishPhas"
-  "e\022\r\n\tFISH_IDLE\020\000\022\r\n\tFISH_WAIT\020\001\022\r\n\tFISH_"
-  "BITE\020\002\022\017\n\013FISH_CAUGHT\020\003\022\017\n\013FISH_MISSED\020\004"
-  "\022\016\n\nFISH_EARLY\020\005\022\017\n\013FISH_NO_ROD\020\006\022\021\n\rFIS"
-  "H_NO_WATER\020\007\022\r\n\tFISH_FULL\020\010\022\020\n\014FISH_STOP"
-  "PED\020\t\022\020\n\014FISH_NO_BAIT\020\n\022\024\n\020FISH_SAVE_FAI"
-  "LED\020\013*[\n\016AquariumAction\022\021\n\rAQUARIUM_NONE"
-  "\020\000\022\020\n\014AQUARIUM_ADD\020\001\022\021\n\rAQUARIUM_TAKE\020\002\022"
-  "\021\n\rAQUARIUM_FEED\020\003*\241\001\n\016AquariumResult\022\021\n"
-  "\rTANK_SNAPSHOT\020\000\022\016\n\nTANK_ADDED\020\001\022\016\n\nTANK"
-  "_TAKEN\020\002\022\014\n\010TANK_FED\020\003\022\024\n\020TANK_ALREADY_F"
-  "ED\020\004\022\020\n\014TANK_INVALID\020\005\022\024\n\020TANK_SAVE_FAIL"
-  "ED\020\006\022\020\n\014TANK_NO_FOOD\020\007b\006proto3"
+  "tocol.ITEM_TYPE\022\017\n\007rise_ms\030\017 \001(\r\"a\n\007S_Ca"
+  "tch\022*\n\tinventory\030\001 \003(\0132\027.Protocol.Invent"
+  "oryItem\022*\n\014fish_records\030\002 \003(\0132\024.Protocol"
+  ".FishRecord\"O\n\014AquariumFish\022\014\n\004slot\030\001 \001("
+  "\r\022!\n\004item\030\002 \001(\0162\023.Protocol.ITEM_TYPE\022\016\n\006"
+  "growth\030\003 \001(\r\"a\n\rAquariumState\022$\n\004fish\030\001 "
+  "\003(\0132\026.Protocol.AquariumFish\022\031\n\014last_fed_"
+  "day\030\002 \001(\004H\000\210\001\001B\017\n\r_last_fed_day\"g\n\nC_Aqu"
+  "arium\022(\n\006action\030\001 \001(\0162\030.Protocol.Aquariu"
+  "mAction\022\014\n\004slot\030\002 \001(\r\022!\n\004item\030\003 \001(\0162\023.Pr"
+  "otocol.ITEM_TYPE\"p\n\nS_Aquarium\022%\n\004tank\030\001"
+  " \001(\0132\027.Protocol.AquariumState\022\021\n\tread_on"
+  "ly\030\002 \001(\010\022(\n\006result\030\003 \001(\0162\030.Protocol.Aqua"
+  "riumResult*j\n\014DebugWeather\022\020\n\014WEATHER_AU"
+  "TO\020\000\022\021\n\rWEATHER_CLEAR\020\001\022\020\n\014WEATHER_RAIN\020"
+  "\002\022\020\n\014WEATHER_SNOW\020\003\022\021\n\rWEATHER_STORM\020\004*U"
+  "\n\nArcadeHand\022\017\n\013ARCADE_NONE\020\000\022\023\n\017ARCADE_"
+  "SCISSORS\020\001\022\017\n\013ARCADE_ROCK\020\002\022\020\n\014ARCADE_PA"
+  "PER\020\003*c\n\013WorldAction\022\021\n\rWORLD_UNKNOWN\020\000\022"
+  "\016\n\nWORLD_OPEN\020\001\022\017\n\013WORLD_CLOSE\020\002\022\016\n\nWORL"
+  "D_JOIN\020\003\022\020\n\014WORLD_RETURN\020\004*\213\001\n\013WorldResu"
+  "lt\022\014\n\010WORLD_OK\020\000\022\021\n\rWORLD_INVALID\020\001\022\016\n\nW"
+  "ORLD_FULL\020\002\022\016\n\nWORLD_BUSY\020\003\022\023\n\017WORLD_HOS"
+  "T_LEFT\020\004\022\017\n\013WORLD_RETRY\020\005\022\025\n\021WORLD_UNAVA"
+  "ILABLE\020\006*_\n\nFishAction\022\r\n\tFISH_NONE\020\000\022\r\n"
+  "\tFISH_CAST\020\001\022\r\n\tFISH_REEL\020\002\022\017\n\013FISH_CANC"
+  "EL\020\003\022\023\n\017FISH_REEL_EARLY\020\004*\327\001\n\tFishPhase\022"
+  "\r\n\tFISH_IDLE\020\000\022\r\n\tFISH_WAIT\020\001\022\r\n\tFISH_BI"
+  "TE\020\002\022\017\n\013FISH_CAUGHT\020\003\022\017\n\013FISH_MISSED\020\004\022\016"
+  "\n\nFISH_EARLY\020\005\022\017\n\013FISH_NO_ROD\020\006\022\021\n\rFISH_"
+  "NO_WATER\020\007\022\r\n\tFISH_FULL\020\010\022\020\n\014FISH_STOPPE"
+  "D\020\t\022\020\n\014FISH_NO_BAIT\020\n\022\024\n\020FISH_SAVE_FAILE"
+  "D\020\013*[\n\016AquariumAction\022\021\n\rAQUARIUM_NONE\020\000"
+  "\022\020\n\014AQUARIUM_ADD\020\001\022\021\n\rAQUARIUM_TAKE\020\002\022\021\n"
+  "\rAQUARIUM_FEED\020\003*\241\001\n\016AquariumResult\022\021\n\rT"
+  "ANK_SNAPSHOT\020\000\022\016\n\nTANK_ADDED\020\001\022\016\n\nTANK_T"
+  "AKEN\020\002\022\014\n\010TANK_FED\020\003\022\024\n\020TANK_ALREADY_FED"
+  "\020\004\022\020\n\014TANK_INVALID\020\005\022\024\n\020TANK_SAVE_FAILED"
+  "\020\006\022\020\n\014TANK_NO_FOOD\020\007b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_Protocol_2eproto_deps[2] = {
   &::descriptor_table_Enum_2eproto,
@@ -1676,7 +1679,7 @@ static const ::_pbi::DescriptorTable* const descriptor_table_Protocol_2eproto_de
 };
 static ::_pbi::once_flag descriptor_table_Protocol_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_Protocol_2eproto = {
-    false, false, 6950, descriptor_table_protodef_Protocol_2eproto,
+    false, false, 6988, descriptor_table_protodef_Protocol_2eproto,
     "Protocol.proto",
     &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 51,
     schemas, file_default_instances, TableStruct_Protocol_2eproto::offsets,
@@ -1769,6 +1772,7 @@ bool FishAction_IsValid(int value) {
     case 1:
     case 2:
     case 3:
+    case 4:
       return true;
     default:
       return false;
@@ -13801,12 +13805,13 @@ S_Fish::S_Fish(const S_Fish& from)
     , decltype(_impl_.shadow_size_){}
     , decltype(_impl_.wait_ms_){}
     , decltype(_impl_.bait_){}
+    , decltype(_impl_.rise_ms_){}
     , /*decltype(_impl_._cached_size_)*/{}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   ::memcpy(&_impl_.player_id_, &from._impl_.player_id_,
-    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.bait_) -
-    reinterpret_cast<char*>(&_impl_.player_id_)) + sizeof(_impl_.bait_));
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.rise_ms_) -
+    reinterpret_cast<char*>(&_impl_.player_id_)) + sizeof(_impl_.rise_ms_));
   // @@protoc_insertion_point(copy_constructor:Protocol.S_Fish)
 }
 
@@ -13829,6 +13834,7 @@ inline void S_Fish::SharedCtor(
     , decltype(_impl_.shadow_size_){0u}
     , decltype(_impl_.wait_ms_){0u}
     , decltype(_impl_.bait_){0}
+    , decltype(_impl_.rise_ms_){0u}
     , /*decltype(_impl_._cached_size_)*/{}
   };
 }
@@ -13857,8 +13863,8 @@ void S_Fish::Clear() {
   (void) cached_has_bits;
 
   ::memset(&_impl_.player_id_, 0, static_cast<size_t>(
-      reinterpret_cast<char*>(&_impl_.bait_) -
-      reinterpret_cast<char*>(&_impl_.player_id_)) + sizeof(_impl_.bait_));
+      reinterpret_cast<char*>(&_impl_.rise_ms_) -
+      reinterpret_cast<char*>(&_impl_.player_id_)) + sizeof(_impl_.rise_ms_));
   _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
 }
 
@@ -13984,6 +13990,14 @@ const char* S_Fish::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
         } else
           goto handle_unusual;
         continue;
+      // uint32 rise_ms = 15;
+      case 15:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 120)) {
+          _impl_.rise_ms_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -14101,6 +14115,12 @@ uint8_t* S_Fish::_InternalSerialize(
       14, this->_internal_bait(), target);
   }
 
+  // uint32 rise_ms = 15;
+  if (this->_internal_rise_ms() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(15, this->_internal_rise_ms(), target);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -14191,6 +14211,11 @@ size_t S_Fish::ByteSizeLong() const {
       ::_pbi::WireFormatLite::EnumSize(this->_internal_bait());
   }
 
+  // uint32 rise_ms = 15;
+  if (this->_internal_rise_ms() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_rise_ms());
+  }
+
   return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
 }
 
@@ -14251,6 +14276,9 @@ void S_Fish::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBU
   if (from._internal_bait() != 0) {
     _this->_internal_set_bait(from._internal_bait());
   }
+  if (from._internal_rise_ms() != 0) {
+    _this->_internal_set_rise_ms(from._internal_rise_ms());
+  }
   _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
 }
 
@@ -14269,8 +14297,8 @@ void S_Fish::InternalSwap(S_Fish* other) {
   using std::swap;
   _internal_metadata_.InternalSwap(&other->_internal_metadata_);
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
-      PROTOBUF_FIELD_OFFSET(S_Fish, _impl_.bait_)
-      + sizeof(S_Fish::_impl_.bait_)
+      PROTOBUF_FIELD_OFFSET(S_Fish, _impl_.rise_ms_)
+      + sizeof(S_Fish::_impl_.rise_ms_)
       - PROTOBUF_FIELD_OFFSET(S_Fish, _impl_.player_id_)>(
           reinterpret_cast<char*>(&_impl_.player_id_),
           reinterpret_cast<char*>(&other->_impl_.player_id_));

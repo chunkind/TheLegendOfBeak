@@ -128,7 +128,8 @@ bool FishingUI::Update(MyPlayer& player)
 		move(KeyType::W) || move(KeyType::A) || move(KeyType::S) || move(KeyType::D))
 		Send(Protocol::FISH_CANCEL, _line.cast_id(), _line.dir());
 	else if (keys->GetButtonDown(KeyType::SpaceBar))
-		Send(Protocol::FISH_REEL, _line.cast_id(), _line.dir());
+		Send(_line.phase() == Protocol::FISH_BITE ? Protocol::FISH_REEL : Protocol::FISH_REEL_EARLY,
+			_line.cast_id(), _line.dir());
 	else
 		return true;
 	_pendingUntil = now + 3000;
@@ -178,13 +179,19 @@ void FishingUI::Receive(const Protocol::S_Fish& state, const MyPlayer* owner)
 	// Only the server's bite packet opens the strike window.
 	if (state.wait_ms() && (state.phase() == Protocol::FISH_WAIT || state.phase() == Protocol::FISH_BITE))
 	{
-		const uint64 duration = state.wait_ms() + (state.phase() == Protocol::FISH_BITE ? Fishing::BiteMs : 0);
+		const uint64 duration = uint64(state.wait_ms()) + state.rise_ms() +
+			(state.phase() == Protocol::FISH_BITE ? Fishing::BiteMs : 0);
 		const uint64 age = duration - (std::min)(duration, uint64(state.remaining_ms()));
 		_castAt = _received - (std::min)(_received, age);
 	}
 	else if (_line.cast_id() != state.cast_id())
 		_castAt = _received;
 	_line = state;
+}
+
+bool FishingUI::Rising(uint64 now) const
+{
+	return _line.phase() == Protocol::FISH_WAIT && _line.rise_ms() && CastAge(now) >= _line.wait_ms();
 }
 
 void FishingUI::Render(HDC dc, Vec2 position, bool local) const
@@ -220,6 +227,18 @@ void FishingUI::Render(HDC dc, Vec2 position, bool local) const
 
 	const auto age = CastAge(now);
 	const int bob = int(std::sin(double(age%3600)*.003491) * 1.6);
+	// Expose the striped stem as the fish lifts the float. Reserve the last
+	// few pixels and the signal for the server's strike window.
+	const bool rising = Rising(now);
+	int raised = 0;
+	if (bite)
+		raised = 12 + bob;
+	else if (rising)
+	{
+		const uint64 riseMs = _line.rise_ms();
+		raised = int(9 * (std::min)(age - _line.wait_ms(), riseMs) / riseMs);
+	}
+	const int floatY = by + (rising || bite ? -raised : bob);
 	if (_line.ice())
 	{
 		for (int j=-5; j<=5; ++j)
@@ -240,16 +259,15 @@ void FishingUI::Render(HDC dc, Vec2 position, bool local) const
 		}
 		Fill(dc,bx-3,by+3,7,1,Water);
 	}
-	const int dip = bite ? 4+int(age/105%3) : bob;
 	const int span = dir == DIR_DOWN ? 26 : dir == DIR_UP ? 16 : 42;
 	const int lift = dir == DIR_DOWN ? -31 : dir == DIR_UP ? 44 : 23;
 	const int tipX = hx + side*int(span*reach);
-	const int tipY = hy - 47 + int(reach*(47-lift)) + dip;
+	const int tipY = hy - 47 + int(reach*(47-lift)) + bob - raised/3;
 	const auto pen = ::SelectObject(dc,::GetStockObject(DC_PEN));
 	const auto oldPen = ::SetDCPenColor(dc,_line.ice() ? RGB(54,86,108) : RGB(208,220,202));
 	::MoveToEx(dc,tipX,tipY,nullptr);
 	for (int i=1; i<=8; ++i)
-		::LineTo(dc,tipX+(bx-tipX)*i/8,tipY+(by+dip-7-tipY)*i/8+i*(8-i)/3);
+		::LineTo(dc,tipX+(bx-tipX)*i/8,tipY+(floatY-7-tipY)*i/8+i*(8-i)/3);
 
 	// Bamboo shaft, ferrules and a wrapped grip.
 	for (int offset : { -1,1,0 })
@@ -267,7 +285,12 @@ void FishingUI::Render(HDC dc, Vec2 position, bool local) const
 	Fill(dc,hx-2,hy-2,5,5,Ink);
 	Fill(dc,hx-1,hy-1,3,3,RGB(252,189,134));
 
-	const int floatY = by+dip;
+	if (raised)
+	{
+		Fill(dc,bx-1,floatY,3,raised,Ink);
+		for (int dy=0; dy<raised; ++dy)
+			Fill(dc,bx,floatY+dy,1,1,dy/3%2 ? Gold : Cream);
+	}
 	Fill(dc,bx-1,floatY-12,3,11,Ink);
 	Fill(dc,bx,floatY-12,1,5,Gold);
 	Fill(dc,bx-3,floatY-7,7,7,Ink);
@@ -276,9 +299,9 @@ void FishingUI::Render(HDC dc, Vec2 position, bool local) const
 	Fill(dc,bx-1,floatY-6,1,2,RGB(255,246,227));
 	if (bite)
 	{
-		// Mark the dipping float, not the face of someone standing just above us.
+		// Keep the signal beside the raised float, clear of the angler.
 		const int signal = bx + side*24;
-		const int high = by - 18 - int((age/130)%2)*3;
+		const int high = floatY - 18 - int((age/130)%2)*3;
 		Panel(dc,signal-9,high,18,23,local ? Gold : Water);
 		Fill(dc,signal-2,high+4,5,9,local ? Gold : Water);
 		Fill(dc,signal-1,high+16,3,3,Cream);
@@ -366,7 +389,9 @@ void FishingUI::RenderHint(HDC dc, MyPlayer& player) const
 	if (shop)
 		hint = L"[Space]  낚시용품   ·   낚싯대·미끼·물고기 밥 구매 / 물고기 판매";
 	else if (bite)
-		hint = L"입질이 왔다!     [Space]  낚아채기";
+		hint = L"찌가 올랐다!     [Space]  낚아채기";
+	else if (Rising(now))
+		hint = L"찌가 올라오는 중…   끝까지 기다려!";
 	else if (Active())
 	{
 		waitText = std::format(L"{}{}   ·   입질을 기다리는 중     [Esc]  접기",
@@ -377,7 +402,7 @@ void FishingUI::RenderHint(HDC dc, MyPlayer& player) const
 	{
 		switch (phase)
 		{
-		case Protocol::FISH_EARLY: hint = L"너무 빨랐어!   느낌표가 뜨면 Space를 눌러 봐."; break;
+		case Protocol::FISH_EARLY: hint = L"너무 빨랐어!   찌가 다 올라오면 Space를 눌러 봐."; break;
 		case Protocol::FISH_MISSED: hint = L"놓쳤다!     [F]  미끼 고르기"; break;
 		case Protocol::FISH_FULL: hint = L"가방에 빈자리가 없어."; break;
 		case Protocol::FISH_NO_WATER: hint = L"물가로 조금 더 다가가 봐."; break;

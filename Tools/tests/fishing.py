@@ -13,7 +13,7 @@ from world_visits import (ADDRESS, SERVER, OPEN, JOIN, RETURN, action, decode, e
 ROD, STORM_EEL, FOOD, DOUGH, WORM, SHRIMP = 3, 9, 10, 11, 12, 13
 PRICES = {4: 40, 5: 80, 6: 90, 7: 70, 8: 180, STORM_EEL: 500}
 RIVER, SHOP = (19, 75), (38, 62)
-CAST, REEL, CANCEL = 1, 2, 3
+CAST, REEL, CANCEL, REEL_EARLY = 1, 2, 3, 4
 WAIT, BITE, CAUGHT, MISSED, EARLY, NO_ROD, NO_WATER, FULL, STOPPED = range(1, 10)
 NO_BAIT, SAVE_FAILED = 10, 11
 
@@ -69,11 +69,15 @@ def check_line(event, phase, previous=None):
     if phase in (NO_ROD, NO_WATER, NO_BAIT, SAVE_FAILED) and not previous:
         return
     assert event[2] and 1 <= event[12] <= 5 and 2000 <= event[13] <= 5000, event
+    rise = event.get(15, 0)  # Protobuf omits a zero-duration rise.
+    assert 0 <= rise <= 1000, event
     if phase == WAIT:
-        assert 0 < event[7] <= event[13], event
+        assert 0 < event[7] <= event[13] + rise, event
+        if not previous:
+            assert event[7] == event[13] + rise, event
     if previous:
-        # Same angler, cast, float, facing, ice and original approach duration.
-        assert all(event.get(k) == previous.get(k) for k in (1, 2, 4, 5, 6, 11, 13, 14)), (previous, event)
+        # Late joins and co-op upgrades preserve both timers for this cast.
+        assert all(event.get(k) == previous.get(k) for k in (1, 2, 4, 5, 6, 11, 13, 14, 15)), (previous, event)
         if phase == WAIT:
             assert event[7] <= previous[7], (previous, event)
         # Only the first co-op upgrade may change a solo shadow's size.
@@ -354,12 +358,18 @@ def exercise_history(folder):
     expected = {species: (3, length, 1) for species, length in maxima.items()}
     with veteran.open("ab") as out:
         out.write(encode({6: encode({1: ROD, 2: 1})}))
-        out.write(encode({6: encode({1: SHRIMP, 2: 2})}))
+        out.write(encode({6: encode({1: SHRIMP, 2: 3})}))
         for species, length in maxima.items():
             out.write(encode({17: encode({1: species, 2: 3, 3: length, 4: 1})}))
     with socket.create_connection(ADDRESS, 8) as stream:
         enter(stream, uid, 1)
         set_weather(stream, RAIN)  # Ordinary rain is not a storm.
+        # Cross the server's ready announcement with an input made during the rise.
+        # It still costs just one bait and may not land a fish.
+        rising = cast(stream, bait=SHRIMP, remaining=2)
+        check_line(take(stream, 46, timeout=7), BITE, rising)
+        send(stream, 45, {1: REEL_EARLY, 2: rising[2]})
+        check_line(take(stream, 46), EARLY, rising)
         # A failed catch write cannot award a fish, increment the journal or
         # refund bait already spent on the accepted cast.
         first = cast(stream, bait=SHRIMP, remaining=1)
@@ -386,5 +396,5 @@ def exercise_history(folder):
 
 if __name__ == "__main__":
     run(Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else SERVER, exercise)
-    print("PASS rod, supplies, bait consumption, synchronized shadows, shared fishing, sales, guest saves, "
+    print("PASS rod, supplies, bait consumption, synchronized shadows, float rise, early reels, shared fishing, sales, guest saves, "
           "ice fishing, journal persistence and storm eel trading")

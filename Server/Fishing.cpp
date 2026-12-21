@@ -97,10 +97,10 @@ void GameRoom::Handle_C_Fish(GameSessionRef session, const Protocol::C_Fish& pkt
 	if (it == _lines.end() || pkt.cast_id() != it->second.state.cast_id()) return;
 	if (pkt.action() == Protocol::FISH_CANCEL || it->second.state.ice() != _world.clock.IsWinter())
 		FinishFishing(id);
-	else if (pkt.action() == Protocol::FISH_REEL)
+	else if (pkt.action() == Protocol::FISH_REEL || pkt.action() == Protocol::FISH_REEL_EARLY)
 	{
-		// The bite opens only once the server has announced it.
-		if (it->second.state.phase() != Protocol::FISH_BITE)
+		// A press made during the rise stays early even if it crosses the bite in transit.
+		if (pkt.action() == Protocol::FISH_REEL_EARLY || it->second.state.phase() != Protocol::FISH_BITE)
 			FinishFishing(id, Protocol::FISH_EARLY);
 		else if (::GetTickCount64() >= it->second.deadline)
 			FinishFishing(id, Protocol::FISH_MISSED);
@@ -146,7 +146,8 @@ void GameRoom::StartFishing(Player& player, Dir facing, Protocol::ITEM_TYPE bait
 	auto& line = _lines[id];
 	auto& state = line.state;
 	state.set_wait_ms(Roll(2000, 5000));
-	line.deadline = now + state.wait_ms();
+	state.set_rise_ms(Roll(0, 1000));
+	line.deadline = now + state.wait_ms() + state.rise_ms();
 	state.set_player_id(id);
 	state.set_cast_id(nextCast++);
 	state.set_phase(Protocol::FISH_WAIT);

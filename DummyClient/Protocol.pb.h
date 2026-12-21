@@ -375,12 +375,13 @@ enum FishAction : int {
   FISH_CAST = 1,
   FISH_REEL = 2,
   FISH_CANCEL = 3,
+  FISH_REEL_EARLY = 4,
   FishAction_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   FishAction_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool FishAction_IsValid(int value);
 constexpr FishAction FishAction_MIN = FISH_NONE;
-constexpr FishAction FishAction_MAX = FISH_CANCEL;
+constexpr FishAction FishAction_MAX = FISH_REEL_EARLY;
 constexpr int FishAction_ARRAYSIZE = FishAction_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FishAction_descriptor();
@@ -8981,6 +8982,7 @@ class S_Fish final :
     kShadowSizeFieldNumber = 12,
     kWaitMsFieldNumber = 13,
     kBaitFieldNumber = 14,
+    kRiseMsFieldNumber = 15,
   };
   // uint64 player_id = 1;
   void clear_player_id();
@@ -9108,6 +9110,15 @@ class S_Fish final :
   void _internal_set_bait(::Protocol::ITEM_TYPE value);
   public:
 
+  // uint32 rise_ms = 15;
+  void clear_rise_ms();
+  uint32_t rise_ms() const;
+  void set_rise_ms(uint32_t value);
+  private:
+  uint32_t _internal_rise_ms() const;
+  void _internal_set_rise_ms(uint32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_Fish)
  private:
   class _Internal;
@@ -9130,6 +9141,7 @@ class S_Fish final :
     uint32_t shadow_size_;
     uint32_t wait_ms_;
     int bait_;
+    uint32_t rise_ms_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -15134,6 +15146,26 @@ inline void S_Fish::_internal_set_bait(::Protocol::ITEM_TYPE value) {
 inline void S_Fish::set_bait(::Protocol::ITEM_TYPE value) {
   _internal_set_bait(value);
   // @@protoc_insertion_point(field_set:Protocol.S_Fish.bait)
+}
+
+// uint32 rise_ms = 15;
+inline void S_Fish::clear_rise_ms() {
+  _impl_.rise_ms_ = 0u;
+}
+inline uint32_t S_Fish::_internal_rise_ms() const {
+  return _impl_.rise_ms_;
+}
+inline uint32_t S_Fish::rise_ms() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.rise_ms)
+  return _internal_rise_ms();
+}
+inline void S_Fish::_internal_set_rise_ms(uint32_t value) {
+
+  _impl_.rise_ms_ = value;
+}
+inline void S_Fish::set_rise_ms(uint32_t value) {
+  _internal_set_rise_ms(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.rise_ms)
 }
 
 // -------------------------------------------------------------------

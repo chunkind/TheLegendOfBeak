@@ -21,6 +21,7 @@ public:
 	uint64 CastAge(uint64 now) const { return now >= _castAt ? now - _castAt : 0; }
 
 private:
+	bool Rising(uint64 now) const;
 	void UpdateTackle(MyPlayer& player);
 	bool _choosing = false;
 	int _bait = 0;
