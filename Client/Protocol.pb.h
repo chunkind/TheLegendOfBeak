@@ -51,6 +51,15 @@ namespace Protocol {
 class A_ObjectWeaponChange;
 struct A_ObjectWeaponChangeDefaultTypeInternal;
 extern A_ObjectWeaponChangeDefaultTypeInternal _A_ObjectWeaponChange_default_instance_;
+class AquariumFish;
+struct AquariumFishDefaultTypeInternal;
+extern AquariumFishDefaultTypeInternal _AquariumFish_default_instance_;
+class AquariumState;
+struct AquariumStateDefaultTypeInternal;
+extern AquariumStateDefaultTypeInternal _AquariumState_default_instance_;
+class C_Aquarium;
+struct C_AquariumDefaultTypeInternal;
+extern C_AquariumDefaultTypeInternal _C_Aquarium_default_instance_;
 class C_ArcadePlay;
 struct C_ArcadePlayDefaultTypeInternal;
 extern C_ArcadePlayDefaultTypeInternal _C_ArcadePlay_default_instance_;
@@ -108,6 +117,9 @@ extern ResidentStepDefaultTypeInternal _ResidentStep_default_instance_;
 class S_AddObject;
 struct S_AddObjectDefaultTypeInternal;
 extern S_AddObjectDefaultTypeInternal _S_AddObject_default_instance_;
+class S_Aquarium;
+struct S_AquariumDefaultTypeInternal;
+extern S_AquariumDefaultTypeInternal _S_Aquarium_default_instance_;
 class S_ArcadePlay;
 struct S_ArcadePlayDefaultTypeInternal;
 extern S_ArcadePlayDefaultTypeInternal _S_ArcadePlay_default_instance_;
@@ -192,6 +204,9 @@ extern SkillProgressDefaultTypeInternal _SkillProgress_default_instance_;
 }  // namespace Protocol
 PROTOBUF_NAMESPACE_OPEN
 template<> ::Protocol::A_ObjectWeaponChange* Arena::CreateMaybeMessage<::Protocol::A_ObjectWeaponChange>(Arena*);
+template<> ::Protocol::AquariumFish* Arena::CreateMaybeMessage<::Protocol::AquariumFish>(Arena*);
+template<> ::Protocol::AquariumState* Arena::CreateMaybeMessage<::Protocol::AquariumState>(Arena*);
+template<> ::Protocol::C_Aquarium* Arena::CreateMaybeMessage<::Protocol::C_Aquarium>(Arena*);
 template<> ::Protocol::C_ArcadePlay* Arena::CreateMaybeMessage<::Protocol::C_ArcadePlay>(Arena*);
 template<> ::Protocol::C_Attack* Arena::CreateMaybeMessage<::Protocol::C_Attack>(Arena*);
 template<> ::Protocol::C_Attack_Arrow* Arena::CreateMaybeMessage<::Protocol::C_Attack_Arrow>(Arena*);
@@ -211,6 +226,7 @@ template<> ::Protocol::FishRecord* Arena::CreateMaybeMessage<::Protocol::FishRec
 template<> ::Protocol::InventoryItem* Arena::CreateMaybeMessage<::Protocol::InventoryItem>(Arena*);
 template<> ::Protocol::ResidentStep* Arena::CreateMaybeMessage<::Protocol::ResidentStep>(Arena*);
 template<> ::Protocol::S_AddObject* Arena::CreateMaybeMessage<::Protocol::S_AddObject>(Arena*);
+template<> ::Protocol::S_Aquarium* Arena::CreateMaybeMessage<::Protocol::S_Aquarium>(Arena*);
 template<> ::Protocol::S_ArcadePlay* Arena::CreateMaybeMessage<::Protocol::S_ArcadePlay>(Arena*);
 template<> ::Protocol::S_Attack* Arena::CreateMaybeMessage<::Protocol::S_Attack>(Arena*);
 template<> ::Protocol::S_Attack_Arrow* Arena::CreateMaybeMessage<::Protocol::S_Attack_Arrow>(Arena*);
@@ -392,12 +408,14 @@ enum FishPhase : int {
   FISH_NO_WATER = 7,
   FISH_FULL = 8,
   FISH_STOPPED = 9,
+  FISH_NO_BAIT = 10,
+  FISH_SAVE_FAILED = 11,
   FishPhase_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   FishPhase_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool FishPhase_IsValid(int value);
 constexpr FishPhase FishPhase_MIN = FISH_IDLE;
-constexpr FishPhase FishPhase_MAX = FISH_STOPPED;
+constexpr FishPhase FishPhase_MAX = FISH_SAVE_FAILED;
 constexpr int FishPhase_ARRAYSIZE = FishPhase_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* FishPhase_descriptor();
@@ -413,6 +431,64 @@ inline bool FishPhase_Parse(
     ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, FishPhase* value) {
   return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<FishPhase>(
     FishPhase_descriptor(), name, value);
+}
+enum AquariumAction : int {
+  AQUARIUM_NONE = 0,
+  AQUARIUM_ADD = 1,
+  AQUARIUM_TAKE = 2,
+  AQUARIUM_FEED = 3,
+  AquariumAction_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  AquariumAction_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool AquariumAction_IsValid(int value);
+constexpr AquariumAction AquariumAction_MIN = AQUARIUM_NONE;
+constexpr AquariumAction AquariumAction_MAX = AQUARIUM_FEED;
+constexpr int AquariumAction_ARRAYSIZE = AquariumAction_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* AquariumAction_descriptor();
+template<typename T>
+inline const std::string& AquariumAction_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, AquariumAction>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function AquariumAction_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    AquariumAction_descriptor(), enum_t_value);
+}
+inline bool AquariumAction_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, AquariumAction* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<AquariumAction>(
+    AquariumAction_descriptor(), name, value);
+}
+enum AquariumResult : int {
+  TANK_SNAPSHOT = 0,
+  TANK_ADDED = 1,
+  TANK_TAKEN = 2,
+  TANK_FED = 3,
+  TANK_ALREADY_FED = 4,
+  TANK_INVALID = 5,
+  TANK_SAVE_FAILED = 6,
+  TANK_NO_FOOD = 7,
+  AquariumResult_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
+  AquariumResult_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
+};
+bool AquariumResult_IsValid(int value);
+constexpr AquariumResult AquariumResult_MIN = TANK_SNAPSHOT;
+constexpr AquariumResult AquariumResult_MAX = TANK_NO_FOOD;
+constexpr int AquariumResult_ARRAYSIZE = AquariumResult_MAX + 1;
+
+const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* AquariumResult_descriptor();
+template<typename T>
+inline const std::string& AquariumResult_Name(T enum_t_value) {
+  static_assert(::std::is_same<T, AquariumResult>::value ||
+    ::std::is_integral<T>::value,
+    "Incorrect type passed to function AquariumResult_Name.");
+  return ::PROTOBUF_NAMESPACE_ID::internal::NameOfEnum(
+    AquariumResult_descriptor(), enum_t_value);
+}
+inline bool AquariumResult_Parse(
+    ::PROTOBUF_NAMESPACE_ID::ConstStringParam name, AquariumResult* value) {
+  return ::PROTOBUF_NAMESPACE_ID::internal::ParseNamedEnum<AquariumResult>(
+    AquariumResult_descriptor(), name, value);
 }
 // ===================================================================
 
@@ -1043,6 +1119,7 @@ class InventoryItem final :
   enum : int {
     kItemTypeFieldNumber = 1,
     kCountFieldNumber = 2,
+    kMatureCountFieldNumber = 3,
   };
   // .Protocol.ITEM_TYPE item_type = 1;
   void clear_item_type();
@@ -1062,6 +1139,15 @@ class InventoryItem final :
   void _internal_set_count(uint32_t value);
   public:
 
+  // uint32 mature_count = 3;
+  void clear_mature_count();
+  uint32_t mature_count() const;
+  void set_mature_count(uint32_t value);
+  private:
+  uint32_t _internal_mature_count() const;
+  void _internal_set_mature_count(uint32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.InventoryItem)
  private:
   class _Internal;
@@ -1072,6 +1158,7 @@ class InventoryItem final :
   struct Impl_ {
     int item_type_;
     uint32_t count_;
+    uint32_t mature_count_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -4359,6 +4446,7 @@ class S_Buy final :
     kSuccessFieldNumber = 1,
     kItemTypeFieldNumber = 2,
     kMoneyFieldNumber = 3,
+    kSalePriceFieldNumber = 5,
   };
   // repeated .Protocol.InventoryItem inventory = 4;
   int inventory_size() const;
@@ -4405,6 +4493,15 @@ class S_Buy final :
   void _internal_set_money(int32_t value);
   public:
 
+  // int32 sale_price = 5;
+  void clear_sale_price();
+  int32_t sale_price() const;
+  void set_sale_price(int32_t value);
+  private:
+  int32_t _internal_sale_price() const;
+  void _internal_set_sale_price(int32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_Buy)
  private:
   class _Internal;
@@ -4417,6 +4514,7 @@ class S_Buy final :
     bool success_;
     int itemtype_;
     int32_t money_;
+    int32_t sale_price_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -7326,6 +7424,7 @@ class SkillProgress final :
     kReadyAtMsFieldNumber = 4,
     kInventoryFieldNumber = 6,
     kFishRecordsFieldNumber = 17,
+    kAquariumFieldNumber = 18,
     kVersionFieldNumber = 1,
     kExperienceFieldNumber = 2,
     kMoneyFieldNumber = 5,
@@ -7419,6 +7518,24 @@ class SkillProgress final :
   ::Protocol::FishRecord* add_fish_records();
   const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord >&
       fish_records() const;
+
+  // .Protocol.AquariumState aquarium = 18;
+  bool has_aquarium() const;
+  private:
+  bool _internal_has_aquarium() const;
+  public:
+  void clear_aquarium();
+  const ::Protocol::AquariumState& aquarium() const;
+  PROTOBUF_NODISCARD ::Protocol::AquariumState* release_aquarium();
+  ::Protocol::AquariumState* mutable_aquarium();
+  void set_allocated_aquarium(::Protocol::AquariumState* aquarium);
+  private:
+  const ::Protocol::AquariumState& _internal_aquarium() const;
+  ::Protocol::AquariumState* _internal_mutable_aquarium();
+  public:
+  void unsafe_arena_set_allocated_aquarium(
+      ::Protocol::AquariumState* aquarium);
+  ::Protocol::AquariumState* unsafe_arena_release_aquarium();
 
   // uint32 version = 1;
   void clear_version();
@@ -7597,6 +7714,7 @@ class SkillProgress final :
     mutable std::atomic<int> _ready_at_ms_cached_byte_size_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem > inventory_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::FishRecord > fish_records_;
+    ::Protocol::AquariumState* aquarium_;
     uint32_t version_;
     uint32_t experience_;
     int32_t money_;
@@ -8671,6 +8789,7 @@ class C_Fish final :
     kCastIdFieldNumber = 2,
     kActionFieldNumber = 1,
     kDirFieldNumber = 3,
+    kBaitFieldNumber = 4,
   };
   // uint64 cast_id = 2;
   void clear_cast_id();
@@ -8699,6 +8818,15 @@ class C_Fish final :
   void _internal_set_dir(::Protocol::DIR_TYPE value);
   public:
 
+  // .Protocol.ITEM_TYPE bait = 4;
+  void clear_bait();
+  ::Protocol::ITEM_TYPE bait() const;
+  void set_bait(::Protocol::ITEM_TYPE value);
+  private:
+  ::Protocol::ITEM_TYPE _internal_bait() const;
+  void _internal_set_bait(::Protocol::ITEM_TYPE value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.C_Fish)
  private:
   class _Internal;
@@ -8710,6 +8838,7 @@ class C_Fish final :
     uint64_t cast_id_;
     int action_;
     int dir_;
+    int bait_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -8851,6 +8980,7 @@ class S_Fish final :
     kIceFieldNumber = 11,
     kShadowSizeFieldNumber = 12,
     kWaitMsFieldNumber = 13,
+    kBaitFieldNumber = 14,
   };
   // uint64 player_id = 1;
   void clear_player_id();
@@ -8969,6 +9099,15 @@ class S_Fish final :
   void _internal_set_wait_ms(uint32_t value);
   public:
 
+  // .Protocol.ITEM_TYPE bait = 14;
+  void clear_bait();
+  ::Protocol::ITEM_TYPE bait() const;
+  void set_bait(::Protocol::ITEM_TYPE value);
+  private:
+  ::Protocol::ITEM_TYPE _internal_bait() const;
+  void _internal_set_bait(::Protocol::ITEM_TYPE value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_Fish)
  private:
   class _Internal;
@@ -8990,6 +9129,7 @@ class S_Fish final :
     bool ice_;
     uint32_t shadow_size_;
     uint32_t wait_ms_;
+    int bait_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
   };
   union { Impl_ _impl_; };
@@ -9172,6 +9312,698 @@ class S_Catch final :
   union { Impl_ _impl_; };
   friend struct ::TableStruct_Protocol_2eproto;
 };
+// -------------------------------------------------------------------
+
+class AquariumFish final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.AquariumFish) */ {
+ public:
+  inline AquariumFish() : AquariumFish(nullptr) {}
+  ~AquariumFish() override;
+  explicit PROTOBUF_CONSTEXPR AquariumFish(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  AquariumFish(const AquariumFish& from);
+  AquariumFish(AquariumFish&& from) noexcept
+    : AquariumFish() {
+    *this = ::std::move(from);
+  }
+
+  inline AquariumFish& operator=(const AquariumFish& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline AquariumFish& operator=(AquariumFish&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const AquariumFish& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const AquariumFish* internal_default_instance() {
+    return reinterpret_cast<const AquariumFish*>(
+               &_AquariumFish_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    47;
+
+  friend void swap(AquariumFish& a, AquariumFish& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(AquariumFish* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(AquariumFish* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  AquariumFish* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<AquariumFish>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const AquariumFish& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const AquariumFish& from) {
+    AquariumFish::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(AquariumFish* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.AquariumFish";
+  }
+  protected:
+  explicit AquariumFish(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kSlotFieldNumber = 1,
+    kItemFieldNumber = 2,
+    kGrowthFieldNumber = 3,
+  };
+  // uint32 slot = 1;
+  void clear_slot();
+  uint32_t slot() const;
+  void set_slot(uint32_t value);
+  private:
+  uint32_t _internal_slot() const;
+  void _internal_set_slot(uint32_t value);
+  public:
+
+  // .Protocol.ITEM_TYPE item = 2;
+  void clear_item();
+  ::Protocol::ITEM_TYPE item() const;
+  void set_item(::Protocol::ITEM_TYPE value);
+  private:
+  ::Protocol::ITEM_TYPE _internal_item() const;
+  void _internal_set_item(::Protocol::ITEM_TYPE value);
+  public:
+
+  // uint32 growth = 3;
+  void clear_growth();
+  uint32_t growth() const;
+  void set_growth(uint32_t value);
+  private:
+  uint32_t _internal_growth() const;
+  void _internal_set_growth(uint32_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.AquariumFish)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    uint32_t slot_;
+    int item_;
+    uint32_t growth_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class AquariumState final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.AquariumState) */ {
+ public:
+  inline AquariumState() : AquariumState(nullptr) {}
+  ~AquariumState() override;
+  explicit PROTOBUF_CONSTEXPR AquariumState(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  AquariumState(const AquariumState& from);
+  AquariumState(AquariumState&& from) noexcept
+    : AquariumState() {
+    *this = ::std::move(from);
+  }
+
+  inline AquariumState& operator=(const AquariumState& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline AquariumState& operator=(AquariumState&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const AquariumState& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const AquariumState* internal_default_instance() {
+    return reinterpret_cast<const AquariumState*>(
+               &_AquariumState_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    48;
+
+  friend void swap(AquariumState& a, AquariumState& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(AquariumState* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(AquariumState* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  AquariumState* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<AquariumState>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const AquariumState& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const AquariumState& from) {
+    AquariumState::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(AquariumState* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.AquariumState";
+  }
+  protected:
+  explicit AquariumState(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kFishFieldNumber = 1,
+    kLastFedDayFieldNumber = 2,
+  };
+  // repeated .Protocol.AquariumFish fish = 1;
+  int fish_size() const;
+  private:
+  int _internal_fish_size() const;
+  public:
+  void clear_fish();
+  ::Protocol::AquariumFish* mutable_fish(int index);
+  ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::AquariumFish >*
+      mutable_fish();
+  private:
+  const ::Protocol::AquariumFish& _internal_fish(int index) const;
+  ::Protocol::AquariumFish* _internal_add_fish();
+  public:
+  const ::Protocol::AquariumFish& fish(int index) const;
+  ::Protocol::AquariumFish* add_fish();
+  const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::AquariumFish >&
+      fish() const;
+
+  // optional uint64 last_fed_day = 2;
+  bool has_last_fed_day() const;
+  private:
+  bool _internal_has_last_fed_day() const;
+  public:
+  void clear_last_fed_day();
+  uint64_t last_fed_day() const;
+  void set_last_fed_day(uint64_t value);
+  private:
+  uint64_t _internal_last_fed_day() const;
+  void _internal_set_last_fed_day(uint64_t value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.AquariumState)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::AquariumFish > fish_;
+    uint64_t last_fed_day_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class C_Aquarium final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.C_Aquarium) */ {
+ public:
+  inline C_Aquarium() : C_Aquarium(nullptr) {}
+  ~C_Aquarium() override;
+  explicit PROTOBUF_CONSTEXPR C_Aquarium(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  C_Aquarium(const C_Aquarium& from);
+  C_Aquarium(C_Aquarium&& from) noexcept
+    : C_Aquarium() {
+    *this = ::std::move(from);
+  }
+
+  inline C_Aquarium& operator=(const C_Aquarium& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline C_Aquarium& operator=(C_Aquarium&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const C_Aquarium& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const C_Aquarium* internal_default_instance() {
+    return reinterpret_cast<const C_Aquarium*>(
+               &_C_Aquarium_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    49;
+
+  friend void swap(C_Aquarium& a, C_Aquarium& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(C_Aquarium* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(C_Aquarium* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  C_Aquarium* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<C_Aquarium>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const C_Aquarium& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const C_Aquarium& from) {
+    C_Aquarium::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(C_Aquarium* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.C_Aquarium";
+  }
+  protected:
+  explicit C_Aquarium(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kActionFieldNumber = 1,
+    kSlotFieldNumber = 2,
+    kItemFieldNumber = 3,
+  };
+  // .Protocol.AquariumAction action = 1;
+  void clear_action();
+  ::Protocol::AquariumAction action() const;
+  void set_action(::Protocol::AquariumAction value);
+  private:
+  ::Protocol::AquariumAction _internal_action() const;
+  void _internal_set_action(::Protocol::AquariumAction value);
+  public:
+
+  // uint32 slot = 2;
+  void clear_slot();
+  uint32_t slot() const;
+  void set_slot(uint32_t value);
+  private:
+  uint32_t _internal_slot() const;
+  void _internal_set_slot(uint32_t value);
+  public:
+
+  // .Protocol.ITEM_TYPE item = 3;
+  void clear_item();
+  ::Protocol::ITEM_TYPE item() const;
+  void set_item(::Protocol::ITEM_TYPE value);
+  private:
+  ::Protocol::ITEM_TYPE _internal_item() const;
+  void _internal_set_item(::Protocol::ITEM_TYPE value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.C_Aquarium)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    int action_;
+    uint32_t slot_;
+    int item_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
+class S_Aquarium final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_Aquarium) */ {
+ public:
+  inline S_Aquarium() : S_Aquarium(nullptr) {}
+  ~S_Aquarium() override;
+  explicit PROTOBUF_CONSTEXPR S_Aquarium(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  S_Aquarium(const S_Aquarium& from);
+  S_Aquarium(S_Aquarium&& from) noexcept
+    : S_Aquarium() {
+    *this = ::std::move(from);
+  }
+
+  inline S_Aquarium& operator=(const S_Aquarium& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_Aquarium& operator=(S_Aquarium&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const S_Aquarium& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const S_Aquarium* internal_default_instance() {
+    return reinterpret_cast<const S_Aquarium*>(
+               &_S_Aquarium_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    50;
+
+  friend void swap(S_Aquarium& a, S_Aquarium& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_Aquarium* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_Aquarium* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  S_Aquarium* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<S_Aquarium>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const S_Aquarium& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const S_Aquarium& from) {
+    S_Aquarium::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_Aquarium* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_Aquarium";
+  }
+  protected:
+  explicit S_Aquarium(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kTankFieldNumber = 1,
+    kReadOnlyFieldNumber = 2,
+    kResultFieldNumber = 3,
+  };
+  // .Protocol.AquariumState tank = 1;
+  bool has_tank() const;
+  private:
+  bool _internal_has_tank() const;
+  public:
+  void clear_tank();
+  const ::Protocol::AquariumState& tank() const;
+  PROTOBUF_NODISCARD ::Protocol::AquariumState* release_tank();
+  ::Protocol::AquariumState* mutable_tank();
+  void set_allocated_tank(::Protocol::AquariumState* tank);
+  private:
+  const ::Protocol::AquariumState& _internal_tank() const;
+  ::Protocol::AquariumState* _internal_mutable_tank();
+  public:
+  void unsafe_arena_set_allocated_tank(
+      ::Protocol::AquariumState* tank);
+  ::Protocol::AquariumState* unsafe_arena_release_tank();
+
+  // bool read_only = 2;
+  void clear_read_only();
+  bool read_only() const;
+  void set_read_only(bool value);
+  private:
+  bool _internal_read_only() const;
+  void _internal_set_read_only(bool value);
+  public:
+
+  // .Protocol.AquariumResult result = 3;
+  void clear_result();
+  ::Protocol::AquariumResult result() const;
+  void set_result(::Protocol::AquariumResult value);
+  private:
+  ::Protocol::AquariumResult _internal_result() const;
+  void _internal_set_result(::Protocol::AquariumResult value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_Aquarium)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    ::Protocol::AquariumState* tank_;
+    bool read_only_;
+    int result_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
 // ===================================================================
 
 
@@ -9195,7 +10027,7 @@ inline bool S_EnterGame::success() const {
   return _internal_success();
 }
 inline void S_EnterGame::_internal_set_success(bool value) {
-  
+
   _impl_.success_ = value;
 }
 inline void S_EnterGame::set_success(bool value) {
@@ -9215,7 +10047,7 @@ inline uint64_t S_EnterGame::accountid() const {
   return _internal_accountid();
 }
 inline void S_EnterGame::_internal_set_accountid(uint64_t value) {
-  
+
   _impl_.accountid_ = value;
 }
 inline void S_EnterGame::set_accountid(uint64_t value) {
@@ -9238,7 +10070,7 @@ inline const std::string& C_EnterGame::profile_id() const {
 template <typename ArgT0, typename... ArgT>
 inline PROTOBUF_ALWAYS_INLINE
 void C_EnterGame::set_profile_id(ArgT0&& arg0, ArgT... args) {
- 
+
  _impl_.profile_id_.SetBytes(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
   // @@protoc_insertion_point(field_set:Protocol.C_EnterGame.profile_id)
 }
@@ -9251,11 +10083,11 @@ inline const std::string& C_EnterGame::_internal_profile_id() const {
   return _impl_.profile_id_.Get();
 }
 inline void C_EnterGame::_internal_set_profile_id(const std::string& value) {
-  
+
   _impl_.profile_id_.Set(value, GetArenaForAllocation());
 }
 inline std::string* C_EnterGame::_internal_mutable_profile_id() {
-  
+
   return _impl_.profile_id_.Mutable(GetArenaForAllocation());
 }
 inline std::string* C_EnterGame::release_profile_id() {
@@ -9264,9 +10096,9 @@ inline std::string* C_EnterGame::release_profile_id() {
 }
 inline void C_EnterGame::set_allocated_profile_id(std::string* profile_id) {
   if (profile_id != nullptr) {
-    
+
   } else {
-    
+
   }
   _impl_.profile_id_.SetAllocated(profile_id, GetArenaForAllocation());
 #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -9397,7 +10229,7 @@ inline ::Protocol::ITEM_TYPE InventoryItem::item_type() const {
   return _internal_item_type();
 }
 inline void InventoryItem::_internal_set_item_type(::Protocol::ITEM_TYPE value) {
-  
+
   _impl_.item_type_ = value;
 }
 inline void InventoryItem::set_item_type(::Protocol::ITEM_TYPE value) {
@@ -9417,12 +10249,32 @@ inline uint32_t InventoryItem::count() const {
   return _internal_count();
 }
 inline void InventoryItem::_internal_set_count(uint32_t value) {
-  
+
   _impl_.count_ = value;
 }
 inline void InventoryItem::set_count(uint32_t value) {
   _internal_set_count(value);
   // @@protoc_insertion_point(field_set:Protocol.InventoryItem.count)
+}
+
+// uint32 mature_count = 3;
+inline void InventoryItem::clear_mature_count() {
+  _impl_.mature_count_ = 0u;
+}
+inline uint32_t InventoryItem::_internal_mature_count() const {
+  return _impl_.mature_count_;
+}
+inline uint32_t InventoryItem::mature_count() const {
+  // @@protoc_insertion_point(field_get:Protocol.InventoryItem.mature_count)
+  return _internal_mature_count();
+}
+inline void InventoryItem::_internal_set_mature_count(uint32_t value) {
+
+  _impl_.mature_count_ = value;
+}
+inline void InventoryItem::set_mature_count(uint32_t value) {
+  _internal_set_mature_count(value);
+  // @@protoc_insertion_point(field_set:Protocol.InventoryItem.mature_count)
 }
 
 // -------------------------------------------------------------------
@@ -9469,7 +10321,7 @@ inline bool C_DebugWorld::reset_time() const {
   return _internal_reset_time();
 }
 inline void C_DebugWorld::_internal_set_reset_time(bool value) {
-  
+
   _impl_.reset_time_ = value;
 }
 inline void C_DebugWorld::set_reset_time(bool value) {
@@ -9577,7 +10429,7 @@ inline uint64_t S_Weather::world_ms() const {
   return _internal_world_ms();
 }
 inline void S_Weather::_internal_set_world_ms(uint64_t value) {
-  
+
   _impl_.world_ms_ = value;
 }
 inline void S_Weather::set_world_ms(uint64_t value) {
@@ -9597,7 +10449,7 @@ inline uint32_t S_Weather::cloud_permille() const {
   return _internal_cloud_permille();
 }
 inline void S_Weather::_internal_set_cloud_permille(uint32_t value) {
-  
+
   _impl_.cloud_permille_ = value;
 }
 inline void S_Weather::set_cloud_permille(uint32_t value) {
@@ -9617,7 +10469,7 @@ inline uint32_t S_Weather::intensity_permille() const {
   return _internal_intensity_permille();
 }
 inline void S_Weather::_internal_set_intensity_permille(uint32_t value) {
-  
+
   _impl_.intensity_permille_ = value;
 }
 inline void S_Weather::set_intensity_permille(uint32_t value) {
@@ -9637,7 +10489,7 @@ inline bool S_Weather::snow() const {
   return _internal_snow();
 }
 inline void S_Weather::_internal_set_snow(bool value) {
-  
+
   _impl_.snow_ = value;
 }
 inline void S_Weather::set_snow(bool value) {
@@ -9701,7 +10553,7 @@ inline uint64_t S_DebugWorld::world_ms() const {
   return _internal_world_ms();
 }
 inline void S_DebugWorld::_internal_set_world_ms(uint64_t value) {
-  
+
   _impl_.world_ms_ = value;
 }
 inline void S_DebugWorld::set_world_ms(uint64_t value) {
@@ -9721,7 +10573,7 @@ inline bool S_DebugWorld::debug_time() const {
   return _internal_debug_time();
 }
 inline void S_DebugWorld::_internal_set_debug_time(bool value) {
-  
+
   _impl_.debug_time_ = value;
 }
 inline void S_DebugWorld::set_debug_time(bool value) {
@@ -9741,7 +10593,7 @@ inline ::Protocol::DebugWeather S_DebugWorld::weather() const {
   return _internal_weather();
 }
 inline void S_DebugWorld::_internal_set_weather(::Protocol::DebugWeather value) {
-  
+
   _impl_.weather_ = value;
 }
 inline void S_DebugWorld::set_weather(::Protocol::DebugWeather value) {
@@ -9806,14 +10658,14 @@ inline void S_DebugWorld::unsafe_arena_set_allocated_conditions(
   }
   _impl_.conditions_ = conditions;
   if (conditions) {
-    
+
   } else {
-    
+
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_DebugWorld.conditions)
 }
 inline ::Protocol::S_Weather* S_DebugWorld::release_conditions() {
-  
+
   ::Protocol::S_Weather* temp = _impl_.conditions_;
   _impl_.conditions_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -9829,13 +10681,13 @@ inline ::Protocol::S_Weather* S_DebugWorld::release_conditions() {
 }
 inline ::Protocol::S_Weather* S_DebugWorld::unsafe_arena_release_conditions() {
   // @@protoc_insertion_point(field_release:Protocol.S_DebugWorld.conditions)
-  
+
   ::Protocol::S_Weather* temp = _impl_.conditions_;
   _impl_.conditions_ = nullptr;
   return temp;
 }
 inline ::Protocol::S_Weather* S_DebugWorld::_internal_mutable_conditions() {
-  
+
   if (_impl_.conditions_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::S_Weather>(GetArenaForAllocation());
     _impl_.conditions_ = p;
@@ -9859,9 +10711,9 @@ inline void S_DebugWorld::set_allocated_conditions(::Protocol::S_Weather* condit
       conditions = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, conditions, submessage_arena);
     }
-    
+
   } else {
-    
+
   }
   _impl_.conditions_ = conditions;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_DebugWorld.conditions)
@@ -9894,14 +10746,14 @@ inline void S_MyPlayer::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-    
+
   } else {
-    
+
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_MyPlayer.info)
 }
 inline ::Protocol::ObjectInfo* S_MyPlayer::release_info() {
-  
+
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -9917,13 +10769,13 @@ inline ::Protocol::ObjectInfo* S_MyPlayer::release_info() {
 }
 inline ::Protocol::ObjectInfo* S_MyPlayer::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.S_MyPlayer.info)
-  
+
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::ObjectInfo* S_MyPlayer::_internal_mutable_info() {
-  
+
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::ObjectInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -9948,9 +10800,9 @@ inline void S_MyPlayer::set_allocated_info(::Protocol::ObjectInfo* info) {
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-    
+
   } else {
-    
+
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_MyPlayer.info)
@@ -10008,7 +10860,7 @@ inline uint32_t S_MyPlayer::experience() const {
   return _internal_experience();
 }
 inline void S_MyPlayer::_internal_set_experience(uint32_t value) {
-  
+
   _impl_.experience_ = value;
 }
 inline void S_MyPlayer::set_experience(uint32_t value) {
@@ -10028,7 +10880,7 @@ inline bool S_MyPlayer::revived() const {
   return _internal_revived();
 }
 inline void S_MyPlayer::_internal_set_revived(bool value) {
-  
+
   _impl_.revived_ = value;
 }
 inline void S_MyPlayer::set_revived(bool value) {
@@ -10048,7 +10900,7 @@ inline uint32_t S_MyPlayer::experience_lost() const {
   return _internal_experience_lost();
 }
 inline void S_MyPlayer::_internal_set_experience_lost(uint32_t value) {
-  
+
   _impl_.experience_lost_ = value;
 }
 inline void S_MyPlayer::set_experience_lost(uint32_t value) {
@@ -10068,7 +10920,7 @@ inline uint64_t S_MyPlayer::server_unix_ms() const {
   return _internal_server_unix_ms();
 }
 inline void S_MyPlayer::_internal_set_server_unix_ms(uint64_t value) {
-  
+
   _impl_.server_unix_ms_ = value;
 }
 inline void S_MyPlayer::set_server_unix_ms(uint64_t value) {
@@ -10088,7 +10940,7 @@ inline bool S_MyPlayer::debug_time() const {
   return _internal_debug_time();
 }
 inline void S_MyPlayer::_internal_set_debug_time(bool value) {
-  
+
   _impl_.debug_time_ = value;
 }
 inline void S_MyPlayer::set_debug_time(bool value) {
@@ -10108,7 +10960,7 @@ inline ::Protocol::DebugWeather S_MyPlayer::weather() const {
   return _internal_weather();
 }
 inline void S_MyPlayer::_internal_set_weather(::Protocol::DebugWeather value) {
-  
+
   _impl_.weather_ = value;
 }
 inline void S_MyPlayer::set_weather(::Protocol::DebugWeather value) {
@@ -10173,14 +11025,14 @@ inline void S_MyPlayer::unsafe_arena_set_allocated_conditions(
   }
   _impl_.conditions_ = conditions;
   if (conditions) {
-    
+
   } else {
-    
+
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_MyPlayer.conditions)
 }
 inline ::Protocol::S_Weather* S_MyPlayer::release_conditions() {
-  
+
   ::Protocol::S_Weather* temp = _impl_.conditions_;
   _impl_.conditions_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -10196,13 +11048,13 @@ inline ::Protocol::S_Weather* S_MyPlayer::release_conditions() {
 }
 inline ::Protocol::S_Weather* S_MyPlayer::unsafe_arena_release_conditions() {
   // @@protoc_insertion_point(field_release:Protocol.S_MyPlayer.conditions)
-  
+
   ::Protocol::S_Weather* temp = _impl_.conditions_;
   _impl_.conditions_ = nullptr;
   return temp;
 }
 inline ::Protocol::S_Weather* S_MyPlayer::_internal_mutable_conditions() {
-  
+
   if (_impl_.conditions_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::S_Weather>(GetArenaForAllocation());
     _impl_.conditions_ = p;
@@ -10226,9 +11078,9 @@ inline void S_MyPlayer::set_allocated_conditions(::Protocol::S_Weather* conditio
       conditions = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, conditions, submessage_arena);
     }
-    
+
   } else {
-    
+
   }
   _impl_.conditions_ = conditions;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_MyPlayer.conditions)
@@ -10444,14 +11296,14 @@ inline void C_Move::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-    
+
   } else {
-    
+
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Move.info)
 }
 inline ::Protocol::ObjectInfo* C_Move::release_info() {
-  
+
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -10467,13 +11319,13 @@ inline ::Protocol::ObjectInfo* C_Move::release_info() {
 }
 inline ::Protocol::ObjectInfo* C_Move::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.C_Move.info)
-  
+
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::ObjectInfo* C_Move::_internal_mutable_info() {
-  
+
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::ObjectInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -10498,9 +11350,9 @@ inline void C_Move::set_allocated_info(::Protocol::ObjectInfo* info) {
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-    
+
   } else {
-    
+
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.C_Move.info)
@@ -10533,14 +11385,14 @@ inline void S_Move::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-    
+
   } else {
-    
+
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Move.info)
 }
 inline ::Protocol::ObjectInfo* S_Move::release_info() {
-  
+
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -10556,13 +11408,13 @@ inline ::Protocol::ObjectInfo* S_Move::release_info() {
 }
 inline ::Protocol::ObjectInfo* S_Move::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.S_Move.info)
-  
+
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::ObjectInfo* S_Move::_internal_mutable_info() {
-  
+
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::ObjectInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -10587,9 +11439,9 @@ inline void S_Move::set_allocated_info(::Protocol::ObjectInfo* info) {
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-    
+
   } else {
-    
+
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_Move.info)
@@ -10622,14 +11474,14 @@ inline void C_Attack::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-    
+
   } else {
-    
+
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Attack.info)
 }
 inline ::Protocol::AttackInfo* C_Attack::release_info() {
-  
+
   ::Protocol::AttackInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -10645,13 +11497,13 @@ inline ::Protocol::AttackInfo* C_Attack::release_info() {
 }
 inline ::Protocol::AttackInfo* C_Attack::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.C_Attack.info)
-  
+
   ::Protocol::AttackInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::AttackInfo* C_Attack::_internal_mutable_info() {
-  
+
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::AttackInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -10676,9 +11528,9 @@ inline void C_Attack::set_allocated_info(::Protocol::AttackInfo* info) {
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-    
+
   } else {
-    
+
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.C_Attack.info)
@@ -10711,14 +11563,14 @@ inline void S_Attack::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-    
+
   } else {
-    
+
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Attack.info)
 }
 inline ::Protocol::ObjectInfo* S_Attack::release_info() {
-  
+
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -10734,13 +11586,13 @@ inline ::Protocol::ObjectInfo* S_Attack::release_info() {
 }
 inline ::Protocol::ObjectInfo* S_Attack::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.S_Attack.info)
-  
+
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::ObjectInfo* S_Attack::_internal_mutable_info() {
-  
+
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::ObjectInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -10765,9 +11617,9 @@ inline void S_Attack::set_allocated_info(::Protocol::ObjectInfo* info) {
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-    
+
   } else {
-    
+
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_Attack.info)
@@ -10785,7 +11637,7 @@ inline bool S_Attack::monster_hit() const {
   return _internal_monster_hit();
 }
 inline void S_Attack::_internal_set_monster_hit(bool value) {
-  
+
   _impl_.monster_hit_ = value;
 }
 inline void S_Attack::set_monster_hit(bool value) {
@@ -10820,14 +11672,14 @@ inline void C_Attack_Arrow::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-    
+
   } else {
-    
+
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Attack_Arrow.info)
 }
 inline ::Protocol::AttackArrowInfo* C_Attack_Arrow::release_info() {
-  
+
   ::Protocol::AttackArrowInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -10843,13 +11695,13 @@ inline ::Protocol::AttackArrowInfo* C_Attack_Arrow::release_info() {
 }
 inline ::Protocol::AttackArrowInfo* C_Attack_Arrow::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.C_Attack_Arrow.info)
-  
+
   ::Protocol::AttackArrowInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::AttackArrowInfo* C_Attack_Arrow::_internal_mutable_info() {
-  
+
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::AttackArrowInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -10874,9 +11726,9 @@ inline void C_Attack_Arrow::set_allocated_info(::Protocol::AttackArrowInfo* info
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-    
+
   } else {
-    
+
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.C_Attack_Arrow.info)
@@ -10909,14 +11761,14 @@ inline void S_Attack_Arrow::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-    
+
   } else {
-    
+
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Attack_Arrow.info)
 }
 inline ::Protocol::AttackArrowInfo* S_Attack_Arrow::release_info() {
-  
+
   ::Protocol::AttackArrowInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -10932,13 +11784,13 @@ inline ::Protocol::AttackArrowInfo* S_Attack_Arrow::release_info() {
 }
 inline ::Protocol::AttackArrowInfo* S_Attack_Arrow::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.S_Attack_Arrow.info)
-  
+
   ::Protocol::AttackArrowInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::AttackArrowInfo* S_Attack_Arrow::_internal_mutable_info() {
-  
+
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::AttackArrowInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -10963,9 +11815,9 @@ inline void S_Attack_Arrow::set_allocated_info(::Protocol::AttackArrowInfo* info
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-    
+
   } else {
-    
+
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_Attack_Arrow.info)
@@ -10987,7 +11839,7 @@ inline uint64_t A_ObjectWeaponChange::objectid() const {
   return _internal_objectid();
 }
 inline void A_ObjectWeaponChange::_internal_set_objectid(uint64_t value) {
-  
+
   _impl_.objectid_ = value;
 }
 inline void A_ObjectWeaponChange::set_objectid(uint64_t value) {
@@ -11007,7 +11859,7 @@ inline ::Protocol::OBJECT_WEAPON_TYPE A_ObjectWeaponChange::state() const {
   return _internal_state();
 }
 inline void A_ObjectWeaponChange::_internal_set_state(::Protocol::OBJECT_WEAPON_TYPE value) {
-  
+
   _impl_.state_ = value;
 }
 inline void A_ObjectWeaponChange::set_state(::Protocol::OBJECT_WEAPON_TYPE value) {
@@ -11031,7 +11883,7 @@ inline ::Protocol::ITEM_TYPE C_Buy::itemtype() const {
   return _internal_itemtype();
 }
 inline void C_Buy::_internal_set_itemtype(::Protocol::ITEM_TYPE value) {
-  
+
   _impl_.itemtype_ = value;
 }
 inline void C_Buy::set_itemtype(::Protocol::ITEM_TYPE value) {
@@ -11075,7 +11927,7 @@ inline uint32_t C_UseItem::slotindex() const {
   return _internal_slotindex();
 }
 inline void C_UseItem::_internal_set_slotindex(uint32_t value) {
-  
+
   _impl_.slotindex_ = value;
 }
 inline void C_UseItem::set_slotindex(uint32_t value) {
@@ -11099,7 +11951,7 @@ inline bool S_UseItem::success() const {
   return _internal_success();
 }
 inline void S_UseItem::_internal_set_success(bool value) {
-  
+
   _impl_.success_ = value;
 }
 inline void S_UseItem::set_success(bool value) {
@@ -11119,7 +11971,7 @@ inline ::Protocol::ITEM_TYPE S_UseItem::itemtype() const {
   return _internal_itemtype();
 }
 inline void S_UseItem::_internal_set_itemtype(::Protocol::ITEM_TYPE value) {
-  
+
   _impl_.itemtype_ = value;
 }
 inline void S_UseItem::set_itemtype(::Protocol::ITEM_TYPE value) {
@@ -11183,7 +12035,7 @@ inline uint64_t S_PlayerHeal::objectid() const {
   return _internal_objectid();
 }
 inline void S_PlayerHeal::_internal_set_objectid(uint64_t value) {
-  
+
   _impl_.objectid_ = value;
 }
 inline void S_PlayerHeal::set_objectid(uint64_t value) {
@@ -11203,7 +12055,7 @@ inline int32_t S_PlayerHeal::amount() const {
   return _internal_amount();
 }
 inline void S_PlayerHeal::_internal_set_amount(int32_t value) {
-  
+
   _impl_.amount_ = value;
 }
 inline void S_PlayerHeal::set_amount(int32_t value) {
@@ -11227,7 +12079,7 @@ inline bool S_Buy::success() const {
   return _internal_success();
 }
 inline void S_Buy::_internal_set_success(bool value) {
-  
+
   _impl_.success_ = value;
 }
 inline void S_Buy::set_success(bool value) {
@@ -11247,7 +12099,7 @@ inline ::Protocol::ITEM_TYPE S_Buy::itemtype() const {
   return _internal_itemtype();
 }
 inline void S_Buy::_internal_set_itemtype(::Protocol::ITEM_TYPE value) {
-  
+
   _impl_.itemtype_ = value;
 }
 inline void S_Buy::set_itemtype(::Protocol::ITEM_TYPE value) {
@@ -11267,7 +12119,7 @@ inline int32_t S_Buy::money() const {
   return _internal_money();
 }
 inline void S_Buy::_internal_set_money(int32_t value) {
-  
+
   _impl_.money_ = value;
 }
 inline void S_Buy::set_money(int32_t value) {
@@ -11315,6 +12167,26 @@ S_Buy::inventory() const {
   return _impl_.inventory_;
 }
 
+// int32 sale_price = 5;
+inline void S_Buy::clear_sale_price() {
+  _impl_.sale_price_ = 0;
+}
+inline int32_t S_Buy::_internal_sale_price() const {
+  return _impl_.sale_price_;
+}
+inline int32_t S_Buy::sale_price() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Buy.sale_price)
+  return _internal_sale_price();
+}
+inline void S_Buy::_internal_set_sale_price(int32_t value) {
+
+  _impl_.sale_price_ = value;
+}
+inline void S_Buy::set_sale_price(int32_t value) {
+  _internal_set_sale_price(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Buy.sale_price)
+}
+
 // -------------------------------------------------------------------
 
 // S_Sleep
@@ -11331,7 +12203,7 @@ inline uint32_t S_Sleep::duration_ms() const {
   return _internal_duration_ms();
 }
 inline void S_Sleep::_internal_set_duration_ms(uint32_t value) {
-  
+
   _impl_.duration_ms_ = value;
 }
 inline void S_Sleep::set_duration_ms(uint32_t value) {
@@ -11351,7 +12223,7 @@ inline bool S_Sleep::morning() const {
   return _internal_morning();
 }
 inline void S_Sleep::_internal_set_morning(bool value) {
-  
+
   _impl_.morning_ = value;
 }
 inline void S_Sleep::set_morning(bool value) {
@@ -11371,7 +12243,7 @@ inline uint64_t S_Sleep::world_ms() const {
   return _internal_world_ms();
 }
 inline void S_Sleep::_internal_set_world_ms(uint64_t value) {
-  
+
   _impl_.world_ms_ = value;
 }
 inline void S_Sleep::set_world_ms(uint64_t value) {
@@ -11436,14 +12308,14 @@ inline void S_Sleep::unsafe_arena_set_allocated_conditions(
   }
   _impl_.conditions_ = conditions;
   if (conditions) {
-    
+
   } else {
-    
+
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Sleep.conditions)
 }
 inline ::Protocol::S_Weather* S_Sleep::release_conditions() {
-  
+
   ::Protocol::S_Weather* temp = _impl_.conditions_;
   _impl_.conditions_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -11459,13 +12331,13 @@ inline ::Protocol::S_Weather* S_Sleep::release_conditions() {
 }
 inline ::Protocol::S_Weather* S_Sleep::unsafe_arena_release_conditions() {
   // @@protoc_insertion_point(field_release:Protocol.S_Sleep.conditions)
-  
+
   ::Protocol::S_Weather* temp = _impl_.conditions_;
   _impl_.conditions_ = nullptr;
   return temp;
 }
 inline ::Protocol::S_Weather* S_Sleep::_internal_mutable_conditions() {
-  
+
   if (_impl_.conditions_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::S_Weather>(GetArenaForAllocation());
     _impl_.conditions_ = p;
@@ -11489,9 +12361,9 @@ inline void S_Sleep::set_allocated_conditions(::Protocol::S_Weather* conditions)
       conditions = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, conditions, submessage_arena);
     }
-    
+
   } else {
-    
+
   }
   _impl_.conditions_ = conditions;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_Sleep.conditions)
@@ -11513,7 +12385,7 @@ inline int32_t S_BedHeal::amount() const {
   return _internal_amount();
 }
 inline void S_BedHeal::_internal_set_amount(int32_t value) {
-  
+
   _impl_.amount_ = value;
 }
 inline void S_BedHeal::set_amount(int32_t value) {
@@ -11537,7 +12409,7 @@ inline uint32_t ResidentStep::id() const {
   return _internal_id();
 }
 inline void ResidentStep::_internal_set_id(uint32_t value) {
-  
+
   _impl_.id_ = value;
 }
 inline void ResidentStep::set_id(uint32_t value) {
@@ -11557,7 +12429,7 @@ inline int32_t ResidentStep::x() const {
   return _internal_x();
 }
 inline void ResidentStep::_internal_set_x(int32_t value) {
-  
+
   _impl_.x_ = value;
 }
 inline void ResidentStep::set_x(int32_t value) {
@@ -11577,7 +12449,7 @@ inline int32_t ResidentStep::y() const {
   return _internal_y();
 }
 inline void ResidentStep::_internal_set_y(int32_t value) {
-  
+
   _impl_.y_ = value;
 }
 inline void ResidentStep::set_y(int32_t value) {
@@ -11597,7 +12469,7 @@ inline int32_t ResidentStep::to_x() const {
   return _internal_to_x();
 }
 inline void ResidentStep::_internal_set_to_x(int32_t value) {
-  
+
   _impl_.to_x_ = value;
 }
 inline void ResidentStep::set_to_x(int32_t value) {
@@ -11617,7 +12489,7 @@ inline int32_t ResidentStep::to_y() const {
   return _internal_to_y();
 }
 inline void ResidentStep::_internal_set_to_y(int32_t value) {
-  
+
   _impl_.to_y_ = value;
 }
 inline void ResidentStep::set_to_y(int32_t value) {
@@ -11637,7 +12509,7 @@ inline ::Protocol::DIR_TYPE ResidentStep::dir() const {
   return _internal_dir();
 }
 inline void ResidentStep::_internal_set_dir(::Protocol::DIR_TYPE value) {
-  
+
   _impl_.dir_ = value;
 }
 inline void ResidentStep::set_dir(::Protocol::DIR_TYPE value) {
@@ -11657,7 +12529,7 @@ inline uint32_t ResidentStep::duration_ms() const {
   return _internal_duration_ms();
 }
 inline void ResidentStep::_internal_set_duration_ms(uint32_t value) {
-  
+
   _impl_.duration_ms_ = value;
 }
 inline void ResidentStep::set_duration_ms(uint32_t value) {
@@ -11677,7 +12549,7 @@ inline uint32_t ResidentStep::elapsed_ms() const {
   return _internal_elapsed_ms();
 }
 inline void ResidentStep::_internal_set_elapsed_ms(uint32_t value) {
-  
+
   _impl_.elapsed_ms_ = value;
 }
 inline void ResidentStep::set_elapsed_ms(uint32_t value) {
@@ -11697,7 +12569,7 @@ inline bool ResidentStep::hidden() const {
   return _internal_hidden();
 }
 inline void ResidentStep::_internal_set_hidden(bool value) {
-  
+
   _impl_.hidden_ = value;
 }
 inline void ResidentStep::set_hidden(bool value) {
@@ -11717,7 +12589,7 @@ inline bool ResidentStep::seated() const {
   return _internal_seated();
 }
 inline void ResidentStep::_internal_set_seated(bool value) {
-  
+
   _impl_.seated_ = value;
 }
 inline void ResidentStep::set_seated(bool value) {
@@ -11737,7 +12609,7 @@ inline bool ResidentStep::sleeping() const {
   return _internal_sleeping();
 }
 inline void ResidentStep::_internal_set_sleeping(bool value) {
-  
+
   _impl_.sleeping_ = value;
 }
 inline void ResidentStep::set_sleeping(bool value) {
@@ -11761,7 +12633,7 @@ inline uint32_t S_ResidentSteps::map_id() const {
   return _internal_map_id();
 }
 inline void S_ResidentSteps::_internal_set_map_id(uint32_t value) {
-  
+
   _impl_.map_id_ = value;
 }
 inline void S_ResidentSteps::set_map_id(uint32_t value) {
@@ -11825,7 +12697,7 @@ inline uint32_t C_ResidentTalk::resident_id() const {
   return _internal_resident_id();
 }
 inline void C_ResidentTalk::_internal_set_resident_id(uint32_t value) {
-  
+
   _impl_.resident_id_ = value;
 }
 inline void C_ResidentTalk::set_resident_id(uint32_t value) {
@@ -11845,7 +12717,7 @@ inline bool C_ResidentTalk::close() const {
   return _internal_close();
 }
 inline void C_ResidentTalk::_internal_set_close(bool value) {
-  
+
   _impl_.close_ = value;
 }
 inline void C_ResidentTalk::set_close(bool value) {
@@ -11869,7 +12741,7 @@ inline uint32_t S_ResidentTalk::resident_id() const {
   return _internal_resident_id();
 }
 inline void S_ResidentTalk::_internal_set_resident_id(uint32_t value) {
-  
+
   _impl_.resident_id_ = value;
 }
 inline void S_ResidentTalk::set_resident_id(uint32_t value) {
@@ -11889,7 +12761,7 @@ inline bool S_ResidentTalk::active() const {
   return _internal_active();
 }
 inline void S_ResidentTalk::_internal_set_active(bool value) {
-  
+
   _impl_.active_ = value;
 }
 inline void S_ResidentTalk::set_active(bool value) {
@@ -11909,7 +12781,7 @@ inline bool S_ResidentTalk::busy() const {
   return _internal_busy();
 }
 inline void S_ResidentTalk::_internal_set_busy(bool value) {
-  
+
   _impl_.busy_ = value;
 }
 inline void S_ResidentTalk::set_busy(bool value) {
@@ -11933,7 +12805,7 @@ inline uint32_t S_HomeDoor::elapsed_ms() const {
   return _internal_elapsed_ms();
 }
 inline void S_HomeDoor::_internal_set_elapsed_ms(uint32_t value) {
-  
+
   _impl_.elapsed_ms_ = value;
 }
 inline void S_HomeDoor::set_elapsed_ms(uint32_t value) {
@@ -11957,7 +12829,7 @@ inline uint64_t C_ArcadePlay::request_id() const {
   return _internal_request_id();
 }
 inline void C_ArcadePlay::_internal_set_request_id(uint64_t value) {
-  
+
   _impl_.request_id_ = value;
 }
 inline void C_ArcadePlay::set_request_id(uint64_t value) {
@@ -11977,7 +12849,7 @@ inline uint32_t C_ArcadePlay::round() const {
   return _internal_round();
 }
 inline void C_ArcadePlay::_internal_set_round(uint32_t value) {
-  
+
   _impl_.round_ = value;
 }
 inline void C_ArcadePlay::set_round(uint32_t value) {
@@ -11997,7 +12869,7 @@ inline ::Protocol::ArcadeHand C_ArcadePlay::hand() const {
   return _internal_hand();
 }
 inline void C_ArcadePlay::_internal_set_hand(::Protocol::ArcadeHand value) {
-  
+
   _impl_.hand_ = value;
 }
 inline void C_ArcadePlay::set_hand(::Protocol::ArcadeHand value) {
@@ -12021,7 +12893,7 @@ inline uint64_t S_ArcadePlay::request_id() const {
   return _internal_request_id();
 }
 inline void S_ArcadePlay::_internal_set_request_id(uint64_t value) {
-  
+
   _impl_.request_id_ = value;
 }
 inline void S_ArcadePlay::set_request_id(uint64_t value) {
@@ -12041,7 +12913,7 @@ inline bool S_ArcadePlay::success() const {
   return _internal_success();
 }
 inline void S_ArcadePlay::_internal_set_success(bool value) {
-  
+
   _impl_.success_ = value;
 }
 inline void S_ArcadePlay::set_success(bool value) {
@@ -12061,7 +12933,7 @@ inline int32_t S_ArcadePlay::money() const {
   return _internal_money();
 }
 inline void S_ArcadePlay::_internal_set_money(int32_t value) {
-  
+
   _impl_.money_ = value;
 }
 inline void S_ArcadePlay::set_money(int32_t value) {
@@ -12081,7 +12953,7 @@ inline uint32_t S_ArcadePlay::round() const {
   return _internal_round();
 }
 inline void S_ArcadePlay::_internal_set_round(uint32_t value) {
-  
+
   _impl_.round_ = value;
 }
 inline void S_ArcadePlay::set_round(uint32_t value) {
@@ -12101,7 +12973,7 @@ inline ::Protocol::ArcadeHand S_ArcadePlay::cpu_hand() const {
   return _internal_cpu_hand();
 }
 inline void S_ArcadePlay::_internal_set_cpu_hand(::Protocol::ArcadeHand value) {
-  
+
   _impl_.cpu_hand_ = value;
 }
 inline void S_ArcadePlay::set_cpu_hand(::Protocol::ArcadeHand value) {
@@ -12121,7 +12993,7 @@ inline uint32_t S_ArcadePlay::wins() const {
   return _internal_wins();
 }
 inline void S_ArcadePlay::_internal_set_wins(uint32_t value) {
-  
+
   _impl_.wins_ = value;
 }
 inline void S_ArcadePlay::set_wins(uint32_t value) {
@@ -12141,7 +13013,7 @@ inline uint32_t S_ArcadePlay::losses() const {
   return _internal_losses();
 }
 inline void S_ArcadePlay::_internal_set_losses(uint32_t value) {
-  
+
   _impl_.losses_ = value;
 }
 inline void S_ArcadePlay::set_losses(uint32_t value) {
@@ -12161,7 +13033,7 @@ inline int32_t S_ArcadePlay::reward() const {
   return _internal_reward();
 }
 inline void S_ArcadePlay::_internal_set_reward(int32_t value) {
-  
+
   _impl_.reward_ = value;
 }
 inline void S_ArcadePlay::set_reward(int32_t value) {
@@ -12185,7 +13057,7 @@ inline uint64_t S_MonsterReward::player_id() const {
   return _internal_player_id();
 }
 inline void S_MonsterReward::_internal_set_player_id(uint64_t value) {
-  
+
   _impl_.player_id_ = value;
 }
 inline void S_MonsterReward::set_player_id(uint64_t value) {
@@ -12205,7 +13077,7 @@ inline uint32_t S_MonsterReward::experience() const {
   return _internal_experience();
 }
 inline void S_MonsterReward::_internal_set_experience(uint32_t value) {
-  
+
   _impl_.experience_ = value;
 }
 inline void S_MonsterReward::set_experience(uint32_t value) {
@@ -12225,7 +13097,7 @@ inline int32_t S_MonsterReward::money() const {
   return _internal_money();
 }
 inline void S_MonsterReward::_internal_set_money(int32_t value) {
-  
+
   _impl_.money_ = value;
 }
 inline void S_MonsterReward::set_money(int32_t value) {
@@ -12249,7 +13121,7 @@ inline uint64_t S_LevelUp::player_id() const {
   return _internal_player_id();
 }
 inline void S_LevelUp::_internal_set_player_id(uint64_t value) {
-  
+
   _impl_.player_id_ = value;
 }
 inline void S_LevelUp::set_player_id(uint64_t value) {
@@ -12269,7 +13141,7 @@ inline uint32_t S_LevelUp::level() const {
   return _internal_level();
 }
 inline void S_LevelUp::_internal_set_level(uint32_t value) {
-  
+
   _impl_.level_ = value;
 }
 inline void S_LevelUp::set_level(uint32_t value) {
@@ -12420,7 +13292,7 @@ inline uint64_t S_Equipment::player_id() const {
   return _internal_player_id();
 }
 inline void S_Equipment::_internal_set_player_id(uint64_t value) {
-  
+
   _impl_.player_id_ = value;
 }
 inline void S_Equipment::set_player_id(uint64_t value) {
@@ -12440,7 +13312,7 @@ inline ::Protocol::GearItem S_Equipment::weapon() const {
   return _internal_weapon();
 }
 inline void S_Equipment::_internal_set_weapon(::Protocol::GearItem value) {
-  
+
   _impl_.weapon_ = value;
 }
 inline void S_Equipment::set_weapon(::Protocol::GearItem value) {
@@ -12460,7 +13332,7 @@ inline ::Protocol::GearItem S_Equipment::top() const {
   return _internal_top();
 }
 inline void S_Equipment::_internal_set_top(::Protocol::GearItem value) {
-  
+
   _impl_.top_ = value;
 }
 inline void S_Equipment::set_top(::Protocol::GearItem value) {
@@ -12480,7 +13352,7 @@ inline int32_t S_Equipment::attack() const {
   return _internal_attack();
 }
 inline void S_Equipment::_internal_set_attack(int32_t value) {
-  
+
   _impl_.attack_ = value;
 }
 inline void S_Equipment::set_attack(int32_t value) {
@@ -12500,7 +13372,7 @@ inline int32_t S_Equipment::defence() const {
   return _internal_defence();
 }
 inline void S_Equipment::_internal_set_defence(int32_t value) {
-  
+
   _impl_.defence_ = value;
 }
 inline void S_Equipment::set_defence(int32_t value) {
@@ -12520,7 +13392,7 @@ inline ::Protocol::GearItem S_Equipment::bottom() const {
   return _internal_bottom();
 }
 inline void S_Equipment::_internal_set_bottom(::Protocol::GearItem value) {
-  
+
   _impl_.bottom_ = value;
 }
 inline void S_Equipment::set_bottom(::Protocol::GearItem value) {
@@ -12544,7 +13416,7 @@ inline uint32_t C_Skill::skill() const {
   return _internal_skill();
 }
 inline void C_Skill::_internal_set_skill(uint32_t value) {
-  
+
   _impl_.skill_ = value;
 }
 inline void C_Skill::set_skill(uint32_t value) {
@@ -12564,7 +13436,7 @@ inline bool C_Skill::upgrade() const {
   return _internal_upgrade();
 }
 inline void C_Skill::_internal_set_upgrade(bool value) {
-  
+
   _impl_.upgrade_ = value;
 }
 inline void C_Skill::set_upgrade(bool value) {
@@ -12584,7 +13456,7 @@ inline ::Protocol::DIR_TYPE C_Skill::dir() const {
   return _internal_dir();
 }
 inline void C_Skill::_internal_set_dir(::Protocol::DIR_TYPE value) {
-  
+
   _impl_.dir_ = value;
 }
 inline void C_Skill::set_dir(::Protocol::DIR_TYPE value) {
@@ -12608,7 +13480,7 @@ inline int32_t S_SkillState::mp() const {
   return _internal_mp();
 }
 inline void S_SkillState::_internal_set_mp(int32_t value) {
-  
+
   _impl_.mp_ = value;
 }
 inline void S_SkillState::set_mp(int32_t value) {
@@ -12722,7 +13594,7 @@ inline int32_t S_SkillState::points() const {
   return _internal_points();
 }
 inline void S_SkillState::_internal_set_points(int32_t value) {
-  
+
   _impl_.points_ = value;
 }
 inline void S_SkillState::set_points(int32_t value) {
@@ -12742,7 +13614,7 @@ inline bool S_SkillState::save_unavailable() const {
   return _internal_save_unavailable();
 }
 inline void S_SkillState::_internal_set_save_unavailable(bool value) {
-  
+
   _impl_.save_unavailable_ = value;
 }
 inline void S_SkillState::set_save_unavailable(bool value) {
@@ -12766,7 +13638,7 @@ inline uint32_t SkillProgress::version() const {
   return _internal_version();
 }
 inline void SkillProgress::_internal_set_version(uint32_t value) {
-  
+
   _impl_.version_ = value;
 }
 inline void SkillProgress::set_version(uint32_t value) {
@@ -12786,7 +13658,7 @@ inline uint32_t SkillProgress::experience() const {
   return _internal_experience();
 }
 inline void SkillProgress::_internal_set_experience(uint32_t value) {
-  
+
   _impl_.experience_ = value;
 }
 inline void SkillProgress::set_experience(uint32_t value) {
@@ -13276,6 +14148,96 @@ SkillProgress::fish_records() const {
   return _impl_.fish_records_;
 }
 
+// .Protocol.AquariumState aquarium = 18;
+inline bool SkillProgress::_internal_has_aquarium() const {
+  return this != internal_default_instance() && _impl_.aquarium_ != nullptr;
+}
+inline bool SkillProgress::has_aquarium() const {
+  return _internal_has_aquarium();
+}
+inline void SkillProgress::clear_aquarium() {
+  if (GetArenaForAllocation() == nullptr && _impl_.aquarium_ != nullptr) {
+    delete _impl_.aquarium_;
+  }
+  _impl_.aquarium_ = nullptr;
+}
+inline const ::Protocol::AquariumState& SkillProgress::_internal_aquarium() const {
+  const ::Protocol::AquariumState* p = _impl_.aquarium_;
+  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::AquariumState&>(
+      ::Protocol::_AquariumState_default_instance_);
+}
+inline const ::Protocol::AquariumState& SkillProgress::aquarium() const {
+  // @@protoc_insertion_point(field_get:Protocol.SkillProgress.aquarium)
+  return _internal_aquarium();
+}
+inline void SkillProgress::unsafe_arena_set_allocated_aquarium(
+    ::Protocol::AquariumState* aquarium) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.aquarium_);
+  }
+  _impl_.aquarium_ = aquarium;
+  if (aquarium) {
+
+  } else {
+
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.SkillProgress.aquarium)
+}
+inline ::Protocol::AquariumState* SkillProgress::release_aquarium() {
+
+  ::Protocol::AquariumState* temp = _impl_.aquarium_;
+  _impl_.aquarium_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::Protocol::AquariumState* SkillProgress::unsafe_arena_release_aquarium() {
+  // @@protoc_insertion_point(field_release:Protocol.SkillProgress.aquarium)
+
+  ::Protocol::AquariumState* temp = _impl_.aquarium_;
+  _impl_.aquarium_ = nullptr;
+  return temp;
+}
+inline ::Protocol::AquariumState* SkillProgress::_internal_mutable_aquarium() {
+
+  if (_impl_.aquarium_ == nullptr) {
+    auto* p = CreateMaybeMessage<::Protocol::AquariumState>(GetArenaForAllocation());
+    _impl_.aquarium_ = p;
+  }
+  return _impl_.aquarium_;
+}
+inline ::Protocol::AquariumState* SkillProgress::mutable_aquarium() {
+  ::Protocol::AquariumState* _msg = _internal_mutable_aquarium();
+  // @@protoc_insertion_point(field_mutable:Protocol.SkillProgress.aquarium)
+  return _msg;
+}
+inline void SkillProgress::set_allocated_aquarium(::Protocol::AquariumState* aquarium) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.aquarium_;
+  }
+  if (aquarium) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(aquarium);
+    if (message_arena != submessage_arena) {
+      aquarium = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, aquarium, submessage_arena);
+    }
+
+  } else {
+
+  }
+  _impl_.aquarium_ = aquarium;
+  // @@protoc_insertion_point(field_set_allocated:Protocol.SkillProgress.aquarium)
+}
+
 // -------------------------------------------------------------------
 
 // S_SkillCast
@@ -13292,7 +14254,7 @@ inline uint64_t S_SkillCast::player_id() const {
   return _internal_player_id();
 }
 inline void S_SkillCast::_internal_set_player_id(uint64_t value) {
-  
+
   _impl_.player_id_ = value;
 }
 inline void S_SkillCast::set_player_id(uint64_t value) {
@@ -13312,7 +14274,7 @@ inline uint32_t S_SkillCast::skill() const {
   return _internal_skill();
 }
 inline void S_SkillCast::_internal_set_skill(uint32_t value) {
-  
+
   _impl_.skill_ = value;
 }
 inline void S_SkillCast::set_skill(uint32_t value) {
@@ -13332,7 +14294,7 @@ inline ::Protocol::DIR_TYPE S_SkillCast::dir() const {
   return _internal_dir();
 }
 inline void S_SkillCast::_internal_set_dir(::Protocol::DIR_TYPE value) {
-  
+
   _impl_.dir_ = value;
 }
 inline void S_SkillCast::set_dir(::Protocol::DIR_TYPE value) {
@@ -13352,7 +14314,7 @@ inline uint32_t S_SkillCast::duration_ms() const {
   return _internal_duration_ms();
 }
 inline void S_SkillCast::_internal_set_duration_ms(uint32_t value) {
-  
+
   _impl_.duration_ms_ = value;
 }
 inline void S_SkillCast::set_duration_ms(uint32_t value) {
@@ -13375,7 +14337,7 @@ inline const std::string& C_CharacterPreview::profile_id() const {
 template <typename ArgT0, typename... ArgT>
 inline PROTOBUF_ALWAYS_INLINE
 void C_CharacterPreview::set_profile_id(ArgT0&& arg0, ArgT... args) {
- 
+
  _impl_.profile_id_.SetBytes(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
   // @@protoc_insertion_point(field_set:Protocol.C_CharacterPreview.profile_id)
 }
@@ -13388,11 +14350,11 @@ inline const std::string& C_CharacterPreview::_internal_profile_id() const {
   return _impl_.profile_id_.Get();
 }
 inline void C_CharacterPreview::_internal_set_profile_id(const std::string& value) {
-  
+
   _impl_.profile_id_.Set(value, GetArenaForAllocation());
 }
 inline std::string* C_CharacterPreview::_internal_mutable_profile_id() {
-  
+
   return _impl_.profile_id_.Mutable(GetArenaForAllocation());
 }
 inline std::string* C_CharacterPreview::release_profile_id() {
@@ -13401,9 +14363,9 @@ inline std::string* C_CharacterPreview::release_profile_id() {
 }
 inline void C_CharacterPreview::set_allocated_profile_id(std::string* profile_id) {
   if (profile_id != nullptr) {
-    
+
   } else {
-    
+
   }
   _impl_.profile_id_.SetAllocated(profile_id, GetArenaForAllocation());
 #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -13426,7 +14388,7 @@ inline ::Protocol::PlayerCharacter C_CharacterPreview::character() const {
   return _internal_character();
 }
 inline void C_CharacterPreview::_internal_set_character(::Protocol::PlayerCharacter value) {
-  
+
   _impl_.character_ = value;
 }
 inline void C_CharacterPreview::set_character(::Protocol::PlayerCharacter value) {
@@ -13450,7 +14412,7 @@ inline ::Protocol::PlayerCharacter S_CharacterPreview::character() const {
   return _internal_character();
 }
 inline void S_CharacterPreview::_internal_set_character(::Protocol::PlayerCharacter value) {
-  
+
   _impl_.character_ = value;
 }
 inline void S_CharacterPreview::set_character(::Protocol::PlayerCharacter value) {
@@ -13470,7 +14432,7 @@ inline uint32_t S_CharacterPreview::level() const {
   return _internal_level();
 }
 inline void S_CharacterPreview::_internal_set_level(uint32_t value) {
-  
+
   _impl_.level_ = value;
 }
 inline void S_CharacterPreview::set_level(uint32_t value) {
@@ -13490,7 +14452,7 @@ inline ::Protocol::GearItem S_CharacterPreview::weapon() const {
   return _internal_weapon();
 }
 inline void S_CharacterPreview::_internal_set_weapon(::Protocol::GearItem value) {
-  
+
   _impl_.weapon_ = value;
 }
 inline void S_CharacterPreview::set_weapon(::Protocol::GearItem value) {
@@ -13510,7 +14472,7 @@ inline ::Protocol::GearItem S_CharacterPreview::top() const {
   return _internal_top();
 }
 inline void S_CharacterPreview::_internal_set_top(::Protocol::GearItem value) {
-  
+
   _impl_.top_ = value;
 }
 inline void S_CharacterPreview::set_top(::Protocol::GearItem value) {
@@ -13530,7 +14492,7 @@ inline ::Protocol::GearItem S_CharacterPreview::bottom() const {
   return _internal_bottom();
 }
 inline void S_CharacterPreview::_internal_set_bottom(::Protocol::GearItem value) {
-  
+
   _impl_.bottom_ = value;
 }
 inline void S_CharacterPreview::set_bottom(::Protocol::GearItem value) {
@@ -13550,7 +14512,7 @@ inline bool S_CharacterPreview::available() const {
   return _internal_available();
 }
 inline void S_CharacterPreview::_internal_set_available(bool value) {
-  
+
   _impl_.available_ = value;
 }
 inline void S_CharacterPreview::set_available(bool value) {
@@ -13870,6 +14832,26 @@ inline void C_Fish::set_dir(::Protocol::DIR_TYPE value) {
   // @@protoc_insertion_point(field_set:Protocol.C_Fish.dir)
 }
 
+// .Protocol.ITEM_TYPE bait = 4;
+inline void C_Fish::clear_bait() {
+  _impl_.bait_ = 0;
+}
+inline ::Protocol::ITEM_TYPE C_Fish::_internal_bait() const {
+  return static_cast< ::Protocol::ITEM_TYPE >(_impl_.bait_);
+}
+inline ::Protocol::ITEM_TYPE C_Fish::bait() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Fish.bait)
+  return _internal_bait();
+}
+inline void C_Fish::_internal_set_bait(::Protocol::ITEM_TYPE value) {
+
+  _impl_.bait_ = value;
+}
+inline void C_Fish::set_bait(::Protocol::ITEM_TYPE value) {
+  _internal_set_bait(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Fish.bait)
+}
+
 // -------------------------------------------------------------------
 
 // S_Fish
@@ -14134,6 +15116,26 @@ inline void S_Fish::set_wait_ms(uint32_t value) {
   // @@protoc_insertion_point(field_set:Protocol.S_Fish.wait_ms)
 }
 
+// .Protocol.ITEM_TYPE bait = 14;
+inline void S_Fish::clear_bait() {
+  _impl_.bait_ = 0;
+}
+inline ::Protocol::ITEM_TYPE S_Fish::_internal_bait() const {
+  return static_cast< ::Protocol::ITEM_TYPE >(_impl_.bait_);
+}
+inline ::Protocol::ITEM_TYPE S_Fish::bait() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Fish.bait)
+  return _internal_bait();
+}
+inline void S_Fish::_internal_set_bait(::Protocol::ITEM_TYPE value) {
+
+  _impl_.bait_ = value;
+}
+inline void S_Fish::set_bait(::Protocol::ITEM_TYPE value) {
+  _internal_set_bait(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Fish.bait)
+}
+
 // -------------------------------------------------------------------
 
 // S_Catch
@@ -14218,9 +15220,351 @@ S_Catch::fish_records() const {
   return _impl_.fish_records_;
 }
 
+// -------------------------------------------------------------------
+
+// AquariumFish
+
+// uint32 slot = 1;
+inline void AquariumFish::clear_slot() {
+  _impl_.slot_ = 0u;
+}
+inline uint32_t AquariumFish::_internal_slot() const {
+  return _impl_.slot_;
+}
+inline uint32_t AquariumFish::slot() const {
+  // @@protoc_insertion_point(field_get:Protocol.AquariumFish.slot)
+  return _internal_slot();
+}
+inline void AquariumFish::_internal_set_slot(uint32_t value) {
+
+  _impl_.slot_ = value;
+}
+inline void AquariumFish::set_slot(uint32_t value) {
+  _internal_set_slot(value);
+  // @@protoc_insertion_point(field_set:Protocol.AquariumFish.slot)
+}
+
+// .Protocol.ITEM_TYPE item = 2;
+inline void AquariumFish::clear_item() {
+  _impl_.item_ = 0;
+}
+inline ::Protocol::ITEM_TYPE AquariumFish::_internal_item() const {
+  return static_cast< ::Protocol::ITEM_TYPE >(_impl_.item_);
+}
+inline ::Protocol::ITEM_TYPE AquariumFish::item() const {
+  // @@protoc_insertion_point(field_get:Protocol.AquariumFish.item)
+  return _internal_item();
+}
+inline void AquariumFish::_internal_set_item(::Protocol::ITEM_TYPE value) {
+
+  _impl_.item_ = value;
+}
+inline void AquariumFish::set_item(::Protocol::ITEM_TYPE value) {
+  _internal_set_item(value);
+  // @@protoc_insertion_point(field_set:Protocol.AquariumFish.item)
+}
+
+// uint32 growth = 3;
+inline void AquariumFish::clear_growth() {
+  _impl_.growth_ = 0u;
+}
+inline uint32_t AquariumFish::_internal_growth() const {
+  return _impl_.growth_;
+}
+inline uint32_t AquariumFish::growth() const {
+  // @@protoc_insertion_point(field_get:Protocol.AquariumFish.growth)
+  return _internal_growth();
+}
+inline void AquariumFish::_internal_set_growth(uint32_t value) {
+
+  _impl_.growth_ = value;
+}
+inline void AquariumFish::set_growth(uint32_t value) {
+  _internal_set_growth(value);
+  // @@protoc_insertion_point(field_set:Protocol.AquariumFish.growth)
+}
+
+// -------------------------------------------------------------------
+
+// AquariumState
+
+// repeated .Protocol.AquariumFish fish = 1;
+inline int AquariumState::_internal_fish_size() const {
+  return _impl_.fish_.size();
+}
+inline int AquariumState::fish_size() const {
+  return _internal_fish_size();
+}
+inline void AquariumState::clear_fish() {
+  _impl_.fish_.Clear();
+}
+inline ::Protocol::AquariumFish* AquariumState::mutable_fish(int index) {
+  // @@protoc_insertion_point(field_mutable:Protocol.AquariumState.fish)
+  return _impl_.fish_.Mutable(index);
+}
+inline ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::AquariumFish >*
+AquariumState::mutable_fish() {
+  // @@protoc_insertion_point(field_mutable_list:Protocol.AquariumState.fish)
+  return &_impl_.fish_;
+}
+inline const ::Protocol::AquariumFish& AquariumState::_internal_fish(int index) const {
+  return _impl_.fish_.Get(index);
+}
+inline const ::Protocol::AquariumFish& AquariumState::fish(int index) const {
+  // @@protoc_insertion_point(field_get:Protocol.AquariumState.fish)
+  return _internal_fish(index);
+}
+inline ::Protocol::AquariumFish* AquariumState::_internal_add_fish() {
+  return _impl_.fish_.Add();
+}
+inline ::Protocol::AquariumFish* AquariumState::add_fish() {
+  ::Protocol::AquariumFish* _add = _internal_add_fish();
+  // @@protoc_insertion_point(field_add:Protocol.AquariumState.fish)
+  return _add;
+}
+inline const ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::AquariumFish >&
+AquariumState::fish() const {
+  // @@protoc_insertion_point(field_list:Protocol.AquariumState.fish)
+  return _impl_.fish_;
+}
+
+// optional uint64 last_fed_day = 2;
+inline bool AquariumState::_internal_has_last_fed_day() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool AquariumState::has_last_fed_day() const {
+  return _internal_has_last_fed_day();
+}
+inline void AquariumState::clear_last_fed_day() {
+  _impl_.last_fed_day_ = uint64_t{0u};
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint64_t AquariumState::_internal_last_fed_day() const {
+  return _impl_.last_fed_day_;
+}
+inline uint64_t AquariumState::last_fed_day() const {
+  // @@protoc_insertion_point(field_get:Protocol.AquariumState.last_fed_day)
+  return _internal_last_fed_day();
+}
+inline void AquariumState::_internal_set_last_fed_day(uint64_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.last_fed_day_ = value;
+}
+inline void AquariumState::set_last_fed_day(uint64_t value) {
+  _internal_set_last_fed_day(value);
+  // @@protoc_insertion_point(field_set:Protocol.AquariumState.last_fed_day)
+}
+
+// -------------------------------------------------------------------
+
+// C_Aquarium
+
+// .Protocol.AquariumAction action = 1;
+inline void C_Aquarium::clear_action() {
+  _impl_.action_ = 0;
+}
+inline ::Protocol::AquariumAction C_Aquarium::_internal_action() const {
+  return static_cast< ::Protocol::AquariumAction >(_impl_.action_);
+}
+inline ::Protocol::AquariumAction C_Aquarium::action() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Aquarium.action)
+  return _internal_action();
+}
+inline void C_Aquarium::_internal_set_action(::Protocol::AquariumAction value) {
+
+  _impl_.action_ = value;
+}
+inline void C_Aquarium::set_action(::Protocol::AquariumAction value) {
+  _internal_set_action(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Aquarium.action)
+}
+
+// uint32 slot = 2;
+inline void C_Aquarium::clear_slot() {
+  _impl_.slot_ = 0u;
+}
+inline uint32_t C_Aquarium::_internal_slot() const {
+  return _impl_.slot_;
+}
+inline uint32_t C_Aquarium::slot() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Aquarium.slot)
+  return _internal_slot();
+}
+inline void C_Aquarium::_internal_set_slot(uint32_t value) {
+
+  _impl_.slot_ = value;
+}
+inline void C_Aquarium::set_slot(uint32_t value) {
+  _internal_set_slot(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Aquarium.slot)
+}
+
+// .Protocol.ITEM_TYPE item = 3;
+inline void C_Aquarium::clear_item() {
+  _impl_.item_ = 0;
+}
+inline ::Protocol::ITEM_TYPE C_Aquarium::_internal_item() const {
+  return static_cast< ::Protocol::ITEM_TYPE >(_impl_.item_);
+}
+inline ::Protocol::ITEM_TYPE C_Aquarium::item() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_Aquarium.item)
+  return _internal_item();
+}
+inline void C_Aquarium::_internal_set_item(::Protocol::ITEM_TYPE value) {
+
+  _impl_.item_ = value;
+}
+inline void C_Aquarium::set_item(::Protocol::ITEM_TYPE value) {
+  _internal_set_item(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_Aquarium.item)
+}
+
+// -------------------------------------------------------------------
+
+// S_Aquarium
+
+// .Protocol.AquariumState tank = 1;
+inline bool S_Aquarium::_internal_has_tank() const {
+  return this != internal_default_instance() && _impl_.tank_ != nullptr;
+}
+inline bool S_Aquarium::has_tank() const {
+  return _internal_has_tank();
+}
+inline void S_Aquarium::clear_tank() {
+  if (GetArenaForAllocation() == nullptr && _impl_.tank_ != nullptr) {
+    delete _impl_.tank_;
+  }
+  _impl_.tank_ = nullptr;
+}
+inline const ::Protocol::AquariumState& S_Aquarium::_internal_tank() const {
+  const ::Protocol::AquariumState* p = _impl_.tank_;
+  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::AquariumState&>(
+      ::Protocol::_AquariumState_default_instance_);
+}
+inline const ::Protocol::AquariumState& S_Aquarium::tank() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Aquarium.tank)
+  return _internal_tank();
+}
+inline void S_Aquarium::unsafe_arena_set_allocated_tank(
+    ::Protocol::AquariumState* tank) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.tank_);
+  }
+  _impl_.tank_ = tank;
+  if (tank) {
+
+  } else {
+
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Aquarium.tank)
+}
+inline ::Protocol::AquariumState* S_Aquarium::release_tank() {
+
+  ::Protocol::AquariumState* temp = _impl_.tank_;
+  _impl_.tank_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::Protocol::AquariumState* S_Aquarium::unsafe_arena_release_tank() {
+  // @@protoc_insertion_point(field_release:Protocol.S_Aquarium.tank)
+
+  ::Protocol::AquariumState* temp = _impl_.tank_;
+  _impl_.tank_ = nullptr;
+  return temp;
+}
+inline ::Protocol::AquariumState* S_Aquarium::_internal_mutable_tank() {
+
+  if (_impl_.tank_ == nullptr) {
+    auto* p = CreateMaybeMessage<::Protocol::AquariumState>(GetArenaForAllocation());
+    _impl_.tank_ = p;
+  }
+  return _impl_.tank_;
+}
+inline ::Protocol::AquariumState* S_Aquarium::mutable_tank() {
+  ::Protocol::AquariumState* _msg = _internal_mutable_tank();
+  // @@protoc_insertion_point(field_mutable:Protocol.S_Aquarium.tank)
+  return _msg;
+}
+inline void S_Aquarium::set_allocated_tank(::Protocol::AquariumState* tank) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.tank_;
+  }
+  if (tank) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(tank);
+    if (message_arena != submessage_arena) {
+      tank = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, tank, submessage_arena);
+    }
+
+  } else {
+
+  }
+  _impl_.tank_ = tank;
+  // @@protoc_insertion_point(field_set_allocated:Protocol.S_Aquarium.tank)
+}
+
+// bool read_only = 2;
+inline void S_Aquarium::clear_read_only() {
+  _impl_.read_only_ = false;
+}
+inline bool S_Aquarium::_internal_read_only() const {
+  return _impl_.read_only_;
+}
+inline bool S_Aquarium::read_only() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Aquarium.read_only)
+  return _internal_read_only();
+}
+inline void S_Aquarium::_internal_set_read_only(bool value) {
+
+  _impl_.read_only_ = value;
+}
+inline void S_Aquarium::set_read_only(bool value) {
+  _internal_set_read_only(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Aquarium.read_only)
+}
+
+// .Protocol.AquariumResult result = 3;
+inline void S_Aquarium::clear_result() {
+  _impl_.result_ = 0;
+}
+inline ::Protocol::AquariumResult S_Aquarium::_internal_result() const {
+  return static_cast< ::Protocol::AquariumResult >(_impl_.result_);
+}
+inline ::Protocol::AquariumResult S_Aquarium::result() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Aquarium.result)
+  return _internal_result();
+}
+inline void S_Aquarium::_internal_set_result(::Protocol::AquariumResult value) {
+
+  _impl_.result_ = value;
+}
+inline void S_Aquarium::set_result(::Protocol::AquariumResult value) {
+  _internal_set_result(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Aquarium.result)
+}
+
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------
@@ -14349,6 +15693,16 @@ template <> struct is_proto_enum< ::Protocol::FishPhase> : ::std::true_type {};
 template <>
 inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::FishPhase>() {
   return ::Protocol::FishPhase_descriptor();
+}
+template <> struct is_proto_enum< ::Protocol::AquariumAction> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::AquariumAction>() {
+  return ::Protocol::AquariumAction_descriptor();
+}
+template <> struct is_proto_enum< ::Protocol::AquariumResult> : ::std::true_type {};
+template <>
+inline const EnumDescriptor* GetEnumDescriptor< ::Protocol::AquariumResult>() {
+  return ::Protocol::AquariumResult_descriptor();
 }
 
 PROTOBUF_NAMESPACE_CLOSE

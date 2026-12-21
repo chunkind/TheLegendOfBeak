@@ -86,5 +86,7 @@ enum
 	S_World = 44,
 	C_Fish = 45,
 	S_Fish = 46,
-	S_Catch = 47
+	S_Catch = 47,
+	C_Aquarium = 48,
+	S_Aquarium = 49
 };
