@@ -9,6 +9,7 @@
 #include "Core.h"
 #include "MyPlayer.h"
 #include "../Common/DayClock.h"
+#include "../Common/Fishing.h"
 
 MiniMap::MiniMap()
 {
@@ -165,6 +166,19 @@ void MiniMap::Render(HDC hdc)
 	{
 		if (obj && obj != myPlayer && !dynamic_cast<SpriteActor*>(obj))
 			drawMarker(obj, 4, RGB(80, 160, 255));
+	}
+	if (id == VillageMap::Neuti95Id)
+	{
+		// The foot of the striped float points to the tackle counter.
+		const int x = int(_pos.x) - _scrinSize.x / 2 + padX + int((Fishing::ShopX + .5f) * scale);
+		const int y = int(_pos.y) - _scrinSize.y / 2 + padY + int((Fishing::ShopY + .5f) * scale);
+		constexpr COLORREF colors[]{ 0, RGB(38,31,41), RGB(237,101,80), RGB(255,240,191) };
+		constexpr const char* pin[]{ "0011100", "0013100", "0122210", "1222221",
+			"1222221", "1333331", "0133310", "0013100", "0001000" };
+		for (int j = 0; j < int(std::size(pin)); ++j)
+			for (int i = 0; i < 7; ++i)
+				if (const int c = pin[j][i] - '0')
+					::SetPixelV(hdc,x+i-3,y+j-8,colors[c]);
 	}
 	if (myPlayer)
 		drawMarker(myPlayer, 6, RGB(255, 220, 0));

@@ -50,6 +50,7 @@ no_spawn 71 37 77 46
 # Neuti95. The entire village is safe.
 map 3 "느티나무 마을" neuti95_ground.bmp Tilemap_Neuti95.txt 0 Neuti95
 layer atlas neuti95_buildings
+layer atlas neuti95_fishing
 layer atlas neuti95_nature
 layer atlas neuti95_props
 layer atlas neuti95_people
