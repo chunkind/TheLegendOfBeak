@@ -165,6 +165,9 @@ extern S_SleepDefaultTypeInternal _S_Sleep_default_instance_;
 class S_UseItem;
 struct S_UseItemDefaultTypeInternal;
 extern S_UseItemDefaultTypeInternal _S_UseItem_default_instance_;
+class S_Weather;
+struct S_WeatherDefaultTypeInternal;
+extern S_WeatherDefaultTypeInternal _S_Weather_default_instance_;
 class SkillProgress;
 struct SkillProgressDefaultTypeInternal;
 extern SkillProgressDefaultTypeInternal _SkillProgress_default_instance_;
@@ -209,6 +212,7 @@ template<> ::Protocol::S_SkillCast* Arena::CreateMaybeMessage<::Protocol::S_Skil
 template<> ::Protocol::S_SkillState* Arena::CreateMaybeMessage<::Protocol::S_SkillState>(Arena*);
 template<> ::Protocol::S_Sleep* Arena::CreateMaybeMessage<::Protocol::S_Sleep>(Arena*);
 template<> ::Protocol::S_UseItem* Arena::CreateMaybeMessage<::Protocol::S_UseItem>(Arena*);
+template<> ::Protocol::S_Weather* Arena::CreateMaybeMessage<::Protocol::S_Weather>(Arena*);
 template<> ::Protocol::SkillProgress* Arena::CreateMaybeMessage<::Protocol::SkillProgress>(Arena*);
 PROTOBUF_NAMESPACE_CLOSE
 namespace Protocol {
@@ -960,6 +964,187 @@ class C_DebugWorld final :
 };
 // -------------------------------------------------------------------
 
+class S_Weather final :
+    public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_Weather) */ {
+ public:
+  inline S_Weather() : S_Weather(nullptr) {}
+  ~S_Weather() override;
+  explicit PROTOBUF_CONSTEXPR S_Weather(::PROTOBUF_NAMESPACE_ID::internal::ConstantInitialized);
+
+  S_Weather(const S_Weather& from);
+  S_Weather(S_Weather&& from) noexcept
+    : S_Weather() {
+    *this = ::std::move(from);
+  }
+
+  inline S_Weather& operator=(const S_Weather& from) {
+    CopyFrom(from);
+    return *this;
+  }
+  inline S_Weather& operator=(S_Weather&& from) noexcept {
+    if (this == &from) return *this;
+    if (GetOwningArena() == from.GetOwningArena()
+  #ifdef PROTOBUF_FORCE_COPY_IN_MOVE
+        && GetOwningArena() != nullptr
+  #endif  // !PROTOBUF_FORCE_COPY_IN_MOVE
+    ) {
+      InternalSwap(&from);
+    } else {
+      CopyFrom(from);
+    }
+    return *this;
+  }
+
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* descriptor() {
+    return GetDescriptor();
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Descriptor* GetDescriptor() {
+    return default_instance().GetMetadata().descriptor;
+  }
+  static const ::PROTOBUF_NAMESPACE_ID::Reflection* GetReflection() {
+    return default_instance().GetMetadata().reflection;
+  }
+  static const S_Weather& default_instance() {
+    return *internal_default_instance();
+  }
+  static inline const S_Weather* internal_default_instance() {
+    return reinterpret_cast<const S_Weather*>(
+               &_S_Weather_default_instance_);
+  }
+  static constexpr int kIndexInFileMessages =
+    4;
+
+  friend void swap(S_Weather& a, S_Weather& b) {
+    a.Swap(&b);
+  }
+  inline void Swap(S_Weather* other) {
+    if (other == this) return;
+  #ifdef PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() != nullptr &&
+        GetOwningArena() == other->GetOwningArena()) {
+   #else  // PROTOBUF_FORCE_COPY_IN_SWAP
+    if (GetOwningArena() == other->GetOwningArena()) {
+  #endif  // !PROTOBUF_FORCE_COPY_IN_SWAP
+      InternalSwap(other);
+    } else {
+      ::PROTOBUF_NAMESPACE_ID::internal::GenericSwap(this, other);
+    }
+  }
+  void UnsafeArenaSwap(S_Weather* other) {
+    if (other == this) return;
+    GOOGLE_DCHECK(GetOwningArena() == other->GetOwningArena());
+    InternalSwap(other);
+  }
+
+  // implements Message ----------------------------------------------
+
+  S_Weather* New(::PROTOBUF_NAMESPACE_ID::Arena* arena = nullptr) const final {
+    return CreateMaybeMessage<S_Weather>(arena);
+  }
+  using ::PROTOBUF_NAMESPACE_ID::Message::CopyFrom;
+  void CopyFrom(const S_Weather& from);
+  using ::PROTOBUF_NAMESPACE_ID::Message::MergeFrom;
+  void MergeFrom( const S_Weather& from) {
+    S_Weather::MergeImpl(*this, from);
+  }
+  private:
+  static void MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg);
+  public:
+  PROTOBUF_ATTRIBUTE_REINITIALIZES void Clear() final;
+  bool IsInitialized() const final;
+
+  size_t ByteSizeLong() const final;
+  const char* _InternalParse(const char* ptr, ::PROTOBUF_NAMESPACE_ID::internal::ParseContext* ctx) final;
+  uint8_t* _InternalSerialize(
+      uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const final;
+  int GetCachedSize() const final { return _impl_._cached_size_.Get(); }
+
+  private:
+  void SharedCtor(::PROTOBUF_NAMESPACE_ID::Arena* arena, bool is_message_owned);
+  void SharedDtor();
+  void SetCachedSize(int size) const final;
+  void InternalSwap(S_Weather* other);
+
+  private:
+  friend class ::PROTOBUF_NAMESPACE_ID::internal::AnyMetadata;
+  static ::PROTOBUF_NAMESPACE_ID::StringPiece FullMessageName() {
+    return "Protocol.S_Weather";
+  }
+  protected:
+  explicit S_Weather(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                       bool is_message_owned = false);
+  public:
+
+  static const ClassData _class_data_;
+  const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*GetClassData() const final;
+
+  ::PROTOBUF_NAMESPACE_ID::Metadata GetMetadata() const final;
+
+  // nested types ----------------------------------------------------
+
+  // accessors -------------------------------------------------------
+
+  enum : int {
+    kWorldMsFieldNumber = 1,
+    kCloudPermilleFieldNumber = 2,
+    kIntensityPermilleFieldNumber = 3,
+    kSnowFieldNumber = 4,
+  };
+  // uint64 world_ms = 1;
+  void clear_world_ms();
+  uint64_t world_ms() const;
+  void set_world_ms(uint64_t value);
+  private:
+  uint64_t _internal_world_ms() const;
+  void _internal_set_world_ms(uint64_t value);
+  public:
+
+  // uint32 cloud_permille = 2;
+  void clear_cloud_permille();
+  uint32_t cloud_permille() const;
+  void set_cloud_permille(uint32_t value);
+  private:
+  uint32_t _internal_cloud_permille() const;
+  void _internal_set_cloud_permille(uint32_t value);
+  public:
+
+  // uint32 intensity_permille = 3;
+  void clear_intensity_permille();
+  uint32_t intensity_permille() const;
+  void set_intensity_permille(uint32_t value);
+  private:
+  uint32_t _internal_intensity_permille() const;
+  void _internal_set_intensity_permille(uint32_t value);
+  public:
+
+  // bool snow = 4;
+  void clear_snow();
+  bool snow() const;
+  void set_snow(bool value);
+  private:
+  bool _internal_snow() const;
+  void _internal_set_snow(bool value);
+  public:
+
+  // @@protoc_insertion_point(class_scope:Protocol.S_Weather)
+ private:
+  class _Internal;
+
+  template <typename T> friend class ::PROTOBUF_NAMESPACE_ID::Arena::InternalHelper;
+  typedef void InternalArenaConstructable_;
+  typedef void DestructorSkippable_;
+  struct Impl_ {
+    uint64_t world_ms_;
+    uint32_t cloud_permille_;
+    uint32_t intensity_permille_;
+    bool snow_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+  };
+  union { Impl_ _impl_; };
+  friend struct ::TableStruct_Protocol_2eproto;
+};
+// -------------------------------------------------------------------
+
 class S_DebugWorld final :
     public ::PROTOBUF_NAMESPACE_ID::Message /* @@protoc_insertion_point(class_definition:Protocol.S_DebugWorld) */ {
  public:
@@ -1008,7 +1193,7 @@ class S_DebugWorld final :
                &_S_DebugWorld_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    4;
+    5;
 
   friend void swap(S_DebugWorld& a, S_DebugWorld& b) {
     a.Swap(&b);
@@ -1081,11 +1266,30 @@ class S_DebugWorld final :
   // accessors -------------------------------------------------------
 
   enum : int {
+    kConditionsFieldNumber = 5,
     kWorldMsFieldNumber = 1,
     kDebugTimeFieldNumber = 2,
     kWeatherFieldNumber = 3,
     kDayOfYearFieldNumber = 4,
   };
+  // .Protocol.S_Weather conditions = 5;
+  bool has_conditions() const;
+  private:
+  bool _internal_has_conditions() const;
+  public:
+  void clear_conditions();
+  const ::Protocol::S_Weather& conditions() const;
+  PROTOBUF_NODISCARD ::Protocol::S_Weather* release_conditions();
+  ::Protocol::S_Weather* mutable_conditions();
+  void set_allocated_conditions(::Protocol::S_Weather* conditions);
+  private:
+  const ::Protocol::S_Weather& _internal_conditions() const;
+  ::Protocol::S_Weather* _internal_mutable_conditions();
+  public:
+  void unsafe_arena_set_allocated_conditions(
+      ::Protocol::S_Weather* conditions);
+  ::Protocol::S_Weather* unsafe_arena_release_conditions();
+
   // uint64 world_ms = 1;
   void clear_world_ms();
   uint64_t world_ms() const;
@@ -1136,6 +1340,7 @@ class S_DebugWorld final :
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::Protocol::S_Weather* conditions_;
     uint64_t world_ms_;
     bool debug_time_;
     int weather_;
@@ -1194,7 +1399,7 @@ class S_MyPlayer final :
                &_S_MyPlayer_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    5;
+    6;
 
   friend void swap(S_MyPlayer& a, S_MyPlayer& b) {
     a.Swap(&b);
@@ -1269,6 +1474,7 @@ class S_MyPlayer final :
   enum : int {
     kInventoryFieldNumber = 2,
     kInfoFieldNumber = 1,
+    kConditionsFieldNumber = 10,
     kExperienceFieldNumber = 3,
     kExperienceLostFieldNumber = 5,
     kServerUnixMsFieldNumber = 6,
@@ -1312,6 +1518,24 @@ class S_MyPlayer final :
   void unsafe_arena_set_allocated_info(
       ::Protocol::ObjectInfo* info);
   ::Protocol::ObjectInfo* unsafe_arena_release_info();
+
+  // .Protocol.S_Weather conditions = 10;
+  bool has_conditions() const;
+  private:
+  bool _internal_has_conditions() const;
+  public:
+  void clear_conditions();
+  const ::Protocol::S_Weather& conditions() const;
+  PROTOBUF_NODISCARD ::Protocol::S_Weather* release_conditions();
+  ::Protocol::S_Weather* mutable_conditions();
+  void set_allocated_conditions(::Protocol::S_Weather* conditions);
+  private:
+  const ::Protocol::S_Weather& _internal_conditions() const;
+  ::Protocol::S_Weather* _internal_mutable_conditions();
+  public:
+  void unsafe_arena_set_allocated_conditions(
+      ::Protocol::S_Weather* conditions);
+  ::Protocol::S_Weather* unsafe_arena_release_conditions();
 
   // uint32 experience = 3;
   void clear_experience();
@@ -1392,6 +1616,7 @@ class S_MyPlayer final :
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem > inventory_;
     ::Protocol::ObjectInfo* info_;
+    ::Protocol::S_Weather* conditions_;
     uint32_t experience_;
     uint32_t experience_lost_;
     uint64_t server_unix_ms_;
@@ -1453,7 +1678,7 @@ class S_AddObject final :
                &_S_AddObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    6;
+    7;
 
   friend void swap(S_AddObject& a, S_AddObject& b) {
     a.Swap(&b);
@@ -1610,7 +1835,7 @@ class S_RemoveObject final :
                &_S_RemoveObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    7;
+    8;
 
   friend void swap(S_RemoveObject& a, S_RemoveObject& b) {
     a.Swap(&b);
@@ -1772,7 +1997,7 @@ class C_RemoveObject final :
                &_C_RemoveObject_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    8;
+    9;
 
   friend void swap(C_RemoveObject& a, C_RemoveObject& b) {
     a.Swap(&b);
@@ -1934,7 +2159,7 @@ class C_Move final :
                &_C_Move_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    9;
+    10;
 
   friend void swap(C_Move& a, C_Move& b) {
     a.Swap(&b);
@@ -2091,7 +2316,7 @@ class S_Move final :
                &_S_Move_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    10;
+    11;
 
   friend void swap(S_Move& a, S_Move& b) {
     a.Swap(&b);
@@ -2248,7 +2473,7 @@ class C_Attack final :
                &_C_Attack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    11;
+    12;
 
   friend void swap(C_Attack& a, C_Attack& b) {
     a.Swap(&b);
@@ -2405,7 +2630,7 @@ class S_Attack final :
                &_S_Attack_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    12;
+    13;
 
   friend void swap(S_Attack& a, S_Attack& b) {
     a.Swap(&b);
@@ -2573,7 +2798,7 @@ class C_Attack_Arrow final :
                &_C_Attack_Arrow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    13;
+    14;
 
   friend void swap(C_Attack_Arrow& a, C_Attack_Arrow& b) {
     a.Swap(&b);
@@ -2730,7 +2955,7 @@ class S_Attack_Arrow final :
                &_S_Attack_Arrow_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    14;
+    15;
 
   friend void swap(S_Attack_Arrow& a, S_Attack_Arrow& b) {
     a.Swap(&b);
@@ -2887,7 +3112,7 @@ class A_ObjectWeaponChange final :
                &_A_ObjectWeaponChange_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    15;
+    16;
 
   friend void swap(A_ObjectWeaponChange& a, A_ObjectWeaponChange& b) {
     a.Swap(&b);
@@ -3046,7 +3271,7 @@ class C_Buy final :
                &_C_Buy_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    16;
+    17;
 
   friend void swap(C_Buy& a, C_Buy& b) {
     a.Swap(&b);
@@ -3194,7 +3419,7 @@ class C_UseItem final :
                &_C_UseItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    17;
+    18;
 
   friend void swap(C_UseItem& a, C_UseItem& b) {
     a.Swap(&b);
@@ -3342,7 +3567,7 @@ class S_UseItem final :
                &_S_UseItem_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    18;
+    19;
 
   friend void swap(S_UseItem& a, S_UseItem& b) {
     a.Swap(&b);
@@ -3521,7 +3746,7 @@ class S_PlayerHeal final :
                &_S_PlayerHeal_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    19;
+    20;
 
   friend void swap(S_PlayerHeal& a, S_PlayerHeal& b) {
     a.Swap(&b);
@@ -3680,7 +3905,7 @@ class S_Buy final :
                &_S_Buy_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    20;
+    21;
 
   friend void swap(S_Buy& a, S_Buy& b) {
     a.Swap(&b);
@@ -3870,7 +4095,7 @@ class S_Sleep final :
                &_S_Sleep_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    21;
+    22;
 
   friend void swap(S_Sleep& a, S_Sleep& b) {
     a.Swap(&b);
@@ -3943,11 +4168,30 @@ class S_Sleep final :
   // accessors -------------------------------------------------------
 
   enum : int {
+    kConditionsFieldNumber = 5,
     kDurationMsFieldNumber = 1,
     kMorningFieldNumber = 2,
     kWorldMsFieldNumber = 3,
     kDayOfYearFieldNumber = 4,
   };
+  // .Protocol.S_Weather conditions = 5;
+  bool has_conditions() const;
+  private:
+  bool _internal_has_conditions() const;
+  public:
+  void clear_conditions();
+  const ::Protocol::S_Weather& conditions() const;
+  PROTOBUF_NODISCARD ::Protocol::S_Weather* release_conditions();
+  ::Protocol::S_Weather* mutable_conditions();
+  void set_allocated_conditions(::Protocol::S_Weather* conditions);
+  private:
+  const ::Protocol::S_Weather& _internal_conditions() const;
+  ::Protocol::S_Weather* _internal_mutable_conditions();
+  public:
+  void unsafe_arena_set_allocated_conditions(
+      ::Protocol::S_Weather* conditions);
+  ::Protocol::S_Weather* unsafe_arena_release_conditions();
+
   // uint32 duration_ms = 1;
   void clear_duration_ms();
   uint32_t duration_ms() const;
@@ -3998,6 +4242,7 @@ class S_Sleep final :
   struct Impl_ {
     ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
     mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    ::Protocol::S_Weather* conditions_;
     uint32_t duration_ms_;
     bool morning_;
     uint64_t world_ms_;
@@ -4056,7 +4301,7 @@ class S_BedHeal final :
                &_S_BedHeal_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    22;
+    23;
 
   friend void swap(S_BedHeal& a, S_BedHeal& b) {
     a.Swap(&b);
@@ -4204,7 +4449,7 @@ class ResidentStep final :
                &_ResidentStep_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    23;
+    24;
 
   friend void swap(ResidentStep& a, ResidentStep& b) {
     a.Swap(&b);
@@ -4462,7 +4707,7 @@ class S_ResidentSteps final :
                &_S_ResidentSteps_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    24;
+    25;
 
   friend void swap(S_ResidentSteps& a, S_ResidentSteps& b) {
     a.Swap(&b);
@@ -4630,7 +4875,7 @@ class C_ResidentTalk final :
                &_C_ResidentTalk_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    25;
+    26;
 
   friend void swap(C_ResidentTalk& a, C_ResidentTalk& b) {
     a.Swap(&b);
@@ -4789,7 +5034,7 @@ class S_ResidentTalk final :
                &_S_ResidentTalk_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    26;
+    27;
 
   friend void swap(S_ResidentTalk& a, S_ResidentTalk& b) {
     a.Swap(&b);
@@ -4959,7 +5204,7 @@ class S_HomeDoor final :
                &_S_HomeDoor_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    27;
+    28;
 
   friend void swap(S_HomeDoor& a, S_HomeDoor& b) {
     a.Swap(&b);
@@ -5107,7 +5352,7 @@ class C_ArcadePlay final :
                &_C_ArcadePlay_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    28;
+    29;
 
   friend void swap(C_ArcadePlay& a, C_ArcadePlay& b) {
     a.Swap(&b);
@@ -5277,7 +5522,7 @@ class S_ArcadePlay final :
                &_S_ArcadePlay_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    29;
+    30;
 
   friend void swap(S_ArcadePlay& a, S_ArcadePlay& b) {
     a.Swap(&b);
@@ -5502,7 +5747,7 @@ class S_MonsterReward final :
                &_S_MonsterReward_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    30;
+    31;
 
   friend void swap(S_MonsterReward& a, S_MonsterReward& b) {
     a.Swap(&b);
@@ -5672,7 +5917,7 @@ class S_LevelUp final :
                &_S_LevelUp_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    31;
+    32;
 
   friend void swap(S_LevelUp& a, S_LevelUp& b) {
     a.Swap(&b);
@@ -5838,7 +6083,7 @@ class C_Equip final :
                &_C_Equip_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    32;
+    33;
 
   friend void swap(C_Equip& a, C_Equip& b) {
     a.Swap(&b);
@@ -6034,7 +6279,7 @@ class S_Equipment final :
                &_S_Equipment_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    33;
+    34;
 
   friend void swap(S_Equipment& a, S_Equipment& b) {
     a.Swap(&b);
@@ -6237,7 +6482,7 @@ class C_Skill final :
                &_C_Skill_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    34;
+    35;
 
   friend void swap(C_Skill& a, C_Skill& b) {
     a.Swap(&b);
@@ -6407,7 +6652,7 @@ class S_SkillState final :
                &_S_SkillState_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    35;
+    36;
 
   friend void swap(S_SkillState& a, S_SkillState& b) {
     a.Swap(&b);
@@ -6627,7 +6872,7 @@ class SkillProgress final :
                &_SkillProgress_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    36;
+    37;
 
   friend void swap(SkillProgress& a, SkillProgress& b) {
     a.Swap(&b);
@@ -7022,7 +7267,7 @@ class S_SkillCast final :
                &_S_SkillCast_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    37;
+    38;
 
   friend void swap(S_SkillCast& a, S_SkillCast& b) {
     a.Swap(&b);
@@ -7203,7 +7448,7 @@ class C_CharacterPreview final :
                &_C_CharacterPreview_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    38;
+    39;
 
   friend void swap(C_CharacterPreview& a, C_CharacterPreview& b) {
     a.Swap(&b);
@@ -7367,7 +7612,7 @@ class S_CharacterPreview final :
                &_S_CharacterPreview_default_instance_);
   }
   static constexpr int kIndexInFileMessages =
-    39;
+    40;
 
   friend void swap(S_CharacterPreview& a, S_CharacterPreview& b) {
     a.Swap(&b);
@@ -7827,6 +8072,90 @@ inline void C_DebugWorld::set_minute_delta(int32_t value) {
 
 // -------------------------------------------------------------------
 
+// S_Weather
+
+// uint64 world_ms = 1;
+inline void S_Weather::clear_world_ms() {
+  _impl_.world_ms_ = uint64_t{0u};
+}
+inline uint64_t S_Weather::_internal_world_ms() const {
+  return _impl_.world_ms_;
+}
+inline uint64_t S_Weather::world_ms() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Weather.world_ms)
+  return _internal_world_ms();
+}
+inline void S_Weather::_internal_set_world_ms(uint64_t value) {
+  
+  _impl_.world_ms_ = value;
+}
+inline void S_Weather::set_world_ms(uint64_t value) {
+  _internal_set_world_ms(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Weather.world_ms)
+}
+
+// uint32 cloud_permille = 2;
+inline void S_Weather::clear_cloud_permille() {
+  _impl_.cloud_permille_ = 0u;
+}
+inline uint32_t S_Weather::_internal_cloud_permille() const {
+  return _impl_.cloud_permille_;
+}
+inline uint32_t S_Weather::cloud_permille() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Weather.cloud_permille)
+  return _internal_cloud_permille();
+}
+inline void S_Weather::_internal_set_cloud_permille(uint32_t value) {
+  
+  _impl_.cloud_permille_ = value;
+}
+inline void S_Weather::set_cloud_permille(uint32_t value) {
+  _internal_set_cloud_permille(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Weather.cloud_permille)
+}
+
+// uint32 intensity_permille = 3;
+inline void S_Weather::clear_intensity_permille() {
+  _impl_.intensity_permille_ = 0u;
+}
+inline uint32_t S_Weather::_internal_intensity_permille() const {
+  return _impl_.intensity_permille_;
+}
+inline uint32_t S_Weather::intensity_permille() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Weather.intensity_permille)
+  return _internal_intensity_permille();
+}
+inline void S_Weather::_internal_set_intensity_permille(uint32_t value) {
+  
+  _impl_.intensity_permille_ = value;
+}
+inline void S_Weather::set_intensity_permille(uint32_t value) {
+  _internal_set_intensity_permille(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Weather.intensity_permille)
+}
+
+// bool snow = 4;
+inline void S_Weather::clear_snow() {
+  _impl_.snow_ = false;
+}
+inline bool S_Weather::_internal_snow() const {
+  return _impl_.snow_;
+}
+inline bool S_Weather::snow() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Weather.snow)
+  return _internal_snow();
+}
+inline void S_Weather::_internal_set_snow(bool value) {
+  
+  _impl_.snow_ = value;
+}
+inline void S_Weather::set_snow(bool value) {
+  _internal_set_snow(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Weather.snow)
+}
+
+// -------------------------------------------------------------------
+
 // S_DebugWorld
 
 // uint64 world_ms = 1;
@@ -7915,6 +8244,96 @@ inline void S_DebugWorld::_internal_set_day_of_year(uint32_t value) {
 inline void S_DebugWorld::set_day_of_year(uint32_t value) {
   _internal_set_day_of_year(value);
   // @@protoc_insertion_point(field_set:Protocol.S_DebugWorld.day_of_year)
+}
+
+// .Protocol.S_Weather conditions = 5;
+inline bool S_DebugWorld::_internal_has_conditions() const {
+  return this != internal_default_instance() && _impl_.conditions_ != nullptr;
+}
+inline bool S_DebugWorld::has_conditions() const {
+  return _internal_has_conditions();
+}
+inline void S_DebugWorld::clear_conditions() {
+  if (GetArenaForAllocation() == nullptr && _impl_.conditions_ != nullptr) {
+    delete _impl_.conditions_;
+  }
+  _impl_.conditions_ = nullptr;
+}
+inline const ::Protocol::S_Weather& S_DebugWorld::_internal_conditions() const {
+  const ::Protocol::S_Weather* p = _impl_.conditions_;
+  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::S_Weather&>(
+      ::Protocol::_S_Weather_default_instance_);
+}
+inline const ::Protocol::S_Weather& S_DebugWorld::conditions() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_DebugWorld.conditions)
+  return _internal_conditions();
+}
+inline void S_DebugWorld::unsafe_arena_set_allocated_conditions(
+    ::Protocol::S_Weather* conditions) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.conditions_);
+  }
+  _impl_.conditions_ = conditions;
+  if (conditions) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_DebugWorld.conditions)
+}
+inline ::Protocol::S_Weather* S_DebugWorld::release_conditions() {
+  
+  ::Protocol::S_Weather* temp = _impl_.conditions_;
+  _impl_.conditions_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::Protocol::S_Weather* S_DebugWorld::unsafe_arena_release_conditions() {
+  // @@protoc_insertion_point(field_release:Protocol.S_DebugWorld.conditions)
+  
+  ::Protocol::S_Weather* temp = _impl_.conditions_;
+  _impl_.conditions_ = nullptr;
+  return temp;
+}
+inline ::Protocol::S_Weather* S_DebugWorld::_internal_mutable_conditions() {
+  
+  if (_impl_.conditions_ == nullptr) {
+    auto* p = CreateMaybeMessage<::Protocol::S_Weather>(GetArenaForAllocation());
+    _impl_.conditions_ = p;
+  }
+  return _impl_.conditions_;
+}
+inline ::Protocol::S_Weather* S_DebugWorld::mutable_conditions() {
+  ::Protocol::S_Weather* _msg = _internal_mutable_conditions();
+  // @@protoc_insertion_point(field_mutable:Protocol.S_DebugWorld.conditions)
+  return _msg;
+}
+inline void S_DebugWorld::set_allocated_conditions(::Protocol::S_Weather* conditions) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.conditions_;
+  }
+  if (conditions) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(conditions);
+    if (message_arena != submessage_arena) {
+      conditions = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, conditions, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.conditions_ = conditions;
+  // @@protoc_insertion_point(field_set_allocated:Protocol.S_DebugWorld.conditions)
 }
 
 // -------------------------------------------------------------------
@@ -8192,6 +8611,96 @@ inline void S_MyPlayer::_internal_set_day_of_year(uint32_t value) {
 inline void S_MyPlayer::set_day_of_year(uint32_t value) {
   _internal_set_day_of_year(value);
   // @@protoc_insertion_point(field_set:Protocol.S_MyPlayer.day_of_year)
+}
+
+// .Protocol.S_Weather conditions = 10;
+inline bool S_MyPlayer::_internal_has_conditions() const {
+  return this != internal_default_instance() && _impl_.conditions_ != nullptr;
+}
+inline bool S_MyPlayer::has_conditions() const {
+  return _internal_has_conditions();
+}
+inline void S_MyPlayer::clear_conditions() {
+  if (GetArenaForAllocation() == nullptr && _impl_.conditions_ != nullptr) {
+    delete _impl_.conditions_;
+  }
+  _impl_.conditions_ = nullptr;
+}
+inline const ::Protocol::S_Weather& S_MyPlayer::_internal_conditions() const {
+  const ::Protocol::S_Weather* p = _impl_.conditions_;
+  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::S_Weather&>(
+      ::Protocol::_S_Weather_default_instance_);
+}
+inline const ::Protocol::S_Weather& S_MyPlayer::conditions() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_MyPlayer.conditions)
+  return _internal_conditions();
+}
+inline void S_MyPlayer::unsafe_arena_set_allocated_conditions(
+    ::Protocol::S_Weather* conditions) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.conditions_);
+  }
+  _impl_.conditions_ = conditions;
+  if (conditions) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_MyPlayer.conditions)
+}
+inline ::Protocol::S_Weather* S_MyPlayer::release_conditions() {
+  
+  ::Protocol::S_Weather* temp = _impl_.conditions_;
+  _impl_.conditions_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::Protocol::S_Weather* S_MyPlayer::unsafe_arena_release_conditions() {
+  // @@protoc_insertion_point(field_release:Protocol.S_MyPlayer.conditions)
+  
+  ::Protocol::S_Weather* temp = _impl_.conditions_;
+  _impl_.conditions_ = nullptr;
+  return temp;
+}
+inline ::Protocol::S_Weather* S_MyPlayer::_internal_mutable_conditions() {
+  
+  if (_impl_.conditions_ == nullptr) {
+    auto* p = CreateMaybeMessage<::Protocol::S_Weather>(GetArenaForAllocation());
+    _impl_.conditions_ = p;
+  }
+  return _impl_.conditions_;
+}
+inline ::Protocol::S_Weather* S_MyPlayer::mutable_conditions() {
+  ::Protocol::S_Weather* _msg = _internal_mutable_conditions();
+  // @@protoc_insertion_point(field_mutable:Protocol.S_MyPlayer.conditions)
+  return _msg;
+}
+inline void S_MyPlayer::set_allocated_conditions(::Protocol::S_Weather* conditions) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.conditions_;
+  }
+  if (conditions) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(conditions);
+    if (message_arena != submessage_arena) {
+      conditions = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, conditions, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.conditions_ = conditions;
+  // @@protoc_insertion_point(field_set_allocated:Protocol.S_MyPlayer.conditions)
 }
 
 // -------------------------------------------------------------------
@@ -9305,6 +9814,96 @@ inline void S_Sleep::_internal_set_day_of_year(uint32_t value) {
 inline void S_Sleep::set_day_of_year(uint32_t value) {
   _internal_set_day_of_year(value);
   // @@protoc_insertion_point(field_set:Protocol.S_Sleep.day_of_year)
+}
+
+// .Protocol.S_Weather conditions = 5;
+inline bool S_Sleep::_internal_has_conditions() const {
+  return this != internal_default_instance() && _impl_.conditions_ != nullptr;
+}
+inline bool S_Sleep::has_conditions() const {
+  return _internal_has_conditions();
+}
+inline void S_Sleep::clear_conditions() {
+  if (GetArenaForAllocation() == nullptr && _impl_.conditions_ != nullptr) {
+    delete _impl_.conditions_;
+  }
+  _impl_.conditions_ = nullptr;
+}
+inline const ::Protocol::S_Weather& S_Sleep::_internal_conditions() const {
+  const ::Protocol::S_Weather* p = _impl_.conditions_;
+  return p != nullptr ? *p : reinterpret_cast<const ::Protocol::S_Weather&>(
+      ::Protocol::_S_Weather_default_instance_);
+}
+inline const ::Protocol::S_Weather& S_Sleep::conditions() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Sleep.conditions)
+  return _internal_conditions();
+}
+inline void S_Sleep::unsafe_arena_set_allocated_conditions(
+    ::Protocol::S_Weather* conditions) {
+  if (GetArenaForAllocation() == nullptr) {
+    delete reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(_impl_.conditions_);
+  }
+  _impl_.conditions_ = conditions;
+  if (conditions) {
+    
+  } else {
+    
+  }
+  // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Sleep.conditions)
+}
+inline ::Protocol::S_Weather* S_Sleep::release_conditions() {
+  
+  ::Protocol::S_Weather* temp = _impl_.conditions_;
+  _impl_.conditions_ = nullptr;
+#ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
+  auto* old =  reinterpret_cast<::PROTOBUF_NAMESPACE_ID::MessageLite*>(temp);
+  temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  if (GetArenaForAllocation() == nullptr) { delete old; }
+#else  // PROTOBUF_FORCE_COPY_IN_RELEASE
+  if (GetArenaForAllocation() != nullptr) {
+    temp = ::PROTOBUF_NAMESPACE_ID::internal::DuplicateIfNonNull(temp);
+  }
+#endif  // !PROTOBUF_FORCE_COPY_IN_RELEASE
+  return temp;
+}
+inline ::Protocol::S_Weather* S_Sleep::unsafe_arena_release_conditions() {
+  // @@protoc_insertion_point(field_release:Protocol.S_Sleep.conditions)
+  
+  ::Protocol::S_Weather* temp = _impl_.conditions_;
+  _impl_.conditions_ = nullptr;
+  return temp;
+}
+inline ::Protocol::S_Weather* S_Sleep::_internal_mutable_conditions() {
+  
+  if (_impl_.conditions_ == nullptr) {
+    auto* p = CreateMaybeMessage<::Protocol::S_Weather>(GetArenaForAllocation());
+    _impl_.conditions_ = p;
+  }
+  return _impl_.conditions_;
+}
+inline ::Protocol::S_Weather* S_Sleep::mutable_conditions() {
+  ::Protocol::S_Weather* _msg = _internal_mutable_conditions();
+  // @@protoc_insertion_point(field_mutable:Protocol.S_Sleep.conditions)
+  return _msg;
+}
+inline void S_Sleep::set_allocated_conditions(::Protocol::S_Weather* conditions) {
+  ::PROTOBUF_NAMESPACE_ID::Arena* message_arena = GetArenaForAllocation();
+  if (message_arena == nullptr) {
+    delete _impl_.conditions_;
+  }
+  if (conditions) {
+    ::PROTOBUF_NAMESPACE_ID::Arena* submessage_arena =
+        ::PROTOBUF_NAMESPACE_ID::Arena::InternalGetOwningArena(conditions);
+    if (message_arena != submessage_arena) {
+      conditions = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
+          message_arena, conditions, submessage_arena);
+    }
+    
+  } else {
+    
+  }
+  _impl_.conditions_ = conditions;
+  // @@protoc_insertion_point(field_set_allocated:Protocol.S_Sleep.conditions)
 }
 
 // -------------------------------------------------------------------
@@ -11331,6 +11930,8 @@ inline void S_CharacterPreview::set_available(bool value) {
 #ifdef __GNUC__
   #pragma GCC diagnostic pop
 #endif  // __GNUC__
+// -------------------------------------------------------------------
+
 // -------------------------------------------------------------------
 
 // -------------------------------------------------------------------

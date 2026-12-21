@@ -41,12 +41,23 @@ message C_DebugWorld
 	optional sint32 minute_delta = 5; // Relative controls may cross midnight.
 }
 
+// Shared, server-sampled conditions. Both strengths range from 0 to 1000.
+// The existing DebugWeather fields describe the override, not the current sky.
+message S_Weather
+{
+	uint64 world_ms = 1;
+	uint32 cloud_permille = 2;
+	uint32 intensity_permille = 3;
+	bool snow = 4;
+}
+
 message S_DebugWorld
 {
 	uint64 world_ms = 1;
 	bool debug_time = 2;
 	DebugWeather weather = 3;
 	optional uint32 day_of_year = 4;
+	S_Weather conditions = 5;
 }
 
 message S_MyPlayer
@@ -60,6 +71,7 @@ message S_MyPlayer
 	bool debug_time = 7;
 	DebugWeather weather = 8;
 	optional uint32 day_of_year = 9;
+	S_Weather conditions = 10;
 }
 
 message S_AddObject
@@ -153,6 +165,7 @@ message S_Sleep
 	bool morning = 2;
 	uint64 world_ms = 3;
 	optional uint32 day_of_year = 4;
+	S_Weather conditions = 5;
 }
 
 message S_BedHeal

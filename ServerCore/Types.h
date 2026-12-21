@@ -80,5 +80,6 @@ enum
 	C_DebugWorld = 38,
 	S_DebugWorld = 39,
 	C_CharacterPreview = 40,
-	S_CharacterPreview = 41
+	S_CharacterPreview = 41,
+	S_Weather = 42
 };

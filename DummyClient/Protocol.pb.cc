@@ -81,10 +81,27 @@ struct C_DebugWorldDefaultTypeInternal {
   };
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 C_DebugWorldDefaultTypeInternal _C_DebugWorld_default_instance_;
+PROTOBUF_CONSTEXPR S_Weather::S_Weather(
+    ::_pbi::ConstantInitialized): _impl_{
+    /*decltype(_impl_.world_ms_)*/uint64_t{0u}
+  , /*decltype(_impl_.cloud_permille_)*/0u
+  , /*decltype(_impl_.intensity_permille_)*/0u
+  , /*decltype(_impl_.snow_)*/false
+  , /*decltype(_impl_._cached_size_)*/{}} {}
+struct S_WeatherDefaultTypeInternal {
+  PROTOBUF_CONSTEXPR S_WeatherDefaultTypeInternal()
+      : _instance(::_pbi::ConstantInitialized{}) {}
+  ~S_WeatherDefaultTypeInternal() {}
+  union {
+    S_Weather _instance;
+  };
+};
+PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 S_WeatherDefaultTypeInternal _S_Weather_default_instance_;
 PROTOBUF_CONSTEXPR S_DebugWorld::S_DebugWorld(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
   , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.conditions_)*/nullptr
   , /*decltype(_impl_.world_ms_)*/uint64_t{0u}
   , /*decltype(_impl_.debug_time_)*/false
   , /*decltype(_impl_.weather_)*/0
@@ -104,6 +121,7 @@ PROTOBUF_CONSTEXPR S_MyPlayer::S_MyPlayer(
   , /*decltype(_impl_._cached_size_)*/{}
   , /*decltype(_impl_.inventory_)*/{}
   , /*decltype(_impl_.info_)*/nullptr
+  , /*decltype(_impl_.conditions_)*/nullptr
   , /*decltype(_impl_.experience_)*/0u
   , /*decltype(_impl_.experience_lost_)*/0u
   , /*decltype(_impl_.server_unix_ms_)*/uint64_t{0u}
@@ -329,6 +347,7 @@ PROTOBUF_CONSTEXPR S_Sleep::S_Sleep(
     ::_pbi::ConstantInitialized): _impl_{
     /*decltype(_impl_._has_bits_)*/{}
   , /*decltype(_impl_._cached_size_)*/{}
+  , /*decltype(_impl_.conditions_)*/nullptr
   , /*decltype(_impl_.duration_ms_)*/0u
   , /*decltype(_impl_.morning_)*/false
   , /*decltype(_impl_.world_ms_)*/uint64_t{0u}
@@ -644,7 +663,7 @@ struct S_CharacterPreviewDefaultTypeInternal {
 };
 PROTOBUF_ATTRIBUTE_NO_DESTROY PROTOBUF_CONSTINIT PROTOBUF_ATTRIBUTE_INIT_PRIORITY1 S_CharacterPreviewDefaultTypeInternal _S_CharacterPreview_default_instance_;
 }  // namespace Protocol
-static ::_pb::Metadata file_level_metadata_Protocol_2eproto[40];
+static ::_pb::Metadata file_level_metadata_Protocol_2eproto[41];
 static const ::_pb::EnumDescriptor* file_level_enum_descriptors_Protocol_2eproto[2];
 static constexpr ::_pb::ServiceDescriptor const** file_level_service_descriptors_Protocol_2eproto = nullptr;
 
@@ -689,6 +708,16 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   1,
   2,
   3,
+  ~0u,  // no _has_bits_
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Weather, _internal_metadata_),
+  ~0u,  // no _extensions_
+  ~0u,  // no _oneof_case_
+  ~0u,  // no _weak_field_map_
+  ~0u,  // no _inlined_string_donated_
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Weather, _impl_.world_ms_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Weather, _impl_.cloud_permille_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Weather, _impl_.intensity_permille_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Weather, _impl_.snow_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_DebugWorld, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_DebugWorld, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -699,10 +728,12 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   PROTOBUF_FIELD_OFFSET(::Protocol::S_DebugWorld, _impl_.debug_time_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_DebugWorld, _impl_.weather_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_DebugWorld, _impl_.day_of_year_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_DebugWorld, _impl_.conditions_),
   ~0u,
   ~0u,
   ~0u,
   0,
+  ~0u,
   PROTOBUF_FIELD_OFFSET(::Protocol::S_MyPlayer, _impl_._has_bits_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_MyPlayer, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -718,6 +749,7 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   PROTOBUF_FIELD_OFFSET(::Protocol::S_MyPlayer, _impl_.debug_time_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_MyPlayer, _impl_.weather_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_MyPlayer, _impl_.day_of_year_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_MyPlayer, _impl_.conditions_),
   ~0u,
   ~0u,
   ~0u,
@@ -727,6 +759,7 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   ~0u,
   ~0u,
   0,
+  ~0u,
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::S_AddObject, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -850,10 +883,12 @@ const uint32_t TableStruct_Protocol_2eproto::offsets[] PROTOBUF_SECTION_VARIABLE
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Sleep, _impl_.morning_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Sleep, _impl_.world_ms_),
   PROTOBUF_FIELD_OFFSET(::Protocol::S_Sleep, _impl_.day_of_year_),
+  PROTOBUF_FIELD_OFFSET(::Protocol::S_Sleep, _impl_.conditions_),
   ~0u,
   ~0u,
   ~0u,
   0,
+  ~0u,
   ~0u,  // no _has_bits_
   PROTOBUF_FIELD_OFFSET(::Protocol::S_BedHeal, _internal_metadata_),
   ~0u,  // no _extensions_
@@ -1066,42 +1101,43 @@ static const ::_pbi::MigrationSchema schemas[] PROTOBUF_SECTION_VARIABLE(protode
   { 8, -1, -1, sizeof(::Protocol::C_EnterGame)},
   { 16, -1, -1, sizeof(::Protocol::InventoryItem)},
   { 24, 35, -1, sizeof(::Protocol::C_DebugWorld)},
-  { 40, 50, -1, sizeof(::Protocol::S_DebugWorld)},
-  { 54, 69, -1, sizeof(::Protocol::S_MyPlayer)},
-  { 78, -1, -1, sizeof(::Protocol::S_AddObject)},
-  { 85, -1, -1, sizeof(::Protocol::S_RemoveObject)},
-  { 92, -1, -1, sizeof(::Protocol::C_RemoveObject)},
-  { 99, -1, -1, sizeof(::Protocol::C_Move)},
-  { 106, -1, -1, sizeof(::Protocol::S_Move)},
-  { 113, -1, -1, sizeof(::Protocol::C_Attack)},
-  { 120, -1, -1, sizeof(::Protocol::S_Attack)},
-  { 128, -1, -1, sizeof(::Protocol::C_Attack_Arrow)},
-  { 135, -1, -1, sizeof(::Protocol::S_Attack_Arrow)},
-  { 142, -1, -1, sizeof(::Protocol::A_ObjectWeaponChange)},
-  { 150, -1, -1, sizeof(::Protocol::C_Buy)},
-  { 157, -1, -1, sizeof(::Protocol::C_UseItem)},
-  { 164, -1, -1, sizeof(::Protocol::S_UseItem)},
-  { 173, -1, -1, sizeof(::Protocol::S_PlayerHeal)},
-  { 181, -1, -1, sizeof(::Protocol::S_Buy)},
-  { 191, 201, -1, sizeof(::Protocol::S_Sleep)},
-  { 205, -1, -1, sizeof(::Protocol::S_BedHeal)},
-  { 212, -1, -1, sizeof(::Protocol::ResidentStep)},
-  { 229, -1, -1, sizeof(::Protocol::S_ResidentSteps)},
-  { 237, -1, -1, sizeof(::Protocol::C_ResidentTalk)},
-  { 245, -1, -1, sizeof(::Protocol::S_ResidentTalk)},
-  { 254, -1, -1, sizeof(::Protocol::S_HomeDoor)},
-  { 261, -1, -1, sizeof(::Protocol::C_ArcadePlay)},
-  { 270, -1, -1, sizeof(::Protocol::S_ArcadePlay)},
-  { 284, -1, -1, sizeof(::Protocol::S_MonsterReward)},
-  { 293, -1, -1, sizeof(::Protocol::S_LevelUp)},
-  { 301, -1, -1, sizeof(::Protocol::C_Equip)},
-  { 311, -1, -1, sizeof(::Protocol::S_Equipment)},
-  { 323, -1, -1, sizeof(::Protocol::C_Skill)},
-  { 332, -1, -1, sizeof(::Protocol::S_SkillState)},
-  { 343, 365, -1, sizeof(::Protocol::SkillProgress)},
-  { 381, -1, -1, sizeof(::Protocol::S_SkillCast)},
-  { 391, -1, -1, sizeof(::Protocol::C_CharacterPreview)},
-  { 399, -1, -1, sizeof(::Protocol::S_CharacterPreview)},
+  { 40, -1, -1, sizeof(::Protocol::S_Weather)},
+  { 50, 61, -1, sizeof(::Protocol::S_DebugWorld)},
+  { 66, 82, -1, sizeof(::Protocol::S_MyPlayer)},
+  { 92, -1, -1, sizeof(::Protocol::S_AddObject)},
+  { 99, -1, -1, sizeof(::Protocol::S_RemoveObject)},
+  { 106, -1, -1, sizeof(::Protocol::C_RemoveObject)},
+  { 113, -1, -1, sizeof(::Protocol::C_Move)},
+  { 120, -1, -1, sizeof(::Protocol::S_Move)},
+  { 127, -1, -1, sizeof(::Protocol::C_Attack)},
+  { 134, -1, -1, sizeof(::Protocol::S_Attack)},
+  { 142, -1, -1, sizeof(::Protocol::C_Attack_Arrow)},
+  { 149, -1, -1, sizeof(::Protocol::S_Attack_Arrow)},
+  { 156, -1, -1, sizeof(::Protocol::A_ObjectWeaponChange)},
+  { 164, -1, -1, sizeof(::Protocol::C_Buy)},
+  { 171, -1, -1, sizeof(::Protocol::C_UseItem)},
+  { 178, -1, -1, sizeof(::Protocol::S_UseItem)},
+  { 187, -1, -1, sizeof(::Protocol::S_PlayerHeal)},
+  { 195, -1, -1, sizeof(::Protocol::S_Buy)},
+  { 205, 216, -1, sizeof(::Protocol::S_Sleep)},
+  { 221, -1, -1, sizeof(::Protocol::S_BedHeal)},
+  { 228, -1, -1, sizeof(::Protocol::ResidentStep)},
+  { 245, -1, -1, sizeof(::Protocol::S_ResidentSteps)},
+  { 253, -1, -1, sizeof(::Protocol::C_ResidentTalk)},
+  { 261, -1, -1, sizeof(::Protocol::S_ResidentTalk)},
+  { 270, -1, -1, sizeof(::Protocol::S_HomeDoor)},
+  { 277, -1, -1, sizeof(::Protocol::C_ArcadePlay)},
+  { 286, -1, -1, sizeof(::Protocol::S_ArcadePlay)},
+  { 300, -1, -1, sizeof(::Protocol::S_MonsterReward)},
+  { 309, -1, -1, sizeof(::Protocol::S_LevelUp)},
+  { 317, -1, -1, sizeof(::Protocol::C_Equip)},
+  { 327, -1, -1, sizeof(::Protocol::S_Equipment)},
+  { 339, -1, -1, sizeof(::Protocol::C_Skill)},
+  { 348, -1, -1, sizeof(::Protocol::S_SkillState)},
+  { 359, 381, -1, sizeof(::Protocol::SkillProgress)},
+  { 397, -1, -1, sizeof(::Protocol::S_SkillCast)},
+  { 407, -1, -1, sizeof(::Protocol::C_CharacterPreview)},
+  { 415, -1, -1, sizeof(::Protocol::S_CharacterPreview)},
 };
 
 static const ::_pb::Message* const file_default_instances[] = {
@@ -1109,6 +1145,7 @@ static const ::_pb::Message* const file_default_instances[] = {
   &::Protocol::_C_EnterGame_default_instance_._instance,
   &::Protocol::_InventoryItem_default_instance_._instance,
   &::Protocol::_C_DebugWorld_default_instance_._instance,
+  &::Protocol::_S_Weather_default_instance_._instance,
   &::Protocol::_S_DebugWorld_default_instance_._instance,
   &::Protocol::_S_MyPlayer_default_instance_._instance,
   &::Protocol::_S_AddObject_default_instance_._instance,
@@ -1160,104 +1197,110 @@ const char descriptor_table_protodef_Protocol_2eproto[] PROTOBUF_SECTION_VARIABL
   "erH\001\210\001\001\022\030\n\013day_of_year\030\004 \001(\rH\002\210\001\001\022\031\n\014min"
   "ute_delta\030\005 \001(\021H\003\210\001\001B\020\n\016_minute_of_dayB\n"
   "\n\010_weatherB\016\n\014_day_of_yearB\017\n\r_minute_de"
-  "lta\"\207\001\n\014S_DebugWorld\022\020\n\010world_ms\030\001 \001(\004\022\022"
-  "\n\ndebug_time\030\002 \001(\010\022\'\n\007weather\030\003 \001(\0162\026.Pr"
-  "otocol.DebugWeather\022\030\n\013day_of_year\030\004 \001(\r"
-  "H\000\210\001\001B\016\n\014_day_of_year\"\231\002\n\nS_MyPlayer\022\"\n\004"
-  "info\030\001 \001(\0132\024.Protocol.ObjectInfo\022*\n\tinve"
-  "ntory\030\002 \003(\0132\027.Protocol.InventoryItem\022\022\n\n"
-  "experience\030\003 \001(\r\022\017\n\007revived\030\004 \001(\010\022\027\n\017exp"
-  "erience_lost\030\005 \001(\r\022\026\n\016server_unix_ms\030\006 \001"
-  "(\004\022\022\n\ndebug_time\030\007 \001(\010\022\'\n\007weather\030\010 \001(\0162"
-  "\026.Protocol.DebugWeather\022\030\n\013day_of_year\030\t"
-  " \001(\rH\000\210\001\001B\016\n\014_day_of_year\"4\n\013S_AddObject"
-  "\022%\n\007objects\030\001 \003(\0132\024.Protocol.ObjectInfo\""
-  "\035\n\016S_RemoveObject\022\013\n\003ids\030\001 \003(\004\"\035\n\016C_Remo"
-  "veObject\022\013\n\003ids\030\001 \003(\004\",\n\006C_Move\022\"\n\004info\030"
-  "\001 \001(\0132\024.Protocol.ObjectInfo\",\n\006S_Move\022\"\n"
-  "\004info\030\001 \001(\0132\024.Protocol.ObjectInfo\".\n\010C_A"
-  "ttack\022\"\n\004info\030\001 \001(\0132\024.Protocol.AttackInf"
-  "o\"C\n\010S_Attack\022\"\n\004info\030\001 \001(\0132\024.Protocol.O"
-  "bjectInfo\022\023\n\013monster_hit\030\002 \001(\010\"9\n\016C_Atta"
-  "ck_Arrow\022\'\n\004info\030\001 \001(\0132\031.Protocol.Attack"
-  "ArrowInfo\"9\n\016S_Attack_Arrow\022\'\n\004info\030\001 \001("
-  "\0132\031.Protocol.AttackArrowInfo\"U\n\024A_Object"
-  "WeaponChange\022\020\n\010objectId\030\001 \001(\004\022+\n\005state\030"
-  "\002 \001(\0162\034.Protocol.OBJECT_WEAPON_TYPE\".\n\005C"
-  "_Buy\022%\n\010itemType\030\001 \001(\0162\023.Protocol.ITEM_T"
-  "YPE\"\036\n\tC_UseItem\022\021\n\tslotIndex\030\001 \001(\r\"o\n\tS"
-  "_UseItem\022\017\n\007success\030\001 \001(\010\022%\n\010itemType\030\002 "
-  "\001(\0162\023.Protocol.ITEM_TYPE\022*\n\tinventory\030\003 "
-  "\003(\0132\027.Protocol.InventoryItem\"0\n\014S_Player"
-  "Heal\022\020\n\010objectId\030\001 \001(\004\022\016\n\006amount\030\002 \001(\005\"z"
-  "\n\005S_Buy\022\017\n\007success\030\001 \001(\010\022%\n\010itemType\030\002 \001"
-  "(\0162\023.Protocol.ITEM_TYPE\022\r\n\005money\030\003 \001(\005\022*"
-  "\n\tinventory\030\004 \003(\0132\027.Protocol.InventoryIt"
-  "em\"k\n\007S_Sleep\022\023\n\013duration_ms\030\001 \001(\r\022\017\n\007mo"
-  "rning\030\002 \001(\010\022\020\n\010world_ms\030\003 \001(\004\022\030\n\013day_of_"
-  "year\030\004 \001(\rH\000\210\001\001B\016\n\014_day_of_year\"\033\n\tS_Bed"
-  "Heal\022\016\n\006amount\030\001 \001(\005\"\310\001\n\014ResidentStep\022\n\n"
-  "\002id\030\001 \001(\r\022\t\n\001x\030\002 \001(\005\022\t\n\001y\030\003 \001(\005\022\014\n\004to_x\030"
-  "\004 \001(\005\022\014\n\004to_y\030\005 \001(\005\022\037\n\003dir\030\006 \001(\0162\022.Proto"
-  "col.DIR_TYPE\022\023\n\013duration_ms\030\007 \001(\r\022\022\n\nela"
-  "psed_ms\030\010 \001(\r\022\016\n\006hidden\030\t \001(\010\022\016\n\006seated\030"
-  "\n \001(\010\022\020\n\010sleeping\030\013 \001(\010\"H\n\017S_ResidentSte"
-  "ps\022\016\n\006map_id\030\001 \001(\r\022%\n\005steps\030\002 \003(\0132\026.Prot"
-  "ocol.ResidentStep\"4\n\016C_ResidentTalk\022\023\n\013r"
-  "esident_id\030\001 \001(\r\022\r\n\005close\030\002 \001(\010\"C\n\016S_Res"
-  "identTalk\022\023\n\013resident_id\030\001 \001(\r\022\016\n\006active"
-  "\030\002 \001(\010\022\014\n\004busy\030\003 \001(\010\" \n\nS_HomeDoor\022\022\n\nel"
-  "apsed_ms\030\001 \001(\r\"U\n\014C_ArcadePlay\022\022\n\nreques"
-  "t_id\030\001 \001(\004\022\r\n\005round\030\002 \001(\r\022\"\n\004hand\030\003 \001(\0162"
-  "\024.Protocol.ArcadeHand\"\247\001\n\014S_ArcadePlay\022\022"
-  "\n\nrequest_id\030\001 \001(\004\022\017\n\007success\030\002 \001(\010\022\r\n\005m"
-  "oney\030\003 \001(\005\022\r\n\005round\030\004 \001(\r\022&\n\010cpu_hand\030\005 "
-  "\001(\0162\024.Protocol.ArcadeHand\022\014\n\004wins\030\006 \001(\r\022"
-  "\016\n\006losses\030\007 \001(\r\022\016\n\006reward\030\010 \001(\005\"G\n\017S_Mon"
-  "sterReward\022\021\n\tplayer_id\030\001 \001(\004\022\022\n\nexperie"
-  "nce\030\002 \001(\r\022\r\n\005money\030\003 \001(\005\"-\n\tS_LevelUp\022\021\n"
-  "\tplayer_id\030\001 \001(\004\022\r\n\005level\030\002 \001(\r\"\206\001\n\007C_Eq"
-  "uip\022$\n\006weapon\030\001 \001(\0162\022.Protocol.GearItemH"
-  "\000\022!\n\003top\030\002 \001(\0162\022.Protocol.GearItemH\000\022$\n\006"
-  "bottom\030\004 \001(\0162\022.Protocol.GearItemH\000B\006\n\004sl"
-  "otJ\004\010\003\020\004\"\260\001\n\013S_Equipment\022\021\n\tplayer_id\030\001 "
-  "\001(\004\022\"\n\006weapon\030\002 \001(\0162\022.Protocol.GearItem\022"
-  "\037\n\003top\030\003 \001(\0162\022.Protocol.GearItem\022\016\n\006atta"
-  "ck\030\004 \001(\005\022\017\n\007defence\030\005 \001(\005\022\"\n\006bottom\030\007 \001("
-  "\0162\022.Protocol.GearItemJ\004\010\006\020\007\"J\n\007C_Skill\022\r"
-  "\n\005skill\030\001 \001(\r\022\017\n\007upgrade\030\002 \001(\010\022\037\n\003dir\030\003 "
-  "\001(\0162\022.Protocol.DIR_TYPE\"i\n\014S_SkillState\022"
-  "\n\n\002mp\030\001 \001(\005\022\r\n\005ranks\030\002 \003(\r\022\024\n\014remaining_"
-  "ms\030\003 \003(\r\022\016\n\006points\030\004 \001(\005\022\030\n\020save_unavail"
-  "able\030\005 \001(\010\"\264\004\n\rSkillProgress\022\017\n\007version\030"
-  "\001 \001(\r\022\022\n\nexperience\030\002 \001(\r\022\r\n\005ranks\030\003 \003(\r"
-  "\022\023\n\013ready_at_ms\030\004 \003(\004\022\022\n\005money\030\005 \001(\005H\000\210\001"
-  "\001\022*\n\tinventory\030\006 \003(\0132\027.Protocol.Inventor"
-  "yItem\022\'\n\006weapon\030\007 \001(\0162\022.Protocol.GearIte"
-  "mH\001\210\001\001\022$\n\003top\030\010 \001(\0162\022.Protocol.GearItemH"
-  "\002\210\001\001\022\023\n\006map_id\030\t \001(\rH\003\210\001\001\022\022\n\005pos_x\030\n \001(\005"
-  "H\004\210\001\001\022\022\n\005pos_y\030\013 \001(\005H\005\210\001\001\022$\n\003dir\030\014 \001(\0162\022"
-  ".Protocol.DIR_TYPEH\006\210\001\001\022\017\n\002hp\030\r \001(\005H\007\210\001\001"
-  "\022\017\n\002mp\030\016 \001(\005H\010\210\001\001\022.\n\rlegacy_outfit\030\017 \001(\016"
-  "2\022.Protocol.GearItemH\t\210\001\001\022\'\n\006bottom\030\020 \001("
-  "\0162\022.Protocol.GearItemH\n\210\001\001B\010\n\006_moneyB\t\n\007"
-  "_weaponB\006\n\004_topB\t\n\007_map_idB\010\n\006_pos_xB\010\n\006"
-  "_pos_yB\006\n\004_dirB\005\n\003_hpB\005\n\003_mpB\020\n\016_legacy_"
-  "outfitB\t\n\007_bottom\"e\n\013S_SkillCast\022\021\n\tplay"
-  "er_id\030\001 \001(\004\022\r\n\005skill\030\002 \001(\r\022\037\n\003dir\030\003 \001(\0162"
-  "\022.Protocol.DIR_TYPE\022\023\n\013duration_ms\030\004 \001(\r"
-  "\"V\n\022C_CharacterPreview\022\022\n\nprofile_id\030\001 \001"
-  "(\014\022,\n\tcharacter\030\002 \001(\0162\031.Protocol.PlayerC"
-  "haracter\"\315\001\n\022S_CharacterPreview\022,\n\tchara"
-  "cter\030\001 \001(\0162\031.Protocol.PlayerCharacter\022\r\n"
-  "\005level\030\002 \001(\r\022\"\n\006weapon\030\003 \001(\0162\022.Protocol."
-  "GearItem\022\037\n\003top\030\004 \001(\0162\022.Protocol.GearIte"
-  "m\022\"\n\006bottom\030\005 \001(\0162\022.Protocol.GearItem\022\021\n"
-  "\tavailable\030\006 \001(\010*W\n\014DebugWeather\022\020\n\014WEAT"
-  "HER_AUTO\020\000\022\021\n\rWEATHER_CLEAR\020\001\022\020\n\014WEATHER"
-  "_RAIN\020\002\022\020\n\014WEATHER_SNOW\020\003*U\n\nArcadeHand\022"
-  "\017\n\013ARCADE_NONE\020\000\022\023\n\017ARCADE_SCISSORS\020\001\022\017\n"
-  "\013ARCADE_ROCK\020\002\022\020\n\014ARCADE_PAPER\020\003b\006proto3"
+  "lta\"_\n\tS_Weather\022\020\n\010world_ms\030\001 \001(\004\022\026\n\016cl"
+  "oud_permille\030\002 \001(\r\022\032\n\022intensity_permille"
+  "\030\003 \001(\r\022\014\n\004snow\030\004 \001(\010\"\260\001\n\014S_DebugWorld\022\020\n"
+  "\010world_ms\030\001 \001(\004\022\022\n\ndebug_time\030\002 \001(\010\022\'\n\007w"
+  "eather\030\003 \001(\0162\026.Protocol.DebugWeather\022\030\n\013"
+  "day_of_year\030\004 \001(\rH\000\210\001\001\022\'\n\nconditions\030\005 \001"
+  "(\0132\023.Protocol.S_WeatherB\016\n\014_day_of_year\""
+  "\302\002\n\nS_MyPlayer\022\"\n\004info\030\001 \001(\0132\024.Protocol."
+  "ObjectInfo\022*\n\tinventory\030\002 \003(\0132\027.Protocol"
+  ".InventoryItem\022\022\n\nexperience\030\003 \001(\r\022\017\n\007re"
+  "vived\030\004 \001(\010\022\027\n\017experience_lost\030\005 \001(\r\022\026\n\016"
+  "server_unix_ms\030\006 \001(\004\022\022\n\ndebug_time\030\007 \001(\010"
+  "\022\'\n\007weather\030\010 \001(\0162\026.Protocol.DebugWeathe"
+  "r\022\030\n\013day_of_year\030\t \001(\rH\000\210\001\001\022\'\n\ncondition"
+  "s\030\n \001(\0132\023.Protocol.S_WeatherB\016\n\014_day_of_"
+  "year\"4\n\013S_AddObject\022%\n\007objects\030\001 \003(\0132\024.P"
+  "rotocol.ObjectInfo\"\035\n\016S_RemoveObject\022\013\n\003"
+  "ids\030\001 \003(\004\"\035\n\016C_RemoveObject\022\013\n\003ids\030\001 \003(\004"
+  "\",\n\006C_Move\022\"\n\004info\030\001 \001(\0132\024.Protocol.Obje"
+  "ctInfo\",\n\006S_Move\022\"\n\004info\030\001 \001(\0132\024.Protoco"
+  "l.ObjectInfo\".\n\010C_Attack\022\"\n\004info\030\001 \001(\0132\024"
+  ".Protocol.AttackInfo\"C\n\010S_Attack\022\"\n\004info"
+  "\030\001 \001(\0132\024.Protocol.ObjectInfo\022\023\n\013monster_"
+  "hit\030\002 \001(\010\"9\n\016C_Attack_Arrow\022\'\n\004info\030\001 \001("
+  "\0132\031.Protocol.AttackArrowInfo\"9\n\016S_Attack"
+  "_Arrow\022\'\n\004info\030\001 \001(\0132\031.Protocol.AttackAr"
+  "rowInfo\"U\n\024A_ObjectWeaponChange\022\020\n\010objec"
+  "tId\030\001 \001(\004\022+\n\005state\030\002 \001(\0162\034.Protocol.OBJE"
+  "CT_WEAPON_TYPE\".\n\005C_Buy\022%\n\010itemType\030\001 \001("
+  "\0162\023.Protocol.ITEM_TYPE\"\036\n\tC_UseItem\022\021\n\ts"
+  "lotIndex\030\001 \001(\r\"o\n\tS_UseItem\022\017\n\007success\030\001"
+  " \001(\010\022%\n\010itemType\030\002 \001(\0162\023.Protocol.ITEM_T"
+  "YPE\022*\n\tinventory\030\003 \003(\0132\027.Protocol.Invent"
+  "oryItem\"0\n\014S_PlayerHeal\022\020\n\010objectId\030\001 \001("
+  "\004\022\016\n\006amount\030\002 \001(\005\"z\n\005S_Buy\022\017\n\007success\030\001 "
+  "\001(\010\022%\n\010itemType\030\002 \001(\0162\023.Protocol.ITEM_TY"
+  "PE\022\r\n\005money\030\003 \001(\005\022*\n\tinventory\030\004 \003(\0132\027.P"
+  "rotocol.InventoryItem\"\224\001\n\007S_Sleep\022\023\n\013dur"
+  "ation_ms\030\001 \001(\r\022\017\n\007morning\030\002 \001(\010\022\020\n\010world"
+  "_ms\030\003 \001(\004\022\030\n\013day_of_year\030\004 \001(\rH\000\210\001\001\022\'\n\nc"
+  "onditions\030\005 \001(\0132\023.Protocol.S_WeatherB\016\n\014"
+  "_day_of_year\"\033\n\tS_BedHeal\022\016\n\006amount\030\001 \001("
+  "\005\"\310\001\n\014ResidentStep\022\n\n\002id\030\001 \001(\r\022\t\n\001x\030\002 \001("
+  "\005\022\t\n\001y\030\003 \001(\005\022\014\n\004to_x\030\004 \001(\005\022\014\n\004to_y\030\005 \001(\005"
+  "\022\037\n\003dir\030\006 \001(\0162\022.Protocol.DIR_TYPE\022\023\n\013dur"
+  "ation_ms\030\007 \001(\r\022\022\n\nelapsed_ms\030\010 \001(\r\022\016\n\006hi"
+  "dden\030\t \001(\010\022\016\n\006seated\030\n \001(\010\022\020\n\010sleeping\030\013"
+  " \001(\010\"H\n\017S_ResidentSteps\022\016\n\006map_id\030\001 \001(\r\022"
+  "%\n\005steps\030\002 \003(\0132\026.Protocol.ResidentStep\"4"
+  "\n\016C_ResidentTalk\022\023\n\013resident_id\030\001 \001(\r\022\r\n"
+  "\005close\030\002 \001(\010\"C\n\016S_ResidentTalk\022\023\n\013reside"
+  "nt_id\030\001 \001(\r\022\016\n\006active\030\002 \001(\010\022\014\n\004busy\030\003 \001("
+  "\010\" \n\nS_HomeDoor\022\022\n\nelapsed_ms\030\001 \001(\r\"U\n\014C"
+  "_ArcadePlay\022\022\n\nrequest_id\030\001 \001(\004\022\r\n\005round"
+  "\030\002 \001(\r\022\"\n\004hand\030\003 \001(\0162\024.Protocol.ArcadeHa"
+  "nd\"\247\001\n\014S_ArcadePlay\022\022\n\nrequest_id\030\001 \001(\004\022"
+  "\017\n\007success\030\002 \001(\010\022\r\n\005money\030\003 \001(\005\022\r\n\005round"
+  "\030\004 \001(\r\022&\n\010cpu_hand\030\005 \001(\0162\024.Protocol.Arca"
+  "deHand\022\014\n\004wins\030\006 \001(\r\022\016\n\006losses\030\007 \001(\r\022\016\n\006"
+  "reward\030\010 \001(\005\"G\n\017S_MonsterReward\022\021\n\tplaye"
+  "r_id\030\001 \001(\004\022\022\n\nexperience\030\002 \001(\r\022\r\n\005money\030"
+  "\003 \001(\005\"-\n\tS_LevelUp\022\021\n\tplayer_id\030\001 \001(\004\022\r\n"
+  "\005level\030\002 \001(\r\"\206\001\n\007C_Equip\022$\n\006weapon\030\001 \001(\016"
+  "2\022.Protocol.GearItemH\000\022!\n\003top\030\002 \001(\0162\022.Pr"
+  "otocol.GearItemH\000\022$\n\006bottom\030\004 \001(\0162\022.Prot"
+  "ocol.GearItemH\000B\006\n\004slotJ\004\010\003\020\004\"\260\001\n\013S_Equi"
+  "pment\022\021\n\tplayer_id\030\001 \001(\004\022\"\n\006weapon\030\002 \001(\016"
+  "2\022.Protocol.GearItem\022\037\n\003top\030\003 \001(\0162\022.Prot"
+  "ocol.GearItem\022\016\n\006attack\030\004 \001(\005\022\017\n\007defence"
+  "\030\005 \001(\005\022\"\n\006bottom\030\007 \001(\0162\022.Protocol.GearIt"
+  "emJ\004\010\006\020\007\"J\n\007C_Skill\022\r\n\005skill\030\001 \001(\r\022\017\n\007up"
+  "grade\030\002 \001(\010\022\037\n\003dir\030\003 \001(\0162\022.Protocol.DIR_"
+  "TYPE\"i\n\014S_SkillState\022\n\n\002mp\030\001 \001(\005\022\r\n\005rank"
+  "s\030\002 \003(\r\022\024\n\014remaining_ms\030\003 \003(\r\022\016\n\006points\030"
+  "\004 \001(\005\022\030\n\020save_unavailable\030\005 \001(\010\"\264\004\n\rSkil"
+  "lProgress\022\017\n\007version\030\001 \001(\r\022\022\n\nexperience"
+  "\030\002 \001(\r\022\r\n\005ranks\030\003 \003(\r\022\023\n\013ready_at_ms\030\004 \003"
+  "(\004\022\022\n\005money\030\005 \001(\005H\000\210\001\001\022*\n\tinventory\030\006 \003("
+  "\0132\027.Protocol.InventoryItem\022\'\n\006weapon\030\007 \001"
+  "(\0162\022.Protocol.GearItemH\001\210\001\001\022$\n\003top\030\010 \001(\016"
+  "2\022.Protocol.GearItemH\002\210\001\001\022\023\n\006map_id\030\t \001("
+  "\rH\003\210\001\001\022\022\n\005pos_x\030\n \001(\005H\004\210\001\001\022\022\n\005pos_y\030\013 \001("
+  "\005H\005\210\001\001\022$\n\003dir\030\014 \001(\0162\022.Protocol.DIR_TYPEH"
+  "\006\210\001\001\022\017\n\002hp\030\r \001(\005H\007\210\001\001\022\017\n\002mp\030\016 \001(\005H\010\210\001\001\022."
+  "\n\rlegacy_outfit\030\017 \001(\0162\022.Protocol.GearIte"
+  "mH\t\210\001\001\022\'\n\006bottom\030\020 \001(\0162\022.Protocol.GearIt"
+  "emH\n\210\001\001B\010\n\006_moneyB\t\n\007_weaponB\006\n\004_topB\t\n\007"
+  "_map_idB\010\n\006_pos_xB\010\n\006_pos_yB\006\n\004_dirB\005\n\003_"
+  "hpB\005\n\003_mpB\020\n\016_legacy_outfitB\t\n\007_bottom\"e"
+  "\n\013S_SkillCast\022\021\n\tplayer_id\030\001 \001(\004\022\r\n\005skil"
+  "l\030\002 \001(\r\022\037\n\003dir\030\003 \001(\0162\022.Protocol.DIR_TYPE"
+  "\022\023\n\013duration_ms\030\004 \001(\r\"V\n\022C_CharacterPrev"
+  "iew\022\022\n\nprofile_id\030\001 \001(\014\022,\n\tcharacter\030\002 \001"
+  "(\0162\031.Protocol.PlayerCharacter\"\315\001\n\022S_Char"
+  "acterPreview\022,\n\tcharacter\030\001 \001(\0162\031.Protoc"
+  "ol.PlayerCharacter\022\r\n\005level\030\002 \001(\r\022\"\n\006wea"
+  "pon\030\003 \001(\0162\022.Protocol.GearItem\022\037\n\003top\030\004 \001"
+  "(\0162\022.Protocol.GearItem\022\"\n\006bottom\030\005 \001(\0162\022"
+  ".Protocol.GearItem\022\021\n\tavailable\030\006 \001(\010*W\n"
+  "\014DebugWeather\022\020\n\014WEATHER_AUTO\020\000\022\021\n\rWEATH"
+  "ER_CLEAR\020\001\022\020\n\014WEATHER_RAIN\020\002\022\020\n\014WEATHER_"
+  "SNOW\020\003*U\n\nArcadeHand\022\017\n\013ARCADE_NONE\020\000\022\023\n"
+  "\017ARCADE_SCISSORS\020\001\022\017\n\013ARCADE_ROCK\020\002\022\020\n\014A"
+  "RCADE_PAPER\020\003b\006proto3"
   ;
 static const ::_pbi::DescriptorTable* const descriptor_table_Protocol_2eproto_deps[2] = {
   &::descriptor_table_Enum_2eproto,
@@ -1265,9 +1308,9 @@ static const ::_pbi::DescriptorTable* const descriptor_table_Protocol_2eproto_de
 };
 static ::_pbi::once_flag descriptor_table_Protocol_2eproto_once;
 const ::_pbi::DescriptorTable descriptor_table_Protocol_2eproto = {
-    false, false, 4400, descriptor_table_protodef_Protocol_2eproto,
+    false, false, 4621, descriptor_table_protodef_Protocol_2eproto,
     "Protocol.proto",
-    &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 40,
+    &descriptor_table_Protocol_2eproto_once, descriptor_table_Protocol_2eproto_deps, 2, 41,
     schemas, file_default_instances, TableStruct_Protocol_2eproto::offsets,
     file_level_metadata_Protocol_2eproto, file_level_enum_descriptors_Protocol_2eproto,
     file_level_service_descriptors_Protocol_2eproto,
@@ -2287,14 +2330,278 @@ void C_DebugWorld::InternalSwap(C_DebugWorld* other) {
 
 // ===================================================================
 
+class S_Weather::_Internal {
+ public:
+};
+
+S_Weather::S_Weather(::PROTOBUF_NAMESPACE_ID::Arena* arena,
+                         bool is_message_owned)
+  : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
+  SharedCtor(arena, is_message_owned);
+  // @@protoc_insertion_point(arena_constructor:Protocol.S_Weather)
+}
+S_Weather::S_Weather(const S_Weather& from)
+  : ::PROTOBUF_NAMESPACE_ID::Message() {
+  S_Weather* const _this = this; (void)_this;
+  new (&_impl_) Impl_{
+      decltype(_impl_.world_ms_){}
+    , decltype(_impl_.cloud_permille_){}
+    , decltype(_impl_.intensity_permille_){}
+    , decltype(_impl_.snow_){}
+    , /*decltype(_impl_._cached_size_)*/{}};
+
+  _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  ::memcpy(&_impl_.world_ms_, &from._impl_.world_ms_,
+    static_cast<size_t>(reinterpret_cast<char*>(&_impl_.snow_) -
+    reinterpret_cast<char*>(&_impl_.world_ms_)) + sizeof(_impl_.snow_));
+  // @@protoc_insertion_point(copy_constructor:Protocol.S_Weather)
+}
+
+inline void S_Weather::SharedCtor(
+    ::_pb::Arena* arena, bool is_message_owned) {
+  (void)arena;
+  (void)is_message_owned;
+  new (&_impl_) Impl_{
+      decltype(_impl_.world_ms_){uint64_t{0u}}
+    , decltype(_impl_.cloud_permille_){0u}
+    , decltype(_impl_.intensity_permille_){0u}
+    , decltype(_impl_.snow_){false}
+    , /*decltype(_impl_._cached_size_)*/{}
+  };
+}
+
+S_Weather::~S_Weather() {
+  // @@protoc_insertion_point(destructor:Protocol.S_Weather)
+  if (auto *arena = _internal_metadata_.DeleteReturnArena<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>()) {
+  (void)arena;
+    return;
+  }
+  SharedDtor();
+}
+
+inline void S_Weather::SharedDtor() {
+  GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+}
+
+void S_Weather::SetCachedSize(int size) const {
+  _impl_._cached_size_.Set(size);
+}
+
+void S_Weather::Clear() {
+// @@protoc_insertion_point(message_clear_start:Protocol.S_Weather)
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  ::memset(&_impl_.world_ms_, 0, static_cast<size_t>(
+      reinterpret_cast<char*>(&_impl_.snow_) -
+      reinterpret_cast<char*>(&_impl_.world_ms_)) + sizeof(_impl_.snow_));
+  _internal_metadata_.Clear<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>();
+}
+
+const char* S_Weather::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) {
+#define CHK_(x) if (PROTOBUF_PREDICT_FALSE(!(x))) goto failure
+  while (!ctx->Done(&ptr)) {
+    uint32_t tag;
+    ptr = ::_pbi::ReadTag(ptr, &tag);
+    switch (tag >> 3) {
+      // uint64 world_ms = 1;
+      case 1:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 8)) {
+          _impl_.world_ms_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 cloud_permille = 2;
+      case 2:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 16)) {
+          _impl_.cloud_permille_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // uint32 intensity_permille = 3;
+      case 3:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 24)) {
+          _impl_.intensity_permille_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // bool snow = 4;
+      case 4:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
+          _impl_.snow_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint64(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      default:
+        goto handle_unusual;
+    }  // switch
+  handle_unusual:
+    if ((tag == 0) || ((tag & 7) == 4)) {
+      CHK_(ptr);
+      ctx->SetLastTag(tag);
+      goto message_done;
+    }
+    ptr = UnknownFieldParse(
+        tag,
+        _internal_metadata_.mutable_unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(),
+        ptr, ctx);
+    CHK_(ptr != nullptr);
+  }  // while
+message_done:
+  return ptr;
+failure:
+  ptr = nullptr;
+  goto message_done;
+#undef CHK_
+}
+
+uint8_t* S_Weather::_InternalSerialize(
+    uint8_t* target, ::PROTOBUF_NAMESPACE_ID::io::EpsCopyOutputStream* stream) const {
+  // @@protoc_insertion_point(serialize_to_array_start:Protocol.S_Weather)
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  // uint64 world_ms = 1;
+  if (this->_internal_world_ms() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt64ToArray(1, this->_internal_world_ms(), target);
+  }
+
+  // uint32 cloud_permille = 2;
+  if (this->_internal_cloud_permille() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(2, this->_internal_cloud_permille(), target);
+  }
+
+  // uint32 intensity_permille = 3;
+  if (this->_internal_intensity_permille() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteUInt32ToArray(3, this->_internal_intensity_permille(), target);
+  }
+
+  // bool snow = 4;
+  if (this->_internal_snow() != 0) {
+    target = stream->EnsureSpace(target);
+    target = ::_pbi::WireFormatLite::WriteBoolToArray(4, this->_internal_snow(), target);
+  }
+
+  if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
+    target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
+        _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
+  }
+  // @@protoc_insertion_point(serialize_to_array_end:Protocol.S_Weather)
+  return target;
+}
+
+size_t S_Weather::ByteSizeLong() const {
+// @@protoc_insertion_point(message_byte_size_start:Protocol.S_Weather)
+  size_t total_size = 0;
+
+  uint32_t cached_has_bits = 0;
+  // Prevent compiler warnings about cached_has_bits being unused
+  (void) cached_has_bits;
+
+  // uint64 world_ms = 1;
+  if (this->_internal_world_ms() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt64SizePlusOne(this->_internal_world_ms());
+  }
+
+  // uint32 cloud_permille = 2;
+  if (this->_internal_cloud_permille() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_cloud_permille());
+  }
+
+  // uint32 intensity_permille = 3;
+  if (this->_internal_intensity_permille() != 0) {
+    total_size += ::_pbi::WireFormatLite::UInt32SizePlusOne(this->_internal_intensity_permille());
+  }
+
+  // bool snow = 4;
+  if (this->_internal_snow() != 0) {
+    total_size += 1 + 1;
+  }
+
+  return MaybeComputeUnknownFieldsSize(total_size, &_impl_._cached_size_);
+}
+
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData S_Weather::_class_data_ = {
+    ::PROTOBUF_NAMESPACE_ID::Message::CopyWithSourceCheck,
+    S_Weather::MergeImpl
+};
+const ::PROTOBUF_NAMESPACE_ID::Message::ClassData*S_Weather::GetClassData() const { return &_class_data_; }
+
+
+void S_Weather::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOBUF_NAMESPACE_ID::Message& from_msg) {
+  auto* const _this = static_cast<S_Weather*>(&to_msg);
+  auto& from = static_cast<const S_Weather&>(from_msg);
+  // @@protoc_insertion_point(class_specific_merge_from_start:Protocol.S_Weather)
+  GOOGLE_DCHECK_NE(&from, _this);
+  uint32_t cached_has_bits = 0;
+  (void) cached_has_bits;
+
+  if (from._internal_world_ms() != 0) {
+    _this->_internal_set_world_ms(from._internal_world_ms());
+  }
+  if (from._internal_cloud_permille() != 0) {
+    _this->_internal_set_cloud_permille(from._internal_cloud_permille());
+  }
+  if (from._internal_intensity_permille() != 0) {
+    _this->_internal_set_intensity_permille(from._internal_intensity_permille());
+  }
+  if (from._internal_snow() != 0) {
+    _this->_internal_set_snow(from._internal_snow());
+  }
+  _this->_internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+}
+
+void S_Weather::CopyFrom(const S_Weather& from) {
+// @@protoc_insertion_point(class_specific_copy_from_start:Protocol.S_Weather)
+  if (&from == this) return;
+  Clear();
+  MergeFrom(from);
+}
+
+bool S_Weather::IsInitialized() const {
+  return true;
+}
+
+void S_Weather::InternalSwap(S_Weather* other) {
+  using std::swap;
+  _internal_metadata_.InternalSwap(&other->_internal_metadata_);
+  ::PROTOBUF_NAMESPACE_ID::internal::memswap<
+      PROTOBUF_FIELD_OFFSET(S_Weather, _impl_.snow_)
+      + sizeof(S_Weather::_impl_.snow_)
+      - PROTOBUF_FIELD_OFFSET(S_Weather, _impl_.world_ms_)>(
+          reinterpret_cast<char*>(&_impl_.world_ms_),
+          reinterpret_cast<char*>(&other->_impl_.world_ms_));
+}
+
+::PROTOBUF_NAMESPACE_ID::Metadata S_Weather::GetMetadata() const {
+  return ::_pbi::AssignDescriptors(
+      &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
+      file_level_metadata_Protocol_2eproto[4]);
+}
+
+// ===================================================================
+
 class S_DebugWorld::_Internal {
  public:
   using HasBits = decltype(std::declval<S_DebugWorld>()._impl_._has_bits_);
   static void set_has_day_of_year(HasBits* has_bits) {
     (*has_bits)[0] |= 1u;
   }
+  static const ::Protocol::S_Weather& conditions(const S_DebugWorld* msg);
 };
 
+const ::Protocol::S_Weather&
+S_DebugWorld::_Internal::conditions(const S_DebugWorld* msg) {
+  return *msg->_impl_.conditions_;
+}
 S_DebugWorld::S_DebugWorld(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
@@ -2307,12 +2614,16 @@ S_DebugWorld::S_DebugWorld(const S_DebugWorld& from)
   new (&_impl_) Impl_{
       decltype(_impl_._has_bits_){from._impl_._has_bits_}
     , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.conditions_){nullptr}
     , decltype(_impl_.world_ms_){}
     , decltype(_impl_.debug_time_){}
     , decltype(_impl_.weather_){}
     , decltype(_impl_.day_of_year_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_conditions()) {
+    _this->_impl_.conditions_ = new ::Protocol::S_Weather(*from._impl_.conditions_);
+  }
   ::memcpy(&_impl_.world_ms_, &from._impl_.world_ms_,
     static_cast<size_t>(reinterpret_cast<char*>(&_impl_.day_of_year_) -
     reinterpret_cast<char*>(&_impl_.world_ms_)) + sizeof(_impl_.day_of_year_));
@@ -2326,6 +2637,7 @@ inline void S_DebugWorld::SharedCtor(
   new (&_impl_) Impl_{
       decltype(_impl_._has_bits_){}
     , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.conditions_){nullptr}
     , decltype(_impl_.world_ms_){uint64_t{0u}}
     , decltype(_impl_.debug_time_){false}
     , decltype(_impl_.weather_){0}
@@ -2344,6 +2656,7 @@ S_DebugWorld::~S_DebugWorld() {
 
 inline void S_DebugWorld::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete _impl_.conditions_;
 }
 
 void S_DebugWorld::SetCachedSize(int size) const {
@@ -2356,6 +2669,10 @@ void S_DebugWorld::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  if (GetArenaForAllocation() == nullptr && _impl_.conditions_ != nullptr) {
+    delete _impl_.conditions_;
+  }
+  _impl_.conditions_ = nullptr;
   ::memset(&_impl_.world_ms_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&_impl_.weather_) -
       reinterpret_cast<char*>(&_impl_.world_ms_)) + sizeof(_impl_.weather_));
@@ -2401,6 +2718,14 @@ const char* S_DebugWorld::_InternalParse(const char* ptr, ::_pbi::ParseContext* 
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
           _Internal::set_has_day_of_year(&has_bits);
           _impl_.day_of_year_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .Protocol.S_Weather conditions = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
+          ptr = ctx->ParseMessage(_internal_mutable_conditions(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -2460,6 +2785,13 @@ uint8_t* S_DebugWorld::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(4, this->_internal_day_of_year(), target);
   }
 
+  // .Protocol.S_Weather conditions = 5;
+  if (this->_internal_has_conditions()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(5, _Internal::conditions(this),
+        _Internal::conditions(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -2475,6 +2807,13 @@ size_t S_DebugWorld::ByteSizeLong() const {
   uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
+
+  // .Protocol.S_Weather conditions = 5;
+  if (this->_internal_has_conditions()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.conditions_);
+  }
 
   // uint64 world_ms = 1;
   if (this->_internal_world_ms() != 0) {
@@ -2516,6 +2855,10 @@ void S_DebugWorld::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::P
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
+  if (from._internal_has_conditions()) {
+    _this->_internal_mutable_conditions()->::Protocol::S_Weather::MergeFrom(
+        from._internal_conditions());
+  }
   if (from._internal_world_ms() != 0) {
     _this->_internal_set_world_ms(from._internal_world_ms());
   }
@@ -2549,15 +2892,15 @@ void S_DebugWorld::InternalSwap(S_DebugWorld* other) {
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(S_DebugWorld, _impl_.day_of_year_)
       + sizeof(S_DebugWorld::_impl_.day_of_year_)
-      - PROTOBUF_FIELD_OFFSET(S_DebugWorld, _impl_.world_ms_)>(
-          reinterpret_cast<char*>(&_impl_.world_ms_),
-          reinterpret_cast<char*>(&other->_impl_.world_ms_));
+      - PROTOBUF_FIELD_OFFSET(S_DebugWorld, _impl_.conditions_)>(
+          reinterpret_cast<char*>(&_impl_.conditions_),
+          reinterpret_cast<char*>(&other->_impl_.conditions_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata S_DebugWorld::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[4]);
+      file_level_metadata_Protocol_2eproto[5]);
 }
 
 // ===================================================================
@@ -2569,11 +2912,16 @@ class S_MyPlayer::_Internal {
   static void set_has_day_of_year(HasBits* has_bits) {
     (*has_bits)[0] |= 1u;
   }
+  static const ::Protocol::S_Weather& conditions(const S_MyPlayer* msg);
 };
 
 const ::Protocol::ObjectInfo&
 S_MyPlayer::_Internal::info(const S_MyPlayer* msg) {
   return *msg->_impl_.info_;
+}
+const ::Protocol::S_Weather&
+S_MyPlayer::_Internal::conditions(const S_MyPlayer* msg) {
+  return *msg->_impl_.conditions_;
 }
 void S_MyPlayer::clear_info() {
   if (GetArenaForAllocation() == nullptr && _impl_.info_ != nullptr) {
@@ -2595,6 +2943,7 @@ S_MyPlayer::S_MyPlayer(const S_MyPlayer& from)
     , /*decltype(_impl_._cached_size_)*/{}
     , decltype(_impl_.inventory_){from._impl_.inventory_}
     , decltype(_impl_.info_){nullptr}
+    , decltype(_impl_.conditions_){nullptr}
     , decltype(_impl_.experience_){}
     , decltype(_impl_.experience_lost_){}
     , decltype(_impl_.server_unix_ms_){}
@@ -2606,6 +2955,9 @@ S_MyPlayer::S_MyPlayer(const S_MyPlayer& from)
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
   if (from._internal_has_info()) {
     _this->_impl_.info_ = new ::Protocol::ObjectInfo(*from._impl_.info_);
+  }
+  if (from._internal_has_conditions()) {
+    _this->_impl_.conditions_ = new ::Protocol::S_Weather(*from._impl_.conditions_);
   }
   ::memcpy(&_impl_.experience_, &from._impl_.experience_,
     static_cast<size_t>(reinterpret_cast<char*>(&_impl_.day_of_year_) -
@@ -2622,6 +2974,7 @@ inline void S_MyPlayer::SharedCtor(
     , /*decltype(_impl_._cached_size_)*/{}
     , decltype(_impl_.inventory_){arena}
     , decltype(_impl_.info_){nullptr}
+    , decltype(_impl_.conditions_){nullptr}
     , decltype(_impl_.experience_){0u}
     , decltype(_impl_.experience_lost_){0u}
     , decltype(_impl_.server_unix_ms_){uint64_t{0u}}
@@ -2645,6 +2998,7 @@ inline void S_MyPlayer::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
   _impl_.inventory_.~RepeatedPtrField();
   if (this != internal_default_instance()) delete _impl_.info_;
+  if (this != internal_default_instance()) delete _impl_.conditions_;
 }
 
 void S_MyPlayer::SetCachedSize(int size) const {
@@ -2662,6 +3016,10 @@ void S_MyPlayer::Clear() {
     delete _impl_.info_;
   }
   _impl_.info_ = nullptr;
+  if (GetArenaForAllocation() == nullptr && _impl_.conditions_ != nullptr) {
+    delete _impl_.conditions_;
+  }
+  _impl_.conditions_ = nullptr;
   ::memset(&_impl_.experience_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&_impl_.weather_) -
       reinterpret_cast<char*>(&_impl_.experience_)) + sizeof(_impl_.weather_));
@@ -2756,6 +3114,14 @@ const char* S_MyPlayer::_InternalParse(const char* ptr, ::_pbi::ParseContext* ct
         } else
           goto handle_unusual;
         continue;
+      // .Protocol.S_Weather conditions = 10;
+      case 10:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 82)) {
+          ptr = ctx->ParseMessage(_internal_mutable_conditions(), ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
       default:
         goto handle_unusual;
     }  // switch
@@ -2844,6 +3210,13 @@ uint8_t* S_MyPlayer::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(9, this->_internal_day_of_year(), target);
   }
 
+  // .Protocol.S_Weather conditions = 10;
+  if (this->_internal_has_conditions()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(10, _Internal::conditions(this),
+        _Internal::conditions(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -2872,6 +3245,13 @@ size_t S_MyPlayer::ByteSizeLong() const {
     total_size += 1 +
       ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
         *_impl_.info_);
+  }
+
+  // .Protocol.S_Weather conditions = 10;
+  if (this->_internal_has_conditions()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.conditions_);
   }
 
   // uint32 experience = 3;
@@ -2934,6 +3314,10 @@ void S_MyPlayer::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PRO
     _this->_internal_mutable_info()->::Protocol::ObjectInfo::MergeFrom(
         from._internal_info());
   }
+  if (from._internal_has_conditions()) {
+    _this->_internal_mutable_conditions()->::Protocol::S_Weather::MergeFrom(
+        from._internal_conditions());
+  }
   if (from._internal_experience() != 0) {
     _this->_internal_set_experience(from._internal_experience());
   }
@@ -2985,7 +3369,7 @@ void S_MyPlayer::InternalSwap(S_MyPlayer* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_MyPlayer::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[5]);
+      file_level_metadata_Protocol_2eproto[6]);
 }
 
 // ===================================================================
@@ -3173,7 +3557,7 @@ void S_AddObject::InternalSwap(S_AddObject* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_AddObject::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[6]);
+      file_level_metadata_Protocol_2eproto[7]);
 }
 
 // ===================================================================
@@ -3366,7 +3750,7 @@ void S_RemoveObject::InternalSwap(S_RemoveObject* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_RemoveObject::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[7]);
+      file_level_metadata_Protocol_2eproto[8]);
 }
 
 // ===================================================================
@@ -3559,7 +3943,7 @@ void C_RemoveObject::InternalSwap(C_RemoveObject* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_RemoveObject::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[8]);
+      file_level_metadata_Protocol_2eproto[9]);
 }
 
 // ===================================================================
@@ -3758,7 +4142,7 @@ void C_Move::InternalSwap(C_Move* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Move::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[9]);
+      file_level_metadata_Protocol_2eproto[10]);
 }
 
 // ===================================================================
@@ -3957,7 +4341,7 @@ void S_Move::InternalSwap(S_Move* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Move::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[10]);
+      file_level_metadata_Protocol_2eproto[11]);
 }
 
 // ===================================================================
@@ -4156,7 +4540,7 @@ void C_Attack::InternalSwap(C_Attack* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Attack::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[11]);
+      file_level_metadata_Protocol_2eproto[12]);
 }
 
 // ===================================================================
@@ -4386,7 +4770,7 @@ void S_Attack::InternalSwap(S_Attack* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Attack::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[12]);
+      file_level_metadata_Protocol_2eproto[13]);
 }
 
 // ===================================================================
@@ -4585,7 +4969,7 @@ void C_Attack_Arrow::InternalSwap(C_Attack_Arrow* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Attack_Arrow::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[13]);
+      file_level_metadata_Protocol_2eproto[14]);
 }
 
 // ===================================================================
@@ -4784,7 +5168,7 @@ void S_Attack_Arrow::InternalSwap(S_Attack_Arrow* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Attack_Arrow::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[14]);
+      file_level_metadata_Protocol_2eproto[15]);
 }
 
 // ===================================================================
@@ -4998,7 +5382,7 @@ void A_ObjectWeaponChange::InternalSwap(A_ObjectWeaponChange* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata A_ObjectWeaponChange::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[15]);
+      file_level_metadata_Protocol_2eproto[16]);
 }
 
 // ===================================================================
@@ -5179,7 +5563,7 @@ void C_Buy::InternalSwap(C_Buy* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Buy::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[16]);
+      file_level_metadata_Protocol_2eproto[17]);
 }
 
 // ===================================================================
@@ -5357,7 +5741,7 @@ void C_UseItem::InternalSwap(C_UseItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_UseItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[17]);
+      file_level_metadata_Protocol_2eproto[18]);
 }
 
 // ===================================================================
@@ -5605,7 +5989,7 @@ void S_UseItem::InternalSwap(S_UseItem* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_UseItem::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[18]);
+      file_level_metadata_Protocol_2eproto[19]);
 }
 
 // ===================================================================
@@ -5816,7 +6200,7 @@ void S_PlayerHeal::InternalSwap(S_PlayerHeal* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_PlayerHeal::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[19]);
+      file_level_metadata_Protocol_2eproto[20]);
 }
 
 // ===================================================================
@@ -6088,7 +6472,7 @@ void S_Buy::InternalSwap(S_Buy* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Buy::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[20]);
+      file_level_metadata_Protocol_2eproto[21]);
 }
 
 // ===================================================================
@@ -6099,8 +6483,13 @@ class S_Sleep::_Internal {
   static void set_has_day_of_year(HasBits* has_bits) {
     (*has_bits)[0] |= 1u;
   }
+  static const ::Protocol::S_Weather& conditions(const S_Sleep* msg);
 };
 
+const ::Protocol::S_Weather&
+S_Sleep::_Internal::conditions(const S_Sleep* msg) {
+  return *msg->_impl_.conditions_;
+}
 S_Sleep::S_Sleep(::PROTOBUF_NAMESPACE_ID::Arena* arena,
                          bool is_message_owned)
   : ::PROTOBUF_NAMESPACE_ID::Message(arena, is_message_owned) {
@@ -6113,12 +6502,16 @@ S_Sleep::S_Sleep(const S_Sleep& from)
   new (&_impl_) Impl_{
       decltype(_impl_._has_bits_){from._impl_._has_bits_}
     , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.conditions_){nullptr}
     , decltype(_impl_.duration_ms_){}
     , decltype(_impl_.morning_){}
     , decltype(_impl_.world_ms_){}
     , decltype(_impl_.day_of_year_){}};
 
   _internal_metadata_.MergeFrom<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(from._internal_metadata_);
+  if (from._internal_has_conditions()) {
+    _this->_impl_.conditions_ = new ::Protocol::S_Weather(*from._impl_.conditions_);
+  }
   ::memcpy(&_impl_.duration_ms_, &from._impl_.duration_ms_,
     static_cast<size_t>(reinterpret_cast<char*>(&_impl_.day_of_year_) -
     reinterpret_cast<char*>(&_impl_.duration_ms_)) + sizeof(_impl_.day_of_year_));
@@ -6132,6 +6525,7 @@ inline void S_Sleep::SharedCtor(
   new (&_impl_) Impl_{
       decltype(_impl_._has_bits_){}
     , /*decltype(_impl_._cached_size_)*/{}
+    , decltype(_impl_.conditions_){nullptr}
     , decltype(_impl_.duration_ms_){0u}
     , decltype(_impl_.morning_){false}
     , decltype(_impl_.world_ms_){uint64_t{0u}}
@@ -6150,6 +6544,7 @@ S_Sleep::~S_Sleep() {
 
 inline void S_Sleep::SharedDtor() {
   GOOGLE_DCHECK(GetArenaForAllocation() == nullptr);
+  if (this != internal_default_instance()) delete _impl_.conditions_;
 }
 
 void S_Sleep::SetCachedSize(int size) const {
@@ -6162,6 +6557,10 @@ void S_Sleep::Clear() {
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
 
+  if (GetArenaForAllocation() == nullptr && _impl_.conditions_ != nullptr) {
+    delete _impl_.conditions_;
+  }
+  _impl_.conditions_ = nullptr;
   ::memset(&_impl_.duration_ms_, 0, static_cast<size_t>(
       reinterpret_cast<char*>(&_impl_.world_ms_) -
       reinterpret_cast<char*>(&_impl_.duration_ms_)) + sizeof(_impl_.world_ms_));
@@ -6206,6 +6605,14 @@ const char* S_Sleep::_InternalParse(const char* ptr, ::_pbi::ParseContext* ctx) 
         if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 32)) {
           _Internal::set_has_day_of_year(&has_bits);
           _impl_.day_of_year_ = ::PROTOBUF_NAMESPACE_ID::internal::ReadVarint32(&ptr);
+          CHK_(ptr);
+        } else
+          goto handle_unusual;
+        continue;
+      // .Protocol.S_Weather conditions = 5;
+      case 5:
+        if (PROTOBUF_PREDICT_TRUE(static_cast<uint8_t>(tag) == 42)) {
+          ptr = ctx->ParseMessage(_internal_mutable_conditions(), ptr);
           CHK_(ptr);
         } else
           goto handle_unusual;
@@ -6264,6 +6671,13 @@ uint8_t* S_Sleep::_InternalSerialize(
     target = ::_pbi::WireFormatLite::WriteUInt32ToArray(4, this->_internal_day_of_year(), target);
   }
 
+  // .Protocol.S_Weather conditions = 5;
+  if (this->_internal_has_conditions()) {
+    target = ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::
+      InternalWriteMessage(5, _Internal::conditions(this),
+        _Internal::conditions(this).GetCachedSize(), target, stream);
+  }
+
   if (PROTOBUF_PREDICT_FALSE(_internal_metadata_.have_unknown_fields())) {
     target = ::_pbi::WireFormat::InternalSerializeUnknownFieldsToArray(
         _internal_metadata_.unknown_fields<::PROTOBUF_NAMESPACE_ID::UnknownFieldSet>(::PROTOBUF_NAMESPACE_ID::UnknownFieldSet::default_instance), target, stream);
@@ -6279,6 +6693,13 @@ size_t S_Sleep::ByteSizeLong() const {
   uint32_t cached_has_bits = 0;
   // Prevent compiler warnings about cached_has_bits being unused
   (void) cached_has_bits;
+
+  // .Protocol.S_Weather conditions = 5;
+  if (this->_internal_has_conditions()) {
+    total_size += 1 +
+      ::PROTOBUF_NAMESPACE_ID::internal::WireFormatLite::MessageSize(
+        *_impl_.conditions_);
+  }
 
   // uint32 duration_ms = 1;
   if (this->_internal_duration_ms() != 0) {
@@ -6319,6 +6740,10 @@ void S_Sleep::MergeImpl(::PROTOBUF_NAMESPACE_ID::Message& to_msg, const ::PROTOB
   uint32_t cached_has_bits = 0;
   (void) cached_has_bits;
 
+  if (from._internal_has_conditions()) {
+    _this->_internal_mutable_conditions()->::Protocol::S_Weather::MergeFrom(
+        from._internal_conditions());
+  }
   if (from._internal_duration_ms() != 0) {
     _this->_internal_set_duration_ms(from._internal_duration_ms());
   }
@@ -6352,15 +6777,15 @@ void S_Sleep::InternalSwap(S_Sleep* other) {
   ::PROTOBUF_NAMESPACE_ID::internal::memswap<
       PROTOBUF_FIELD_OFFSET(S_Sleep, _impl_.day_of_year_)
       + sizeof(S_Sleep::_impl_.day_of_year_)
-      - PROTOBUF_FIELD_OFFSET(S_Sleep, _impl_.duration_ms_)>(
-          reinterpret_cast<char*>(&_impl_.duration_ms_),
-          reinterpret_cast<char*>(&other->_impl_.duration_ms_));
+      - PROTOBUF_FIELD_OFFSET(S_Sleep, _impl_.conditions_)>(
+          reinterpret_cast<char*>(&_impl_.conditions_),
+          reinterpret_cast<char*>(&other->_impl_.conditions_));
 }
 
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Sleep::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[21]);
+      file_level_metadata_Protocol_2eproto[22]);
 }
 
 // ===================================================================
@@ -6538,7 +6963,7 @@ void S_BedHeal::InternalSwap(S_BedHeal* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_BedHeal::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[22]);
+      file_level_metadata_Protocol_2eproto[23]);
 }
 
 // ===================================================================
@@ -6968,7 +7393,7 @@ void ResidentStep::InternalSwap(ResidentStep* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata ResidentStep::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[23]);
+      file_level_metadata_Protocol_2eproto[24]);
 }
 
 // ===================================================================
@@ -7180,7 +7605,7 @@ void S_ResidentSteps::InternalSwap(S_ResidentSteps* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_ResidentSteps::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[24]);
+      file_level_metadata_Protocol_2eproto[25]);
 }
 
 // ===================================================================
@@ -7391,7 +7816,7 @@ void C_ResidentTalk::InternalSwap(C_ResidentTalk* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_ResidentTalk::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[25]);
+      file_level_metadata_Protocol_2eproto[26]);
 }
 
 // ===================================================================
@@ -7626,7 +8051,7 @@ void S_ResidentTalk::InternalSwap(S_ResidentTalk* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_ResidentTalk::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[26]);
+      file_level_metadata_Protocol_2eproto[27]);
 }
 
 // ===================================================================
@@ -7804,7 +8229,7 @@ void S_HomeDoor::InternalSwap(S_HomeDoor* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_HomeDoor::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[27]);
+      file_level_metadata_Protocol_2eproto[28]);
 }
 
 // ===================================================================
@@ -8042,7 +8467,7 @@ void C_ArcadePlay::InternalSwap(C_ArcadePlay* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_ArcadePlay::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[28]);
+      file_level_metadata_Protocol_2eproto[29]);
 }
 
 // ===================================================================
@@ -8400,7 +8825,7 @@ void S_ArcadePlay::InternalSwap(S_ArcadePlay* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_ArcadePlay::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[29]);
+      file_level_metadata_Protocol_2eproto[30]);
 }
 
 // ===================================================================
@@ -8635,7 +9060,7 @@ void S_MonsterReward::InternalSwap(S_MonsterReward* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_MonsterReward::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[30]);
+      file_level_metadata_Protocol_2eproto[31]);
 }
 
 // ===================================================================
@@ -8846,7 +9271,7 @@ void S_LevelUp::InternalSwap(S_LevelUp* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_LevelUp::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[31]);
+      file_level_metadata_Protocol_2eproto[32]);
 }
 
 // ===================================================================
@@ -9137,7 +9562,7 @@ void C_Equip::InternalSwap(C_Equip* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Equip::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[32]);
+      file_level_metadata_Protocol_2eproto[33]);
 }
 
 // ===================================================================
@@ -9453,7 +9878,7 @@ void S_Equipment::InternalSwap(S_Equipment* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_Equipment::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[33]);
+      file_level_metadata_Protocol_2eproto[34]);
 }
 
 // ===================================================================
@@ -9691,7 +10116,7 @@ void C_Skill::InternalSwap(C_Skill* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_Skill::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[34]);
+      file_level_metadata_Protocol_2eproto[35]);
 }
 
 // ===================================================================
@@ -10010,7 +10435,7 @@ void S_SkillState::InternalSwap(S_SkillState* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_SkillState::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[35]);
+      file_level_metadata_Protocol_2eproto[36]);
 }
 
 // ===================================================================
@@ -10687,7 +11112,7 @@ void SkillProgress::InternalSwap(SkillProgress* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata SkillProgress::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[36]);
+      file_level_metadata_Protocol_2eproto[37]);
 }
 
 // ===================================================================
@@ -10949,7 +11374,7 @@ void S_SkillCast::InternalSwap(S_SkillCast* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_SkillCast::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[37]);
+      file_level_metadata_Protocol_2eproto[38]);
 }
 
 // ===================================================================
@@ -11177,7 +11602,7 @@ void C_CharacterPreview::InternalSwap(C_CharacterPreview* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata C_CharacterPreview::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[38]);
+      file_level_metadata_Protocol_2eproto[39]);
 }
 
 // ===================================================================
@@ -11496,7 +11921,7 @@ void S_CharacterPreview::InternalSwap(S_CharacterPreview* other) {
 ::PROTOBUF_NAMESPACE_ID::Metadata S_CharacterPreview::GetMetadata() const {
   return ::_pbi::AssignDescriptors(
       &descriptor_table_Protocol_2eproto_getter, &descriptor_table_Protocol_2eproto_once,
-      file_level_metadata_Protocol_2eproto[39]);
+      file_level_metadata_Protocol_2eproto[40]);
 }
 
 // @@protoc_insertion_point(namespace_scope)
@@ -11517,6 +11942,10 @@ Arena::CreateMaybeMessage< ::Protocol::InventoryItem >(Arena* arena) {
 template<> PROTOBUF_NOINLINE ::Protocol::C_DebugWorld*
 Arena::CreateMaybeMessage< ::Protocol::C_DebugWorld >(Arena* arena) {
   return Arena::CreateMessageInternal< ::Protocol::C_DebugWorld >(arena);
+}
+template<> PROTOBUF_NOINLINE ::Protocol::S_Weather*
+Arena::CreateMaybeMessage< ::Protocol::S_Weather >(Arena* arena) {
+  return Arena::CreateMessageInternal< ::Protocol::S_Weather >(arena);
 }
 template<> PROTOBUF_NOINLINE ::Protocol::S_DebugWorld*
 Arena::CreateMaybeMessage< ::Protocol::S_DebugWorld >(Arena* arena) {

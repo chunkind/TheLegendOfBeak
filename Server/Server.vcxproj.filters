@@ -76,6 +76,9 @@
     <ClCompile Include="CharacterStore.cpp">
       <Filter>소스 파일\01. Manager</Filter>
     </ClCompile>
+    <ClCompile Include="WorldWeather.cpp">
+      <Filter>소스 파일\01. Manager</Filter>
+    </ClCompile>
     <ClCompile Include="SkillProgress.cpp">
       <Filter>소스 파일\02. Objects\Creature</Filter>
     </ClCompile>
@@ -133,6 +136,9 @@
       <Filter>소스 파일\02. Objects\Creature</Filter>
     </ClInclude>
     <ClInclude Include="CharacterStore.h">
+      <Filter>소스 파일\01. Manager</Filter>
+    </ClInclude>
+    <ClInclude Include="WorldWeather.h">
       <Filter>소스 파일\01. Manager</Filter>
     </ClInclude>
     <ClInclude Include="WorldClockStore.h">

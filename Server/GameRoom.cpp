@@ -7,6 +7,7 @@
 #include "EventTrigger.h"
 #include "../Common/PlayerStats.h"
 #include "WorldClock.h"
+#include "WorldWeather.h"
 
 #include <algorithm>
 #include <random>
@@ -429,6 +430,7 @@ void GameRoom::SendSleep(PlayerRef player, bool morning)
 	sleep.set_morning(morning);
 	sleep.set_world_ms(WorldClock::Now());
 	sleep.set_day_of_year(WorldClock::DayOfYear(sleep.world_ms()));
+	*sleep.mutable_conditions() = WorldWeather::Current();
 	player->session->Send(ServerPacketHandler::MakeSendBuffer(sleep, S_Sleep));
 }
 
@@ -467,6 +469,8 @@ void GameRoom::UpdateBed(uint64 now)
 			if (!sunrise)
 			{
 				WorldClock::AdvanceTo(_morningMs);
+				// Only one player can skip the night. SendSleep carries the new sky.
+				WorldWeather::Reset(WorldClock::Now(), WorldWeather::Mode());
 				// A night skipped during the evening walk must still end at home.
 				for (auto& room : GRooms)
 					if (VillageMap::HasYardGate(room.first))

@@ -6,11 +6,10 @@
 #include "GameRoom.h"
 #include "Player.h"
 #include "WorldClock.h"
+#include "WorldWeather.h"
 
 namespace
 {
-	Protocol::DebugWeather weather = Protocol::WEATHER_AUTO;
-
 	void ApplyDebugWorld(const GameSessionRef& session, const Protocol::C_DebugWorld& request)
 	{
 		// Listener obtains the IPv4 peer from getpeername at accept time.
@@ -55,14 +54,14 @@ namespace
 		}
 		else if (request.reset_time())
 			WorldClock::ResetDebugTime();
-		if (request.has_weather())
-			weather = request.weather();
 
 		Protocol::S_DebugWorld state;
 		state.set_world_ms(WorldClock::Now());
+		WorldWeather::Reset(state.world_ms(), request.has_weather() ? request.weather() : WorldWeather::Mode());
 		state.set_day_of_year(WorldClock::DayOfYear(state.world_ms()));
 		state.set_debug_time(WorldClock::IsDebugTime());
-		state.set_weather(weather);
+		state.set_weather(WorldWeather::Mode());
+		*state.mutable_conditions() = WorldWeather::Current();
 		auto packet = ServerPacketHandler::MakeSendBuffer(state, S_DebugWorld);
 		for (const auto& entry : GRooms)
 			entry.second->Broadcast(packet);
@@ -295,7 +294,8 @@ SendBufferRef ServerPacketHandler::Make_S_MyPlayer(const Player& player, bool re
 	pkt.set_server_unix_ms(WorldClock::Now());
 	pkt.set_day_of_year(WorldClock::DayOfYear(pkt.server_unix_ms()));
 	pkt.set_debug_time(WorldClock::IsDebugTime());
-	pkt.set_weather(weather);
+	pkt.set_weather(WorldWeather::Mode());
+	*pkt.mutable_conditions() = WorldWeather::Current();
 	*pkt.mutable_info() = player.info;
 	pkt.set_experience(player.GetExperience());
 	*pkt.mutable_inventory() = player.GetInventory();

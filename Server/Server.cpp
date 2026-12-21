@@ -14,6 +14,7 @@ using namespace std;
 #include "ServerPacketHandler.h"
 #include "GameRoom.h"
 #include "WorldClock.h"
+#include "WorldWeather.h"
 
 namespace
 {
@@ -60,6 +61,7 @@ int main()
 		WorldClock::SummerStartDay();
 	while (started && !stopRequested.load())
 	{
+		WorldWeather::Update();
 		service->GetIocpCore()->Dispatch(10);
 		for (const auto& entry : GRooms)
 			entry.second->Update();

@@ -383,7 +383,8 @@ void GameScene::Render(HDC hdc)
 		::SetDCBrushColor(hdc, previous);
 	}
 
-	const auto weather = Weather::At(DayClock::WorldMillis(), DayClock::DebugWeather());
+	auto weather = _weather;
+	weather.timeMs = DayClock::WorldMillis();
 	const double hour = weather.timeMs ? DayClock::HourAt(weather.timeMs) : 12.;
 	const bool raining = !weather.snow && weather.intensity > .02f;
 	// Residents visiting their homes stay dry. Only the view outside uses the street weather.

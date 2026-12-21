@@ -5,6 +5,7 @@
 #include "ResidentDialogue.h"
 #include "ArcadeRps.h"
 #include "RainSound.h"
+#include "Weather.h"
 #include "../Common/VillageMap.h"
 #include <memory>
 #include <optional>
@@ -62,6 +63,7 @@ public:
 	void Handle_S_ResidentTalk(const Protocol::S_ResidentTalk& pkt) { _dialogue.OnReply(pkt); }
 	void SyncHomeDoor(uint32 elapsedMs);
 	void OnSleep(uint32 durationMs, bool morning);
+	void SyncWeather(const Protocol::S_Weather& state) { _weather.Sync(state); }
 	void Handle_S_ResidentSteps(const Protocol::S_ResidentSteps& pkt);
 	void Handle_S_AddObject(Protocol::S_AddObject& pkt);
 	void Handle_S_RemoveObject(Protocol::S_RemoveObject& pkt);
@@ -134,6 +136,7 @@ private:
 	//class ShopUI* _shopUI = nullptr;	// 소유는 Scene::_uis (Scene 소멸자에서 삭제)
 	bool isDebugger = false;
 	std::unique_ptr<DayLighting> _lighting;
+	Weather::Sample _weather;
 	RainSound _rainSound;
 };
 
