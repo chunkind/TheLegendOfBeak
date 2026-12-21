@@ -238,13 +238,16 @@ void GameRoom::InitResidentHomes(double hour)
 		return;
 	}
 
+	// A world opened during a downpour starts with its residents sheltered.
+	// Joining an already running world uses the actual steps in SendResidents.
+	const bool storm = _world.weather.Current().storm();
 	for (auto& item : _residents)
 	{
 		auto& r = item.second;
 		const auto id = item.first;
 		if (id == Ball)
 		{
-			r.step.set_hidden(DayClock::IsNight(hour));
+			r.step.set_hidden(storm || DayClock::IsNight(hour));
 			continue;
 		}
 		const auto house = ResidentHomes::House(id);
@@ -264,7 +267,7 @@ void GameRoom::InitResidentHomes(double hour)
 		if (!tile || tile->value == 1 || VillageMap::IsPortalCell(_map.id, approach.x, approach.y))
 			continue;
 		r.doorstep = approach;
-		if (AtHomeTime(id, hour))
+		if (storm || AtHomeTime(id, hour))
 		{
 			r.journey = Journey::Inside;
 			r.step.set_hidden(true);
@@ -448,9 +451,12 @@ bool GameRoom::UpdateJourney(Resident& r, uint64 now, double hour, Protocol::S_R
 {
 	auto& s = r.step;
 	const auto id = s.id();
-	const bool night = AtHomeTime(id, hour);
-	if ((r.journey == Journey::Patrol && !night) || (r.journey == Journey::Inside && night))
-		return s.hidden();
+	// Shelter changes the destination, never the sleep schedule. Re-evaluate
+	// after each completed step so either trip can reverse without teleporting.
+	const bool storm = _world.weather.Current().storm();
+	const bool stayHome = storm || AtHomeTime(id, hour);
+	if (r.journey == Journey::Patrol && !stayHome) return false;
+	if (r.journey == Journey::Inside && stayHome) return true;
 
 	auto retry = [&]() {
 		_nextResidentUpdate = (std::min)(_nextResidentUpdate, now + 350);
@@ -476,7 +482,7 @@ bool GameRoom::UpdateJourney(Resident& r, uint64 now, double hour, Protocol::S_R
 			entrance = r.path.front();
 			r.path.clear();
 		}
-		// Indoor conversations finish before the morning departure.
+		// Let indoor conversations finish before going back outside.
 		if (!ResidentCanEnter(entrance) || !home->second->SetGuestVisible(id, false))
 			return retry();
 		s.set_hidden(false);
@@ -489,7 +495,7 @@ bool GameRoom::UpdateJourney(Resident& r, uint64 now, double hour, Protocol::S_R
 		return retry();
 	}
 
-	const auto journey = night ? Journey::GoingHome : Journey::Returning;
+	const auto journey = stayHome ? Journey::GoingHome : Journey::Returning;
 	if (r.journey != journey)
 	{
 		r.journey = journey;
@@ -501,7 +507,7 @@ bool GameRoom::UpdateJourney(Resident& r, uint64 now, double hour, Protocol::S_R
 	Vec2Int pos{ s.to_x(), s.to_y() };
 	Stand(s, pos);
 	auto goal = r.doorstep;
-	if (!night)
+	if (!stayHome)
 	{
 		// If someone is standing at the first stop, rejoin the ring at a free stop.
 		if (pos == r.route[r.index].cell || s.seated())
@@ -522,8 +528,8 @@ bool GameRoom::UpdateJourney(Resident& r, uint64 now, double hour, Protocol::S_R
 
 	// The bench has just one approach. Walk up to it and wait there
 	// when it's blocked, leaving the shared doorstep free for others.
-	const bool waitForBench = !night && id == Grandma && !(pos == goal) && !ResidentCanEnter(goal);
-	const bool adjacent = (night && occupied) || waitForBench;
+	const bool waitForBench = !stayHome && id == Grandma && !(pos == goal) && !ResidentCanEnter(goal);
+	const bool adjacent = (stayHome && occupied) || waitForBench;
 	if (Reached(pos, goal, adjacent))
 	{
 		if (waitForBench)
@@ -532,7 +538,7 @@ bool GameRoom::UpdateJourney(Resident& r, uint64 now, double hour, Protocol::S_R
 				*pkt.add_steps() = s;
 			return retry();
 		}
-		if (night)
+		if (stayHome)
 		{
 			if (walked)
 			{
@@ -588,7 +594,8 @@ bool GameRoom::UpdateJourney(Resident& r, uint64 now, double hour, Protocol::S_R
 	s.set_to_x(target.x);
 	s.set_to_y(target.y);
 	s.set_dir(Facing(pos, target));
-	s.set_duration_ms((std::min)(r.walkMs, 375u));
+	const auto pace = (std::min)(r.walkMs, 375u);
+	s.set_duration_ms(storm ? pace * 4 / 5 : pace);
 	r.started = now;
 	_nextResidentUpdate = (std::min)(_nextResidentUpdate, now + s.duration_ms());
 	*pkt.add_steps() = s;
@@ -749,6 +756,7 @@ void GameRoom::EndResidentTalk(uint64 playerId, bool notify)
 void GameRoom::UpdateResidents(uint64 now, double hour)
 {
 	_nextResidentUpdate = now + 1000;
+	const bool storm = _world.weather.Current().storm();
 	// An idle room might otherwise miss lights-out by half a game minute.
 	if (VillageMap::IsNeighborHome(_map.id) && hour < SleepHour)
 	{
@@ -771,7 +779,7 @@ void GameRoom::UpdateResidents(uint64 now, double hour)
 			EndResidentTalk(r.talker, true);
 		}
 		const bool walking = s.duration_ms() != 0;
-		if (walking && now < r.started + s.duration_ms())
+		if (walking && now < r.started + s.duration_ms() && !(storm && s.id() == Ball))
 		{
 			_nextResidentUpdate = (std::min)(_nextResidentUpdate, r.started + s.duration_ms());
 			continue;
@@ -779,8 +787,8 @@ void GameRoom::UpdateResidents(uint64 now, double hour)
 
 		if (s.id() == Ball)
 		{
-			// Pack up at dusk. Only restart play once all three have returned.
-			const bool hide = DayClock::IsNight(hour) ||
+			// Stop even a pass in flight. Only restart once all three are back.
+			const bool hide = storm || DayClock::IsNight(hour) ||
 				std::any_of(std::begin(Kickers), std::end(Kickers), [&](uint32 id) {
 					return _residents.at(id).journey != Journey::Patrol;
 				});
