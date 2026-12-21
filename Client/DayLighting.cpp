@@ -58,7 +58,7 @@ bool DayLighting::Surface::Create(int width, int height)
 }
 
 DayLighting::DayLighting(Scene& scene, VillageMap::Id map, RooftopResidents* view)
-	: _map(VillageMap::Map(map)), _indoor(VillageMap::IsInterior(map)), _window(_indoor ? view : nullptr)
+	: _map(VillageMap::Map(map)), _scenery(scene, map), _indoor(VillageMap::IsInterior(map)), _window(_indoor ? view : nullptr)
 {
 	if (!_canvas.Create(W, H)) return;
 	if (view && map == VillageMap::OldHouseRoofId)
@@ -100,12 +100,14 @@ DayLighting::DayLighting(Scene& scene, VillageMap::Id map, RooftopResidents* vie
 			if (sheet == _sheets.end()) continue;
 			const auto& lights = LightsFor(prop->GetSprite(), sheet->second);
 			if (!lights.glass.empty() || !lights.bulbs.empty())
-				_sources.push_back({ prop, &sheet->second });
+				_sources.push_back({ prop, &sheet->second,
+					sheet->second.fixture == Fixture::Door ? nullptr : prop->GetSprite() });
 		}
 }
 
 void DayLighting::Forget(Actor* actor)
 {
+	_scenery.Forget(actor);
 	if (actor == _floor) _floor = nullptr;
 	if (actor == _window) _window = nullptr;
 	if (dynamic_cast<SpriteActor*>(actor))
@@ -168,10 +170,12 @@ const DayLighting::Lights& DayLighting::LightsFor(Sprite* frame, const Sheet& sh
 void DayLighting::Begin(double hour, const Weather::Sample& weather)
 {
 	_weather = weather;
+	_scenery.Begin(DayClock::SeasonAt(weather.timeMs));
 	_glass.clear();
 	hour = std::clamp(hour, 0., 24.);
 	const double cloud = weather.clouds;
-	_active = _canvas.pixels && (hour < 7 || hour > 17 || (cloud > 0 && (!_indoor || _window)));
+	const bool winter = DayClock::SeasonAt(weather.timeMs) == Seasons::Season::Winter;
+	_active = _canvas.pixels && (hour < 7 || hour > 17 || ((cloud > 0 || _scenery.Drifting() || winter) && (!_indoor || _window)));
 	if (!_active) return;
 	const auto* b = Sky + 1;
 	while (b->hour < hour) ++b;
@@ -233,12 +237,23 @@ void DayLighting::CaptureWindow(HDC dc)
 
 	// Use the actual street coordinates and the existing cutout, so moving
 	// the window in the editor also moves the rain behind its glass.
-	if (_weather.intensity > 0)
+	if (_weather.intensity > 0 || _scenery.Drifting())
 	{
-		DrawRain(_window->StreetRect(), VillageMap::Map(VillageMap::HillVillageId), {});
+		DrawWeather(_window->StreetRect(), VillageMap::Map(VillageMap::HillVillageId), {});
 		for (auto& pixel : _glass)
 			pixel.outside = _canvas.pixels[(pixel.offset / W - r.top) * W + pixel.offset % W - r.left];
 	}
+}
+
+// This pass runs after edits and cast shadows but before buildings, creatures
+// and all UI. The rooftop panorama and the window use their own sprite banks.
+void DayLighting::AfterGround(HDC dc)
+{
+	if (!_canvas.pixels || !_scenery.NeedsGround()) return;
+	if (!::BitBlt(_canvas.dc, 0, 0, W, H, dc, 0, 0, SRCCOPY)) return;
+	::GdiFlush();
+	_scenery.PaintGround(_canvas.pixels);
+	::BitBlt(dc, 0, 0, W, H, _canvas.dc, 0, 0, SRCCOPY);
 }
 
 void DayLighting::Finish(HDC dc)
@@ -257,12 +272,12 @@ void DayLighting::Finish(HDC dc)
 	for (const auto& [offset, original, outside] : _glass)
 		if (_canvas.pixels[offset] == _room.Apply(original))
 			_canvas.pixels[offset] = outside;
-	if (_lamps && !_indoor) Illuminate();
-	if (!_indoor && _weather.intensity > 0)
+	if (!_indoor && (_lamps || DayClock::SeasonAt(_weather.timeMs) == Seasons::Season::Winter)) Illuminate();
+	if (!_indoor && (_weather.intensity > 0 || _scenery.Drifting()))
 	{
 		const auto camera = GET(SceneMgr)->GetCameraPos();
 		const int left = int(camera.x) - W/2, top = int(camera.y) - H/2;
-		DrawRain({ left, top, left + W, top + H }, _map, _streetOrigin);
+		DrawWeather({ left, top, left + W, top + H }, _map, _streetOrigin);
 	}
 	::BitBlt(dc, 0, 0, W, H, _canvas.dc, 0, 0, SRCCOPY);
 }
@@ -270,18 +285,22 @@ void DayLighting::Finish(HDC dc)
 void DayLighting::Illuminate()
 {
 	_halos.clear();
+	const bool winter = DayClock::SeasonAt(_weather.timeMs) == Seasons::Season::Winter;
 	// Local activation thresholds come from world coordinates, never the camera.
-	for (const auto& [prop, sheet] : _sources)
+	for (const auto& [prop, sheet, base] : _sources)
 	{
 		const auto r = prop->GetScreenRect();
 		if (r.right < -96 || r.bottom < -96 || r.left >= W+96 || r.top >= H+96) continue;
-		const auto& lights = LightsFor(prop->GetSprite(), *sheet);
+		const auto& lights = LightsFor(base ? base : prop->GetSprite(), *sheet);
 		const auto anchor = prop->GetPos();
 		const unsigned seed = unsigned(int(anchor.x) / 32) * 37u + unsigned(int(anchor.y) / 32) * 71u;
-		const int level = std::clamp((_lamps - int(seed % 155)) * 3, 0, 255);
+		// Winter window light comes through the glass even on a bright day.
+		// Keep the outdoor lamps and light pools on their normal dusk timer.
+		const int dusk = std::clamp((_lamps - int(seed % 155)) * 3, 0, 255);
+		const int level = (winter && sheet->fixture == Fixture::Pane) ? (std::max)(dusk, 125) : dusk;
 		if (!level) continue;
 		for (const auto& [x, y, radius] : lights.bulbs)
-			_halos.push_back({ r.left + x, r.top + y, radius, level, false });
+			if (dusk) _halos.push_back({ r.left + x, r.top + y, radius, dusk, false });
 		// Project down to the road, independent of which door frame is playing.
 		if (sheet->fixture == Fixture::StreetLamp)
 			_halos.push_back({ r.left + 6, r.bottom + 6, 66, level, true });

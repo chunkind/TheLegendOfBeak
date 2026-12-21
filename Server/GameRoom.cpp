@@ -426,6 +426,7 @@ void GameRoom::SendSleep(PlayerRef player, bool morning)
 	sleep.set_duration_ms(!morning && _skipAt ? SleepMs : 0);
 	sleep.set_morning(morning);
 	sleep.set_world_ms(WorldClock::Now());
+	sleep.set_day_of_year(WorldClock::DayOfYear(sleep.world_ms()));
 	player->session->Send(ServerPacketHandler::MakeSendBuffer(sleep, S_Sleep));
 }
 

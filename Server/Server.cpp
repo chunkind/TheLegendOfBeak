@@ -13,6 +13,7 @@ using namespace std;
 #include "GameSessionManager.h"
 #include "ServerPacketHandler.h"
 #include "GameRoom.h"
+#include "WorldClock.h"
 
 namespace
 {
@@ -55,6 +56,8 @@ int main()
 
 	::SetConsoleCtrlHandler(RequestStop, TRUE);
 	const bool started = service->Start();
+	if (started)
+		WorldClock::SummerStartDay();
 	while (started && !stopRequested.load())
 	{
 		service->GetIocpCore()->Dispatch(10);

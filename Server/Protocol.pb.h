@@ -209,12 +209,13 @@ enum DebugWeather : int {
   WEATHER_AUTO = 0,
   WEATHER_CLEAR = 1,
   WEATHER_RAIN = 2,
+  WEATHER_SNOW = 3,
   DebugWeather_INT_MIN_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::min(),
   DebugWeather_INT_MAX_SENTINEL_DO_NOT_USE_ = std::numeric_limits<int32_t>::max()
 };
 bool DebugWeather_IsValid(int value);
 constexpr DebugWeather DebugWeather_MIN = WEATHER_AUTO;
-constexpr DebugWeather DebugWeather_MAX = WEATHER_RAIN;
+constexpr DebugWeather DebugWeather_MAX = WEATHER_SNOW;
 constexpr int DebugWeather_ARRAYSIZE = DebugWeather_MAX + 1;
 
 const ::PROTOBUF_NAMESPACE_ID::EnumDescriptor* DebugWeather_descriptor();
@@ -855,6 +856,8 @@ class C_DebugWorld final :
     kMinuteOfDayFieldNumber = 1,
     kResetTimeFieldNumber = 2,
     kWeatherFieldNumber = 3,
+    kDayOfYearFieldNumber = 4,
+    kMinuteDeltaFieldNumber = 5,
   };
   // optional uint32 minute_of_day = 1;
   bool has_minute_of_day() const;
@@ -891,6 +894,32 @@ class C_DebugWorld final :
   void _internal_set_weather(::Protocol::DebugWeather value);
   public:
 
+  // optional uint32 day_of_year = 4;
+  bool has_day_of_year() const;
+  private:
+  bool _internal_has_day_of_year() const;
+  public:
+  void clear_day_of_year();
+  uint32_t day_of_year() const;
+  void set_day_of_year(uint32_t value);
+  private:
+  uint32_t _internal_day_of_year() const;
+  void _internal_set_day_of_year(uint32_t value);
+  public:
+
+  // optional sint32 minute_delta = 5;
+  bool has_minute_delta() const;
+  private:
+  bool _internal_has_minute_delta() const;
+  public:
+  void clear_minute_delta();
+  int32_t minute_delta() const;
+  void set_minute_delta(int32_t value);
+  private:
+  int32_t _internal_minute_delta() const;
+  void _internal_set_minute_delta(int32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.C_DebugWorld)
  private:
   class _Internal;
@@ -904,6 +933,8 @@ class C_DebugWorld final :
     uint32_t minute_of_day_;
     bool reset_time_;
     int weather_;
+    uint32_t day_of_year_;
+    int32_t minute_delta_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_Protocol_2eproto;
@@ -1034,6 +1065,7 @@ class S_DebugWorld final :
     kWorldMsFieldNumber = 1,
     kDebugTimeFieldNumber = 2,
     kWeatherFieldNumber = 3,
+    kDayOfYearFieldNumber = 4,
   };
   // uint64 world_ms = 1;
   void clear_world_ms();
@@ -1062,6 +1094,19 @@ class S_DebugWorld final :
   void _internal_set_weather(::Protocol::DebugWeather value);
   public:
 
+  // optional uint32 day_of_year = 4;
+  bool has_day_of_year() const;
+  private:
+  bool _internal_has_day_of_year() const;
+  public:
+  void clear_day_of_year();
+  uint32_t day_of_year() const;
+  void set_day_of_year(uint32_t value);
+  private:
+  uint32_t _internal_day_of_year() const;
+  void _internal_set_day_of_year(uint32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_DebugWorld)
  private:
   class _Internal;
@@ -1070,10 +1115,12 @@ class S_DebugWorld final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     uint64_t world_ms_;
     bool debug_time_;
     int weather_;
-    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    uint32_t day_of_year_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_Protocol_2eproto;
@@ -1209,6 +1256,7 @@ class S_MyPlayer final :
     kRevivedFieldNumber = 4,
     kDebugTimeFieldNumber = 7,
     kWeatherFieldNumber = 8,
+    kDayOfYearFieldNumber = 9,
   };
   // repeated .Protocol.InventoryItem inventory = 2;
   int inventory_size() const;
@@ -1300,6 +1348,19 @@ class S_MyPlayer final :
   void _internal_set_weather(::Protocol::DebugWeather value);
   public:
 
+  // optional uint32 day_of_year = 9;
+  bool has_day_of_year() const;
+  private:
+  bool _internal_has_day_of_year() const;
+  public:
+  void clear_day_of_year();
+  uint32_t day_of_year() const;
+  void set_day_of_year(uint32_t value);
+  private:
+  uint32_t _internal_day_of_year() const;
+  void _internal_set_day_of_year(uint32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_MyPlayer)
  private:
   class _Internal;
@@ -1308,6 +1369,8 @@ class S_MyPlayer final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     ::PROTOBUF_NAMESPACE_ID::RepeatedPtrField< ::Protocol::InventoryItem > inventory_;
     ::Protocol::ObjectInfo* info_;
     uint32_t experience_;
@@ -1316,7 +1379,7 @@ class S_MyPlayer final :
     bool revived_;
     bool debug_time_;
     int weather_;
-    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    uint32_t day_of_year_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_Protocol_2eproto;
@@ -3864,6 +3927,7 @@ class S_Sleep final :
     kDurationMsFieldNumber = 1,
     kMorningFieldNumber = 2,
     kWorldMsFieldNumber = 3,
+    kDayOfYearFieldNumber = 4,
   };
   // uint32 duration_ms = 1;
   void clear_duration_ms();
@@ -3892,6 +3956,19 @@ class S_Sleep final :
   void _internal_set_world_ms(uint64_t value);
   public:
 
+  // optional uint32 day_of_year = 4;
+  bool has_day_of_year() const;
+  private:
+  bool _internal_has_day_of_year() const;
+  public:
+  void clear_day_of_year();
+  uint32_t day_of_year() const;
+  void set_day_of_year(uint32_t value);
+  private:
+  uint32_t _internal_day_of_year() const;
+  void _internal_set_day_of_year(uint32_t value);
+  public:
+
   // @@protoc_insertion_point(class_scope:Protocol.S_Sleep)
  private:
   class _Internal;
@@ -3900,10 +3977,12 @@ class S_Sleep final :
   typedef void InternalArenaConstructable_;
   typedef void DestructorSkippable_;
   struct Impl_ {
+    ::PROTOBUF_NAMESPACE_ID::internal::HasBits<1> _has_bits_;
+    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
     uint32_t duration_ms_;
     bool morning_;
     uint64_t world_ms_;
-    mutable ::PROTOBUF_NAMESPACE_ID::internal::CachedSize _cached_size_;
+    uint32_t day_of_year_;
   };
   union { Impl_ _impl_; };
   friend struct ::TableStruct_Protocol_2eproto;
@@ -7020,7 +7099,7 @@ inline bool S_EnterGame::success() const {
   return _internal_success();
 }
 inline void S_EnterGame::_internal_set_success(bool value) {
-
+  
   _impl_.success_ = value;
 }
 inline void S_EnterGame::set_success(bool value) {
@@ -7040,7 +7119,7 @@ inline uint64_t S_EnterGame::accountid() const {
   return _internal_accountid();
 }
 inline void S_EnterGame::_internal_set_accountid(uint64_t value) {
-
+  
   _impl_.accountid_ = value;
 }
 inline void S_EnterGame::set_accountid(uint64_t value) {
@@ -7063,7 +7142,7 @@ inline const std::string& C_EnterGame::profile_id() const {
 template <typename ArgT0, typename... ArgT>
 inline PROTOBUF_ALWAYS_INLINE
 void C_EnterGame::set_profile_id(ArgT0&& arg0, ArgT... args) {
-
+ 
  _impl_.profile_id_.SetBytes(static_cast<ArgT0 &&>(arg0), args..., GetArenaForAllocation());
   // @@protoc_insertion_point(field_set:Protocol.C_EnterGame.profile_id)
 }
@@ -7076,11 +7155,11 @@ inline const std::string& C_EnterGame::_internal_profile_id() const {
   return _impl_.profile_id_.Get();
 }
 inline void C_EnterGame::_internal_set_profile_id(const std::string& value) {
-
+  
   _impl_.profile_id_.Set(value, GetArenaForAllocation());
 }
 inline std::string* C_EnterGame::_internal_mutable_profile_id() {
-
+  
   return _impl_.profile_id_.Mutable(GetArenaForAllocation());
 }
 inline std::string* C_EnterGame::release_profile_id() {
@@ -7089,9 +7168,9 @@ inline std::string* C_EnterGame::release_profile_id() {
 }
 inline void C_EnterGame::set_allocated_profile_id(std::string* profile_id) {
   if (profile_id != nullptr) {
-
+    
   } else {
-
+    
   }
   _impl_.profile_id_.SetAllocated(profile_id, GetArenaForAllocation());
 #ifdef PROTOBUF_FORCE_COPY_DEFAULT_STRING
@@ -7118,7 +7197,7 @@ inline ::Protocol::ITEM_TYPE InventoryItem::item_type() const {
   return _internal_item_type();
 }
 inline void InventoryItem::_internal_set_item_type(::Protocol::ITEM_TYPE value) {
-
+  
   _impl_.item_type_ = value;
 }
 inline void InventoryItem::set_item_type(::Protocol::ITEM_TYPE value) {
@@ -7138,7 +7217,7 @@ inline uint32_t InventoryItem::count() const {
   return _internal_count();
 }
 inline void InventoryItem::_internal_set_count(uint32_t value) {
-
+  
   _impl_.count_ = value;
 }
 inline void InventoryItem::set_count(uint32_t value) {
@@ -7190,7 +7269,7 @@ inline bool C_DebugWorld::reset_time() const {
   return _internal_reset_time();
 }
 inline void C_DebugWorld::_internal_set_reset_time(bool value) {
-
+  
   _impl_.reset_time_ = value;
 }
 inline void C_DebugWorld::set_reset_time(bool value) {
@@ -7226,6 +7305,62 @@ inline void C_DebugWorld::set_weather(::Protocol::DebugWeather value) {
   // @@protoc_insertion_point(field_set:Protocol.C_DebugWorld.weather)
 }
 
+// optional uint32 day_of_year = 4;
+inline bool C_DebugWorld::_internal_has_day_of_year() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000004u) != 0;
+  return value;
+}
+inline bool C_DebugWorld::has_day_of_year() const {
+  return _internal_has_day_of_year();
+}
+inline void C_DebugWorld::clear_day_of_year() {
+  _impl_.day_of_year_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000004u;
+}
+inline uint32_t C_DebugWorld::_internal_day_of_year() const {
+  return _impl_.day_of_year_;
+}
+inline uint32_t C_DebugWorld::day_of_year() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_DebugWorld.day_of_year)
+  return _internal_day_of_year();
+}
+inline void C_DebugWorld::_internal_set_day_of_year(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000004u;
+  _impl_.day_of_year_ = value;
+}
+inline void C_DebugWorld::set_day_of_year(uint32_t value) {
+  _internal_set_day_of_year(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_DebugWorld.day_of_year)
+}
+
+// optional sint32 minute_delta = 5;
+inline bool C_DebugWorld::_internal_has_minute_delta() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000008u) != 0;
+  return value;
+}
+inline bool C_DebugWorld::has_minute_delta() const {
+  return _internal_has_minute_delta();
+}
+inline void C_DebugWorld::clear_minute_delta() {
+  _impl_.minute_delta_ = 0;
+  _impl_._has_bits_[0] &= ~0x00000008u;
+}
+inline int32_t C_DebugWorld::_internal_minute_delta() const {
+  return _impl_.minute_delta_;
+}
+inline int32_t C_DebugWorld::minute_delta() const {
+  // @@protoc_insertion_point(field_get:Protocol.C_DebugWorld.minute_delta)
+  return _internal_minute_delta();
+}
+inline void C_DebugWorld::_internal_set_minute_delta(int32_t value) {
+  _impl_._has_bits_[0] |= 0x00000008u;
+  _impl_.minute_delta_ = value;
+}
+inline void C_DebugWorld::set_minute_delta(int32_t value) {
+  _internal_set_minute_delta(value);
+  // @@protoc_insertion_point(field_set:Protocol.C_DebugWorld.minute_delta)
+}
+
 // -------------------------------------------------------------------
 
 // S_DebugWorld
@@ -7242,7 +7377,7 @@ inline uint64_t S_DebugWorld::world_ms() const {
   return _internal_world_ms();
 }
 inline void S_DebugWorld::_internal_set_world_ms(uint64_t value) {
-
+  
   _impl_.world_ms_ = value;
 }
 inline void S_DebugWorld::set_world_ms(uint64_t value) {
@@ -7262,7 +7397,7 @@ inline bool S_DebugWorld::debug_time() const {
   return _internal_debug_time();
 }
 inline void S_DebugWorld::_internal_set_debug_time(bool value) {
-
+  
   _impl_.debug_time_ = value;
 }
 inline void S_DebugWorld::set_debug_time(bool value) {
@@ -7282,12 +7417,40 @@ inline ::Protocol::DebugWeather S_DebugWorld::weather() const {
   return _internal_weather();
 }
 inline void S_DebugWorld::_internal_set_weather(::Protocol::DebugWeather value) {
-
+  
   _impl_.weather_ = value;
 }
 inline void S_DebugWorld::set_weather(::Protocol::DebugWeather value) {
   _internal_set_weather(value);
   // @@protoc_insertion_point(field_set:Protocol.S_DebugWorld.weather)
+}
+
+// optional uint32 day_of_year = 4;
+inline bool S_DebugWorld::_internal_has_day_of_year() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool S_DebugWorld::has_day_of_year() const {
+  return _internal_has_day_of_year();
+}
+inline void S_DebugWorld::clear_day_of_year() {
+  _impl_.day_of_year_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint32_t S_DebugWorld::_internal_day_of_year() const {
+  return _impl_.day_of_year_;
+}
+inline uint32_t S_DebugWorld::day_of_year() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_DebugWorld.day_of_year)
+  return _internal_day_of_year();
+}
+inline void S_DebugWorld::_internal_set_day_of_year(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.day_of_year_ = value;
+}
+inline void S_DebugWorld::set_day_of_year(uint32_t value) {
+  _internal_set_day_of_year(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_DebugWorld.day_of_year)
 }
 
 // -------------------------------------------------------------------
@@ -7317,14 +7480,14 @@ inline void S_MyPlayer::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-
+    
   } else {
-
+    
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_MyPlayer.info)
 }
 inline ::Protocol::ObjectInfo* S_MyPlayer::release_info() {
-
+  
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -7340,13 +7503,13 @@ inline ::Protocol::ObjectInfo* S_MyPlayer::release_info() {
 }
 inline ::Protocol::ObjectInfo* S_MyPlayer::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.S_MyPlayer.info)
-
+  
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::ObjectInfo* S_MyPlayer::_internal_mutable_info() {
-
+  
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::ObjectInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -7371,9 +7534,9 @@ inline void S_MyPlayer::set_allocated_info(::Protocol::ObjectInfo* info) {
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-
+    
   } else {
-
+    
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_MyPlayer.info)
@@ -7431,7 +7594,7 @@ inline uint32_t S_MyPlayer::experience() const {
   return _internal_experience();
 }
 inline void S_MyPlayer::_internal_set_experience(uint32_t value) {
-
+  
   _impl_.experience_ = value;
 }
 inline void S_MyPlayer::set_experience(uint32_t value) {
@@ -7451,7 +7614,7 @@ inline bool S_MyPlayer::revived() const {
   return _internal_revived();
 }
 inline void S_MyPlayer::_internal_set_revived(bool value) {
-
+  
   _impl_.revived_ = value;
 }
 inline void S_MyPlayer::set_revived(bool value) {
@@ -7471,7 +7634,7 @@ inline uint32_t S_MyPlayer::experience_lost() const {
   return _internal_experience_lost();
 }
 inline void S_MyPlayer::_internal_set_experience_lost(uint32_t value) {
-
+  
   _impl_.experience_lost_ = value;
 }
 inline void S_MyPlayer::set_experience_lost(uint32_t value) {
@@ -7491,7 +7654,7 @@ inline uint64_t S_MyPlayer::server_unix_ms() const {
   return _internal_server_unix_ms();
 }
 inline void S_MyPlayer::_internal_set_server_unix_ms(uint64_t value) {
-
+  
   _impl_.server_unix_ms_ = value;
 }
 inline void S_MyPlayer::set_server_unix_ms(uint64_t value) {
@@ -7511,7 +7674,7 @@ inline bool S_MyPlayer::debug_time() const {
   return _internal_debug_time();
 }
 inline void S_MyPlayer::_internal_set_debug_time(bool value) {
-
+  
   _impl_.debug_time_ = value;
 }
 inline void S_MyPlayer::set_debug_time(bool value) {
@@ -7531,12 +7694,40 @@ inline ::Protocol::DebugWeather S_MyPlayer::weather() const {
   return _internal_weather();
 }
 inline void S_MyPlayer::_internal_set_weather(::Protocol::DebugWeather value) {
-
+  
   _impl_.weather_ = value;
 }
 inline void S_MyPlayer::set_weather(::Protocol::DebugWeather value) {
   _internal_set_weather(value);
   // @@protoc_insertion_point(field_set:Protocol.S_MyPlayer.weather)
+}
+
+// optional uint32 day_of_year = 9;
+inline bool S_MyPlayer::_internal_has_day_of_year() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool S_MyPlayer::has_day_of_year() const {
+  return _internal_has_day_of_year();
+}
+inline void S_MyPlayer::clear_day_of_year() {
+  _impl_.day_of_year_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint32_t S_MyPlayer::_internal_day_of_year() const {
+  return _impl_.day_of_year_;
+}
+inline uint32_t S_MyPlayer::day_of_year() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_MyPlayer.day_of_year)
+  return _internal_day_of_year();
+}
+inline void S_MyPlayer::_internal_set_day_of_year(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.day_of_year_ = value;
+}
+inline void S_MyPlayer::set_day_of_year(uint32_t value) {
+  _internal_set_day_of_year(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_MyPlayer.day_of_year)
 }
 
 // -------------------------------------------------------------------
@@ -7709,14 +7900,14 @@ inline void C_Move::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-
+    
   } else {
-
+    
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Move.info)
 }
 inline ::Protocol::ObjectInfo* C_Move::release_info() {
-
+  
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -7732,13 +7923,13 @@ inline ::Protocol::ObjectInfo* C_Move::release_info() {
 }
 inline ::Protocol::ObjectInfo* C_Move::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.C_Move.info)
-
+  
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::ObjectInfo* C_Move::_internal_mutable_info() {
-
+  
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::ObjectInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -7763,9 +7954,9 @@ inline void C_Move::set_allocated_info(::Protocol::ObjectInfo* info) {
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-
+    
   } else {
-
+    
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.C_Move.info)
@@ -7798,14 +7989,14 @@ inline void S_Move::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-
+    
   } else {
-
+    
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Move.info)
 }
 inline ::Protocol::ObjectInfo* S_Move::release_info() {
-
+  
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -7821,13 +8012,13 @@ inline ::Protocol::ObjectInfo* S_Move::release_info() {
 }
 inline ::Protocol::ObjectInfo* S_Move::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.S_Move.info)
-
+  
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::ObjectInfo* S_Move::_internal_mutable_info() {
-
+  
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::ObjectInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -7852,9 +8043,9 @@ inline void S_Move::set_allocated_info(::Protocol::ObjectInfo* info) {
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-
+    
   } else {
-
+    
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_Move.info)
@@ -7887,14 +8078,14 @@ inline void C_Attack::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-
+    
   } else {
-
+    
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Attack.info)
 }
 inline ::Protocol::AttackInfo* C_Attack::release_info() {
-
+  
   ::Protocol::AttackInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -7910,13 +8101,13 @@ inline ::Protocol::AttackInfo* C_Attack::release_info() {
 }
 inline ::Protocol::AttackInfo* C_Attack::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.C_Attack.info)
-
+  
   ::Protocol::AttackInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::AttackInfo* C_Attack::_internal_mutable_info() {
-
+  
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::AttackInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -7941,9 +8132,9 @@ inline void C_Attack::set_allocated_info(::Protocol::AttackInfo* info) {
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-
+    
   } else {
-
+    
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.C_Attack.info)
@@ -7976,14 +8167,14 @@ inline void S_Attack::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-
+    
   } else {
-
+    
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Attack.info)
 }
 inline ::Protocol::ObjectInfo* S_Attack::release_info() {
-
+  
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -7999,13 +8190,13 @@ inline ::Protocol::ObjectInfo* S_Attack::release_info() {
 }
 inline ::Protocol::ObjectInfo* S_Attack::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.S_Attack.info)
-
+  
   ::Protocol::ObjectInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::ObjectInfo* S_Attack::_internal_mutable_info() {
-
+  
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::ObjectInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -8030,9 +8221,9 @@ inline void S_Attack::set_allocated_info(::Protocol::ObjectInfo* info) {
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-
+    
   } else {
-
+    
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_Attack.info)
@@ -8050,7 +8241,7 @@ inline bool S_Attack::monster_hit() const {
   return _internal_monster_hit();
 }
 inline void S_Attack::_internal_set_monster_hit(bool value) {
-
+  
   _impl_.monster_hit_ = value;
 }
 inline void S_Attack::set_monster_hit(bool value) {
@@ -8085,14 +8276,14 @@ inline void C_Attack_Arrow::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-
+    
   } else {
-
+    
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.C_Attack_Arrow.info)
 }
 inline ::Protocol::AttackArrowInfo* C_Attack_Arrow::release_info() {
-
+  
   ::Protocol::AttackArrowInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -8108,13 +8299,13 @@ inline ::Protocol::AttackArrowInfo* C_Attack_Arrow::release_info() {
 }
 inline ::Protocol::AttackArrowInfo* C_Attack_Arrow::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.C_Attack_Arrow.info)
-
+  
   ::Protocol::AttackArrowInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::AttackArrowInfo* C_Attack_Arrow::_internal_mutable_info() {
-
+  
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::AttackArrowInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -8139,9 +8330,9 @@ inline void C_Attack_Arrow::set_allocated_info(::Protocol::AttackArrowInfo* info
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-
+    
   } else {
-
+    
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.C_Attack_Arrow.info)
@@ -8174,14 +8365,14 @@ inline void S_Attack_Arrow::unsafe_arena_set_allocated_info(
   }
   _impl_.info_ = info;
   if (info) {
-
+    
   } else {
-
+    
   }
   // @@protoc_insertion_point(field_unsafe_arena_set_allocated:Protocol.S_Attack_Arrow.info)
 }
 inline ::Protocol::AttackArrowInfo* S_Attack_Arrow::release_info() {
-
+  
   ::Protocol::AttackArrowInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
 #ifdef PROTOBUF_FORCE_COPY_IN_RELEASE
@@ -8197,13 +8388,13 @@ inline ::Protocol::AttackArrowInfo* S_Attack_Arrow::release_info() {
 }
 inline ::Protocol::AttackArrowInfo* S_Attack_Arrow::unsafe_arena_release_info() {
   // @@protoc_insertion_point(field_release:Protocol.S_Attack_Arrow.info)
-
+  
   ::Protocol::AttackArrowInfo* temp = _impl_.info_;
   _impl_.info_ = nullptr;
   return temp;
 }
 inline ::Protocol::AttackArrowInfo* S_Attack_Arrow::_internal_mutable_info() {
-
+  
   if (_impl_.info_ == nullptr) {
     auto* p = CreateMaybeMessage<::Protocol::AttackArrowInfo>(GetArenaForAllocation());
     _impl_.info_ = p;
@@ -8228,9 +8419,9 @@ inline void S_Attack_Arrow::set_allocated_info(::Protocol::AttackArrowInfo* info
       info = ::PROTOBUF_NAMESPACE_ID::internal::GetOwnedMessage(
           message_arena, info, submessage_arena);
     }
-
+    
   } else {
-
+    
   }
   _impl_.info_ = info;
   // @@protoc_insertion_point(field_set_allocated:Protocol.S_Attack_Arrow.info)
@@ -8252,7 +8443,7 @@ inline uint64_t A_ObjectWeaponChange::objectid() const {
   return _internal_objectid();
 }
 inline void A_ObjectWeaponChange::_internal_set_objectid(uint64_t value) {
-
+  
   _impl_.objectid_ = value;
 }
 inline void A_ObjectWeaponChange::set_objectid(uint64_t value) {
@@ -8272,7 +8463,7 @@ inline ::Protocol::OBJECT_WEAPON_TYPE A_ObjectWeaponChange::state() const {
   return _internal_state();
 }
 inline void A_ObjectWeaponChange::_internal_set_state(::Protocol::OBJECT_WEAPON_TYPE value) {
-
+  
   _impl_.state_ = value;
 }
 inline void A_ObjectWeaponChange::set_state(::Protocol::OBJECT_WEAPON_TYPE value) {
@@ -8296,7 +8487,7 @@ inline ::Protocol::ITEM_TYPE C_Buy::itemtype() const {
   return _internal_itemtype();
 }
 inline void C_Buy::_internal_set_itemtype(::Protocol::ITEM_TYPE value) {
-
+  
   _impl_.itemtype_ = value;
 }
 inline void C_Buy::set_itemtype(::Protocol::ITEM_TYPE value) {
@@ -8320,7 +8511,7 @@ inline uint32_t C_UseItem::slotindex() const {
   return _internal_slotindex();
 }
 inline void C_UseItem::_internal_set_slotindex(uint32_t value) {
-
+  
   _impl_.slotindex_ = value;
 }
 inline void C_UseItem::set_slotindex(uint32_t value) {
@@ -8344,7 +8535,7 @@ inline bool S_UseItem::success() const {
   return _internal_success();
 }
 inline void S_UseItem::_internal_set_success(bool value) {
-
+  
   _impl_.success_ = value;
 }
 inline void S_UseItem::set_success(bool value) {
@@ -8364,7 +8555,7 @@ inline ::Protocol::ITEM_TYPE S_UseItem::itemtype() const {
   return _internal_itemtype();
 }
 inline void S_UseItem::_internal_set_itemtype(::Protocol::ITEM_TYPE value) {
-
+  
   _impl_.itemtype_ = value;
 }
 inline void S_UseItem::set_itemtype(::Protocol::ITEM_TYPE value) {
@@ -8428,7 +8619,7 @@ inline uint64_t S_PlayerHeal::objectid() const {
   return _internal_objectid();
 }
 inline void S_PlayerHeal::_internal_set_objectid(uint64_t value) {
-
+  
   _impl_.objectid_ = value;
 }
 inline void S_PlayerHeal::set_objectid(uint64_t value) {
@@ -8448,7 +8639,7 @@ inline int32_t S_PlayerHeal::amount() const {
   return _internal_amount();
 }
 inline void S_PlayerHeal::_internal_set_amount(int32_t value) {
-
+  
   _impl_.amount_ = value;
 }
 inline void S_PlayerHeal::set_amount(int32_t value) {
@@ -8472,7 +8663,7 @@ inline bool S_Buy::success() const {
   return _internal_success();
 }
 inline void S_Buy::_internal_set_success(bool value) {
-
+  
   _impl_.success_ = value;
 }
 inline void S_Buy::set_success(bool value) {
@@ -8492,7 +8683,7 @@ inline ::Protocol::ITEM_TYPE S_Buy::itemtype() const {
   return _internal_itemtype();
 }
 inline void S_Buy::_internal_set_itemtype(::Protocol::ITEM_TYPE value) {
-
+  
   _impl_.itemtype_ = value;
 }
 inline void S_Buy::set_itemtype(::Protocol::ITEM_TYPE value) {
@@ -8512,7 +8703,7 @@ inline int32_t S_Buy::money() const {
   return _internal_money();
 }
 inline void S_Buy::_internal_set_money(int32_t value) {
-
+  
   _impl_.money_ = value;
 }
 inline void S_Buy::set_money(int32_t value) {
@@ -8576,7 +8767,7 @@ inline uint32_t S_Sleep::duration_ms() const {
   return _internal_duration_ms();
 }
 inline void S_Sleep::_internal_set_duration_ms(uint32_t value) {
-
+  
   _impl_.duration_ms_ = value;
 }
 inline void S_Sleep::set_duration_ms(uint32_t value) {
@@ -8596,7 +8787,7 @@ inline bool S_Sleep::morning() const {
   return _internal_morning();
 }
 inline void S_Sleep::_internal_set_morning(bool value) {
-
+  
   _impl_.morning_ = value;
 }
 inline void S_Sleep::set_morning(bool value) {
@@ -8616,12 +8807,40 @@ inline uint64_t S_Sleep::world_ms() const {
   return _internal_world_ms();
 }
 inline void S_Sleep::_internal_set_world_ms(uint64_t value) {
-
+  
   _impl_.world_ms_ = value;
 }
 inline void S_Sleep::set_world_ms(uint64_t value) {
   _internal_set_world_ms(value);
   // @@protoc_insertion_point(field_set:Protocol.S_Sleep.world_ms)
+}
+
+// optional uint32 day_of_year = 4;
+inline bool S_Sleep::_internal_has_day_of_year() const {
+  bool value = (_impl_._has_bits_[0] & 0x00000001u) != 0;
+  return value;
+}
+inline bool S_Sleep::has_day_of_year() const {
+  return _internal_has_day_of_year();
+}
+inline void S_Sleep::clear_day_of_year() {
+  _impl_.day_of_year_ = 0u;
+  _impl_._has_bits_[0] &= ~0x00000001u;
+}
+inline uint32_t S_Sleep::_internal_day_of_year() const {
+  return _impl_.day_of_year_;
+}
+inline uint32_t S_Sleep::day_of_year() const {
+  // @@protoc_insertion_point(field_get:Protocol.S_Sleep.day_of_year)
+  return _internal_day_of_year();
+}
+inline void S_Sleep::_internal_set_day_of_year(uint32_t value) {
+  _impl_._has_bits_[0] |= 0x00000001u;
+  _impl_.day_of_year_ = value;
+}
+inline void S_Sleep::set_day_of_year(uint32_t value) {
+  _internal_set_day_of_year(value);
+  // @@protoc_insertion_point(field_set:Protocol.S_Sleep.day_of_year)
 }
 
 // -------------------------------------------------------------------
@@ -8640,7 +8859,7 @@ inline int32_t S_BedHeal::amount() const {
   return _internal_amount();
 }
 inline void S_BedHeal::_internal_set_amount(int32_t value) {
-
+  
   _impl_.amount_ = value;
 }
 inline void S_BedHeal::set_amount(int32_t value) {
@@ -8664,7 +8883,7 @@ inline uint32_t ResidentStep::id() const {
   return _internal_id();
 }
 inline void ResidentStep::_internal_set_id(uint32_t value) {
-
+  
   _impl_.id_ = value;
 }
 inline void ResidentStep::set_id(uint32_t value) {
@@ -8684,7 +8903,7 @@ inline int32_t ResidentStep::x() const {
   return _internal_x();
 }
 inline void ResidentStep::_internal_set_x(int32_t value) {
-
+  
   _impl_.x_ = value;
 }
 inline void ResidentStep::set_x(int32_t value) {
@@ -8704,7 +8923,7 @@ inline int32_t ResidentStep::y() const {
   return _internal_y();
 }
 inline void ResidentStep::_internal_set_y(int32_t value) {
-
+  
   _impl_.y_ = value;
 }
 inline void ResidentStep::set_y(int32_t value) {
@@ -8724,7 +8943,7 @@ inline int32_t ResidentStep::to_x() const {
   return _internal_to_x();
 }
 inline void ResidentStep::_internal_set_to_x(int32_t value) {
-
+  
   _impl_.to_x_ = value;
 }
 inline void ResidentStep::set_to_x(int32_t value) {
@@ -8744,7 +8963,7 @@ inline int32_t ResidentStep::to_y() const {
   return _internal_to_y();
 }
 inline void ResidentStep::_internal_set_to_y(int32_t value) {
-
+  
   _impl_.to_y_ = value;
 }
 inline void ResidentStep::set_to_y(int32_t value) {
@@ -8764,7 +8983,7 @@ inline ::Protocol::DIR_TYPE ResidentStep::dir() const {
   return _internal_dir();
 }
 inline void ResidentStep::_internal_set_dir(::Protocol::DIR_TYPE value) {
-
+  
   _impl_.dir_ = value;
 }
 inline void ResidentStep::set_dir(::Protocol::DIR_TYPE value) {
@@ -8784,7 +9003,7 @@ inline uint32_t ResidentStep::duration_ms() const {
   return _internal_duration_ms();
 }
 inline void ResidentStep::_internal_set_duration_ms(uint32_t value) {
-
+  
   _impl_.duration_ms_ = value;
 }
 inline void ResidentStep::set_duration_ms(uint32_t value) {
@@ -8804,7 +9023,7 @@ inline uint32_t ResidentStep::elapsed_ms() const {
   return _internal_elapsed_ms();
 }
 inline void ResidentStep::_internal_set_elapsed_ms(uint32_t value) {
-
+  
   _impl_.elapsed_ms_ = value;
 }
 inline void ResidentStep::set_elapsed_ms(uint32_t value) {
@@ -8824,7 +9043,7 @@ inline bool ResidentStep::hidden() const {
   return _internal_hidden();
 }
 inline void ResidentStep::_internal_set_hidden(bool value) {
-
+  
   _impl_.hidden_ = value;
 }
 inline void ResidentStep::set_hidden(bool value) {
@@ -8844,7 +9063,7 @@ inline bool ResidentStep::seated() const {
   return _internal_seated();
 }
 inline void ResidentStep::_internal_set_seated(bool value) {
-
+  
   _impl_.seated_ = value;
 }
 inline void ResidentStep::set_seated(bool value) {
@@ -8864,7 +9083,7 @@ inline bool ResidentStep::sleeping() const {
   return _internal_sleeping();
 }
 inline void ResidentStep::_internal_set_sleeping(bool value) {
-
+  
   _impl_.sleeping_ = value;
 }
 inline void ResidentStep::set_sleeping(bool value) {
@@ -8888,7 +9107,7 @@ inline uint32_t S_ResidentSteps::map_id() const {
   return _internal_map_id();
 }
 inline void S_ResidentSteps::_internal_set_map_id(uint32_t value) {
-
+  
   _impl_.map_id_ = value;
 }
 inline void S_ResidentSteps::set_map_id(uint32_t value) {
@@ -8952,7 +9171,7 @@ inline uint32_t C_ResidentTalk::resident_id() const {
   return _internal_resident_id();
 }
 inline void C_ResidentTalk::_internal_set_resident_id(uint32_t value) {
-
+  
   _impl_.resident_id_ = value;
 }
 inline void C_ResidentTalk::set_resident_id(uint32_t value) {
@@ -8972,7 +9191,7 @@ inline bool C_ResidentTalk::close() const {
   return _internal_close();
 }
 inline void C_ResidentTalk::_internal_set_close(bool value) {
-
+  
   _impl_.close_ = value;
 }
 inline void C_ResidentTalk::set_close(bool value) {
@@ -8996,7 +9215,7 @@ inline uint32_t S_ResidentTalk::resident_id() const {
   return _internal_resident_id();
 }
 inline void S_ResidentTalk::_internal_set_resident_id(uint32_t value) {
-
+  
   _impl_.resident_id_ = value;
 }
 inline void S_ResidentTalk::set_resident_id(uint32_t value) {
@@ -9016,7 +9235,7 @@ inline bool S_ResidentTalk::active() const {
   return _internal_active();
 }
 inline void S_ResidentTalk::_internal_set_active(bool value) {
-
+  
   _impl_.active_ = value;
 }
 inline void S_ResidentTalk::set_active(bool value) {
@@ -9036,7 +9255,7 @@ inline bool S_ResidentTalk::busy() const {
   return _internal_busy();
 }
 inline void S_ResidentTalk::_internal_set_busy(bool value) {
-
+  
   _impl_.busy_ = value;
 }
 inline void S_ResidentTalk::set_busy(bool value) {
@@ -9060,7 +9279,7 @@ inline uint32_t S_HomeDoor::elapsed_ms() const {
   return _internal_elapsed_ms();
 }
 inline void S_HomeDoor::_internal_set_elapsed_ms(uint32_t value) {
-
+  
   _impl_.elapsed_ms_ = value;
 }
 inline void S_HomeDoor::set_elapsed_ms(uint32_t value) {
@@ -9084,7 +9303,7 @@ inline uint64_t C_ArcadePlay::request_id() const {
   return _internal_request_id();
 }
 inline void C_ArcadePlay::_internal_set_request_id(uint64_t value) {
-
+  
   _impl_.request_id_ = value;
 }
 inline void C_ArcadePlay::set_request_id(uint64_t value) {
@@ -9104,7 +9323,7 @@ inline uint32_t C_ArcadePlay::round() const {
   return _internal_round();
 }
 inline void C_ArcadePlay::_internal_set_round(uint32_t value) {
-
+  
   _impl_.round_ = value;
 }
 inline void C_ArcadePlay::set_round(uint32_t value) {
@@ -9124,7 +9343,7 @@ inline ::Protocol::ArcadeHand C_ArcadePlay::hand() const {
   return _internal_hand();
 }
 inline void C_ArcadePlay::_internal_set_hand(::Protocol::ArcadeHand value) {
-
+  
   _impl_.hand_ = value;
 }
 inline void C_ArcadePlay::set_hand(::Protocol::ArcadeHand value) {
@@ -9148,7 +9367,7 @@ inline uint64_t S_ArcadePlay::request_id() const {
   return _internal_request_id();
 }
 inline void S_ArcadePlay::_internal_set_request_id(uint64_t value) {
-
+  
   _impl_.request_id_ = value;
 }
 inline void S_ArcadePlay::set_request_id(uint64_t value) {
@@ -9168,7 +9387,7 @@ inline bool S_ArcadePlay::success() const {
   return _internal_success();
 }
 inline void S_ArcadePlay::_internal_set_success(bool value) {
-
+  
   _impl_.success_ = value;
 }
 inline void S_ArcadePlay::set_success(bool value) {
@@ -9188,7 +9407,7 @@ inline int32_t S_ArcadePlay::money() const {
   return _internal_money();
 }
 inline void S_ArcadePlay::_internal_set_money(int32_t value) {
-
+  
   _impl_.money_ = value;
 }
 inline void S_ArcadePlay::set_money(int32_t value) {
@@ -9208,7 +9427,7 @@ inline uint32_t S_ArcadePlay::round() const {
   return _internal_round();
 }
 inline void S_ArcadePlay::_internal_set_round(uint32_t value) {
-
+  
   _impl_.round_ = value;
 }
 inline void S_ArcadePlay::set_round(uint32_t value) {
@@ -9228,7 +9447,7 @@ inline ::Protocol::ArcadeHand S_ArcadePlay::cpu_hand() const {
   return _internal_cpu_hand();
 }
 inline void S_ArcadePlay::_internal_set_cpu_hand(::Protocol::ArcadeHand value) {
-
+  
   _impl_.cpu_hand_ = value;
 }
 inline void S_ArcadePlay::set_cpu_hand(::Protocol::ArcadeHand value) {
@@ -9248,7 +9467,7 @@ inline uint32_t S_ArcadePlay::wins() const {
   return _internal_wins();
 }
 inline void S_ArcadePlay::_internal_set_wins(uint32_t value) {
-
+  
   _impl_.wins_ = value;
 }
 inline void S_ArcadePlay::set_wins(uint32_t value) {
@@ -9268,7 +9487,7 @@ inline uint32_t S_ArcadePlay::losses() const {
   return _internal_losses();
 }
 inline void S_ArcadePlay::_internal_set_losses(uint32_t value) {
-
+  
   _impl_.losses_ = value;
 }
 inline void S_ArcadePlay::set_losses(uint32_t value) {
@@ -9288,7 +9507,7 @@ inline int32_t S_ArcadePlay::reward() const {
   return _internal_reward();
 }
 inline void S_ArcadePlay::_internal_set_reward(int32_t value) {
-
+  
   _impl_.reward_ = value;
 }
 inline void S_ArcadePlay::set_reward(int32_t value) {
@@ -9312,7 +9531,7 @@ inline uint64_t S_MonsterReward::player_id() const {
   return _internal_player_id();
 }
 inline void S_MonsterReward::_internal_set_player_id(uint64_t value) {
-
+  
   _impl_.player_id_ = value;
 }
 inline void S_MonsterReward::set_player_id(uint64_t value) {
@@ -9332,7 +9551,7 @@ inline uint32_t S_MonsterReward::experience() const {
   return _internal_experience();
 }
 inline void S_MonsterReward::_internal_set_experience(uint32_t value) {
-
+  
   _impl_.experience_ = value;
 }
 inline void S_MonsterReward::set_experience(uint32_t value) {
@@ -9352,7 +9571,7 @@ inline int32_t S_MonsterReward::money() const {
   return _internal_money();
 }
 inline void S_MonsterReward::_internal_set_money(int32_t value) {
-
+  
   _impl_.money_ = value;
 }
 inline void S_MonsterReward::set_money(int32_t value) {
@@ -9376,7 +9595,7 @@ inline uint64_t S_LevelUp::player_id() const {
   return _internal_player_id();
 }
 inline void S_LevelUp::_internal_set_player_id(uint64_t value) {
-
+  
   _impl_.player_id_ = value;
 }
 inline void S_LevelUp::set_player_id(uint64_t value) {
@@ -9396,7 +9615,7 @@ inline uint32_t S_LevelUp::level() const {
   return _internal_level();
 }
 inline void S_LevelUp::_internal_set_level(uint32_t value) {
-
+  
   _impl_.level_ = value;
 }
 inline void S_LevelUp::set_level(uint32_t value) {
@@ -9509,7 +9728,7 @@ inline uint64_t S_Equipment::player_id() const {
   return _internal_player_id();
 }
 inline void S_Equipment::_internal_set_player_id(uint64_t value) {
-
+  
   _impl_.player_id_ = value;
 }
 inline void S_Equipment::set_player_id(uint64_t value) {
@@ -9529,7 +9748,7 @@ inline ::Protocol::GearItem S_Equipment::weapon() const {
   return _internal_weapon();
 }
 inline void S_Equipment::_internal_set_weapon(::Protocol::GearItem value) {
-
+  
   _impl_.weapon_ = value;
 }
 inline void S_Equipment::set_weapon(::Protocol::GearItem value) {
@@ -9549,7 +9768,7 @@ inline ::Protocol::GearItem S_Equipment::armor() const {
   return _internal_armor();
 }
 inline void S_Equipment::_internal_set_armor(::Protocol::GearItem value) {
-
+  
   _impl_.armor_ = value;
 }
 inline void S_Equipment::set_armor(::Protocol::GearItem value) {
@@ -9569,7 +9788,7 @@ inline int32_t S_Equipment::attack() const {
   return _internal_attack();
 }
 inline void S_Equipment::_internal_set_attack(int32_t value) {
-
+  
   _impl_.attack_ = value;
 }
 inline void S_Equipment::set_attack(int32_t value) {
@@ -9589,7 +9808,7 @@ inline int32_t S_Equipment::defence() const {
   return _internal_defence();
 }
 inline void S_Equipment::_internal_set_defence(int32_t value) {
-
+  
   _impl_.defence_ = value;
 }
 inline void S_Equipment::set_defence(int32_t value) {
@@ -9613,7 +9832,7 @@ inline uint32_t C_Skill::skill() const {
   return _internal_skill();
 }
 inline void C_Skill::_internal_set_skill(uint32_t value) {
-
+  
   _impl_.skill_ = value;
 }
 inline void C_Skill::set_skill(uint32_t value) {
@@ -9633,7 +9852,7 @@ inline bool C_Skill::upgrade() const {
   return _internal_upgrade();
 }
 inline void C_Skill::_internal_set_upgrade(bool value) {
-
+  
   _impl_.upgrade_ = value;
 }
 inline void C_Skill::set_upgrade(bool value) {
@@ -9653,7 +9872,7 @@ inline ::Protocol::DIR_TYPE C_Skill::dir() const {
   return _internal_dir();
 }
 inline void C_Skill::_internal_set_dir(::Protocol::DIR_TYPE value) {
-
+  
   _impl_.dir_ = value;
 }
 inline void C_Skill::set_dir(::Protocol::DIR_TYPE value) {
@@ -9677,7 +9896,7 @@ inline int32_t S_SkillState::mp() const {
   return _internal_mp();
 }
 inline void S_SkillState::_internal_set_mp(int32_t value) {
-
+  
   _impl_.mp_ = value;
 }
 inline void S_SkillState::set_mp(int32_t value) {
@@ -9791,7 +10010,7 @@ inline int32_t S_SkillState::points() const {
   return _internal_points();
 }
 inline void S_SkillState::_internal_set_points(int32_t value) {
-
+  
   _impl_.points_ = value;
 }
 inline void S_SkillState::set_points(int32_t value) {
@@ -9811,7 +10030,7 @@ inline bool S_SkillState::save_unavailable() const {
   return _internal_save_unavailable();
 }
 inline void S_SkillState::_internal_set_save_unavailable(bool value) {
-
+  
   _impl_.save_unavailable_ = value;
 }
 inline void S_SkillState::set_save_unavailable(bool value) {
@@ -9835,7 +10054,7 @@ inline uint32_t SkillProgress::version() const {
   return _internal_version();
 }
 inline void SkillProgress::_internal_set_version(uint32_t value) {
-
+  
   _impl_.version_ = value;
 }
 inline void SkillProgress::set_version(uint32_t value) {
@@ -9855,7 +10074,7 @@ inline uint32_t SkillProgress::experience() const {
   return _internal_experience();
 }
 inline void SkillProgress::_internal_set_experience(uint32_t value) {
-
+  
   _impl_.experience_ = value;
 }
 inline void SkillProgress::set_experience(uint32_t value) {
@@ -10265,7 +10484,7 @@ inline uint64_t S_SkillCast::player_id() const {
   return _internal_player_id();
 }
 inline void S_SkillCast::_internal_set_player_id(uint64_t value) {
-
+  
   _impl_.player_id_ = value;
 }
 inline void S_SkillCast::set_player_id(uint64_t value) {
@@ -10285,7 +10504,7 @@ inline uint32_t S_SkillCast::skill() const {
   return _internal_skill();
 }
 inline void S_SkillCast::_internal_set_skill(uint32_t value) {
-
+  
   _impl_.skill_ = value;
 }
 inline void S_SkillCast::set_skill(uint32_t value) {
@@ -10305,7 +10524,7 @@ inline ::Protocol::DIR_TYPE S_SkillCast::dir() const {
   return _internal_dir();
 }
 inline void S_SkillCast::_internal_set_dir(::Protocol::DIR_TYPE value) {
-
+  
   _impl_.dir_ = value;
 }
 inline void S_SkillCast::set_dir(::Protocol::DIR_TYPE value) {
@@ -10325,7 +10544,7 @@ inline uint32_t S_SkillCast::duration_ms() const {
   return _internal_duration_ms();
 }
 inline void S_SkillCast::_internal_set_duration_ms(uint32_t value) {
-
+  
   _impl_.duration_ms_ = value;
 }
 inline void S_SkillCast::set_duration_ms(uint32_t value) {

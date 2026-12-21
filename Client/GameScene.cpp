@@ -41,8 +41,8 @@ struct GameScene::DebugGrid
 	static constexpr int PanelLeft = 172;
 	static constexpr int PanelWidth = 350;
 	static constexpr int StatsHeight = 42;
-	static constexpr int PanelHeight = 97;
-	enum class Change { Adjust, Preset, Reset, Weather };
+	static constexpr int PanelHeight = 122;
+	enum class Change { Adjust, Preset, Reset, Weather, Day, Season };
 	struct Control
 	{
 		int x, y, width;
@@ -64,9 +64,16 @@ struct GameScene::DebugGrid
 		{ 44, 70, 36, L"자동", Change::Weather, Protocol::WEATHER_AUTO },
 		{ 84, 70, 36, L"맑음", Change::Weather, Protocol::WEATHER_CLEAR },
 		{ 124, 70, 29, L"비", Change::Weather, Protocol::WEATHER_RAIN },
+		{ 157, 70, 29, L"눈", Change::Weather, Protocol::WEATHER_SNOW },
 		{ 223, 70, 36, L"06시", Change::Preset, 6 * 60 },
 		{ 263, 70, 36, L"19시", Change::Preset, 19 * 60 },
 		{ 303, 70, 38, L"23시", Change::Preset, 23 * 60 },
+		{ 91, 95, 40, L"-1일", Change::Day, -1 },
+		{ 135, 95, 40, L"+1일", Change::Day, 1 },
+		{ 179, 95, 37, L"봄", Change::Season, int(Seasons::Season::Spring) },
+		{ 220, 95, 38, L"여름", Change::Season, int(Seasons::Season::Summer) },
+		{ 262, 95, 37, L"가을", Change::Season, int(Seasons::Season::Autumn) },
+		{ 303, 95, 38, L"겨울", Change::Season, int(Seasons::Season::Winter) },
 	};
 	int controlsTop = -1; // Hit-test exactly where the last frame drew the panel.
 
@@ -94,10 +101,17 @@ struct GameScene::DebugGrid
 		Protocol::C_DebugWorld pkt;
 		switch (button->change)
 		{
-		case Change::Adjust: pkt.set_minute_of_day((Minute() + button->value + 1440) % 1440); break;
+		case Change::Adjust: pkt.set_minute_delta(button->value); break;
 		case Change::Preset: pkt.set_minute_of_day(button->value); break;
 		case Change::Reset: pkt.set_reset_time(true); break;
 		case Change::Weather: pkt.set_weather(static_cast<Protocol::DebugWeather>(button->value)); break;
+		case Change::Day:
+		{
+			constexpr int days = Seasons::DaysPerYear;
+			pkt.set_day_of_year((int(DayClock::DayOfYear()) + days + button->value) % days);
+			break;
+		}
+		case Change::Season: pkt.set_day_of_year(button->value * Seasons::DaysPerSeason); break;
 		}
 		GET(NetMgr)->RegisterPacket(ClientPacketHandler::MakeSendBuffer(pkt, C_DebugWorld));
 	}
@@ -219,13 +233,14 @@ struct GameScene::DebugGrid
 		{
 			::MoveToEx(dc, left + 9, top + 40, nullptr);
 			::LineTo(dc, left + PanelWidth - 9, top + 40);
-			::MoveToEx(dc, left + 161, top + 72, nullptr);
-			::LineTo(dc, left + 161, top + 89);
+			::MoveToEx(dc, left + 190, top + 72, nullptr);
+			::LineTo(dc, left + 190, top + 89);
 
 			// Use acknowledged values so all clients show the same active settings.
 			const int minute = Minute();
 			const bool manual = DayClock::DebugTimeActive();
 			const auto weather = DayClock::DebugWeather();
+			const auto day = DayClock::DayOfYear();
 			const auto* hover = Hovered(top);
 			const auto brush = static_cast<HBRUSH>(::GetStockObject(DC_BRUSH));
 			auto label = [&](RECT rect, const wchar_t* value, COLORREF color)
@@ -237,11 +252,15 @@ struct GameScene::DebugGrid
 			const auto clock = std::format(L"{:02}:{:02}", minute / 60, minute % 60);
 			label({ left + 42, top + 45, left + 86, top + 66 }, clock.c_str(), manual ? gold : ivory);
 			label({ left + 8, top + 70, left + 38, top + 91 }, L"날씨", beige);
-			label({ left + 165, top + 70, left + 219, top + 91 }, L"바로가기", beige);
+			label({ left + 192, top + 70, left + 222, top + 91 }, L"시각", beige);
+			label({ left + 8, top + 95, left + 38, top + 116 }, L"계절", beige);
+			const auto date = std::format(L"{}일째", day % Seasons::DaysPerSeason + 1);
+			label({ left + 42, top + 95, left + 86, top + 116 }, date.c_str(), manual ? gold : ivory);
 			for (const auto& button : Controls)
 			{
 				const bool active = (button.change == Change::Reset && !manual) ||
 					(button.change == Change::Preset && manual && button.value == minute) ||
+					(button.change == Change::Season && unsigned(button.value) == day / Seasons::DaysPerSeason) ||
 					(button.change == Change::Weather && unsigned(button.value) == weather);
 				const bool hot = hover == &button;
 				const RECT r = button.Bounds(top);
@@ -361,13 +380,13 @@ void GameScene::Render(HDC hdc)
 
 	const auto weather = Weather::At(DayClock::WorldMillis(), DayClock::DebugWeather());
 	const double hour = weather.timeMs ? DayClock::HourAt(weather.timeMs) : 12.;
-	const bool raining = weather.intensity > .02f;
+	const bool raining = !weather.snow && weather.intensity > .02f;
 	// Residents visiting their homes stay dry. Only the view outside uses the street weather.
 	if (_mapId == VillageMap::Neuti95Id || _mapId == VillageMap::HillVillageId)
 		for (const auto& [id, person] : _residents)
 			person->SetRaining(raining);
 	if (_streetView) _streetView->SetRaining(raining);
-	_rainSound.Update(weather.intensity, VillageMap::IsInterior(_mapId));
+	_rainSound.Update(weather.snow ? 0.f : weather.intensity, VillageMap::IsInterior(_mapId));
 	if (_lighting) _lighting->Begin(hour, weather);
 	RenderWorld(hdc, _lighting.get());
 	if (_arcade.IsOpen())
@@ -386,7 +405,7 @@ void GameScene::Render(HDC hdc)
 	auto* owner = QuickSlotPlayer();
 	if (owner) _quickSlots.Render(hdc, *owner);
 	if (GET(SceneMgr)->GetMyPlayer() && !_progressUnavailable && !_quickSlots.SaveUnavailable())
-		DrawDayClock(hdc, hour, raining);
+		DrawDayClock(hdc, hour, raining, weather.snow && weather.intensity > .02f);
 	if (_mapId == VillageMap::HeroHomeId)
 	{
 		if (_sleep) RenderSleep(hdc);

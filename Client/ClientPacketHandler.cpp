@@ -151,7 +151,8 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 		constexpr int32 size = sizeof(PacketHeader);
 		if (len >= size && pkt.ParseFromArray(buffer + size, len - size) && pkt.world_ms() &&
 			Protocol::DebugWeather_IsValid(pkt.weather()))
-			DayClock::Sync(pkt.world_ms(), pkt.debug_time(), pkt.weather());
+			DayClock::Sync(pkt.world_ms(), pkt.has_day_of_year() ? pkt.day_of_year() : Seasons::SummerStart,
+				pkt.debug_time(), pkt.weather());
 		break;
 	}
 	case S_Sleep:
@@ -162,7 +163,7 @@ void ClientPacketHandler::HandlePacket(ServerSessionRef session, BYTE* buffer, i
 		if (scene && len >= size && pkt.ParseFromArray(buffer + size, len - size))
 		{
 			if (pkt.world_ms())
-				DayClock::Sync(pkt.world_ms());
+				DayClock::Sync(pkt.world_ms(), pkt.has_day_of_year() ? pkt.day_of_year() : DayClock::DayOfYearAt(pkt.world_ms()));
 			if (scene->GetMapId() == VillageMap::HeroHomeId)
 				scene->OnSleep(pkt.duration_ms(), pkt.morning());
 		}
@@ -205,7 +206,8 @@ void ClientPacketHandler::Handle_S_MyPlayer(ServerSessionRef session, BYTE* buff
 	if (myPlayer && myPlayer->info.objectid() != info.objectid())
 		return;
 
-	DayClock::Sync(pkt.server_unix_ms(), pkt.debug_time(), pkt.weather());
+	DayClock::Sync(pkt.server_unix_ms(), pkt.has_day_of_year() ? pkt.day_of_year() : Seasons::SummerStart,
+		pkt.debug_time(), pkt.weather());
 	scene->LoadMap(map, pkt.revived(), pkt.experience_lost());
 	if (!myPlayer)
 	{

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Seasons.h"
 #include <chrono>
 #include <cstdint>
 
@@ -38,6 +39,7 @@ namespace DayClock
 		struct Anchor
 		{
 			std::uint64_t serverMs = 0;
+			unsigned dayOfYear = Seasons::SummerStart;
 			bool debugTime = false;
 			unsigned weather = 0;
 			std::chrono::steady_clock::time_point received;
@@ -51,17 +53,33 @@ namespace DayClock
 		}
 	}
 
-	inline void Sync(std::uint64_t serverUnixMs)
+	inline unsigned DayOfYearAt(std::uint64_t worldMs)
+	{
+		const auto& anchor = Detail::LastSync();
+		if (!anchor.serverMs || !worldMs)
+			return Seasons::SummerStart;
+		return Seasons::DayFrom(worldMs / DayMs, anchor.serverMs / DayMs, anchor.dayOfYear);
+	}
+
+	inline Seasons::Season SeasonAt(std::uint64_t worldMs)
+	{
+		return Seasons::At(DayOfYearAt(worldMs));
+	}
+
+	// The calendar is anchored to the server snapshot, including a skipped
+	// night. Between packets the date advances at each world midnight.
+	inline void Sync(std::uint64_t serverUnixMs, unsigned dayOfYear)
 	{
 		auto& anchor = Detail::LastSync();
 		anchor.serverMs = serverUnixMs;
+		anchor.dayOfYear = dayOfYear < Seasons::DaysPerYear ? dayOfYear : Seasons::SummerStart;
 		anchor.received = std::chrono::steady_clock::now();
 	}
 
 	// A bed wake-up corrects the clock without changing the debug controls.
-	inline void Sync(std::uint64_t serverUnixMs, bool debugTime, unsigned weather)
+	inline void Sync(std::uint64_t serverUnixMs, unsigned dayOfYear, bool debugTime, unsigned weather)
 	{
-		Sync(serverUnixMs);
+		Sync(serverUnixMs, dayOfYear);
 		Detail::LastSync().debugTime = debugTime;
 		Detail::LastSync().weather = weather;
 	}
@@ -78,6 +96,10 @@ namespace DayClock
 		const auto elapsed = duration_cast<milliseconds>(steady_clock::now() - anchor.received).count();
 		return anchor.serverMs + static_cast<std::uint64_t>(elapsed);
 	}
+
+	inline unsigned DayOfYear() { return DayOfYearAt(WorldMillis()); }
+	inline Seasons::Season CurrentSeason() { return Seasons::At(DayOfYear()); }
+	inline unsigned SeasonDay() { return DayOfYear() % Seasons::DaysPerSeason + 1; }
 
 	inline double Hour()
 	{

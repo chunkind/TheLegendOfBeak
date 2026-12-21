@@ -29,7 +29,7 @@ namespace VillageMap
 	constexpr Id FirstHillHome = 21, LastHillHome = 30;
 	constexpr Id HillBarberId = 31, HillMarketId = 32, HillStationeryId = 33, HillArcadeId = 34;
 	constexpr Id OldHouseFirstId = 35, OldHouseSecondId = 36, OldHouseRoofId = 37;
-	constexpr Id HeroHomeId = 38; // Hari lives in the room on the radio house roof.
+	constexpr Id HeroHomeId = 38; // The player lives in the room on the radio house roof.
 	constexpr Id StreetViewMaps[]{ OldHouseRoofId, HeroHomeId };
 	constexpr bool HasStreetView(Id id)
 	{
@@ -168,6 +168,7 @@ namespace VillageMap
 	{
 		constexpr auto Town = L"Sprite\\NPC\\Neuti95\\neuti95_cast.bmp";
 		constexpr auto Sleepers = L"Sprite\\NPC\\Neuti95\\town_sleepers.bmp";
+		constexpr auto Outfits = L"Sprite\\NPC\\Neuti95\\town_outfits.bmp";
 		constexpr auto Umbrellas = L"Sprite\\NPC\\Neuti95\\town_umbrellas.bmp";
 		constexpr auto Shadows = L"Sprite\\NPC\\Neuti95\\neuti95_shadows.bmp";
 		constexpr auto Shop = L"Sprite\\NPC\\Neuti95\\neuti95_shop.bmp";

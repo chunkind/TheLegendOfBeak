@@ -112,6 +112,9 @@
     <ClInclude Include="..\Common\DayClock.h">
       <Filter>src\99. Headers</Filter>
     </ClInclude>
+    <ClInclude Include="..\Common\Seasons.h">
+      <Filter>src\99. Headers</Filter>
+    </ClInclude>
     <ClInclude Include="..\Common\ResidentHomes.h">
       <Filter>src\99. Headers</Filter>
     </ClInclude>
@@ -140,6 +143,9 @@
       <Filter>src\02. Scene\Game</Filter>
     </ClInclude>
     <ClInclude Include="DayLighting.h">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClInclude>
+    <ClInclude Include="SeasonScenery.h">
       <Filter>src\02. Scene\Game</Filter>
     </ClInclude>
     <ClInclude Include="Weather.h">
@@ -367,6 +373,9 @@
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>
     <ClCompile Include="DayLighting.cpp">
+      <Filter>src\02. Scene\Game</Filter>
+    </ClCompile>
+    <ClCompile Include="SeasonScenery.cpp">
       <Filter>src\02. Scene\Game</Filter>
     </ClCompile>
     <ClCompile Include="Rain.cpp">

@@ -7,7 +7,7 @@
 
 namespace
 {
-	// The umbrella and bedding sheets pack both street casts in dialogue ID order.
+	// The outfit, umbrella and bedding sheets pack both street casts in dialogue ID order.
 	int StreetColumn(uint32 id)
 	{
 		int column = 0;
@@ -124,6 +124,7 @@ void TownResident::Apply(const Protocol::ResidentStep& step)
 	_dir = _seated ? DIR_DOWN : step.dir();
 	_duration = step.duration_ms();
 	_start = ::GetTickCount64() - step.elapsed_ms();
+	RefreshOutfit();
 	UpdatePose();
 }
 
@@ -159,8 +160,44 @@ void TownResident::Tick()
 	SpriteActor::Tick();
 	if (_sleeping)
 		UpdateSleepPose();
-	else if (_duration)
+	else if (!IsPlacementHidden() && (RefreshOutfit() || _duration))
 		UpdatePose();
+}
+
+bool TownResident::RefreshOutfit()
+{
+	if (_fixed || _ball || !ResidentHomes::House(_id))
+		return false;
+
+	using Seasons::Season;
+	const auto season = DayClock::CurrentSeason();
+	if (_outfit == season)
+		return false;
+	_outfit = season;
+	if (season == Season::Summer)
+	{
+		_portrait = _frames[DIR_DOWN][0];
+		return true;
+	}
+
+	// Use the same walk cycle and grip positions in town, at home and in street views.
+	// The original summer sheets remain the source of all other poses.
+	const int column = StreetColumn(_id);
+	const int block = season == Season::Spring ? 0 : season == Season::Autumn ? 1 : 2;
+	auto* res = GET(ResMgr);
+	auto* sheet = res->LoadTexture(L"TownOutfits", VillageMap::Art::Outfits);
+	int row = block * 12;
+	for (Dir dir : { DIR_DOWN, DIR_LEFT, DIR_RIGHT, DIR_UP })
+	{
+		for (auto& frame : _outfitFrames[dir])
+		{
+			frame = res->CreateSprite(std::format(L"TownOutfit_{}_{}", _id, row),
+				sheet, column * 32, row * 64, 32, 64);
+			++row;
+		}
+	}
+	_portrait = _outfitFrames[DIR_DOWN][0];
+	return true;
 }
 
 void TownResident::UpdateSleepPose()
@@ -195,7 +232,7 @@ void TownResident::UpdatePose()
 		constexpr int stride[] = { 0, 1, 0, 2 };
 		frame = _ball ? static_cast<int>((elapsed / 55) % 3) : stride[static_cast<int>(t * 4) % 4];
 	}
-	SetSprite(_frames[_dir][frame]);
+	SetSprite(_outfit == Seasons::Season::Summer ? _frames[_dir][frame] : _outfitFrames[_dir][frame]);
 	if (HasUmbrella())
 	{
 		_umbrella.SetPos(_pos);

@@ -1,5 +1,6 @@
 #pragma once
 #include "SpriteActor.h"
+#include "../Common/Seasons.h"
 #include <optional>
 #include <utility>
 
@@ -30,6 +31,7 @@ public:
 private:
 	void UpdatePose();
 	void UpdateSleepPose();
+	bool RefreshOutfit();
 
 	const uint32 _id;
 	const bool _ball, _fixed;
@@ -42,6 +44,8 @@ private:
 	Sprite* _rainFrames[4][3] = {};
 	Sprite* _portrait = nullptr;
 	Sprite* _frames[4][3] = {};
+	Sprite* _outfitFrames[4][3] = {};
+	Seasons::Season _outfit = Seasons::Season::Summer;
 	Vec2Int _from, _to;
 	Dir _dir = DIR_DOWN;
 	uint64 _start = 0;

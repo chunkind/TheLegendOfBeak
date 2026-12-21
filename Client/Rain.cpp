@@ -1,6 +1,7 @@
 #include "pch.h"
 #include "DayLighting.h"
 #include <algorithm>
+#include <cmath>
 
 namespace
 {
@@ -22,6 +23,70 @@ namespace
 		const DWORD redBlue = (pixel & rb) * keep + (tint & rb) * alpha;
 		const DWORD green = (pixel & g) * keep + (tint & g) * alpha;
 		pixel = ((redBlue >> 8) & rb) | ((green >> 8) & g);
+	}
+}
+
+// Petals, dry leaves and snow drift in world space. The same clock and
+// world origin also place them behind the rooftop room's window cutout.
+void DayLighting::DrawWeather(RECT view, const VillageMap::MapInfo& map, Vec2Int offset)
+{
+	const int width = view.right - view.left, height = view.bottom - view.top;
+	const int left = view.left + offset.x, top = view.top + offset.y;
+	const bool snow = _weather.snow && _weather.intensity > 0;
+	if (!snow && _weather.intensity > 0) DrawRain(view, map, offset);
+	if (!snow && !_scenery.Drifting()) return;
+	const bool autumn = DayClock::SeasonAt(_weather.timeMs) == Seasons::Season::Autumn;
+	const int patch = snow ? 36 : autumn ? 135 : 117;
+	auto dot = [&](int x, int y, DWORD color, int alpha) {
+		if (unsigned(x) < unsigned(width) && unsigned(y) < unsigned(height))
+			Blend(_canvas.pixels[y * GWinSizeX + x], color, alpha);
+	};
+	for (int sy = top / patch - 2; sy <= (top + height + 190) / patch + 1; ++sy)
+	for (int sx = left / patch - 3; sx <= (left + width) / patch + 2; ++sx)
+	{
+		const unsigned seed = Scatter(unsigned(sx)*379u + unsigned(sy)*7907u);
+		const unsigned duration = (snow ? 2700 : 3800) + seed % 2200;
+		const auto time = _weather.timeMs + seed;
+		const unsigned cycle = Scatter(seed + unsigned(time / duration));
+		const float age = float(time % duration) / duration;
+		const float density = snow ? std::clamp((_weather.intensity - (seed & 255) / 300.f) * 5.f, 0.f, 1.f) : 1.f;
+		if (density <= 0) continue;
+		const int y = sy*patch + int((cycle >> 12) % patch) - top - int((1-age)*174);
+		if (y < -4 || y > height+4) continue;
+		const float wind = std::sin(age*8.f + (seed & 63));
+		const int x = sx*patch + int(cycle % patch) - left + int(age*50 + wind*(snow ? 8 : 23));
+		const int alpha = int((snow ? 216 : 224) * density * (std::min)({1.f, age*8, (1-age)*8}));
+		if (snow)
+		{
+			dot(x, y, 0xffffff, alpha);
+			if (seed & 4)
+			{
+				dot(x+1, y, 0xffffff, alpha);
+				dot(x, y+1, 0xe6edf3, alpha);
+				dot(x+1, y+1, 0xffffff, alpha/2);
+			}
+			if ((seed & 7) == 7)
+			{
+				dot(x, y-1, 0xffffff, alpha/2);
+				dot(x-1, y, 0xffffff, alpha/2);
+			}
+		}
+		else
+		{
+			const int tilt = wind > 0 ? 1 : -1;
+			const DWORD pale = autumn ? 0xffd57b : 0xfff6e3;
+			const DWORD color = autumn ? (seed & 1 ? 0xe86d3b : 0xffb744) : 0xffbdcc;
+			dot(x, y+1, autumn ? 0xb74332 : 0xd47c75, alpha);
+			dot(x, y, pale, alpha);
+			dot(x+1, y, color, alpha);
+			dot(x+tilt, y-1, pale, alpha);
+			if (std::abs(wind) > .35f)
+			{
+				dot(x-1, y, color, alpha);
+				dot(x+tilt*2, y-1, color, alpha);
+				dot(x+1, y+1, color, alpha);
+			}
+		}
 	}
 }
 

@@ -99,6 +99,8 @@ void Scene::RenderWorld(HDC hdc, DayLighting* light)
 			if (light && light->AtHome())
 				light->AfterHomeActor(hdc, actor);
 		}
+		if (light && layer == LAYER_BACKGROUND)
+			light->AfterGround(hdc);
 	}
 }
 

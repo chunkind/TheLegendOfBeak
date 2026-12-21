@@ -193,6 +193,7 @@
     <ClInclude Include="Monster.h" />
     <ClInclude Include="..\Common\VillageMap.h" />
     <ClInclude Include="..\Common\DayClock.h" />
+    <ClInclude Include="..\Common\Seasons.h" />
     <ClInclude Include="WorldClock.h" />
     <ClInclude Include="..\Common\ResidentHomes.h" />
     <ClInclude Include="pch.h" />

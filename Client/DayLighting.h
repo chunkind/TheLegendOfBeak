@@ -1,6 +1,7 @@
 #pragma once
 #include "../Common/VillageMap.h"
 #include "Weather.h"
+#include "SeasonScenery.h"
 #include <map>
 #include <vector>
 
@@ -19,6 +20,7 @@ public:
 	void Forget(Actor* actor);
 	bool AtHome() const { return _window && _active; }
 	void AfterHomeActor(HDC dc, Actor* actor);
+	void AfterGround(HDC dc);
 	void Finish(HDC dc);
 
 private:
@@ -53,15 +55,17 @@ private:
 		std::vector<DWORD> mask;
 		std::vector<Bulb> bulbs;
 	};
-	struct Source { SpriteActor* actor; const Sheet* sheet; };
+	struct Source { SpriteActor* actor; const Sheet* sheet; Sprite* base; };
 
 	void LoadSheet(const std::wstring& key, const std::wstring& name);
 	const Lights& LightsFor(Sprite* frame, const Sheet& sheet);
 	void Illuminate();
 	void Glow(int x, int y, int radius, int strength, bool ground);
 	void CaptureWindow(HDC dc);
+	void DrawWeather(RECT view, const VillageMap::MapInfo& map, Vec2Int offset);
 	void DrawRain(RECT view, const VillageMap::MapInfo& map, Vec2Int offset);
 	const VillageMap::MapInfo& _map;
+	SeasonScenery _scenery;
 	Weather::Sample _weather;
 	Vec2Int _streetOrigin{};
 	struct OutdoorPixel { int offset; DWORD original, outside; };

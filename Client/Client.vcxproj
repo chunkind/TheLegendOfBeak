@@ -160,6 +160,7 @@
     <ClInclude Include="GameScene.h" />
     <ClInclude Include="DayClockHud.h" />
     <ClInclude Include="DayLighting.h" />
+    <ClInclude Include="SeasonScenery.h" />
     <ClInclude Include="Weather.h" />
     <ClInclude Include="RainSound.h" />
     <ClInclude Include="TownResident.h" />
@@ -193,6 +194,7 @@
     <ClInclude Include="Panel.h" />
     <ClInclude Include="..\Common\VillageMap.h" />
     <ClInclude Include="..\Common\DayClock.h" />
+    <ClInclude Include="..\Common\Seasons.h" />
     <ClInclude Include="..\Common\ResidentHomes.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Player.h" />
@@ -244,6 +246,7 @@
     <ClCompile Include="GameScene.cpp" />
     <ClCompile Include="DayClockHud.cpp" />
     <ClCompile Include="DayLighting.cpp" />
+    <ClCompile Include="SeasonScenery.cpp" />
     <ClCompile Include="Rain.cpp" />
     <ClCompile Include="RainSound.cpp" />
     <ClCompile Include="TownResident.cpp" />

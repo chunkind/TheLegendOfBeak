@@ -28,6 +28,7 @@ enum DebugWeather
 	WEATHER_AUTO = 0;
 	WEATHER_CLEAR = 1;
 	WEATHER_RAIN = 2;
+	WEATHER_SNOW = 3;
 }
 
 message C_DebugWorld
@@ -35,6 +36,8 @@ message C_DebugWorld
 	optional uint32 minute_of_day = 1; // 0..1439, including midnight.
 	bool reset_time = 2;
 	optional DebugWeather weather = 3;
+	optional uint32 day_of_year = 4; // 0..27, starting with spring.
+	optional sint32 minute_delta = 5; // Relative controls may cross midnight.
 }
 
 message S_DebugWorld
@@ -42,6 +45,7 @@ message S_DebugWorld
 	uint64 world_ms = 1;
 	bool debug_time = 2;
 	DebugWeather weather = 3;
+	optional uint32 day_of_year = 4;
 }
 
 message S_MyPlayer
@@ -54,6 +58,7 @@ message S_MyPlayer
 	uint64 server_unix_ms = 6; // Server world time including completed nights.
 	bool debug_time = 7;
 	DebugWeather weather = 8;
+	optional uint32 day_of_year = 9;
 }
 
 message S_AddObject
@@ -146,6 +151,7 @@ message S_Sleep
 	uint32 duration_ms = 1; // Zero while waiting for the regular sunrise.
 	bool morning = 2;
 	uint64 world_ms = 3;
+	optional uint32 day_of_year = 4;
 }
 
 message S_BedHeal

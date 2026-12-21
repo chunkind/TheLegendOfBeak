@@ -684,6 +684,8 @@ namespace VillageMap
 				bitmap(Art::Town, false);
 			if (IsNeighborHome(map.id))
 				bitmap(Art::Sleepers, false);
+			if (HasYardGate(map.id) || IsNeighborHome(map.id) || map.id == OldHouseRoofId || map.id == HeroHomeId)
+				bitmap(Art::Outfits, false);
 			if (map.id == HillVillageId)
 				bitmap(Art::Door(L"hero_door_outer"), false);
 			if (map.id == OldHouseRoofId)
