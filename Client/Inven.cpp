@@ -148,6 +148,24 @@ void Inven::Render(HDC hdc)
 
 			if (item.item_type() == Protocol::ITEM_TYPE_ROD)
 				continue; // A permanent tool needs no stack badge.
+			if (item.mature_count())
+			{
+				// A little gold diamond identifies a stack containing premium fish.
+				const auto brush = static_cast<HBRUSH>(::GetStockObject(DC_BRUSH));
+				const auto oldColor = ::GetDCBrushColor(hdc);
+				for (int k=-4; k<=4; ++k)
+				{
+					const int r = 4-abs(k);
+					RECT line{ x+6-r, y+6+k, x+7+r, y+7+k };
+					::SetDCBrushColor(hdc, RGB(80,51,56));
+					::FillRect(hdc,&line,brush);
+					if (r == 0) continue;
+					++line.left; --line.right;
+					::SetDCBrushColor(hdc, k < 0 ? RGB(255,246,227) : RGB(255,183,68));
+					::FillRect(hdc,&line,brush);
+				}
+				::SetDCBrushColor(hdc,oldColor);
+			}
 			RenderCooldown(hdc, item.item_type(), x, y);
 
 			const wstring count = std::to_wstring(item.count());
@@ -163,12 +181,12 @@ void Inven::Render(HDC hdc)
 		if (hovered >= 0 && hovered < items.size())
 		{
 			const auto type = items[hovered].item_type();
-			if (type == Protocol::ITEM_TYPE_ROD || Fishing::IsFish(type))
+			if (Fishing::IsSupply(type) || Fishing::IsFish(type))
 			{
 				const auto pos = GetSlotPos(panel, hovered);
-				const LONG x = std::clamp(pos.x - 98, panel.left + 10, panel.right - 238);
+				const LONG x = std::clamp(pos.x - 120, panel.left + 10, panel.right - 290);
 				const LONG y = pos.y + 62 < panel.bottom - 40 ? pos.y + 34 : pos.y - 30;
-				const RECT tip{ x, y, x + 228, y + 28 };
+				const RECT tip{ x, y, x + 280, y + 28 };
 				const auto brush = static_cast<HBRUSH>(::GetStockObject(DC_BRUSH));
 				const auto old = ::SetDCBrushColor(hdc, RGB(31, 69, 63));
 				::FillRect(hdc, &tip, brush);
@@ -176,9 +194,13 @@ void Inven::Render(HDC hdc)
 				::FrameRect(hdc, &tip, brush);
 				::SetDCBrushColor(hdc, old);
 				Utils::DrawText(hdc, { float(x + 9), float(y + 4) }, Fishing::Name(type), true, 14, RGB(255, 240, 191));
-				const auto hint = type == Protocol::ITEM_TYPE_ROD ? L"물가에서 F" :
+				const auto grown = items[hovered].mature_count();
+				const auto hint = type == Protocol::ITEM_TYPE_ROD ? L"물가에서 F로 미끼 선택" :
+					type == Protocol::ITEM_TYPE_FISH_FOOD ? L"옥탑방 어항에서 F로 먹이 주기" :
+					Fishing::IsBait(type) ? Fishing::Description(type) :
+					grown ? std::format(L"다 자란 {}마리 · 각 {}원", grown, Fishing::SalePrice(type,true)) :
 					std::format(L"낚시용품 매입가 {}원", Fishing::Price(type));
-				Utils::DrawText(hdc, { float(x + 219), float(y + 4) }, hint, false, 13, RGB(255, 246, 227), true);
+				Utils::DrawText(hdc, { float(x + 271), float(y + 4) }, hint, false, 13, RGB(255, 246, 227), true);
 			}
 		}
 

@@ -23,15 +23,21 @@ namespace
 	constexpr COLORREF Cream = RGB(255, 240, 191), Rust = RGB(164, 56, 39);
 	constexpr COLORREF Rule = RGB(209, 159, 103), Faded = RGB(121, 96, 76);
 	constexpr BLENDFUNCTION Alpha{ AC_SRC_OVER, 0, 255, AC_SRC_ALPHA };
-	constexpr RECT Row(int i) { return { 28, 116 + 49*i, 294, 160 + 49*i }; }
+	constexpr RECT Row(int i)
+	{
+		constexpr int step = 246 / SpeciesCount;
+		const int top = 116 + step * i;
+		return { 28, top, 294, top + step - 5 };
+	}
 
 	struct Note { const wchar_t* first; const wchar_t* second; };
 	constexpr Note Notes[]{
-		{ L"사계절 내내 만날 수 있어.", L"큰 다리 옆 물가에서 시작해 봐." },
-		{ L"사계절 내내 낚을 수 있어.", L"다섯 종 중 가장 길게 자라." },
-		{ L"비가 오면 입질이 잦아져.", L"강이 어는 겨울에는 볼 수 없어." },
-		{ L"겨울에만 찾아오는 물고기야.", L"얼어붙은 강 위에서 낚아 봐." },
-		{ L"친구와 네 칸 이내에서 낚시하면", L"잡힐 확률이 5%에서 15%로 올라가." }
+		{ L"사계절 내내 만날 수 있어.", L"떡밥이나 지렁이를 걸어 봐." },
+		{ L"사계절 내내 낚을 수 있어.", L"떡밥과 민물새우를 좋아해." },
+		{ L"비가 올 때 지렁이를 걸어 봐.", L"강이 어는 겨울에는 볼 수 없어." },
+		{ L"겨울에만 찾아오는 물고기야.", L"얼음낚시엔 지렁이가 잘 통해." },
+		{ L"민물새우를 쓰면 10% 확률로 잡혀.", L"친구와 네 칸 안에서 낚으면 30%야." },
+		{ L"폭우가 쏟아질 때 찌를 던져 봐.", L"비가 잦아들기 전에 낚아채!" }
 	};
 	static_assert(std::size(Notes) == SpeciesCount);
 
@@ -203,13 +209,14 @@ void GameMenuUI::RenderJournal(HDC dc) const
 		const auto type = Fishing::Species[i];
 		const auto* entry = player->FindFish(type);
 		const auto r = Row(i);
-		const int cy = r.top + 22;
+		const int cy = (r.top + r.bottom) / 2;
 		const bool selected = _selected == i;
 		if (selected || _hot == i)
 		{
-			Fill(dc,r.left,r.top,266,44,selected ? Ink : Rule);
-			Fill(dc,r.left+1,r.top+1,264,42,selected ? Gold : Cream);
-			Fill(dc,r.left+2,r.top+2,262,40,selected ? Jade : RGB(249,223,172));
+			const int h = r.bottom - r.top;
+			Fill(dc,r.left,r.top,266,h,selected ? Ink : Rule);
+			Fill(dc,r.left+1,r.top+1,264,h-2,selected ? Gold : Cream);
+			Fill(dc,r.left+2,r.top+2,262,h-4,selected ? Jade : RGB(249,223,172));
 		}
 		else
 			Fill(dc,r.left+2,r.bottom-1,262,1,Rule);
@@ -221,8 +228,8 @@ void GameMenuUI::RenderJournal(HDC dc) const
 			++discovered;
 			total += entry->count();
 			UI::DrawItemIcon(dc,type,66,cy-14);
-			Label(dc,109,170,cy,Fishing::Name(type),_bodyFont,ink,DT_LEFT);
-			Label(dc,163,284,cy,std::format(L"{}마리",entry->count()),_detailFont,accent,DT_RIGHT);
+			Label(dc,109,186,cy,Fishing::Name(type),_bodyFont,ink,DT_LEFT);
+			Label(dc,187,284,cy,std::format(L"{}마리",entry->count()),_detailFont,accent,DT_RIGHT);
 		}
 		else
 		{
@@ -238,9 +245,11 @@ void GameMenuUI::RenderJournal(HDC dc) const
 		_detailFont,complete ? Rust : Jade,DT_RIGHT);
 	for (int i=0; i<SpeciesCount; ++i)
 	{
-		Fill(dc,30+53*i,96,50,7,Umber);
-		Fill(dc,31+53*i,97,48,5,i<discovered ? Jade : RGB(238,199,144));
-		if (i<discovered) Fill(dc,31+53*i,97,48,1,RGB(78,172,170));
+		constexpr int step = 264 / SpeciesCount;
+		const int x = 30 + step * i;
+		Fill(dc,x,96,step-2,7,Umber);
+		Fill(dc,x+1,97,step-4,5,i<discovered ? Jade : RGB(238,199,144));
+		if (i<discovered) Fill(dc,x+1,97,step-4,1,RGB(78,172,170));
 	}
 
 	Label(dc,31,126,379,L"총 어획량",_detailFont,Umber,DT_LEFT);
@@ -270,11 +279,13 @@ void GameMenuUI::RenderJournal(HDC dc) const
 	field(217,L"최대 길이",best,record ? Rust : Faded);
 	field(250,L"길이 범위",std::format(L"{} ~ {} cm",Fishing::MinCm(species),Fishing::MaxCm(species)),Ink);
 	field(283,L"가방 수량",std::format(L"{}마리",held),Ink);
-	field(316,L"한 마리 값",std::format(L"{}원",Fishing::Price(species)),Ink);
+	field(316,L"일반 / 성장",std::format(L"{}원 / {}원",Fishing::Price(species),Fishing::SalePrice(species,true)),Ink);
 
 	const auto& note = Notes[_selected];
 	Label(dc,345,612,355,L"낚시 메모",_detailFont,Jade,DT_LEFT);
-	if (record && record->imported())
+	if (species == Protocol::ITEM_TYPE_STORM_EEL)
+		Label(dc,423,612,355,std::format(L"희귀 · 폭우 한정 {}%",Fishing::StormEelPercent),_detailFont,Rust,DT_RIGHT);
+	else if (record && record->imported())
 		Label(dc,423,612,355,std::format(L"기존 {}마리 포함",record->imported()),_detailFont,Faded,DT_RIGHT);
 	Label(dc,345,616,381,note.first,_detailFont,Ink,DT_LEFT);
 	Label(dc,345,616,404,note.second,_detailFont,Ink,DT_LEFT);
