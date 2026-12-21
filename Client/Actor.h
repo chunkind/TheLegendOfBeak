@@ -15,7 +15,7 @@ public:
 	virtual void RenderOverlay(HDC) {}
 
 	void SetPos(Vec2 pos) { _pos = pos; }
-	Vec2 GetPos() { return _pos; }
+	Vec2 GetPos() const { return _pos; }
 
 	void SetName(string name) { _name = name; }
 	string GetName() { return _name; }
