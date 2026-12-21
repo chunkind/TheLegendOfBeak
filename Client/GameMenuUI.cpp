@@ -147,13 +147,13 @@ RECT GameMenuUI::Bounds(int index) const
 		const int cx = Center + (index == 0 ? -65 : 65);
 		return { cx-58, 323, cx+58, 365 };
 	}
-	const int cy = _page == Page::Menu ? 152 + index*46 : 234 + index*52;
+	const int cy = _page == Page::Menu ? 129 + index*46 : 234 + index*52;
 	return { Center-123, cy-21, Center+123, cy+21 };
 }
 
 void GameMenuUI::Show(Page page, int selected)
 {
-	if (page == Page::Character || page == Page::Equipment || page == Page::Skill)
+	if (page == Page::Character || page == Page::Equipment || page == Page::Skill || page == Page::Journal)
 	{
 		if (!GET(SceneMgr)->GetMyPlayer() || _shop->IsVisible())
 			return;
@@ -172,7 +172,7 @@ void GameMenuUI::Show(Page page, int selected)
 	_dragSkill = Skills::None;
 	_choosingSlot = false;
 	_page = page;
-	_selected = selected;
+	_selected = page == Page::Journal ? JournalStart() : selected;
 	_hot = _pressed = -1;
 }
 
@@ -231,10 +231,10 @@ GameMenuUI::Action GameMenuUI::Update()
 		Show(Page::Closed);
 		return Action::Consume;
 	}
-	if ((down(KeyType::C) || down(KeyType::E) || down(KeyType::Tab)) && !_shop->IsVisible() &&
+	if ((down(KeyType::C) || down(KeyType::E) || down(KeyType::Tab) || down(KeyType::B)) && !_shop->IsVisible() &&
 		(_page == Page::Closed || _page == Page::Menu || playerPage))
 	{
-		const auto page = down(KeyType::Tab) ? Page::Skill :
+		const auto page = down(KeyType::B) ? Page::Journal : down(KeyType::Tab) ? Page::Skill :
 			down(KeyType::E) ? Page::Equipment : Page::Character;
 		Show(_page == page ? Page::Closed : page);
 		return Action::Consume;
@@ -255,6 +255,11 @@ GameMenuUI::Action GameMenuUI::Update()
 	if (_page == Page::World)
 	{
 		UpdateWorld(moved);
+		return Action::Consume;
+	}
+	if (_page == Page::Journal)
+	{
+		UpdateJournal();
 		return Action::Consume;
 	}
 	if (IsSkillOpen())
@@ -309,7 +314,8 @@ void GameMenuUI::Render(HDC dc) const
 	::SetBkMode(dc, TRANSPARENT);
 	if (PlayerPage())
 	{
-		RenderPlayerPage(dc);
+		if (_page == Page::Journal) RenderJournal(dc);
+		else RenderPlayerPage(dc);
 		::RestoreDC(dc, saved);
 		if (IsSkillOpen()) RenderSkillTray(dc);
 		return;
@@ -323,7 +329,7 @@ void GameMenuUI::Render(HDC dc) const
 	}
 	const bool settings = _page == Page::Settings;
 	const RECT frame = Confirming() ? RECT{ Center-156,216,Center+156,390 }
-		: RECT{ Center-152,settings ? 160 : 82,Center+152,settings ? 386 : 516 };
+		: RECT{ Center-152,settings ? 160 : 59,Center+152,settings ? 386 : 539 };
 	const wchar_t* title = settings ? L"환경설정" : _page == Page::Leave ? L"메인 화면"
 		: _page == Page::Quit ? L"게임 종료" : L"게임 메뉴";
 	Frame(dc, frame, title);
@@ -331,7 +337,7 @@ void GameMenuUI::Render(HDC dc) const
 	if (Confirming())
 		Label(dc, { Center-148,256,Center+148,312 },
 			_page == Page::Leave ? L"메인 화면으로 돌아갈까요?" : L"게임을 종료할까요?", Ink);
-	const wchar_t* menu[]{ L"계속하기", L"캐릭터 정보", L"장비", L"스킬", L"친구 초대 · 방문", L"환경설정", L"메인 화면", L"게임 종료" };
+	const wchar_t* menu[]{ L"계속하기", L"캐릭터 정보", L"장비", L"스킬", L"친구 초대 · 방문", L"낚시 도감", L"환경설정", L"메인 화면", L"게임 종료" };
 	static_assert(std::size(menu) == std::size(MenuPages));
 	const wchar_t* options[]{ L"미니맵", L"화면 배율", L"돌아가기" };
 	const wchar_t* confirm[]{ L"취소", _page == Page::Leave ? L"돌아가기" : L"종료" };
@@ -343,6 +349,7 @@ void GameMenuUI::Render(HDC dc) const
 		if (_page == Page::Menu && MenuPages[i] == Page::Character) shortcut = L"C";
 		if (_page == Page::Menu && MenuPages[i] == Page::Equipment) shortcut = L"E";
 		if (_page == Page::Menu && MenuPages[i] == Page::Skill) shortcut = L"Tab";
+		if (_page == Page::Menu && MenuPages[i] == Page::Journal) shortcut = L"B";
 		if (settings && i == 0) value = _miniMap->IsVisible() ? L"켜짐" : L"꺼짐";
 		if (settings && i == 1) value = GET(Core)->IsIntegerScale() ? L"정수 배율" : L"창에 맞춤";
 		DrawRow(dc, Bounds(i), text, i == _selected, i == _pressed && i == _hot, value, shortcut);

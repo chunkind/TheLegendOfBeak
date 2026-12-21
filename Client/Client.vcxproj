@@ -270,6 +270,7 @@
     <ClCompile Include="Inven.cpp" />
     <ClCompile Include="QuickSlots.cpp" />
     <ClCompile Include="SkillUI.cpp" />
+    <ClCompile Include="FishJournalUI.cpp" />
     <ClCompile Include="MapEditScene.cpp" />
     <ClCompile Include="MapSettingsDialog.cpp" />
     <ClCompile Include="MapEditPanel.cpp" />

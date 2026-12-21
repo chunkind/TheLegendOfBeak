@@ -597,6 +597,9 @@
     <ClCompile Include="SkillUI.cpp">
       <Filter>src\06. UI\Game</Filter>
     </ClCompile>
+    <ClCompile Include="FishJournalUI.cpp">
+      <Filter>src\06. UI\Game</Filter>
+    </ClCompile>
     <ClCompile Include="TopPanel.cpp">
       <Filter>src\06. UI</Filter>
     </ClCompile>

@@ -389,6 +389,7 @@ namespace GameResources
 		GET(ResMgr)->LoadTexture(L"QuickAttacks", L"Sprite\\UI\\Skills\\ui_quick_attacks_a.bmp");
 		GET(ResMgr)->LoadTexture(L"SkillIcons", L"Sprite\\UI\\Skills\\ui_skills_a.bmp");
 		GET(ResMgr)->LoadTexture(L"Equipment", L"Sprite\\UI\\Equipment\\ui_equipment_a.bmp");
+		GET(ResMgr)->LoadTexture(L"FishJournal", L"Sprite\\UI\\Fishing\\fish_journal.bmp");
 		GET(ResMgr)->LoadTexture(L"Shop", L"Sprite\\UI\\Shop\\ui_shop_a.bmp");
 		GET(ResMgr)->LoadTexture(L"ShopParts", L"Sprite\\UI\\Shop\\ui_shop_parts_a.bmp");
 		GET(ResMgr)->LoadTexture(L"MonsterUI", L"Sprite\\UI\\HUD\\ui_monster_a.bmp");

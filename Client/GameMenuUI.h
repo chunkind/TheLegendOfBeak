@@ -28,8 +28,8 @@ public:
 	void Render(HDC dc) const;
 
 private:
-	enum class Page { Closed, Menu, Character, Equipment, Skill, World, Settings, Leave, Quit };
-	static constexpr Page MenuPages[]{ Page::Closed, Page::Character, Page::Equipment, Page::Skill, Page::World, Page::Settings, Page::Leave, Page::Quit };
+	enum class Page { Closed, Menu, Character, Equipment, Skill, World, Journal, Settings, Leave, Quit };
+	static constexpr Page MenuPages[]{ Page::Closed, Page::Character, Page::Equipment, Page::Skill, Page::World, Page::Journal, Page::Settings, Page::Leave, Page::Quit };
 	static RECT CharacterCloseButton();
 	void RenderPlayerPage(HDC dc) const;
 	static constexpr int GearClose = 10;
@@ -39,9 +39,12 @@ private:
 	void ToggleEquipment(int index);
 	void RenderEquipment(HDC dc) const;
 	bool Confirming() const { return _page == Page::Leave || _page == Page::Quit; }
-	bool PlayerPage() const { return IsCharacterOpen() || IsEquipmentOpen() || IsSkillOpen(); }
+	bool PlayerPage() const { return IsCharacterOpen() || IsEquipmentOpen() || IsSkillOpen() || _page == Page::Journal; }
 	void UpdateWorld(bool moved);
 	void RenderWorld(HDC dc) const;
+	static int JournalStart();
+	void UpdateJournal();
+	void RenderJournal(HDC dc) const;
 	void UpdateSkills();
 	void RenderSkills(HDC dc) const;
 	void RenderSkillTray(HDC dc) const;
