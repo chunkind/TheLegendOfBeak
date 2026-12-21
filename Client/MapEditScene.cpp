@@ -481,7 +481,7 @@ void MapEditScene::PaintCell(Vec2Int cell)
 		const auto& map = VillageMap::Map(_mapId);
 		const auto& world = VillageMap::Data();
 		if ((world.startMap == _mapId && world.spawnX == cell.x && world.spawnY == cell.y) ||
-			(map.merchantX == cell.x && map.merchantY == cell.y && _mapId != VillageMap::EunhaMarketId) ||
+			(map.merchantX == cell.x && map.merchantY == cell.y && !VillageMap::IsMarket(_mapId)) ||
 			map.AtCounter(cell.x, cell.y))
 		{
 			_message = L"시작점과 상점 이용에 필요한 칸은 막을 수 없습니다.";

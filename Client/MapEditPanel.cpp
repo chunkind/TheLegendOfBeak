@@ -72,7 +72,7 @@ std::vector<MapEditScene::Button> MapEditScene::Buttons(bool menu) const
 	const auto saveLabel = portals ? L"포탈 저장" : ordering ? L"순서 저장" : positioning ? L"위치 저장" :
 		flooring ? L"바닥 저장" : L"충돌 저장";
 	std::vector<Button> buttons = {
-		{ Action::MapList, {138, 9, 292, 43}, map.name, 0, _menu },
+		{ Action::MapList, {138, 9, 311, 43}, map.name, 0, _menu },
 	};
 	if (menu)
 	{
@@ -99,7 +99,7 @@ std::vector<MapEditScene::Button> MapEditScene::Buttons(bool menu) const
 
 	buttons.insert(buttons.end(), {
 		{ Action::MainMenu, {12, 9, 126, 43}, L"메인 화면" },
-		{ Action::Settings, {300, 9, 390, 43}, L"맵 설정" },
+		{ Action::Settings, {319, 9, 397, 43}, L"맵 설정" },
 		{ Action::Undo, {408, 9, 450, 43}, L"", 0, false, !history.undo.empty() },
 		{ Action::Redo, {454, 9, 496, 43}, L"", 0, false, !history.redo.empty() },
 		{ Action::Reload, {526, 9, 644, 43}, _confirmReload ? L"변경 버리기" : L"불러오기" },
@@ -391,8 +391,8 @@ void MapEditScene::DrawPanel(HDC hdc)
 		}
 		if (a == Action::MapList)
 		{
-			Label(hdc, _small, {r.left+7,r.top,r.left+41,r.bottom}, std::format(L"{:02}", _mapId), Mint);
-			Label(hdc, _font, {r.left+45,r.top,r.right-28,r.bottom}, b.label, Text, DT_LEFT);
+			Label(hdc, _small, {r.left+5,r.top,r.left+33,r.bottom}, std::format(L"{:02}", _mapId), Mint);
+			Label(hdc, _font, {r.left+35,r.top,r.right-32,r.bottom}, b.label, Text, DT_LEFT);
 			Stroke(hdc, Text, {{r.right-22,cy-2},{r.right-17,cy+3},{r.right-12,cy-2}});
 			if (HasEdits()) Box(hdc, {r.right-31,cy-3,r.right-25,cy+3}, Gold, 6);
 			return;
@@ -569,8 +569,13 @@ namespace
 
 	int Category(const std::wstring& sheet, Sprite* sprite)
 	{
-		if (sheet.ends_with(L"_buildings") || sheet == L"main01_pavilion") return 1;
-		if (sheet == L"neuti95_nature" || sheet == L"main01_trees" || sheet == L"main01_rocks_shrubs") return 2;
+		if (sheet.ends_with(L"_buildings")) return 1;
+		if (sheet == L"neuti95_nature") return 2;
+		if (sheet == L"main01_garden")
+		{
+			const auto p = sprite->GetPos();
+			return p.y == 0 && (p.x == 96 || p.x == 160) ? 2 : 3;
+		}
 		if (sheet == L"northforest_objects")
 		{
 			const auto p = sprite->GetPos();
@@ -586,15 +591,31 @@ namespace
 		struct Name { int x, y; const wchar_t* text; };
 		static constexpr Name buildings[] = {
 			{0,0,L"느티국민학교"}, {576,0,L"은하슈퍼"}, {800,0,L"오락실"},
-			{0,256,L"이발관"}, {192,256,L"문방구"}, {0,416,L"주인공 집"},
+			{0,256,L"이발관"}, {192,256,L"문방구"}, {0,416,L"푸른 지붕집"},
 			{224,416,L"빨간 지붕 집"}, {448,416,L"초록 지붕 집"}, {672,416,L"파란 지붕 집"}
 		};
 		static constexpr Name nature[] = {
-			{192,0,L"느티나무"}, {608,0,L"참나무"}, {0,384,L"나무"}, {128,384,L"소나무"},
-			{224,384,L"바위"}, {288,384,L"수풀"}, {352,384,L"들꽃"}, {416,384,L"갈대"}
+			{0,0,L"다리"}, {192,0,L"느티나무"}, {608,0,L"참나무"}, {0,384,L"나무"}, {128,384,L"소나무"},
+			{224,384,L"바위"}, {288,384,L"수풀"}, {352,384,L"들꽃"}, {416,384,L"갈대"},
+			{480,384,L"넓은 징검돌"}, {544,384,L"징검돌"}
+		};
+		static constexpr Name forest[] = {
+			{0,0,L"느티나무"}, {416,0,L"나무다리"}, {576,0,L"참나무"}, {736,0,L"나무"},
+			{576,160,L"소나무"}, {672,160,L"평상"}, {832,160,L"잠자리채"}, {416,192,L"부들"},
+			{480,192,L"바위"}, {544,192,L"하얀 꽃"}, {544,224,L"분홍 꽃"}, {416,256,L"수풀"},
+			{480,256,L"자전거"}, {544,256,L"징검돌 1"}, {672,256,L"들꽃"}, {736,256,L"갈대"},
+			{800,256,L"종이배"}, {544,288,L"징검돌 2"}, {672,288,L"징검돌 3"},
+			{704,288,L"징검돌 4"}, {736,288,L"징검돌 5"}
+		};
+		static constexpr Name garden[] = {
+			{0,0,L"나무 난간"}, {96,0,L"파란 수국"}, {160,0,L"분홍 수국"}, {224,0,L"전망대 표지판"},
+			{0,64,L"열린 철대문"}, {96,64,L"수도와 대야"}, {160,64,L"골목 화분"}, {224,64,L"음료수 상자"},
+			{0,128,L"벽돌 담장"}, {96,128,L"세로 벽돌 담장"}, {128,128,L"벽돌 담장 끝"},
+			{0,160,L"골목 전선"}
 		};
 		static constexpr Name props[] = {
-			{0,0,L"전신주"}, {32,0,L"버스"}, {480,0,L"버스 정류장"}, {608,0,L"정글짐"}, {704,0,L"교문 기둥"},
+			{0,0,L"전신주"}, {32,0,L"버스"}, {256,0,L"화단"}, {480,0,L"버스 정류장"},
+			{608,0,L"정글짐"}, {704,0,L"교문 기둥"},
 			{128,160,L"빨랫줄"}, {256,160,L"게시판"}, {352,160,L"대문"}, {448,160,L"자전거"}, {512,160,L"오락기"},
 			{544,160,L"공중전화"}, {576,160,L"우체통"}, {608,160,L"벤치"}, {0,224,L"타이어"}, {96,224,L"담장"},
 			{192,224,L"아이스박스"}, {256,224,L"장독"}, {320,224,L"상자"}, {352,224,L"화분"},
@@ -609,7 +630,9 @@ namespace
 			return nullptr;
 		};
 		const auto* name = sheet == L"neuti95_buildings" ? match(buildings) :
-			sheet == L"neuti95_nature" ? match(nature) : sheet == L"neuti95_props" ? match(props) : nullptr;
+			sheet == L"neuti95_nature" ? match(nature) : sheet == L"neuti95_props" ? match(props) :
+			sheet == L"northforest_objects" ? match(forest) :
+			sheet == L"main01_garden" ? match(garden) : nullptr;
 		if (name) return name;
 		return std::format(L"{} #{}", GalleryTabs[Category(sheet, sprite)], index + 1);
 	}

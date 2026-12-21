@@ -93,7 +93,7 @@ namespace
 		add(L"STATIC", -1, map.background.c_str(), 70, 112, 172, 14, SS_NOPREFIX | SS_PATHELLIPSIS);
 		add(L"STATIC", -1, L"충돌", 12, 129, 55, 14, SS_LEFT);
 		add(L"STATIC", -1, map.collision.c_str(), 70, 129, 172, 14, SS_NOPREFIX | SS_PATHELLIPSIS);
-		add(L"STATIC", Feedback, id == VillageMap::EunhaMarketId
+		add(L"STATIC", Feedback, VillageMap::IsMarket(id)
 			? L"점주에서 세 칸 아래, 계산대 앞 가로 세 칸을 비워 두세요."
 			: L"좌표는 0부터 시작합니다. 상인 아래 한 칸은 비워 두세요.",
 			12, 155, 230, 28, SS_NOPREFIX);
@@ -158,7 +158,7 @@ namespace
 			if (reason.starts_with("Arcade "))
 				return error(L"기철과 오락실 주인 앞은 대화할 수 있도록 비워 두세요.");
 			if (reason.starts_with("Merchant event") || reason == "Invalid merchant location")
-				return error(id == VillageMap::EunhaMarketId
+				return error(VillageMap::IsMarket(id)
 					? L"점주에서 세 칸 아래, 계산대 앞 가로 세 칸이 모두 통행 가능해야 합니다."
 					: L"상인 자리와 그 아래쪽에 통행 가능한 두 칸이 필요합니다.");
 			if (reason.starts_with("Portal "))

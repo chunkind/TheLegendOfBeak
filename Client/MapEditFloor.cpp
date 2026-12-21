@@ -12,11 +12,15 @@ namespace
 		using namespace VillageMap;
 		switch (id)
 		{
-		case 1: return {{{26,56}, {25,26}, {50,36}, {34,61}, {16,22}}};
-		case 2: return {{{34,46}, {40,55}, {69,41}, {65,55}, {68,32}}};
+		case 1: return {{{6,85}, {10,89}, {34,76}, {82,93}, {34,61}}};
+		case 2: return {{{5,59}, {5,65}, {25,42}, {44,14}, {20,20}}};
 		case Neuti95Id: return {{{39,44}, {20,30}, {56,73}, {80,15}, {41,54}}};
 		case NorthForestId: return {{{9,10}, {16,27}, {22,19}, {9,9}, {24,12}}};
-		case HeroHomeId: return {{{9,8}, {14,7}, {4,6}, {16,9}, {3,4}}};
+		case BlueHouseId: return {{{9,8}, {14,7}, {4,6}, {16,9}, {3,4}}};
+		case HeroHomeId: return {{{9,8}, {13,5}, {4,6}, {16,4}, {5,9}}};
+		case OldHouseRoofId: return {{{10,10}, {12,9}, {14,11}, {16,13}, {9,8}}};
+		case OldHouseFirstId: return {{{8,6}, {3,3}, {9,7}, {10,8}, {11,9}}};
+		case OldHouseSecondId: return {{{8,6}, {3,4}, {9,7}, {10,8}, {11,9}}};
 		case SchoolFirstId: return {{{10,7}, {36,8}, {20,19}, {5,9}, {23,16}}};
 		case SchoolSecondId: return {{{10,7}, {10,8}, {10,9}, {5,9}, {23,16}}};
 		default:
@@ -26,6 +30,12 @@ namespace
 				POINT tile{15,4};
 				if (id == 13 || id == 15 || id == 18 || id == 19) tile = {3,3};
 				if (id == 17) tile = {9,10};
+				if (IsHillHome(id))
+				{
+					// Even the shallow kitchens have a complete tile on row 3.
+					const bool left = id == 21 || id == 23 || id == 26 || id == 27 || id == 29;
+					tile = { left ? 3 : 15, 3 };
+				}
 				return {{{8,6}, tile, {9,7}, {10,8}, {11,9}}};
 			}
 			return {{{1,1}, {2,1}, {3,1}, {4,1}, {5,1}}};
