@@ -10,7 +10,8 @@ class WaterShimmer final : public Actor
 public:
 	WaterShimmer(Sprite& ground, MapFloor* floor);
 	~WaterShimmer() override;
-	void Tick() override;
+	void SetSun(double light, uint64 worldMs);
+	void PaintIce(DWORD* pixels) const;
 	void Render(HDC dc) override;
 
 private:
@@ -20,7 +21,13 @@ private:
 		float phase, frequency;
 	};
 	std::vector<Ripple> _ripples;
-	double _seconds = 0;
+	struct WaterTile
+	{
+		int x, y;
+		bool distant;
+	};
+	std::vector<WaterTile> _tiles;
+	double _seconds = 0, _sun = 0;
 	HDC _sheet = nullptr;
 	HBITMAP _bitmap = nullptr;
 };

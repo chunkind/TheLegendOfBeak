@@ -10,6 +10,7 @@ class Actor;
 class Sprite;
 class SpriteActor;
 class RooftopResidents;
+class WaterShimmer;
 
 // One 1x composition pass per frame, between the world and its labels.
 class DayLighting final
@@ -66,6 +67,7 @@ private:
 	void DrawRain(RECT view, const VillageMap::MapInfo& map, Vec2Int offset);
 	const VillageMap::MapInfo& _map;
 	SeasonScenery _scenery;
+	WaterShimmer* _water = nullptr;
 	Weather::Sample _weather;
 	Vec2Int _streetOrigin{};
 	struct OutdoorPixel { int offset; DWORD original, outside; };

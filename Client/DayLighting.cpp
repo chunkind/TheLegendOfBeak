@@ -3,6 +3,7 @@
 #include "Scene.h"
 #include "SceneMgr.h"
 #include "MapFloor.h"
+#include "WaterShimmer.h"
 #include "RooftopResidents.h"
 #include "ResMgr.h"
 #include "Texture.h"
@@ -94,6 +95,7 @@ DayLighting::DayLighting(Scene& scene, VillageMap::Id map, RooftopResidents* vie
 	for (auto layer : { LAYER_BACKGROUND, LAYER_OBJECT })
 		for (Actor* actor : scene._actors[layer])
 		{
+			if (auto* water = dynamic_cast<WaterShimmer*>(actor)) _water = water;
 			auto* prop = dynamic_cast<SpriteActor*>(actor);
 			if (!prop || !prop->GetSprite() || prop->IsPlacementHidden()) continue;
 			auto sheet = _sheets.find(prop->GetSprite()->GetDC());
@@ -108,6 +110,7 @@ DayLighting::DayLighting(Scene& scene, VillageMap::Id map, RooftopResidents* vie
 void DayLighting::Forget(Actor* actor)
 {
 	_scenery.Forget(actor);
+	if (actor == _water) _water = nullptr;
 	if (actor == _floor) _floor = nullptr;
 	if (actor == _window) _window = nullptr;
 	if (dynamic_cast<SpriteActor*>(actor))
@@ -170,18 +173,25 @@ const DayLighting::Lights& DayLighting::LightsFor(Sprite* frame, const Sheet& sh
 void DayLighting::Begin(double hour, const Weather::Sample& weather)
 {
 	_weather = weather;
-	_scenery.Begin(DayClock::SeasonAt(weather.timeMs));
+	const auto season = DayClock::SeasonAt(weather.timeMs);
+	_scenery.Begin(season);
 	_glass.clear();
 	hour = std::clamp(hour, 0., 24.);
 	const double cloud = weather.clouds;
-	const bool winter = DayClock::SeasonAt(weather.timeMs) == Seasons::Season::Winter;
+	const bool winter = season == Seasons::Season::Winter;
+	const double sunless = 1. - Ramp(5., 7., hour) + Ramp(17., 19.5, hour);
+	if (_water)
+	{
+		// Use the same clock, cloud cover and daylight ramps as the sky.
+		const double clear = weather.intensity > 0 ? 0. : 1. - cloud;
+		_water->SetSun(season == Seasons::Season::Summer ? (1. - sunless) * clear : 0., weather.timeMs);
+	}
 	_active = _canvas.pixels && (hour < 7 || hour > 17 || ((cloud > 0 || _scenery.Drifting() || winter) && (!_indoor || _window)));
 	if (!_active) return;
 	const auto* b = Sky + 1;
 	while (b->hour < hour) ++b;
 	const auto& a = b[-1];
 	const double t = Ramp(a.hour, b->hour, hour);
-	const double sunless = 1. - Ramp(5., 7., hour) + Ramp(17., 19.5, hour);
 	_shadeAmount = Channel(255 * (std::max)(sunless, cloud));
 	_lamps = Channel(255 * (1. - Ramp(5.4, 6.4, hour) + Ramp(18., 19., hour)));
 	// Cool and soften the daylight before rain, keeping night lamps warm.
@@ -252,6 +262,8 @@ void DayLighting::AfterGround(HDC dc)
 	if (!_canvas.pixels || !_scenery.NeedsGround()) return;
 	if (!::BitBlt(_canvas.dc, 0, 0, W, H, dc, 0, 0, SRCCOPY)) return;
 	::GdiFlush();
+	if (_water && DayClock::SeasonAt(_weather.timeMs) == Seasons::Season::Winter)
+		_water->PaintIce(_canvas.pixels);
 	_scenery.PaintGround(_canvas.pixels);
 	::BitBlt(dc, 0, 0, W, H, _canvas.dc, 0, 0, SRCCOPY);
 }

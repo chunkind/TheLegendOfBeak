@@ -104,6 +104,7 @@ void DayLighting::DrawRain(RECT view, const VillageMap::MapInfo& map, Vec2Int of
 	constexpr int patch = 22;
 	constexpr DWORD pale = 0xd0dcca, glint = 0xfff6e3, blue = 0x86c4c6;
 	const float intensity = _weather.intensity;
+	const bool frozen = DayClock::SeasonAt(_weather.timeMs) == Seasons::Season::Winter;
 	// Include impacts below and to the left of the viewport: their streaks
 	// enter the frame before the corresponding drops hit the ground.
 	for (int sy = (top - patch) / patch; sy <= (top + height + patch) / patch + 10; ++sy)
@@ -147,7 +148,7 @@ void DayLighting::DrawRain(RECT view, const VillageMap::MapInfo& map, Vec2Int of
 			v >= VillageMap::Height * VillageMap::CellSize) continue;
 		const auto color = _canvas.pixels[y * GWinSizeX + x];
 		const int red = (color >> 16) & 255, green = (color >> 8) & 255, b = color & 255;
-		const bool water = green > red + 42 && b > red + 55 && green + 36 > b;
+		const bool water = !frozen && green > red + 42 && b > red + 55 && green + 36 > b;
 		if (!water && map.grid[v / VillageMap::CellSize][u / VillageMap::CellSize] == '1') continue;
 		const int strength = alpha * (190 - age) / 160;
 		const int radius = 1 + age / (water ? 26 : 42);
