@@ -29,8 +29,23 @@ namespace
 	}
 }
 
-int main()
+int wmain(int argc, wchar_t** argv)
 {
+	std::wstring address = L"127.0.0.1";
+	if (argc > 1)
+	{
+		const std::wstring option = argv[1];
+		IN_ADDR parsed{};
+		if (argc != 2 || option.compare(0, 7, L"--bind=") != 0 ||
+			::InetPtonW(AF_INET, option.c_str() + 7, &parsed) != 1 ||
+			parsed.S_un.S_un_b.s_b1 == 0 || parsed.S_un.S_un_b.s_b1 >= 224)
+		{
+			cerr << "Usage: Server.exe [--bind=local-ipv4]" << endl;
+			return 1;
+		}
+		address = option.substr(7);
+	}
+
 	SocketUtils::Init();
 	try
 	{
@@ -50,7 +65,7 @@ int main()
 	}
 
 	ServerServiceRef service = make_shared<ServerService>(
-		NetAddress(L"127.0.0.1", 8989),
+		NetAddress(address, 8989),
 		make_shared<IocpCore>(),
 		[]() { return make_shared<GameSession>(); },
 		100);

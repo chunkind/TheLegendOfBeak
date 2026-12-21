@@ -29,14 +29,24 @@ void NetMgr::Clear()
 	}
 }
 
+bool NetMgr::SetServerAddress(const wchar_t* address)
+{
+	IN_ADDR ip{};
+	if (::InetPtonW(AF_INET, address, &ip) != 1) return false;
+	// Require a single host, excluding unspecified and multicast/broadcast addresses.
+	const auto first = ip.S_un.S_un_b.s_b1;
+	if (first == 0 || first >= 224) return false;
+	_serverAddress = address;
+	return true;
+}
+
 void NetMgr::Init()
 {
 	Clear();
 	SocketUtils::Init();
 
 	_service = make_shared<ClientService>(
-		NetAddress(L"127.0.0.1", 8989),
-		//NetAddress(L"211.58.26.46", 8989),
+		NetAddress(_serverAddress, 8989),
 		make_shared<IocpCore>(),
 		[=]() { return CreateSession(); },
 		1);

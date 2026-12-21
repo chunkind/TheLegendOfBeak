@@ -40,8 +40,29 @@ int APIENTRY wWinMain(_In_ HINSTANCE hInstance,
 
     int count = 0;
     LPWSTR* args = ::CommandLineToArgvW(::GetCommandLineW(), &count);
-    const bool mapEdit = args && count > 1 && std::wstring_view(args[1]) == L"--mapedit";
+    bool mapEdit = false, serverSet = false;
+    bool valid = args && count >= 1;
+    constexpr std::wstring_view serverOption = L"--server=";
+    for (int i = 1; valid && i < count; ++i)
+    {
+        const std::wstring_view option(args[i]);
+        if (!mapEdit && option == L"--mapedit")
+            mapEdit = true;
+        else if (!serverSet && option.starts_with(serverOption))
+            valid = serverSet = GET(NetMgr)->SetServerAddress(args[i] + serverOption.size());
+        else
+            valid = false;
+    }
     ::LocalFree(args);
+    if (!valid)
+    {
+        ::MessageBoxW(nullptr,
+            L"다른 PC의 서버에 접속하려면 IPv4 주소를 한 번만 입력하세요.\n"
+            L"Client.exe --server=192.168.0.5\n\n"
+            L"이 PC에서 실행하려면 인수를 생략하세요. 맵 편집기는 --mapedit으로 실행합니다.",
+            L"실행 옵션을 확인하세요", MB_OK | MB_ICONERROR);
+        return 1;
+    }
 
     // Maximize normal game launches, keeping the editor and explicit hidden/minimized starts intact.
     if (!mapEdit && (nCmdShow == SW_SHOWNORMAL || nCmdShow == SW_SHOW || nCmdShow == SW_SHOWDEFAULT))
