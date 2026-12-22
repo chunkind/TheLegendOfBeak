@@ -11,6 +11,12 @@ namespace Beak.World
         public VillageMap Room => GetComponentInParent<VillageMap>(true);
         public Vector2Int Cell => VillageMap.Cell(transform.position - Room.transform.position);
 
+        internal bool Near(Vector2Int cell)
+        {
+            var offset = cell - Cell;
+            return offset.x == 2 && (offset.y == 0 || offset.y == 1);
+        }
+
         public Vector2Int Bedside()
         {
             var room = Room;

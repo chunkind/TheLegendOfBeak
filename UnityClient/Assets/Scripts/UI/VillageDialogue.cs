@@ -32,6 +32,7 @@ namespace Beak.World
         FishJournal journal;
         AquariumWindow tank;
         bool atTank;
+        bool atBed;
         bool atWater;
         internal bool FishingNow => fishing?.Casting == true;
         public AudioClip[] arcadeSounds;
@@ -172,6 +173,33 @@ namespace Beak.World
                 return true;
             }
 
+            if (player.SleepBed is VillageBed bed)
+            {
+                if (!atBed)
+                {
+                    atBed = true;
+                    atTank = false;
+                    target = null;
+                    bubble.gameObject.SetActive(false);
+                    prompt.gameObject.SetActive(true);
+                    nearbyName.text = "아침까지 자기";
+                    action.text = Application.isMobilePlatform ? "잠자기" : "Space  잠자기";
+                }
+                bool sleep = Keyboard.current?.spaceKey.wasPressedThisFrame == true;
+                if (!sleep && Pressed(out var tapBed) && (!slots || !slots.Contains(tapBed)))
+                {
+                    var delta = (tapBed - ToScreen(bed.transform.position)) / scale;
+                    sleep = Hit(prompt, tapBed) || Mathf.Abs(delta.x) <= 32 && Mathf.Abs(delta.y) <= 48;
+                }
+                if (!sleep || player.Attacking) return false;
+                player.StartSleep();
+                return true;
+            }
+            if (atBed)
+            {
+                atBed = false;
+                prompt.gameObject.SetActive(false);
+            }
             var cabinet = player.map.aquarium;
             if (cabinet && cabinet.Near(player.CurrentCell, out var towardTank))
             {
@@ -439,6 +467,7 @@ namespace Beak.World
         public void Clear()
         {
             tank?.Close();
+            atBed = false;
             atTank = false;
             journal?.Close();
             fishing?.Close();

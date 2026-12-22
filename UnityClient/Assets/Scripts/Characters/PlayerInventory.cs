@@ -230,6 +230,17 @@ namespace Beak.World
             return Save(next);
         }
 
+        internal bool TrySleepUntil(long morning)
+        {
+            if (!Available || HP == 0) return false;
+            var next = record;
+            // 잠들기 직전 06시를 넘겼더라도 다음 날로 또 건너뛰지 않는다.
+            next.sleepOffsetMs += Math.Max(0, morning - VillageClock.Now);
+            next.hp = MaxHP;
+            next.mp = MaxMP;
+            return Save(next);
+        }
+
         public bool TryRevive(out int lost)
         {
             lost = 0;
