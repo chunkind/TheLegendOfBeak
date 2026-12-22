@@ -27,6 +27,13 @@ namespace Beak.World
 
         public TextAsset dialogueData, neutiData;
         public Texture2D arcadeSheet;
+        public Texture2D fishSheet;
+        FishingWindow fishing;
+        FishJournal journal;
+        AquariumWindow tank;
+        bool atTank;
+        bool atWater;
+        internal bool FishingNow => fishing?.Casting == true;
         public AudioClip[] arcadeSounds;
         ArcadeRps arcade;
         bool atMachine;
@@ -49,7 +56,8 @@ namespace Beak.World
         Rect visible, content;
         float scale;
 
-        internal bool Busy => current != null || arcade?.Active == true;
+        internal bool Busy => current != null || arcade?.Active == true || fishing?.Active == true ||
+            journal?.Active == true || tank?.Active == true;
         internal Rect Content => content;
 
         public void Initialize(VillageCamera cameraView, VirtualJoystick stick)
@@ -110,10 +118,43 @@ namespace Beak.World
             panel.localScale = Vector3.one * fit;
             if (shop) shop.Fit(safeArea, content);
             arcade?.Fit(content);
+            fishing?.Fit(content);
+            journal?.Fit(content);
+            tank?.Fit(content);
+        }
+
+        internal void OpenJournal(VillagePlayer player, VillageQuickSlots slots, int species = -1)
+        {
+            // 낚시 결과에서 열었다면 도감만 덮어 두고 닫을 때 같은 결과로 돌아온다.
+            if (fishing?.Active != true) Clear();
+            if (joystick) joystick.BlockInput(true);
+            if (slots) slots.CancelInput();
+            journal ??= new FishJournal(safeArea, line.font, fishSheet);
+            journal.Open(player, content, species);
         }
 
         public bool Interact(VillagePlayer player, VillageResident[] residents, VillageQuickSlots slots)
         {
+            if (tank?.Active == true)
+            {
+                if (!player.map.aquarium || tank.Poll()) Clear();
+                return true;
+            }
+            if (journal?.Active == true)
+            {
+                if (journal.Poll())
+                {
+                    journal.Close();
+                    if (fishing?.Active != true) Clear();
+                }
+                return true;
+            }
+            if (fishing?.Active == true)
+            {
+                if (fishing.Poll(out int entry)) Clear();
+                else if (entry >= 0) OpenJournal(player, slots, entry);
+                return true;
+            }
             if (arcade?.Active == true)
             {
                 if (!ArcadeRps.CanPlay(player.map, player.CurrentCell) || arcade.Poll()) Clear();
@@ -128,6 +169,36 @@ namespace Beak.World
                 return true;
             }
 
+            var cabinet = player.map.aquarium;
+            if (cabinet && cabinet.Near(player.CurrentCell, out var towardTank))
+            {
+                if (!atTank)
+                {
+                    atTank = true;
+                    prompt.gameObject.SetActive(true);
+                    nearbyName.text = "우리 집 어항";
+                    action.text = Application.isMobilePlatform ? "돌보기" : "Space  돌보기";
+                }
+                bool open = Keyboard.current?.spaceKey.wasPressedThisFrame == true;
+                if (!open && Pressed(out var touch) && (!slots || !slots.Contains(touch)))
+                {
+                    Vector2 offset = (touch - ToScreen(cabinet.transform.position)) / scale;
+                    open = Hit(prompt, touch) || Mathf.Abs(offset.x) <= 48 && Mathf.Abs(offset.y) <= 32;
+                }
+                if (!open) return false;
+                player.Face(towardTank);
+                if (joystick) joystick.BlockInput(true);
+                if (slots) slots.CancelInput();
+                prompt.gameObject.SetActive(false);
+                tank ??= new AquariumWindow(safeArea, line.font, fishSheet);
+                tank.Open(cabinet, player.Inventory, content);
+                return true;
+            }
+            if (atTank)
+            {
+                atTank = false;
+                prompt.gameObject.SetActive(false);
+            }
             // 옆자리 기철이의 대화 범위와 겹쳐도 빈 의자에서는 오락기를 먼저 선택한다.
             if (ArcadeRps.CanPlay(player.map, player.CurrentCell))
             {
@@ -162,6 +233,37 @@ namespace Beak.World
             }
             var nearest = FindTarget(player, residents);
             if (nearest && !view.Viewport.Contains(ToScreen(nearest.transform.position))) nearest = null;
+            var cell = player.CurrentCell;
+            bool tackle = player.map.mapId == VillageMap.NeutiVillage && cell.y == 62 && Mathf.Abs(cell.x - 38) <= 2;
+            Vector2Int spot = cell;
+            if (tackle || (!nearest && player.map.FishingSpot(cell, player.LookCell, out spot)))
+            {
+                target = null;
+                atWater = true;
+                prompt.gameObject.SetActive(true);
+                bubble.gameObject.SetActive(false);
+                nearbyName.text = tackle ? "낚시용품" : "낚시하기";
+                // 숲의 전투 지역에서는 기본 공격 키를 그대로 둔다.
+                bool combat = player.map.mapId == VillageMap.Forest && !player.InSafeZone;
+                action.text = Application.isMobilePlatform ? (tackle ? "상점 열기" : "미끼 고르기") :
+                    combat ? "F  낚시" : tackle ? "Space  상점" : "Space  낚시";
+                var keys = Keyboard.current;
+                bool open = keys?.fKey.wasPressedThisFrame == true || (!combat && keys?.spaceKey.wasPressedThisFrame == true);
+                if (!open && Pressed(out var tap) && (!slots || !slots.Contains(tap)))
+                    open = Hit(prompt, tap);
+                if (!open || player.Attacking) return false;
+                if (joystick) joystick.BlockInput(true);
+                if (slots) slots.CancelInput();
+                prompt.gameObject.SetActive(false);
+                fishing ??= new FishingWindow(safeArea, line.font, fishSheet);
+                fishing.Open(player, tackle, spot, content);
+                return true;
+            }
+            if (atWater)
+            {
+                atWater = false;
+                prompt.gameObject.SetActive(false);
+            }
             if (!ReferenceEquals(nearest, target))
             {
                 target = nearest;
@@ -260,6 +362,8 @@ namespace Beak.World
 
         void LateUpdate()
         {
+            if (FishingNow && view && view.map.LocalPlayer)
+                fishing.DrawLine(ToScreen(view.map.LocalPlayer.transform.position));
             if (!target || !view || !view.map.LocalPlayer) return;
             if (shop && shop.gameObject.activeSelf) return;
             Vector2 feet = ToScreen(target.VisualFeet);
@@ -331,6 +435,11 @@ namespace Beak.World
 
         public void Clear()
         {
+            tank?.Close();
+            atTank = false;
+            journal?.Close();
+            fishing?.Close();
+            atWater = false;
             arcade?.Close();
             atMachine = false;
             if (shop) shop.gameObject.SetActive(false);

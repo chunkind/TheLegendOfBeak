@@ -1763,6 +1763,7 @@ MonoBehaviour:
   dialogueData: {fileID: 4900000, guid: 529cb12c9bc74b2183f350aa990ba0d5, type: 3}
   neutiData: {fileID: 4900000, guid: 88997f24a9c14358ac067b53ba19cbb6, type: 3}
   arcadeSheet: {fileID: 2800000, guid: 50456aa645bda7b438a798582141012e, type: 3}
+  fishSheet: {fileID: 2800000, guid: f3b576bedde099748860f8f6912b7de9, type: 3}
   arcadeSounds:
   - {fileID: 8300000, guid: a353656d3bd46da4dac474b0c3475721, type: 3}
   - {fileID: 8300000, guid: 500e015a87e75ff46b85beb983c7edec, type: 3}

@@ -380,6 +380,10 @@ namespace Beak.World.Editor
                 prop.orderInRow = order[row] - 1;
                 if (map.mapId == VillageMap.RoofRoom && sheet == "hero_home_bed")
                     placement.gameObject.AddComponent<VillageBed>();
+                if (map.mapId == VillageMap.RoofRoom && sheet == "hill_aquarium")
+                {
+                    placement.gameObject.AddComponent<VillageAquarium>().sheet = textures["tank"];
+                }
                 if (map.mapId == VillageMap.Street || map.mapId == VillageMap.Forest)
                     shadows.Attach(placement.gameObject, sheet, x, y, width, height);
                 if (gate)

@@ -13,6 +13,7 @@ namespace Beak.World
         public string displayName;
         public static bool IsNeutiInterior(int id) => id >= 5 && id <= 20 && id != 9;
         public int mapId;
+        public VillageAquarium aquarium { get; private set; }
         public Tilemap ground;
         public Tilemap collision;
         [HideInInspector] public GameObject portals;
@@ -22,8 +23,50 @@ namespace Beak.World
         public Vector2Int size;
         public GameObject barriers => collision.gameObject;
 
+        // PC판과 같은 수면 표시를 읽어 담장이나 건물의 충돌 칸을 물로 오인하지 않는다.
+        bool[] water;
+        static readonly Vector2Int[] CastDirections =
+            { Vector2Int.up, Vector2Int.right, Vector2Int.left, Vector2Int.down };
+
+        internal bool FishingSpot(Vector2Int cell, Vector2Int look, out Vector2Int spot)
+        {
+            spot = cell;
+            if (mapId != Street && mapId != Forest && mapId != NeutiVillage) return false;
+            if (water == null)
+            {
+                water = new bool[size.x * size.y];
+                string folder = mapId == Street ? "CliffVillage" : mapId == Forest ? "Forest" : "NeutiVillage";
+                var mask = Resources.Load<TextAsset>($"Data/Maps/{folder}/Ice/{mapId}");
+                if (!mask) { Debug.LogError($"수면 데이터 누락 {folder}"); return false; }
+                foreach (var line in mask.text.Split('\n'))
+                {
+                    var row = line.Trim().Split(' ', System.StringSplitOptions.RemoveEmptyEntries);
+                    if (row.Length != 2 || !int.TryParse(row[0], out int y) || (uint)y >= size.y ||
+                        row[1].Length != size.x) continue;
+                    for (int x = 0; x < size.x; x++) water[y * size.x + x] = row[1][x] == '+';
+                }
+            }
+            // 석축이나 난간 너머 세 칸까지 허용하되 물 사이에 땅이 나오면 그 앞에서 멈춘다.
+            for (int d = -1; d < CastDirections.Length; d++)
+            {
+                var dir = d < 0 ? look : CastDirections[d];
+                if (d >= 0 && dir == look) continue;
+                for (int n = 1; n <= 3; n++)
+                {
+                    var p = cell + dir * n;
+                    if ((uint)p.x >= size.x || (uint)p.y >= size.y) break;
+                    if (water[p.y * size.x + p.x]) spot = p;
+                    else if (spot != cell) break;
+                }
+                if (spot != cell) return true;
+            }
+            return false;
+        }
+
         void Awake()
         {
+            // 씬 편집 시 원본 가구가 개별 프리팹으로 교체되므로 실제 배치된 어항을 찾는다.
+            if (mapId == RoofRoom) aquarium = GetComponentInChildren<VillageAquarium>(true);
             if (!westVillagePrefab) return;
             // 숲이 처음 켜질 때만 마을을 만든다. 숲을 꺼도 마을과 하리가 함께 꺼지지 않도록 같은 층에 둔다.
             var district = Instantiate(westVillagePrefab, transform.parent);

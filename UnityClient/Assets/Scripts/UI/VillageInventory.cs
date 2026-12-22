@@ -53,6 +53,7 @@ namespace Beak.World
         Potion potion = Potion.HP;
         PlayerEquipment preview;
         bool waiting;
+        RectTransform journalButton;
 
         public void Initialize(VillagePlayer owner, VillageDialogue talk, VillageQuickSlots quickSlots)
         {
@@ -60,6 +61,20 @@ namespace Beak.World
             dialogue = talk;
             slots = quickSlots;
             bag = owner.Inventory;
+            // 기존 단축 버튼과 같은 테두리와 글꼴로 도감 버튼을 만든다.
+            var row = (RectTransform)shortcuts.transform;
+            journalButton = Instantiate(skillButton, row, false);
+            journalButton.name = "Open fishing journal";
+            journalButton.GetComponentInChildren<Text>().text = "도감";
+            var fish = journalButton.GetComponentInChildren<RawImage>();
+            fish.texture = talk.fishSheet;
+            fish.uvRect = FishJournal.Region(0, true);
+            fish.rectTransform.sizeDelta = new Vector2(44, 27);
+            row.sizeDelta = new Vector2(330, row.sizeDelta.y);
+            var buttons = new[] { infoButton, bagButton, gearButton, skillButton, journalButton };
+            for (int i = 0; i < buttons.Length; i++)
+                buttons[i].anchoredPosition = new Vector2((i - 2) * 66, 0);
+            OnRectTransformDimensionsChange();
             modal.SetActive(false);
             skillBook.Initialize(bag, slots);
             shadow.sprite = owner.shadow.sprite;
@@ -90,7 +105,7 @@ namespace Beak.World
         void OnRectTransformDimensionsChange()
         {
             if (!shortcuts) return;
-            // 안전 영역이 좁을 때도 왼쪽 체력·마나 막대와 오른쪽 네 버튼이 겹치지 않게 한다.
+            // 안전 영역이 좁을 때도 왼쪽 체력·마나 막대와 오른쪽 단축 버튼이 겹치지 않게 한다.
             var row = (RectTransform)shortcuts.transform;
             float available = ((RectTransform)transform).rect.width - 170;
             row.localScale = Vector3.one * Mathf.Clamp(available / row.rect.width, .1f, 1f);
@@ -154,6 +169,11 @@ namespace Beak.World
                 KeyDown(Key.E) ? Page.Equipment : null;
             if (!modal.activeSelf)
             {
+                if (KeyDown(Key.B) || Hit(journalButton))
+                {
+                    dialogue.OpenJournal(player, slots);
+                    return true;
+                }
                 if (Hit(infoButton) || Hit(slots.status)) target = Page.Character;
                 else if (Hit(bagButton)) target = Page.Supplies;
                 else if (Hit(gearButton)) target = Page.Equipment;

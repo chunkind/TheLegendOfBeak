@@ -21,6 +21,7 @@ room_depth Maps/CliffVillage/Interiors/Ground/Hill_RoofRoom_depth.png
 hill_rooftop Maps/CliffVillage/Interiors/Atlas/hill_rooftop.png
 hill_roofroom Maps/CliffVillage/Interiors/Atlas/hill_roofroom.png
 hill_aquarium Maps/CliffVillage/Interiors/Atlas/hill_aquarium.png
+tank UI/Fishing/aquarium.png
 hero_home_bed Maps/CliffVillage/Interiors/Atlas/hero_home_bed.png
 roof_door Maps/CliffVillage/Buildings/roof_door_outer.png
 inner_door Common/Doors/hero_door_inner.png

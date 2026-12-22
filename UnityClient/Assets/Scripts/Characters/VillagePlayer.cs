@@ -27,6 +27,11 @@ namespace Beak.World
         public bool InTransit => crossing != null || reviving;
         internal bool InSafeZone => forest && forest.Safe(position);
         public Vector2Int CurrentCell => VillageMap.Cell(position);
+        internal Vector2Int LookCell => facing switch
+        {
+            Facing.Left => Vector2Int.left, Facing.Right => Vector2Int.right,
+            Facing.Up => Vector2Int.down, _ => Vector2Int.up
+        };
 
         const float Ppu = VillageMap.PixelsPerCell;
         const float Stride = 3f;
@@ -247,7 +252,7 @@ namespace Beak.World
             int order = VillageMap.ActorOrder(pixel.y);
             body.color = Inventory.Dodging ? new Color(.72f, 1, 1, .65f) : Color.white;
             var gear = Inventory.Equipment;
-            if (resting) gear.weapon = Gear.None;
+            if (resting || (dialogue && dialogue.FishingNow)) gear.weapon = Gear.None;
             outfit.Draw(gear, (int)facing, column, order, body.color);
         }
 

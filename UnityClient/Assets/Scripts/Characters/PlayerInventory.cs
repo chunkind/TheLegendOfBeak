@@ -6,18 +6,26 @@ namespace Beak.World
     // 기존 PC판의 아이템 번호를 유지해 보유 수량을 상점의 표시 순서와 분리한다.
     public enum Potion { None, HP, MP }
 
-    public sealed class PlayerInventory
+    public sealed partial class PlayerInventory
     {
         public const int ExperiencePerLevel = 100, PotionAmount = 30, SlotCount = 4;
         public const int KillExperience = 10, KillMoney = 50;
         public const float PotionCooldown = 1f;
-        const int CurrentVersion = 5;
+        const int CurrentVersion = 8;
 
         [Serializable]
         struct Record
         {
             public int version;
             public int money;
+            public bool rod;
+            public int[] bait, fish, longest;
+            public long[] catches;
+            public bool[] imported;
+            public TankFish[] tank;
+            public int[] raised;
+            public int food;
+            public long fedDay;
             public int hpPotions;
             public int mpPotions;
             public int hp, mp;
@@ -123,12 +131,43 @@ namespace Beak.World
                 if (saved.version == 4)
                 {
                     // 기존 Unity 캐릭터는 회피까지 사용할 수 있었다. 등록 위치와 무관하게 모두 1단계로 이어받는다.
-                    saved.version = CurrentVersion;
+                    saved.version = 5;
                     saved.skillRanks = new int[SkillInfo.Count];
                     for (int i = (int)Skill.Basic; i < saved.skillRanks.Length; i++) saved.skillRanks[i] = 1;
                 }
 
-                if (saved.version != CurrentVersion || !saved.equipment.Valid || saved.experience < 0 ||
+                if (saved.version == 5)
+                {
+                    saved.version = 6;
+                    saved.rod = false;
+                    saved.bait = new int[Fishing.Baits.Length];
+                    saved.fish = new int[Fishing.Species.Length];
+                    saved.longest = new int[Fishing.Species.Length];
+                }
+                if (saved.version == 6)
+                {
+                    int count = Fishing.Species.Length;
+                    if (saved.fish?.Length != count || saved.longest?.Length != count) return;
+                    saved.catches = new long[count];
+                    saved.imported = new bool[count];
+                    // 이전 버전은 판매량을 저장하지 않았다. 전부 팔았어도 최장 기록이 있으면 최소 한 마리는 잡았다.
+                    for (int i = 0; i < count; i++)
+                    {
+                        if (saved.longest[i] == 0) continue;
+                        saved.imported[i] = true;
+                        saved.catches[i] = Math.Max(1, saved.fish[i]);
+                    }
+                    saved.version = 7;
+                }
+                if (saved.version == 7)
+                {
+                    saved.tank = new TankFish[TankSize];
+                    saved.raised = new int[Fishing.Species.Length * FullGrowth];
+                    saved.fedDay = -1;
+                    saved.version = CurrentVersion;
+                }
+                if (saved.version != CurrentVersion || !ValidFishing(saved) || !ValidTank(saved) ||
+                    !saved.equipment.Valid || saved.experience < 0 ||
                     (uint)saved.hp > saved.MaxHP || (uint)saved.mp > saved.MaxMP ||
                     saved.items?.Length != SlotCount || saved.skills?.Length != SlotCount ||
                     saved.skillRanks?.Length != SkillInfo.Count || saved.skillRanks[0] != 0 ||
