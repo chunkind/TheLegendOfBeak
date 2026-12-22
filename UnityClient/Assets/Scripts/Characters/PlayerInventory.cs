@@ -389,8 +389,14 @@ namespace Beak.World
             return true;
         }
 
+#if UNITY_EDITOR
+        public bool DebugInvincible { get; set; }
+#endif
         public bool TryTakeDamage(int amount)
         {
+#if UNITY_EDITOR
+            if (DebugInvincible) return false;
+#endif
             if (!Available || Dodging || amount <= 0 || HP == 0) return false;
             var next = record;
             // PC판처럼 방어력을 빼고도 유효한 공격은 최소 1의 피해를 준다.

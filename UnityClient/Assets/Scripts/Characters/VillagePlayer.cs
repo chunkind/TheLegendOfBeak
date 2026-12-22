@@ -177,7 +177,11 @@ namespace Beak.World
             else if (input.sqrMagnitude > 0)
             {
                 Face(input);
-                Move(input * (speed / Ppu * Mathf.Min(.1f, Time.deltaTime)));
+                float distanceScale = speed / Ppu * Mathf.Min(.1f, Time.deltaTime);
+#if UNITY_EDITOR
+                distanceScale *= DebugSpeed;
+#endif
+                Move(input * distanceScale);
                 VillagePortal nearby = null;
                 // 진입을 시작한 위치를 저장해 현재 위치에서 문턱까지 부드럽게 이동한다.
                 foreach (var portal in map.passages)
@@ -514,6 +518,10 @@ namespace Beak.World
                 next.y += step.y;
                 if (step.y != 0 && CanStand(next)) position.y = next.y;
                 if (position == origin && (step.x == 0 || step.y == 0)) GuideIntoGap(step);
+#if UNITY_EDITOR
+                // 고배속에서 한 프레임에 문턱을 통째로 건너뛰지 않게 진입 가능한 첫 위치에서 멈춘다.
+                if (DebugSpeed > 1 && position != origin && DebugAtDoor(delta)) break;
+#endif
             }
         }
 
@@ -534,6 +542,10 @@ namespace Beak.World
 
         bool CanStand(Vector2 point)
         {
+#if UNITY_EDITOR
+            if (DebugNoClip) return point.x >= .3125f && point.x <= map.size.x - .3125f &&
+                point.y <= -.25f && point.y >= -map.size.y + .25f;
+#endif
             // 발 주변 20×16픽셀만 검사해 상체는 나무나 담장 뒤로 지나갈 수 있게 한다.
             // 경계에 닿기만 한 이웃 타일은 제외하도록 네 모서리를 조금씩 안쪽으로 잡는다.
             const float x = 10 / Ppu - .0001f, y = 8 / Ppu - .0001f;
@@ -553,5 +565,84 @@ namespace Beak.World
             Mathf.Abs(a.x - b.x) < 30 / Ppu && Mathf.Abs(a.y - b.y) < 1f;
 
         public bool Occupies(Vector2 point) => Overlap(position, point);
+
+#if UNITY_EDITOR
+        public int DebugSpeed { get; set; } = 1;
+        public bool DebugNoClip { get; private set; }
+        public bool DebugReady => !InTransit && Inventory != null && Inventory.HP > 0;
+        public VillageCamera DebugCamera => view;
+
+        bool DebugAtDoor(Vector2 input)
+        {
+            foreach (var door in map.passages)
+                if ((!holdingStairs || door.direction.y <= 0) && door.Accepts(position, input)) return true;
+            return false;
+        }
+
+        public void DebugCollision(bool ignore)
+        {
+            if (!DebugReady || DebugNoClip == ignore) return;
+            DebugNoClip = ignore;
+            if (!ignore && !CanStand(position)) DebugTeleport(map, CurrentCell);
+        }
+
+        public bool DebugTeleport(VillageMap destination, Vector2Int requested)
+        {
+            if (!DebugReady || !destination || (uint)requested.x >= destination.size.x ||
+                (uint)requested.y >= destination.size.y) return false;
+            // 느티나무 마을 프리팹은 숲을 활성화할 때 생성된다. 프리팹 원본에는 손대지 않는다.
+            if (!destination.gameObject.scene.IsValid())
+            {
+                var woods = FindFirstObjectByType<ForestCombat>(FindObjectsInactive.Include);
+                if (!woods) return false;
+                if (!woods.gameObject.activeSelf)
+                {
+                    woods.gameObject.SetActive(true);
+                    woods.gameObject.SetActive(false);
+                }
+                int id = destination.mapId;
+                destination = System.Array.Find(FindObjectsByType<VillageMap>(FindObjectsInactive.Include,
+                    FindObjectsSortMode.None), area => area.mapId == id);
+                if (!destination) return false;
+            }
+            // 거리에서 한 프레임도 보내지 않고 집으로 직행해도 귀가 주민을 구성한다.
+            if (VillageMap.IsNeutiInterior(destination.mapId))
+            {
+                var town = System.Array.Find(FindObjectsByType<VillageMap>(FindObjectsInactive.Include,
+                    FindObjectsSortMode.None), area => area.mapId == VillageMap.NeutiVillage);
+                if (town && !town.gameObject.activeSelf)
+                {
+                    town.SetCurrent(true);
+                    foreach (var npc in town.GetComponentsInChildren<VillageResident>()) npc.InitializeSchedule();
+                    town.SetCurrent(false);
+                }
+            }
+            attack.Stop();
+            if (inventoryWindow) inventoryWindow.Close();
+            if (dialogue) dialogue.Clear();
+            if (quickSlots) quickSlots.gameObject.SetActive(false);
+            holdingStairs = false;
+            Enter(destination, requested, Vector2.down);
+            // 벽, 가구, 잠자는 주민이나 몬스터와 겹치면 가까운 빈 칸으로 보정한다.
+            if (!CanStand(position))
+            {
+                int best = int.MaxValue;
+                for (int y = 0; y < map.size.y; y++)
+                for (int x = 0; x < map.size.x; x++)
+                {
+                    var cell = new Vector2Int(x, y);
+                    int distance = (cell - requested).sqrMagnitude;
+                    if (distance < best && CanStand(VillageMap.Center(cell)))
+                    {
+                        position = VillageMap.Center(cell);
+                        best = distance;
+                    }
+                }
+            }
+            if (quickSlots) quickSlots.gameObject.SetActive(true);
+            Draw(0);
+            return true;
+        }
+#endif
     }
 }
