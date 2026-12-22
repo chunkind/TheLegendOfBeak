@@ -41,9 +41,11 @@ namespace Beak.World
         VillageQuickSlots quickSlots;
         VillageInventory inventoryWindow;
         VillagePortal crossing;
+        bool holdingStairs;
+        int nearbyBuilding;
         ForestCombat forest;
         VillageBed bed;
-        bool reviving, nearForest;
+        bool reviving, nearExit;
         int lostExperience;
         Vector2 approach;
         float elapsed;
@@ -151,19 +153,22 @@ namespace Beak.World
             // 포션은 이동 중에도 쓸 수 있다. 공격은 마지막 프레임까지 선택한 방향을 유지한다.
             if (interacting) attack.Stop();
             Vector2 input = interacting || Attacking ? Vector2.zero : InputDirection();
+            if (!crossing && input.y <= 0) holdingStairs = false;
             Vector2 start = position;
             if (crossing) UpdateCrossing();
             else if (input.sqrMagnitude > 0)
             {
                 Face(input);
                 Move(input * (speed / Ppu * Mathf.Min(.1f, Time.deltaTime)));
-                bool approachForest = false;
+                VillagePortal nearby = null;
                 // 진입을 시작한 위치를 저장해 현재 위치에서 문턱까지 부드럽게 이동한다.
                 foreach (var portal in map.passages)
                 {
-                    if (portal.destinationMap == VillageMap.Forest &&
-                        ((Vector2)portal.transform.localPosition - position).sqrMagnitude <= 36)
-                        approachForest = true;
+                    float distanceSq = ((Vector2)portal.transform.localPosition - position).sqrMagnitude;
+                    if (portal.direction.x != 0 && distanceSq <= 36) nearby = portal;
+                    if (portal.direction.y != 0 && portal.arrival && distanceSq <= 4) nearby = portal;
+                    // 학교 양쪽 층의 계단은 같은 위치에서 위로 진입하므로 누른 채로 왕복하지 않게 한다.
+                    if (holdingStairs && portal.direction.y > 0) continue;
                     if (!portal.Accepts(position, input)) continue;
                     if (dialogue) dialogue.Clear();
                     if (quickSlots) quickSlots.gameObject.SetActive(false);
@@ -177,11 +182,27 @@ namespace Beak.World
                 // 길목에 처음 들어올 때만 기존 알림 칸을 써서 진행 방향을 알려 준다.
                 if (quickSlots && !crossing)
                 {
-                    if (approachForest && !nearForest) quickSlots.Notice("← 숲으로 가는 길");
-                    if (forest && forest.Safe(start) != forest.Safe(position))
+                    if (nearby && nearby.direction.y != 0 && nearby.destinationMap != nearbyBuilding)
+                    {
+                        string place = nearby.arrival.area.displayName;
+                        if (!string.IsNullOrEmpty(place))
+                            quickSlots.Notice(nearby.direction.y > 0 ? "↑ " + place : "↓ " + place);
+                    }
+                    else if (nearby && !nearExit && nearby.direction.x != 0)
+                    {
+                        string place = nearby.destinationMap switch
+                        {
+                            VillageMap.NeutiVillage => "느티나무 마을",
+                            VillageMap.Street => "절벽마을",
+                            _ => "숲으로 가는 길"
+                        };
+                        quickSlots.Notice(nearby.direction.x < 0 ? "← " + place : place + " →");
+                    }
+                    else if (forest && forest.Safe(start) != forest.Safe(position))
                         quickSlots.Notice(forest.Safe(position) ? "안전 지대" : "전투 지역");
                 }
-                nearForest = approachForest;
+                nearExit = nearby != null;
+                nearbyBuilding = nearby ? nearby.destinationMap : 0;
             }
             if (inventoryWindow) inventoryWindow.ShowButtons(!crossing && !interacting);
             // 수첩과 슬롯 편집 중에는 화면 뒤에서 닭이 공격하지 않게 한다.
@@ -344,11 +365,12 @@ namespace Beak.World
             Fade(1 - Mathf.Clamp01(Mathf.Abs(elapsed - swap) / .14f));
             if (elapsed >= end)
             {
+                holdingStairs = crossing.direction.y > 0 && crossing.arrival.direction.y > 0;
                 crossing = null;
-                if (forest && quickSlots)
+                if (quickSlots && (forest || !string.IsNullOrEmpty(map.displayName)))
                 {
                     quickSlots.gameObject.SetActive(true);
-                    quickSlots.Notice("숲   ·   입구는 안전해요");
+                    quickSlots.Notice(forest ? "숲   ·   입구는 안전해요" : map.displayName);
                 }
             }
         }
@@ -365,9 +387,10 @@ namespace Beak.World
         {
             var previous = map;
             previous.LocalPlayer = null;
+            nearbyBuilding = previous.mapId;
             previous.fade.enabled = false;
             map = next;
-            nearForest = previous.mapId == VillageMap.Forest && next.mapId == VillageMap.Street;
+            nearExit = previous.mapId == VillageMap.Forest || next.mapId == VillageMap.Forest;
             forest = map.GetComponent<ForestCombat>();
             map.SetCurrent(true);
             // 옥상과 옥탑방은 거리 위에 그리는 별도 그룹이므로 플레이어도 도착한 층의 그룹에 넣는다.
@@ -435,7 +458,7 @@ namespace Beak.World
                 map.IsBlocked(VillageMap.Cell(point + new Vector2( x,  y)))) return false;
 
             foreach (var npc in residents)
-                if (npc && npc.isActiveAndEnabled && Overlap(point, npc.transform.position)) return false;
+                if (npc && npc.isActiveAndEnabled && Overlap(point, npc.transform.localPosition)) return false;
             return !forest || !forest.Blocks(point);
         }
 

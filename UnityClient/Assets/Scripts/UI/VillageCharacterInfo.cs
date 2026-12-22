@@ -57,9 +57,10 @@ namespace Beak.World
             {
                 VillageMap.Street => "절벽마을",
                 VillageMap.Forest => "숲",
+                VillageMap.NeutiVillage => "느티나무 마을",
                 VillageMap.Rooftop => "라디오집 옥상",
                 VillageMap.RoofRoom => "옥탑방",
-                _ => "—"
+                _ => string.IsNullOrEmpty(lastMap.displayName) ? "—" : lastMap.displayName
             };
         }
 

@@ -2,7 +2,7 @@
 
 namespace Beak.World
 {
-    // 절벽마을 단독 씬에서 주민이 원본 여름 경로를 따라 순찰한다.
+    // 마을별 원본 경로를 따라 순찰한다.
     // 모퉁이마다 멈추는 시간과 한 칸을 걷는 시간은 원본 맵의 밀리초 단위를 그대로 쓴다.
     [RequireComponent(typeof(SpriteRenderer))]
     public sealed class VillageResident : MonoBehaviour
@@ -15,6 +15,10 @@ namespace Beak.World
         }
 
         public int residentId;
+        public bool seated;
+        public Sprite portraitOverride;
+        public int counterDepth;
+        public Vector3 TalkPoint => transform.position + Vector3.down * counterDepth;
         [Min(1)] public int stepMs;
         public Stop[] stops;
         public Sprite[] frames;
@@ -26,9 +30,13 @@ namespace Beak.World
         bool talking;
 
         // 상인은 12장이 모두 정면 대기 동작이고, 순찰 주민은 방향마다 세 장씩 쓴다.
-        public Sprite Portrait => frames != null && frames.Length > 0 ? frames[0] : null;
+        public Sprite Portrait => portraitOverride ? portraitOverride : frames != null && frames.Length > 0 ? frames[0] : null;
+        // 평상에 앉으면 충돌 기준점보다 그림이 높아져 터치와 말풍선만 그림을 따라간다.
+        public Vector3 VisualFeet => seated
+            ? transform.position + Vector3.up * (16f - frames[0].pivot.y) / VillageMap.PixelsPerCell
+            : transform.position;
         public bool CanTalkOn(VillageMap area) =>
-            isActiveAndEnabled && map == area && stops != null && stops.Length > 0 && frames != null && frames.Length >= 12 && Portrait;
+            isActiveAndEnabled && map == area && stops != null && stops.Length > 0 && Portrait && (seated || frames.Length >= 12);
 
         public void BeginTalk(Vector2 towardPlayer)
         {
@@ -36,7 +44,7 @@ namespace Beak.World
             int direction = Mathf.Abs(towardPlayer.x) > Mathf.Abs(towardPlayer.y)
                 ? (towardPlayer.x < 0 ? 1 : 2)
                 : (towardPlayer.y > 0 ? 3 : 0);
-            body.sprite = stops.Length == 1 ? Portrait : frames[direction * 3];
+            body.sprite = stops.Length == 1 ? frames[0] : frames[direction * 3];
         }
 
         public void EndTalk()
@@ -52,6 +60,7 @@ namespace Beak.World
 
         void Update()
         {
+            if (seated) return;
             if (stepMs < 1 || stops == null || stops.Length == 0 || frames == null || frames.Length < 12)
             {
                 enabled = false;

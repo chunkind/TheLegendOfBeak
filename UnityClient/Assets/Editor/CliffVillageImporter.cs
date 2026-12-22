@@ -11,9 +11,9 @@ using UnityEngine.Tilemaps;
 
 namespace Beak.World.Editor
 {
-    // 에디터에서 배치표와 이미지를 읽어 절벽마을과 숲의 원본 프리팹을 만든다.
+    // 에디터에서 배치표와 이미지를 읽어 두 마을과 숲의 원본 프리팹을 만든다.
     // 실행 중에 배치표를 읽거나 에디터 API를 호출하지 않아도 되고, 텍스처의 CPU 복사본도 필요 없다.
-    [ScriptedImporter(9, "beakmap", 10)]
+    [ScriptedImporter(15, "beakmap", 10)]
     public sealed class CliffVillageImporter : ScriptedImporter
     {
         const string Data = "Assets/Resources/Data/Maps/";
@@ -26,10 +26,16 @@ namespace Beak.World.Editor
         VillageMap map;
         Tile blocked;
         SceneryShadows shadows;
+        RectInt eastRoad;
 
         // 처음 열 때 두 임포터가 동시에 예약돼도 바닥 타일이 만들어진 다음 맵을 조립한다.
-        static string[] GatherDependenciesFromSourceFile(string path) =>
-            new[] { Path.ChangeExtension(path, null) + "/Ground.beaktiles" };
+        const string NeutiAsset = "Assets/Maps/NeutiVillage.beakmap";
+        static string[] GatherDependenciesFromSourceFile(string path)
+        {
+            string ground = Path.ChangeExtension(path, null) + "/Ground.beaktiles";
+            return Path.GetFileNameWithoutExtension(path) == "Forest"
+                ? new[] { ground, NeutiAsset } : new[] { ground };
+        }
 
         public override void OnImportAsset(AssetImportContext ctx)
         {
@@ -45,21 +51,30 @@ namespace Beak.World.Editor
                 textures.Add(row[0], image);
             }
 
-            bool forest = Path.GetFileNameWithoutExtension(ctx.assetPath) == "Forest";
-            directory = forest ? "Forest/" : "CliffVillage/";
-            GameObject root = new GameObject(forest ? "Forest" : "CliffVillage");
+            string area = Path.GetFileNameWithoutExtension(ctx.assetPath);
+            bool forest = area == "Forest";
+            directory = area + "/";
+            GameObject root = new GameObject(area);
             ctx.AddObjectToAsset("village", root);
             ctx.SetMainObject(root);
             textures.Add("ink", HouseView.Ink(ctx));
             blocked = CollisionTile();
+            if (area == "NeutiVillage")
+            {
+                BuildNeutiVillage(root);
+                return;
+            }
             string outdoor = forest ? "Main02" : "Main01";
             shadows = new SceneryShadows(ctx, textures, Read(Data + directory + $"Placements/{outdoor}/shadow_bounds.txt"),
                 Read("Assets/Maps/" + directory + "Shadows.txt"));
             if (forest)
             {
                 var woods = BuildMap(root, VillageMap.Forest, null);
-                woods.fade = Panel(root, "Transition", -32, -32, woods.size.x + 64, woods.size.y + 64, 31000);
-                woods.fade.enabled = false;
+                AddTransition(root, woods);
+                ctx.DependsOnArtifact(NeutiAsset);
+                var town = AssetDatabase.LoadAssetAtPath<GameObject>(NeutiAsset);
+                Require(town, "Missing village " + NeutiAsset);
+                woods.westVillagePrefab = town;
                 return;
             }
             var street = BuildMap(root, VillageMap.Street, null);
@@ -96,6 +111,75 @@ namespace Beak.World.Editor
             }
         }
 
+        void BuildNeutiVillage(GameObject root)
+        {
+            // 거리와 실내는 같은 좌표를 사용하며 현재 있는 맵만 활성화한다.
+            var areas = new Dictionary<int, VillageMap>();
+            foreach (var row in Read(Data + "Maps.txt").Where(r => r[0] == "map"))
+            {
+                int id = Number(row[1]);
+                if (id != VillageMap.NeutiVillage && !VillageMap.IsNeutiInterior(id)) continue;
+                var floor = Child(root, $"Map {id:D2}");
+                floor.SetActive(id == VillageMap.NeutiVillage);
+                var area = BuildMap(floor, id, id == VillageMap.NeutiVillage ? null : "floor" + id);
+                area.displayName = string.Join(" ", row.Skip(2).Take(row.Length - 6)).Trim('"');
+                floor.name = area.displayName;
+                area.passages = area.portals.GetComponentsInChildren<VillagePortal>(true);
+                AddTransition(floor, area);
+                areas.Add(id, area);
+            }
+            foreach (var area in areas.Values)
+            foreach (var p in area.passages)
+            {
+                if (p.destinationMap == VillageMap.Forest) continue;
+                var destination = areas[p.destinationMap];
+                Require(!destination.IsBlocked(p.destinationCell), "Blocked arrival " + p.name);
+                // 학교 현관은 도착 칸이 출구보다 두 칸 안쪽이고 문 양쪽의 폭도 다르다.
+                // 도착 위치는 배치표를 따르고, 바라볼 방향은 가장 가까운 돌아오는 문에서 구한다.
+                p.arrival = destination.passages.Where(other => other.destinationMap == area.mapId)
+                    .OrderBy(other => (VillageMap.Cell(other.transform.localPosition) - p.destinationCell).sqrMagnitude)
+                    .FirstOrDefault();
+                Require(p.arrival, "Missing return portal " + p.name);
+            }
+        }
+
+        void AddTransition(GameObject root, VillageMap area)
+        {
+            area.fade = Panel(root, "Transition", -32, -32, area.size.x + 64, area.size.y + 64, 31000);
+            area.fade.enabled = false;
+        }
+
+        void OpenEastRoad(VillageMap town)
+        {
+            // 포털 네 칸과 바로 아래 한 줄까지 비워 남쪽 나뭇잎이 도착한 하리를 가리지 않게 한다.
+            var lanes = town.portals.GetComponentsInChildren<VillagePortal>(true)
+                .Where(p => p.destinationMap == VillageMap.Forest).ToArray();
+            int top = lanes.Min(p => VillageMap.Cell(p.transform.localPosition).y);
+            int last = lanes.Max(p => VillageMap.Cell(p.transform.localPosition).y);
+            eastRoad = new RectInt(town.size.x - 3, top, 3, last - top + 2);
+
+            // 다리와 징검다리가 있는 바닥을 유지하고, 출구의 그늘만 지운다.
+            // 모바일에서 두 번째 3200픽셀 텍스처 전체를 올리지 않도록 필요한 부분만 저장한다.
+            var source = textures["road"];
+            var pixels = HouseView.Pixels(context, source);
+            int w = eastRoad.width * Ppu, h = eastRoad.height * Ppu;
+            var road = new Color32[w * h];
+            int start = (source.height - eastRoad.yMax * Ppu) * source.width + eastRoad.xMin * Ppu;
+            for (int y = 0; y < h; y++)
+                Array.Copy(pixels, start + y * source.width, road, y * w, w);
+            textures["road"] = HouseView.Store(context, "EastRoad", w, h, road);
+            foreach (var cell in eastRoad.allPositionsWithin)
+            {
+                var local = cell - eastRoad.position;
+                var tile = ScriptableObject.CreateInstance<Tile>();
+                tile.name = $"EastRoad_{cell.x}_{cell.y}";
+                tile.sprite = Slice("road", local.x * Ppu, local.y * Ppu, Ppu, Ppu);
+                tile.colliderType = Tile.ColliderType.None;
+                context.AddObjectToAsset(tile.name, tile);
+                town.ground.SetTile(VillageMap.TileCell(cell), tile);
+            }
+        }
+
         VillageMap BuildMap(GameObject root, int id, string texture)
         {
             map = root.AddComponent<VillageMap>();
@@ -110,14 +194,16 @@ namespace Beak.World.Editor
             var groups = new Dictionary<string, GameObject>();
             bool street = id == VillageMap.Street;
             bool forest = id == VillageMap.Forest;
+            bool neuti = id == VillageMap.NeutiVillage;
+            if (neuti) OpenEastRoad(map);
             foreach (string name in forest ? new[] { "Nature", "Props" } :
-                street ? new[] { "Buildings", "Nature", "Walls", "Props", "Foreground" } :
+                street || neuti ? new[] { "Buildings", "Nature", "Walls", "Props", "Foreground" } :
                 new[] { "Props" })
                 groups.Add(name, Child(environment, name));
-            var residents = street ? Child(root, "Residents") : null;
-            // 숲 남쪽의 나무 네 그루는 밑동이 마지막 행 밖에 있고 잎만 맵 안으로 들어온다.
-            // 정렬용 행만 하나 늘려 원본 높이와 충돌 영역은 그대로 둔다.
-            var order = new int[map.size.y + (forest ? 1 : 0)];
+            bool interior = VillageMap.IsNeutiInterior(id);
+            var residents = street || neuti || interior ? Child(root, "Residents") : null;
+            // 남쪽 경계의 나무는 밑동이 맵 밖에 있어도 잎은 보인다. 정렬용 행만 늘린다.
+            var order = new int[map.size.y + (neuti ? 4 : forest ? 1 : 0)];
             int layerCount = 0;
             var settings = rows.Skip(1).TakeWhile(r => r[0] != "map").ToArray();
             if (forest) BuildEncounters(root, Number(rows[0][5]), settings);
@@ -127,13 +213,21 @@ namespace Beak.World.Editor
                 {
                     case "layer":
                         Require(row[1] == "atlas", "Unsupported village layer " + row[1]);
-                        string folder = forest ? "Main02" : street ? "Main01" : row.Length > 3 ? row[3] : "HillVillage";
-                        Place(folder, row[2], groups, order);
+                        string folder = neuti ? "Neuti95" : forest ? "Main02" : street ? "Main01" :
+                            interior ? rows[0].Last() : row.Length > 3 ? row[3] : "HillVillage";
+                        Place(folder, row[2], groups, order, residents);
                         layerCount++;
                         break;
                     case "merchant": Merchant(residents, Cell(row, 1)); break;
                     case "patrol": Patrol(residents, row); break;
+                    case "resident" when interior: IndoorResident(residents, row); break;
                 }
+            }
+            if (id == 8)
+            {
+                FixedResident(residents, 35, new Vector2Int(14, 3), Slice("owner", 0, 0, 32, 64, 48)).counterDepth = 2;
+                FixedResident(residents, 9, new Vector2Int(4, 5), Slice("boy", 0, 0, 32, 64, 69)).portraitOverride =
+                    Slice("people", 9 * 32, 0, 32, 64, 48);
             }
             Require(layerCount > 0, "Missing village layers in Maps.txt");
             return map;
@@ -245,7 +339,7 @@ namespace Beak.World.Editor
             return new Vector2Int((int)((x + .5f) * Ppu), Number(fields[1]) * Ppu + Ppu / 2);
         }
 
-        void Place(string folder, string sheet, Dictionary<string, GameObject> groups, int[] order)
+        void Place(string folder, string sheet, Dictionary<string, GameObject> groups, int[] order, GameObject residents)
         {
             string path = Data + directory + $"Placements/{folder}/{sheet}.txt";
             int index = 0;
@@ -262,6 +356,20 @@ namespace Beak.World.Editor
                 center.y = -center.y;
                 var parent = groups[Group(sheet, x, y)];
                 string id = $"{sheet}_{index++:D3}";
+                // 걷는 주민은 순찰표에서 생성한다. 배치표에는 평상에 앉은 할머니와 축구공만 남겨 그린다.
+                if (sheet == "neuti95_people" && height == 64)
+                {
+                    if (index - 1 == 1)
+                    {
+                        var seat = Cell(fields, 0);
+                        var pose = Slice("people", 32, 0, 32, 64, (int)pivot.y);
+                        FixedResident(residents, 1, seat, pose);
+                    }
+                    continue;
+                }
+                if (map.mapId == VillageMap.NeutiVillage && sheet == "neuti95_nature" &&
+                    height >= 5 * Ppu && row >= eastRoad.yMin && row < eastRoad.yMax &&
+                    anchor.x >= eastRoad.xMin * Ppu) continue;
                 bool gate = sheet == "neuti95_props" && x == 128 && y == 256 && width == 96 && height == 64;
                 Sprite sprite = gate ? Slice("gate", 0, 0, 96, 64) : Slice(sheet, x, y, width, height);
                 // 같은 행에서는 Maps.txt의 레이어 순서를 먼저 따르고, 같은 레이어 안에서는 배치표 순서를 따른다.
@@ -313,7 +421,7 @@ namespace Beak.World.Editor
             }
             Require(!rows.MoveNext(), "Unexpected collision data");
 
-            bool outdoor = map.mapId == VillageMap.Street || map.mapId == VillageMap.Forest;
+            bool outdoor = map.mapId == VillageMap.Street || map.mapId == VillageMap.Forest || map.mapId == VillageMap.NeutiVillage;
             var grid = Child(map.gameObject, "Grid");
             grid.AddComponent<Grid>();
             // 바닥을 다시 칠해도 통행 가능 여부가 달라지지 않도록 바닥과 충돌을 별도 타일맵으로 만든다.
@@ -343,7 +451,7 @@ namespace Beak.World.Editor
 
         TileBase[] GroundTiles(BoundsInt rect, string texture)
         {
-            if (map.mapId == VillageMap.Street || map.mapId == VillageMap.Forest)
+            if (texture == null)
             {
                 string path = "Assets/Maps/" + directory + "Ground.beaktiles";
                 context.DependsOnArtifact(path);
@@ -406,6 +514,8 @@ namespace Beak.World.Editor
             foreach (var row in Read(Data + "Portals.txt"))
             {
                 if (Number(row[0]) != map.mapId) continue;
+                if (map.mapId == VillageMap.NeutiVillage && Number(row[4]) != VillageMap.Forest &&
+                    !VillageMap.IsNeutiInterior(Number(row[4]))) continue;
                 var from = Cell(row, 1);
                 Require(!map.IsBlocked(from), "Portal on blocked tile " + from);
                 int target = Number(row[4]);
@@ -491,11 +601,46 @@ namespace Beak.World.Editor
             actor.stops = new[] { new VillageResident.Stop { cell = cell } };
             actor.stepMs = 200;
             actor.frames = idle;
+            if (map.mapId == 7) actor.counterDepth = 2;
+        }
+
+        VillageResident FixedResident(GameObject residents, int id, Vector2Int cell, Sprite pose)
+        {
+            var pos = VillageMap.Center(cell);
+            var body = Draw(residents, "Resident " + id, pose, pos, VillageMap.ActorOrder(pos.y) + 1);
+            var actor = body.gameObject.AddComponent<VillageResident>();
+            actor.residentId = id;
+            actor.stops = new[] { new VillageResident.Stop { cell = cell } };
+            actor.frames = new[] { pose };
+            actor.seated = true;
+            return actor;
+        }
+
+        void IndoorResident(GameObject residents, string[] row)
+        {
+            bool school = map.mapId == 5 || map.mapId == 6;
+            string sheet = school ? "school" : "neighbors";
+            int id = Number(row[1]), column = Number(row[2]) - (school ? 7 : 19);
+            var start = Cell(row, 3);
+            var end = Cell(row, 5);
+            if (start == end)
+            {
+                FixedResident(residents, id, start, Slice(sheet, column * 32, 0, 32, 64, 48));
+                return;
+            }
+            int pause = Number(row[8]);
+            AddPatrol(residents, id, sheet, column, Number(row[7]), new[]
+            {
+                new VillageResident.Stop { cell = start, pauseMs = pause },
+                new VillageResident.Stop { cell = end, pauseMs = pause }
+            });
         }
 
         void Patrol(GameObject residents, string[] row)
         {
-            int id = Number(row[1]), column = Number(row[2]) - 30, step = Number(row[3]);
+            // 절벽마을의 별도 시트는 원본 통합 번호 30번부터 시작한다.
+            int firstColumn = map.mapId == VillageMap.Street ? 30 : 0;
+            int id = Number(row[1]), column = Number(row[2]) - firstColumn, step = Number(row[3]);
             Require(row.Length >= 10 && (row.Length - 4) % 3 == 0 && step > 0, "Invalid patrol " + id);
             // 앞의 네 항목 뒤에 경유지마다 가로 칸, 세로 칸, 대기 시간(밀리초)이 차례로 들어 있다.
             var route = new VillageResident.Stop[(row.Length - 4) / 3];
@@ -504,6 +649,11 @@ namespace Beak.World.Editor
                 route[i].cell = Cell(row, 4 + 3 * i);
                 route[i].pauseMs = Number(row[6 + 3 * i]);
             }
+            AddPatrol(residents, id, "people", column, step, route);
+        }
+
+        void AddPatrol(GameObject residents, int id, string sheet, int column, int step, VillageResident.Stop[] route)
+        {
             // 마지막 경유지에서 첫 경유지로 돌아오는 구간까지 포함해 주민이 지나갈 모든 칸의 충돌을 확인한다.
             var previous = route[route.Length - 1].cell;
             foreach (var stop in route)
@@ -519,7 +669,7 @@ namespace Beak.World.Editor
             }
 
             var frames = new Sprite[12];
-            for (int i = 0; i < frames.Length; i++) frames[i] = Slice("people", column * 32, i * 64, 32, 64, 48);
+            for (int i = 0; i < frames.Length; i++) frames[i] = Slice(sheet, column * 32, i * 64, 32, 64, 48);
             var home = VillageMap.Center(route[0].cell);
             int order = VillageMap.ActorOrder(home.y);
             var body = Draw(residents, "Resident " + id, frames[0], home, order + 1);

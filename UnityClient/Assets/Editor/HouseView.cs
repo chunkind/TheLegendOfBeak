@@ -50,7 +50,7 @@ namespace Beak.World.Editor
         public static Texture2D Ink(AssetImportContext context) =>
             Store(context, "TransitionInk", 1, 1, new[] { new Color32(38, 31, 41, 255) });
 
-        static Texture2D Store(AssetImportContext context, string name, int width, int height, Color32[] colors)
+        internal static Texture2D Store(AssetImportContext context, string name, int width, int height, Color32[] colors)
         {
             var result = new Texture2D(width, height, TextureFormat.RGBA32, false)
             {
