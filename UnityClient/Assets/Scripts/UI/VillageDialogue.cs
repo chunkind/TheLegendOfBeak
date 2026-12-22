@@ -318,7 +318,8 @@ namespace Beak.World
                 Vector2 feet = ToScreen(target.VisualFeet);
                 Vector2 offset = (point - feet) / scale;
                 start = Hit(prompt, point) || Hit(bubble, point) ||
-                    (Mathf.Abs(offset.x) <= 18 && offset.y >= -16 && offset.y <= 48);
+                    (Mathf.Abs(offset.x) <= 18 && offset.y >= -16 && offset.y <= 48) ||
+                    (target.HasUmbrella && Mathf.Abs(offset.x) <= 24 && offset.y >= 36 && offset.y <= 68);
             }
             if (!start) return false;
 
@@ -402,8 +403,10 @@ namespace Beak.World
             {
                 // 상대가 하리 바로 아래에 있으면 말풍선을 옆으로 옮겨 하리의 얼굴을 가리지 않는다.
                 Vector2 delta = target.transform.position - view.map.LocalPlayer.transform.position;
-                bool beside = delta.y < 0 && Mathf.Abs(delta.x) < 1;
-                Vector2 offset = beside ? new Vector2(delta.x < 0 ? -30 : 30, 33) : new Vector2(0, 62);
+                bool rain = target.HasUmbrella;
+                bool beside = delta.y < 0 && Mathf.Abs(delta.x) < (rain ? 1.25f : 1);
+                float side = rain ? 40 : 30;
+                Vector2 offset = beside ? new Vector2(delta.x < 0 ? -side : side, 33) : new Vector2(0, rain ? 82 : 62);
                 bubble.position = (Vector2)Vector2Int.RoundToInt(feet + offset * scale);
                 return;
             }
@@ -415,7 +418,7 @@ namespace Beak.World
             float y = content.yMin;
             if (lower + 20 < y + height)
             {
-                float upper = (Mathf.Max(feet.y, playerY) - visible.yMin) / scale;
+                float upper = (Mathf.Max(feet.y + (target.HasUmbrella ? 20 * scale : 0), playerY) - visible.yMin) / scale;
                 y = Mathf.Clamp(upper + 56, content.yMin, content.yMax - height);
             }
             panel.anchoredPosition = Vector2.up * Mathf.Round(y);
