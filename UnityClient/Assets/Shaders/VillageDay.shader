@@ -9,6 +9,7 @@ Shader "Beak/VillageDay"
         _Lamps ("Lamps", Float) = 0
         _Seed ("Delay", Float) = 0
         _Bank ("Season", Float) = -1
+        _WaterSun ("Sun on water", Float) = 0
         _WaterMask ("Water", 2D) = "black" {}
         _WaterGrid ("Map grid", Vector) = (0,0,0,0)
         _Roof ("Seasonal roof", 2D) = "white" {}
@@ -50,7 +51,7 @@ Shader "Beak/VillageDay"
             SAMPLER(sampler_Roof);
             CBUFFER_START(UnityPerMaterial)
                 float4 _Multiply, _Lift, _WaterGrid;
-                float _Lamps, _Seed, _Bank;
+                float _Lamps, _Seed, _Bank, _WaterSun;
             CBUFFER_END
             Varyings Vert(Attributes input)
             {
@@ -97,14 +98,56 @@ Shader "Beak/VillageDay"
                         l<182 ? float3(197,217,108) : float3(218,230,128);
                 return result / 255;
             }
-            // PC판 수면 팔레트를 사용하고 얼음의 가는 금과 기포는 맵 픽셀에 고정한다.
-            float3 Ice(float3 rgb, float2 cell)
+            // 마스크 가장자리의 돌과 다리에는 윤슬이나 얼음이 덮이지 않게 PC판 물색을 구분한다.
+            bool WaterColor(float3 v)
             {
-                float3 v = round(rgb * 255);
                 bool foam = all(v == float3(123,202,189)) || all(v == float3(173,221,197)) ||
                             all(v == float3(226,244,203)) || all(v == float3(255,251,214));
-                if (!foam && !(v.g > v.r + 24 && v.b > v.r + 25 && abs(v.g-v.b) < 32))
-                    return Ground(rgb);
+                return foam || (v.g > v.r + 24 && v.b > v.r + 25 && abs(v.g-v.b) < 32);
+            }
+
+            // 지도의 픽셀 좌표로 잔물결의 중심을 정한다. 줄마다 위치를 엇갈리게 해 격자가 드러나지 않게 한다.
+            float3 Shimmer(float3 rgb, float2 cell)
+            {
+                float2 pixel = floor(cell * 32);
+                float row = floor(pixel.y / 26);
+                pixel.x += floor(frac(row * .618034) * 40);
+                float2 group = floor(pixel / float2(40,26));
+                float3 seed = frac(group.xyx * float3(.1031,.1030,.0973));
+                seed += dot(seed, seed.yzx + 33.33);
+                float3 randoms = frac((seed.xxy + seed.yzz) * seed.zyx);
+                float2 p = pixel - group * float2(40,26) - floor(float2(14,7) + randoms.xy * 12);
+                if (abs(p.y) > 5) return rgb;
+
+                // PC판처럼 여덟 단계로 너비를 바꾸고, 일부 물결의 정점에만 짧은 금빛 반사를 넣는다.
+                bool faint = randoms.z < .4;
+                float speed = (faint ? .30 : .48) + frac(randoms.x * 17) * .34;
+                float t = frac(_Time.y * speed + randoms.y);
+                float glow = 1 - abs(2*t - 1);
+                glow = glow * glow * (3 - 2*glow);
+                p -= round(float2(3 * sin(6.2831853*t), -2 * glow));
+                float frame = floor(8*t);
+                float r = 1 + 2 * min(frame, 8-frame);
+                float x = abs(p.x);
+                float alpha = _WaterSun * glow;
+                if (!faint) alpha *= glow;
+                if (randoms.z >= .8 && r >= 7)
+                {
+                    float h = r == 9 ? 3 : 1;
+                    if ((p.x == 0 && abs(p.y) <= h) || (p.y == 0 && x <= h+1))
+                        return lerp(rgb, float3(255,246,227)/255, alpha);
+                }
+                if (p.y == 0 && x < r)
+                    return lerp(rgb, float3(151,239,235)/255, alpha * (faint ? .42 : .69));
+                if (p.y == -1 && x <= floor(r*.5))
+                    return lerp(rgb, float3(221,255,243)/255, alpha * (faint ? .30 : .86));
+                if (r >= 5 && p.y == 3 && abs(p.x + frame - 4) < r*.5)
+                    return lerp(rgb, float3(151,240,233)/255, alpha * .56);
+                return rgb;
+            }
+
+            float3 Ice(float3 v, float2 cell)
+            {
                 float3 ice = v.g < 105 ? float3(145,184,209) : v.g < 150 ? float3(168,207,225) :
                              v.g < 190 ? float3(181,217,232) : float3(204,231,239);
                 float2 pixel = floor(cell * 32);
@@ -133,9 +176,15 @@ Shader "Beak/VillageDay"
                     c.rgb = LinearToSRGB(c.rgb);
                 #endif
                 #if defined(_SEASON_FLOOR)
-                    float2 maskUV = input.cell * abs(_WaterGrid.zw);
-                    if (_Bank == 2 && SAMPLE_TEXTURE2D(_WaterMask, sampler_WaterMask, maskUV).r > .5)
-                        c.rgb = Ice(c.rgb, input.cell);
+                    if (_Bank == 2 || _WaterSun > 0)
+                    {
+                        float2 maskUV = input.cell * abs(_WaterGrid.zw);
+                        float3 v = round(c.rgb * 255);
+                        if (SAMPLE_TEXTURE2D(_WaterMask, sampler_WaterMask, maskUV).r > .5 && WaterColor(v))
+                            c.rgb = _Bank == 2 ? Ice(v, input.cell) : Shimmer(c.rgb, input.cell);
+                        else
+                            c.rgb = Ground(c.rgb);
+                    }
                     else
                         c.rgb = Ground(c.rgb);
                 #endif

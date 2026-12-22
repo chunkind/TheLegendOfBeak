@@ -189,6 +189,9 @@ namespace Beak.World
             int next = Mathf.FloorToInt(hour * 300) * 256 + Mathf.RoundToInt(climate.clouds * 100) +
                 (climate.weather == Weather.Storm ? 128 : 0);
             next = next * 64 + Mathf.RoundToInt(flash * 60);
+            // 시각이 고정된 미리보기에서도 계절이나 강수 상태가 바뀌면 윤슬을 즉시 갱신한다.
+            bool sunny = climate.season == Season.Summer && climate.weather == Weather.Clear;
+            next = next * 2 + (sunny ? 1 : 0);
             if (next == tick) return;
             tick = next;
             int i = 1;
@@ -210,6 +213,7 @@ namespace Beak.World
                 }
             }
             float dark = 1 - Ramp(5, 7, hour) + Ramp(17, 19.5f, hour);
+            ground.SetFloat("_WaterSun", sunny ? (1 - dark) * (1 - climate.clouds) : 0);
             float dim = climate.clouds * (1 - .56f * dark) * (climate.weather == Weather.Storm ? 1.44f : 1);
             // 번개는 실외 조명에만 더해 옥탑방 안과 조작부의 밝기를 유지한다.
             var tint = Vector3.one - new Vector3(.33f,.24f,.12f) * dim;
