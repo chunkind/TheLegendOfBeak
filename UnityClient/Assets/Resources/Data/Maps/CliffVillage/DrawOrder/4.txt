@@ -1,0 +1,2 @@
+# sheet placementIndex drawOrder (zero-based index, 0 = automatic)
+hero_home_furniture 41 2

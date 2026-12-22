@@ -1,0 +1,1105 @@
+fileFormatVersion: 2
+guid: 9de52d0215652a947979afc5a92dadb3
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1800438743804691433
+    second: hill_roofroom_0
+  - first:
+      213: 2199113243109814356
+    second: hill_roofroom_1
+  - first:
+      213: -935388424310701646
+    second: hill_roofroom_2
+  - first:
+      213: 3006103372940342303
+    second: hill_roofroom_3
+  - first:
+      213: 7985184346663682157
+    second: hill_roofroom_4
+  - first:
+      213: -2018187220245950553
+    second: hill_roofroom_5
+  - first:
+      213: 8698374917755745331
+    second: hill_roofroom_6
+  - first:
+      213: 7533208264504021628
+    second: hill_roofroom_7
+  - first:
+      213: 98326238913920760
+    second: hill_roofroom_8
+  - first:
+      213: 6151773237017553741
+    second: hill_roofroom_9
+  - first:
+      213: -7876471721368708631
+    second: hill_roofroom_10
+  - first:
+      213: -9039936745997707552
+    second: hill_roofroom_11
+  - first:
+      213: 2302578852090518515
+    second: hill_roofroom_12
+  - first:
+      213: 6564843740011929976
+    second: hill_roofroom_13
+  - first:
+      213: 2480554249391184217
+    second: hill_roofroom_14
+  - first:
+      213: -901437305984402276
+    second: hill_roofroom_15
+  - first:
+      213: 5732283069160633628
+    second: hill_roofroom_16
+  - first:
+      213: -3102923682626759655
+    second: hill_roofroom_17
+  - first:
+      213: 294604993899784090
+    second: hill_roofroom_18
+  - first:
+      213: 3699762088332620062
+    second: hill_roofroom_19
+  - first:
+      213: 4852808320540201460
+    second: hill_roofroom_20
+  - first:
+      213: 277069838807829600
+    second: hill_roofroom_21
+  - first:
+      213: -8571839891986773586
+    second: hill_roofroom_22
+  - first:
+      213: -8405835236355184986
+    second: hill_roofroom_23
+  - first:
+      213: 7965684582204464663
+    second: hill_roofroom_24
+  - first:
+      213: -5469100959354572328
+    second: hill_roofroom_25
+  - first:
+      213: 8588095144807830267
+    second: hill_roofroom_26
+  - first:
+      213: -6687873001278886841
+    second: hill_roofroom_27
+  - first:
+      213: -3758313187488893618
+    second: hill_roofroom_28
+  - first:
+      213: 1854511295839501385
+    second: hill_roofroom_29
+  - first:
+      213: -8989993829004315340
+    second: hill_roofroom_30
+  - first:
+      213: 7747622818639809312
+    second: hill_roofroom_31
+  - first:
+      213: -3614522765772167681
+    second: hill_roofroom_32
+  - first:
+      213: 769471407053203481
+    second: hill_roofroom_33
+  - first:
+      213: 4749394786599474032
+    second: hill_roofroom_34
+  - first:
+      213: 4624656287626929948
+    second: hill_roofroom_35
+  - first:
+      213: -3685555528524158496
+    second: hill_roofroom_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hill_roofroom_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 270
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e344549f717cf810800000000000000
+      internalID: 1800438743804691433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_1
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 266
+        width: 37
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 450fa6cd7d1d48e10800000000000000
+      internalID: 2199113243109814356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_2
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 256
+        width: 96
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1c2f91f25d403f0800000000000000
+      internalID: -935388424310701646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_3
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 268
+        width: 46
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1476363713d7b920800000000000000
+      internalID: 3006103372940342303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_4
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 269
+        width: 46
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6006e02bd211de60800000000000000
+      internalID: 7985184346663682157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_5
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 270
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7afc10f7a65fdf3e0800000000000000
+      internalID: -2018187220245950553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 161
+        width: 160
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 334bff7d6e5d6b870800000000000000
+      internalID: 8698374917755745331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_7
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 207
+        width: 26
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c729cc001055b8860800000000000000
+      internalID: 7533208264504021628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_8
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 202
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fe709e71335d5100800000000000000
+      internalID: 98326238913920760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_9
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 207
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4baf236a2d7f5550800000000000000
+      internalID: 6151773237017553741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_10
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 202
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9986463b621b290800000000000000
+      internalID: -7876471721368708631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_11
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 193
+        width: 64
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e65ec6dc61bb8280800000000000000
+      internalID: -9039936745997707552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_12
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 100
+        width: 156
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fb9e22344764ff10800000000000000
+      internalID: 2302578852090518515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_13
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 103
+        width: 89
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 871ab5979920b1b50800000000000000
+      internalID: 6564843740011929976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_14
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 100
+        width: 46
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9591c0182f2bc6220800000000000000
+      internalID: 2480554249391184217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_15
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 108
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9cb385db837d73f0800000000000000
+      internalID: -901437305984402276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_16
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 99
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c153e4994192d8f40800000000000000
+      internalID: 5732283069160633628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_17
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 46
+        width: 75
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91492e3c95330f4d0800000000000000
+      internalID: -3102923682626759655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_18
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 70
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a97e37a5ea5a61400800000000000000
+      internalID: 294604993899784090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_19
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 70
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e11f5846402385330800000000000000
+      internalID: 3699762088332620062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_20
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 74
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f1dbdcc473a85340800000000000000
+      internalID: 4852808320540201460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_21
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 68
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06c8d18ec8958d300800000000000000
+      internalID: 277069838807829600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_22
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 68
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea90b96a805ba0980800000000000000
+      internalID: -8571839891986773586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_23
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 65
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a666987369785b80800000000000000
+      internalID: -8405835236355184986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_24
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 72
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71e5a1b6cebcb8e60800000000000000
+      internalID: 7965684582204464663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_25
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 68
+        width: 60
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d13cec67a9d914b0800000000000000
+      internalID: -5469100959354572328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_26
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 69
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf21783580b0f2770800000000000000
+      internalID: 8588095144807830267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1
+        width: 33
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ca8df60f6ef23a0800000000000000
+      internalID: -6687873001278886841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_28
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 7
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e45fe01811ac7dbc0800000000000000
+      internalID: -3758313187488893618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_29
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 2
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c767ca23c8cb910800000000000000
+      internalID: 1854511295839501385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_30
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 4
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4357e395e302d3380800000000000000
+      internalID: -8989993829004315340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_31
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 5
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02b8cb6a7e5158b60800000000000000
+      internalID: 7747622818639809312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_32
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 6
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff56691f1b2a6ddc0800000000000000
+      internalID: -3614522765772167681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_33
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 9
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 918e93afa26bdaa00800000000000000
+      internalID: 769471407053203481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_34
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 4
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0739a51256d39e140800000000000000
+      internalID: 4749394786599474032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_35
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 0
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c17a74024641e2040800000000000000
+      internalID: 4624656287626929948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_roofroom_36
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 10
+        width: 29
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e9275216c64adcc0800000000000000
+      internalID: -3685555528524158496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hill_roofroom_0: 1800438743804691433
+      hill_roofroom_1: 2199113243109814356
+      hill_roofroom_10: -7876471721368708631
+      hill_roofroom_11: -9039936745997707552
+      hill_roofroom_12: 2302578852090518515
+      hill_roofroom_13: 6564843740011929976
+      hill_roofroom_14: 2480554249391184217
+      hill_roofroom_15: -901437305984402276
+      hill_roofroom_16: 5732283069160633628
+      hill_roofroom_17: -3102923682626759655
+      hill_roofroom_18: 294604993899784090
+      hill_roofroom_19: 3699762088332620062
+      hill_roofroom_2: -935388424310701646
+      hill_roofroom_20: 4852808320540201460
+      hill_roofroom_21: 277069838807829600
+      hill_roofroom_22: -8571839891986773586
+      hill_roofroom_23: -8405835236355184986
+      hill_roofroom_24: 7965684582204464663
+      hill_roofroom_25: -5469100959354572328
+      hill_roofroom_26: 8588095144807830267
+      hill_roofroom_27: -6687873001278886841
+      hill_roofroom_28: -3758313187488893618
+      hill_roofroom_29: 1854511295839501385
+      hill_roofroom_3: 3006103372940342303
+      hill_roofroom_30: -8989993829004315340
+      hill_roofroom_31: 7747622818639809312
+      hill_roofroom_32: -3614522765772167681
+      hill_roofroom_33: 769471407053203481
+      hill_roofroom_34: 4749394786599474032
+      hill_roofroom_35: 4624656287626929948
+      hill_roofroom_36: -3685555528524158496
+      hill_roofroom_4: 7985184346663682157
+      hill_roofroom_5: -2018187220245950553
+      hill_roofroom_6: 8698374917755745331
+      hill_roofroom_7: 7533208264504021628
+      hill_roofroom_8: 98326238913920760
+      hill_roofroom_9: 6151773237017553741
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

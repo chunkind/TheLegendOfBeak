@@ -1,0 +1,1053 @@
+fileFormatVersion: 2
+guid: 4696c68b2041e784583762064137af18
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8754043058319876639
+    second: neighbor_paint_0
+  - first:
+      213: -1608897199755376017
+    second: neighbor_paint_1
+  - first:
+      213: -4158085330249117754
+    second: neighbor_paint_2
+  - first:
+      213: 16539060023109562
+    second: neighbor_paint_3
+  - first:
+      213: 8517837829890778410
+    second: neighbor_paint_4
+  - first:
+      213: -5701896998175825
+    second: neighbor_paint_5
+  - first:
+      213: -4810233467123685252
+    second: neighbor_paint_6
+  - first:
+      213: 1491877585701464311
+    second: neighbor_paint_7
+  - first:
+      213: -8818641230569807298
+    second: neighbor_paint_8
+  - first:
+      213: 1456353992128097125
+    second: neighbor_paint_9
+  - first:
+      213: 98000074815850583
+    second: neighbor_paint_10
+  - first:
+      213: 3678242843626667453
+    second: neighbor_paint_11
+  - first:
+      213: -1771947955903073492
+    second: neighbor_paint_12
+  - first:
+      213: 4747273886966979675
+    second: neighbor_paint_13
+  - first:
+      213: -2089946407364861059
+    second: neighbor_paint_14
+  - first:
+      213: -4039237553857056274
+    second: neighbor_paint_15
+  - first:
+      213: 1981669617154108865
+    second: neighbor_paint_16
+  - first:
+      213: -6009852192805615504
+    second: neighbor_paint_17
+  - first:
+      213: -5933023551882306679
+    second: neighbor_paint_18
+  - first:
+      213: 5386232945988321175
+    second: neighbor_paint_19
+  - first:
+      213: 5745395211045104518
+    second: neighbor_paint_20
+  - first:
+      213: -2222601860222050798
+    second: neighbor_paint_21
+  - first:
+      213: -6636641199184520611
+    second: neighbor_paint_22
+  - first:
+      213: -1863745442638108811
+    second: neighbor_paint_23
+  - first:
+      213: -3888350639268556331
+    second: neighbor_paint_24
+  - first:
+      213: 3012446987195591789
+    second: neighbor_paint_25
+  - first:
+      213: 5727273674366599314
+    second: neighbor_paint_26
+  - first:
+      213: 6791695822468609944
+    second: neighbor_paint_27
+  - first:
+      213: 7133590169940286742
+    second: neighbor_paint_28
+  - first:
+      213: -6988942680827215712
+    second: neighbor_paint_29
+  - first:
+      213: -4728831047300198082
+    second: neighbor_paint_30
+  - first:
+      213: 6535582493231429475
+    second: neighbor_paint_31
+  - first:
+      213: -6572723199102877893
+    second: neighbor_paint_32
+  - first:
+      213: 8029631010457575595
+    second: neighbor_paint_33
+  - first:
+      213: 5069962120850726808
+    second: neighbor_paint_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neighbor_paint_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 161
+        width: 65
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1261a7d7cb9c7970800000000000000
+      internalID: 8754043058319876639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_1
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 170
+        width: 73
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6ac578658c0ca9e0800000000000000
+      internalID: -1608897199755376017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_2
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 170
+        width: 37
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cf0db03c638b46c0800000000000000
+      internalID: -4158085330249117754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_3
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 194
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab7a89dff22ca3000800000000000000
+      internalID: 16539060023109562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_4
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 194
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2526097060753670800000000000000
+      internalID: 8517837829890778410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_5
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 194
+        width: 32
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fabb0e6a72ebbeff0800000000000000
+      internalID: -5701896998175825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_6
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 193
+        width: 87
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78a569b52e9e3db0800000000000000
+      internalID: -4810233467123685252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_7
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 207
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f86a1882c634b410800000000000000
+      internalID: 1491877585701464311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_8
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 97
+        width: 163
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e32e5422684ed9580800000000000000
+      internalID: -8818641230569807298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_9
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 106
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56b64006d32063410800000000000000
+      internalID: 1456353992128097125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_10
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 106
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7584c5f7c8a2c5100800000000000000
+      internalID: 98000074815850583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_11
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 103
+        width: 89
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbd7dfbc06ebb0330800000000000000
+      internalID: 3678242843626667453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_12
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 108
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c23fae7e8b6c867e0800000000000000
+      internalID: -1771947955903073492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 35
+        width: 64
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5c9724b274b1e140800000000000000
+      internalID: 4747273886966979675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_14
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 36
+        width: 46
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d73e965c0d40ff2e0800000000000000
+      internalID: -2089946407364861059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_15
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 33
+        width: 46
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee1bee678deb1f7c0800000000000000
+      internalID: -4039237553857056274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_16
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 65
+        width: 59
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cda7a8740e408b10800000000000000
+      internalID: 1981669617154108865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_17
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 70
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 078083fa547b89ca0800000000000000
+      internalID: -6009852192805615504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_18
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 70
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b570a938aa9ada0800000000000000
+      internalID: -5933023551882306679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_19
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 74
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fb32fa35ebfba40800000000000000
+      internalID: 5386232945988321175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_20
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 65
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68be298018ebbbf40800000000000000
+      internalID: 5745395211045104518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_21
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 69
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e975c426bb721e0800000000000000
+      internalID: -2222601860222050798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_22
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 65
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a52e4edf9e5e3a0800000000000000
+      internalID: -6636641199184520611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_23
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 71
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5776dcbf465a226e0800000000000000
+      internalID: -1863745442638108811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d11c38e1bdc90ac0800000000000000
+      internalID: -3888350639268556331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_25
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 4
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c2d70039c5ec920800000000000000
+      internalID: 3012446987195591789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_26
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 9
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 290411cff0d5b7f40800000000000000
+      internalID: 5727273674366599314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_27
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 4
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897feb8dd53f04e50800000000000000
+      internalID: 6791695822468609944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_28
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 10
+        width: 29
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d5284d67a9ff260800000000000000
+      internalID: 7133590169940286742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_29
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1
+        width: 38
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a04ab929a9420f90800000000000000
+      internalID: -6988942680827215712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_30
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 10
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3155d68731df5eb0800000000000000
+      internalID: -4728831047300198082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_31
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 1
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367325d86ad03ba50800000000000000
+      internalID: 6535582493231429475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_32
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 2
+        width: 30
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ff08ef21ff8c4a0800000000000000
+      internalID: -6572723199102877893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_33
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 8
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba0e8c77cdafe6f60800000000000000
+      internalID: 8029631010457575595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_paint_34
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 10
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89f5ef5efaf1c5640800000000000000
+      internalID: 5069962120850726808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neighbor_paint_0: 8754043058319876639
+      neighbor_paint_1: -1608897199755376017
+      neighbor_paint_10: 98000074815850583
+      neighbor_paint_11: 3678242843626667453
+      neighbor_paint_12: -1771947955903073492
+      neighbor_paint_13: 4747273886966979675
+      neighbor_paint_14: -2089946407364861059
+      neighbor_paint_15: -4039237553857056274
+      neighbor_paint_16: 1981669617154108865
+      neighbor_paint_17: -6009852192805615504
+      neighbor_paint_18: -5933023551882306679
+      neighbor_paint_19: 5386232945988321175
+      neighbor_paint_2: -4158085330249117754
+      neighbor_paint_20: 5745395211045104518
+      neighbor_paint_21: -2222601860222050798
+      neighbor_paint_22: -6636641199184520611
+      neighbor_paint_23: -1863745442638108811
+      neighbor_paint_24: -3888350639268556331
+      neighbor_paint_25: 3012446987195591789
+      neighbor_paint_26: 5727273674366599314
+      neighbor_paint_27: 6791695822468609944
+      neighbor_paint_28: 7133590169940286742
+      neighbor_paint_29: -6988942680827215712
+      neighbor_paint_3: 16539060023109562
+      neighbor_paint_30: -4728831047300198082
+      neighbor_paint_31: 6535582493231429475
+      neighbor_paint_32: -6572723199102877893
+      neighbor_paint_33: 8029631010457575595
+      neighbor_paint_34: 5069962120850726808
+      neighbor_paint_4: 8517837829890778410
+      neighbor_paint_5: -5701896998175825
+      neighbor_paint_6: -4810233467123685252
+      neighbor_paint_7: 1491877585701464311
+      neighbor_paint_8: -8818641230569807298
+      neighbor_paint_9: 1456353992128097125
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

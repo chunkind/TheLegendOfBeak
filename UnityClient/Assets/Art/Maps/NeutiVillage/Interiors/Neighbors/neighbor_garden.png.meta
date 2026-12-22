@@ -1,0 +1,1001 @@
+fileFormatVersion: 2
+guid: 26f76c11493468f4e9dc57de771d4e20
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 535037570433249053
+    second: neighbor_garden_0
+  - first:
+      213: 2739503854370618043
+    second: neighbor_garden_1
+  - first:
+      213: -2023024853275406138
+    second: neighbor_garden_2
+  - first:
+      213: -8299977719825285169
+    second: neighbor_garden_3
+  - first:
+      213: -5751242993964571201
+    second: neighbor_garden_4
+  - first:
+      213: 5100813770259077612
+    second: neighbor_garden_5
+  - first:
+      213: -1882916077553771662
+    second: neighbor_garden_6
+  - first:
+      213: 7150443513644776076
+    second: neighbor_garden_7
+  - first:
+      213: 8996686007242419346
+    second: neighbor_garden_8
+  - first:
+      213: 1043052323943414788
+    second: neighbor_garden_9
+  - first:
+      213: 8013317596477897057
+    second: neighbor_garden_10
+  - first:
+      213: -7978973369932430336
+    second: neighbor_garden_11
+  - first:
+      213: -3554825924001830416
+    second: neighbor_garden_12
+  - first:
+      213: 642607495542153113
+    second: neighbor_garden_13
+  - first:
+      213: 8694707509771282638
+    second: neighbor_garden_14
+  - first:
+      213: 8754505484257445472
+    second: neighbor_garden_15
+  - first:
+      213: -2435331208306039798
+    second: neighbor_garden_16
+  - first:
+      213: 7638315993725499200
+    second: neighbor_garden_17
+  - first:
+      213: 2466861409807523687
+    second: neighbor_garden_18
+  - first:
+      213: -2613238859133782545
+    second: neighbor_garden_19
+  - first:
+      213: 3267032854530083436
+    second: neighbor_garden_20
+  - first:
+      213: 3663221523150362973
+    second: neighbor_garden_21
+  - first:
+      213: 8710974187945732118
+    second: neighbor_garden_22
+  - first:
+      213: -9031041103357314191
+    second: neighbor_garden_23
+  - first:
+      213: 1108404296316374176
+    second: neighbor_garden_24
+  - first:
+      213: -2410969396613557664
+    second: neighbor_garden_25
+  - first:
+      213: -2029891184041817483
+    second: neighbor_garden_26
+  - first:
+      213: 6536828740232442247
+    second: neighbor_garden_27
+  - first:
+      213: -2015862131238833937
+    second: neighbor_garden_28
+  - first:
+      213: 7191650441117523740
+    second: neighbor_garden_29
+  - first:
+      213: 8452598370611325299
+    second: neighbor_garden_30
+  - first:
+      213: -5210776194085564994
+    second: neighbor_garden_31
+  - first:
+      213: 2356787945103894655
+    second: neighbor_garden_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neighbor_garden_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 160
+        width: 184
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f6927e5d5dc6700800000000000000
+      internalID: 535037570433249053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_1
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 202
+        width: 37
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbaf294bd3ca40620800000000000000
+      internalID: 2739503854370618043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_2
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 204
+        width: 46
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c09bb84d95cce3e0800000000000000
+      internalID: -2023024853275406138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_3
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 206
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf382e2d3e80dc80800000000000000
+      internalID: -8299977719825285169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_4
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 236
+        width: 95
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb5a9c7e7fa7f20b0800000000000000
+      internalID: -5751242993964571201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_5
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 98
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce996b9491bb9c640800000000000000
+      internalID: 5100813770259077612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_6
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 98
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b1987bdc98ed5e0800000000000000
+      internalID: -1882916077553771662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_7
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 98
+        width: 32
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8afa41bd7a7b3360800000000000000
+      internalID: 7150443513644776076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_8
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 111
+        width: 26
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c6961d146aadc70800000000000000
+      internalID: 8996686007242419346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_9
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 111
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40cfac2ff8aa97e00800000000000000
+      internalID: 1043052323943414788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_10
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 103
+        width: 89
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169b37ac5e5053f60800000000000000
+      internalID: 8013317596477897057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_11
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 109
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00440e49efdf44190800000000000000
+      internalID: -7978973369932430336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_12
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 104
+        width: 37
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f9658908a8baaec0800000000000000
+      internalID: -3554825924001830416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_13
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 144
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f1bcdcc100be800800000000000000
+      internalID: 642607495542153113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_14
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 108
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec8a6d1e96ec9a870800000000000000
+      internalID: 8694707509771282638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 35
+        width: 64
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 066cf55ca504e7970800000000000000
+      internalID: 8754505484257445472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_16
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 41
+        width: 55
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04ee724b27f33ed0800000000000000
+      internalID: -2435331208306039798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_17
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 46
+        width: 75
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04771304defb00a60800000000000000
+      internalID: 7638315993725499200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_18
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 36
+        width: 46
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f52b9d16d0c3220800000000000000
+      internalID: 2466861409807523687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_19
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 33
+        width: 46
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe575186a19ebbbd0800000000000000
+      internalID: -2613238859133782545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_20
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 70
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6acbcb5215d65d20800000000000000
+      internalID: 3267032854530083436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_21
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 74
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5951f4119066d230800000000000000
+      internalID: 3663221523150362973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_22
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 68
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6182a180fd893e870800000000000000
+      internalID: 8710974187945732118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_23
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 4
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b7f6a07fb4ba280800000000000000
+      internalID: -9031041103357314191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_24
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 5
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ac447db5d7d16f00800000000000000
+      internalID: 1108404296316374176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_25
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 0
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 062d28e8b148a8ed0800000000000000
+      internalID: -2410969396613557664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_26
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 2
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a8d7219b064d3e0800000000000000
+      internalID: -2029891184041817483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_27
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 2
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7817e1b0b1b77ba50800000000000000
+      internalID: 6536828740232442247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_28
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 6
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe0f85772183604e0800000000000000
+      internalID: -2015862131238833937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_29
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 4
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f579329ffddc360800000000000000
+      internalID: 7191650441117523740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_30
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 0
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379655d2f69ad4570800000000000000
+      internalID: 8452598370611325299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_31
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 5
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebdc77bc8aa9fa7b0800000000000000
+      internalID: -5210776194085564994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_garden_32
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 10
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7827d6362ef4b020800000000000000
+      internalID: 2356787945103894655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neighbor_garden_0: 535037570433249053
+      neighbor_garden_1: 2739503854370618043
+      neighbor_garden_10: 8013317596477897057
+      neighbor_garden_11: -7978973369932430336
+      neighbor_garden_12: -3554825924001830416
+      neighbor_garden_13: 642607495542153113
+      neighbor_garden_14: 8694707509771282638
+      neighbor_garden_15: 8754505484257445472
+      neighbor_garden_16: -2435331208306039798
+      neighbor_garden_17: 7638315993725499200
+      neighbor_garden_18: 2466861409807523687
+      neighbor_garden_19: -2613238859133782545
+      neighbor_garden_2: -2023024853275406138
+      neighbor_garden_20: 3267032854530083436
+      neighbor_garden_21: 3663221523150362973
+      neighbor_garden_22: 8710974187945732118
+      neighbor_garden_23: -9031041103357314191
+      neighbor_garden_24: 1108404296316374176
+      neighbor_garden_25: -2410969396613557664
+      neighbor_garden_26: -2029891184041817483
+      neighbor_garden_27: 6536828740232442247
+      neighbor_garden_28: -2015862131238833937
+      neighbor_garden_29: 7191650441117523740
+      neighbor_garden_3: -8299977719825285169
+      neighbor_garden_30: 8452598370611325299
+      neighbor_garden_31: -5210776194085564994
+      neighbor_garden_32: 2356787945103894655
+      neighbor_garden_4: -5751242993964571201
+      neighbor_garden_5: 5100813770259077612
+      neighbor_garden_6: -1882916077553771662
+      neighbor_garden_7: 7150443513644776076
+      neighbor_garden_8: 8996686007242419346
+      neighbor_garden_9: 1043052323943414788
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

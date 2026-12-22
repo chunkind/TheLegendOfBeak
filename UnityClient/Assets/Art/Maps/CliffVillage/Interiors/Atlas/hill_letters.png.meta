@@ -1,0 +1,1209 @@
+fileFormatVersion: 2
+guid: 2d7358a0bc790e74f90f043d0babbdc5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2852286816205446155
+    second: hill_letters_0
+  - first:
+      213: -3892577351989633728
+    second: hill_letters_1
+  - first:
+      213: -1226126602672943285
+    second: hill_letters_2
+  - first:
+      213: -5076185333539097816
+    second: hill_letters_3
+  - first:
+      213: 2330438590824849541
+    second: hill_letters_4
+  - first:
+      213: 2664193073618912302
+    second: hill_letters_5
+  - first:
+      213: -1753886414779951234
+    second: hill_letters_6
+  - first:
+      213: -5529858452470668905
+    second: hill_letters_7
+  - first:
+      213: -6974625994979226578
+    second: hill_letters_8
+  - first:
+      213: -1065786444144050086
+    second: hill_letters_9
+  - first:
+      213: -6998436893318731558
+    second: hill_letters_10
+  - first:
+      213: 7214068779897990460
+    second: hill_letters_11
+  - first:
+      213: -8717529370696352617
+    second: hill_letters_12
+  - first:
+      213: -1141178827642326752
+    second: hill_letters_13
+  - first:
+      213: -3285993484403112393
+    second: hill_letters_14
+  - first:
+      213: -8633552475442800551
+    second: hill_letters_15
+  - first:
+      213: -8978485112103960917
+    second: hill_letters_16
+  - first:
+      213: -1433222521460325464
+    second: hill_letters_17
+  - first:
+      213: -5865734133977850958
+    second: hill_letters_18
+  - first:
+      213: 2497587551642058733
+    second: hill_letters_19
+  - first:
+      213: -9089653628857348663
+    second: hill_letters_20
+  - first:
+      213: -4336892355153025062
+    second: hill_letters_21
+  - first:
+      213: 8981083557491128817
+    second: hill_letters_22
+  - first:
+      213: 6378952764209992095
+    second: hill_letters_23
+  - first:
+      213: -8572407647326385907
+    second: hill_letters_24
+  - first:
+      213: 8368638139412353179
+    second: hill_letters_25
+  - first:
+      213: -8824595723562385527
+    second: hill_letters_26
+  - first:
+      213: 404909462956041354
+    second: hill_letters_27
+  - first:
+      213: 3967844548571187872
+    second: hill_letters_28
+  - first:
+      213: -5531969455796391711
+    second: hill_letters_29
+  - first:
+      213: -3421700924037176635
+    second: hill_letters_30
+  - first:
+      213: -5098482013748229068
+    second: hill_letters_31
+  - first:
+      213: 4405747476566377117
+    second: hill_letters_32
+  - first:
+      213: 5207406478236273193
+    second: hill_letters_33
+  - first:
+      213: -9027922515653052024
+    second: hill_letters_34
+  - first:
+      213: 7846107116730917554
+    second: hill_letters_35
+  - first:
+      213: 29898822851355791
+    second: hill_letters_36
+  - first:
+      213: -4439622723236722702
+    second: hill_letters_37
+  - first:
+      213: 3392819679135975810
+    second: hill_letters_38
+  - first:
+      213: 421811141360331150
+    second: hill_letters_39
+  - first:
+      213: 7925554433294792797
+    second: hill_letters_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hill_letters_0
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 199
+        width: 55
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f36b82b044aa68d0800000000000000
+      internalID: -2852286816205446155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 206
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04d5de9a589caf9c0800000000000000
+      internalID: -3892577351989633728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_2
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 202
+        width: 37
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4fc506e95cebfee0800000000000000
+      internalID: -1226126602672943285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_3
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 206
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 823ba5c7554cd89b0800000000000000
+      internalID: -5076185333539097816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_4
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 205
+        width: 46
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5802af81d81675020800000000000000
+      internalID: 2330438590824849541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 236
+        width: 95
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e248c162c7d19f420800000000000000
+      internalID: 2664193073618912302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_6
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 226
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7758a62991f8a7e0800000000000000
+      internalID: -1753886414779951234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_7
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 226
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7916b42390ff143b0800000000000000
+      internalID: -5529858452470668905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_8
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 226
+        width: 31
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2cce085c96253f90800000000000000
+      internalID: -6974625994979226578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_9
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 143
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a500e5630e09531f0800000000000000
+      internalID: -1065786444144050086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_10
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 129
+        width: 163
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad8afbe89be80ee90800000000000000
+      internalID: -6998436893318731558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_11
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 138
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3d2e0365558d1460800000000000000
+      internalID: 7214068779897990460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_12
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 138
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79cfb9c893d150780800000000000000
+      internalID: -8717529370696352617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_13
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 135
+        width: 89
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 021be2907e7b920f0800000000000000
+      internalID: -1141178827642326752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_14
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 72
+        width: 37
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73687ebf55ec562d0800000000000000
+      internalID: -3285993484403112393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_15
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 112
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 958998f14c57f2880800000000000000
+      internalID: -8633552475442800551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_16
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 76
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baef8ef4c53066380800000000000000
+      internalID: -8978485112103960917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_17
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 67
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a38444d5bb2c1ce0800000000000000
+      internalID: -1433222521460325464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_18
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 73
+        width: 96
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbdd5512e9b89ea0800000000000000
+      internalID: -5865734133977850958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_19
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 98
+        width: 53
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: defff0b35a639a220800000000000000
+      internalID: 2497587551642058733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_20
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 102
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd0e900f201bd180800000000000000
+      internalID: -9089653628857348663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_21
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 102
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad72ffd716340d3c0800000000000000
+      internalID: -4336892355153025062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_22
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 106
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f93c5669e733ac70800000000000000
+      internalID: 8981083557491128817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_23
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 100
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f919bbdedb7968850800000000000000
+      internalID: 6378952764209992095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_24
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 36
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d09c44fc9a0b80980800000000000000
+      internalID: -8572407647326385907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_25
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 33
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9095718c00632470800000000000000
+      internalID: 8368638139412353179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_26
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 37
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ff1a2b1fcb88580800000000000000
+      internalID: -8824595723562385527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_27
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 33
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8460b1e2078e9500800000000000000
+      internalID: 404909462956041354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_28
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 39
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa4e89289d901730800000000000000
+      internalID: 3967844548571187872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_29
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 34
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e0f1fee61f7a33b0800000000000000
+      internalID: -5531969455796391711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_30
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 36
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c26327732da380d0800000000000000
+      internalID: -3421700924037176635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_31
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 41
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43c81d41f9d8e39b0800000000000000
+      internalID: -5098482013748229068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_32
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 36
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9200debcfb542d30800000000000000
+      internalID: 4405747476566377117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_33
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 32
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a47581a9c644840800000000000000
+      internalID: 5207406478236273193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_34
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 42
+        width: 29
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 889bfb2dd4066b280800000000000000
+      internalID: -9027922515653052024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_35
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 40
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b2296a2ad8f2ec60800000000000000
+      internalID: 7846107116730917554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_36
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 37
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f84e14b22d83a6000800000000000000
+      internalID: 29898822851355791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_37
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 39
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f709b4c7aa4362c0800000000000000
+      internalID: -4439622723236722702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_38
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 7
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289cad1b587b51f20800000000000000
+      internalID: 3392819679135975810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_39
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 10
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e89a51b8ff29ad500800000000000000
+      internalID: 421811141360331150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_letters_40
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 9
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d58fe8404c93dfd60800000000000000
+      internalID: 7925554433294792797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hill_letters_0: -2852286816205446155
+      hill_letters_1: -3892577351989633728
+      hill_letters_10: -6998436893318731558
+      hill_letters_11: 7214068779897990460
+      hill_letters_12: -8717529370696352617
+      hill_letters_13: -1141178827642326752
+      hill_letters_14: -3285993484403112393
+      hill_letters_15: -8633552475442800551
+      hill_letters_16: -8978485112103960917
+      hill_letters_17: -1433222521460325464
+      hill_letters_18: -5865734133977850958
+      hill_letters_19: 2497587551642058733
+      hill_letters_2: -1226126602672943285
+      hill_letters_20: -9089653628857348663
+      hill_letters_21: -4336892355153025062
+      hill_letters_22: 8981083557491128817
+      hill_letters_23: 6378952764209992095
+      hill_letters_24: -8572407647326385907
+      hill_letters_25: 8368638139412353179
+      hill_letters_26: -8824595723562385527
+      hill_letters_27: 404909462956041354
+      hill_letters_28: 3967844548571187872
+      hill_letters_29: -5531969455796391711
+      hill_letters_3: -5076185333539097816
+      hill_letters_30: -3421700924037176635
+      hill_letters_31: -5098482013748229068
+      hill_letters_32: 4405747476566377117
+      hill_letters_33: 5207406478236273193
+      hill_letters_34: -9027922515653052024
+      hill_letters_35: 7846107116730917554
+      hill_letters_36: 29898822851355791
+      hill_letters_37: -4439622723236722702
+      hill_letters_38: 3392819679135975810
+      hill_letters_39: 421811141360331150
+      hill_letters_4: 2330438590824849541
+      hill_letters_40: 7925554433294792797
+      hill_letters_5: 2664193073618912302
+      hill_letters_6: -1753886414779951234
+      hill_letters_7: -5529858452470668905
+      hill_letters_8: -6974625994979226578
+      hill_letters_9: -1065786444144050086
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

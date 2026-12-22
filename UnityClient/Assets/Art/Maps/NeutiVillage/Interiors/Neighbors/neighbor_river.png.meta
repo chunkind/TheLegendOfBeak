@@ -1,0 +1,975 @@
+fileFormatVersion: 2
+guid: 1710f27688b1b034f968edcb0003f9ec
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6588518185137343563
+    second: neighbor_river_0
+  - first:
+      213: 5789022844572549037
+    second: neighbor_river_1
+  - first:
+      213: 8488490102900845910
+    second: neighbor_river_2
+  - first:
+      213: -8564363617990782065
+    second: neighbor_river_3
+  - first:
+      213: 544413972159763749
+    second: neighbor_river_4
+  - first:
+      213: -3908494649117951883
+    second: neighbor_river_5
+  - first:
+      213: 234750955285623674
+    second: neighbor_river_6
+  - first:
+      213: -7072530691114480663
+    second: neighbor_river_7
+  - first:
+      213: -6295194521859756917
+    second: neighbor_river_8
+  - first:
+      213: 2056708632466736977
+    second: neighbor_river_9
+  - first:
+      213: -6979381384170733669
+    second: neighbor_river_10
+  - first:
+      213: 14823186927187654
+    second: neighbor_river_11
+  - first:
+      213: 3077866856104329212
+    second: neighbor_river_12
+  - first:
+      213: 995439855285695905
+    second: neighbor_river_13
+  - first:
+      213: 4527634167895022116
+    second: neighbor_river_14
+  - first:
+      213: -4477141906174821383
+    second: neighbor_river_15
+  - first:
+      213: 3293679402397321567
+    second: neighbor_river_16
+  - first:
+      213: -1321075338001399545
+    second: neighbor_river_17
+  - first:
+      213: 7988631164318254186
+    second: neighbor_river_18
+  - first:
+      213: 6422158459234863333
+    second: neighbor_river_19
+  - first:
+      213: 7375563084983263265
+    second: neighbor_river_20
+  - first:
+      213: 3743134559684938319
+    second: neighbor_river_21
+  - first:
+      213: -6127863884187210175
+    second: neighbor_river_22
+  - first:
+      213: -6914637491978919077
+    second: neighbor_river_23
+  - first:
+      213: 770635123844424728
+    second: neighbor_river_24
+  - first:
+      213: 6278356177388611049
+    second: neighbor_river_25
+  - first:
+      213: -4462648861630110520
+    second: neighbor_river_26
+  - first:
+      213: -8906215263773993271
+    second: neighbor_river_27
+  - first:
+      213: 3916624399207347489
+    second: neighbor_river_28
+  - first:
+      213: -3300972190189890287
+    second: neighbor_river_29
+  - first:
+      213: -5910228396185555255
+    second: neighbor_river_30
+  - first:
+      213: -6190054530970247125
+    second: neighbor_river_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neighbor_river_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 224
+        width: 184
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4c0055c16e1f6b50800000000000000
+      internalID: 6588518185137343563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_1
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 258
+        width: 93
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daf3e570b9db65050800000000000000
+      internalID: 5789022844572549037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_2
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 257
+        width: 88
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65de2de46cc2dc570800000000000000
+      internalID: 8488490102900845910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_3
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 270
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8351665aa4452980800000000000000
+      internalID: -8564363617990782065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_4
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 266
+        width: 37
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 525975d8f952e8700800000000000000
+      internalID: 544413972159763749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_5
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 140
+        width: 46
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5783fc023dc32c9c0800000000000000
+      internalID: -3908494649117951883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_6
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 142
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a73bb7400c0024300800000000000000
+      internalID: 234750955285623674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_7
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 130
+        width: 59
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ebc21deec259dd90800000000000000
+      internalID: -7072530691114480663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_8
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 141
+        width: 46
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c609c8fe9f2a8a0800000000000000
+      internalID: -6295194521859756917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_9
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 172
+        width: 95
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157c8a4ba95ea8c10800000000000000
+      internalID: 2056708632466736977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_10
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 161
+        width: 87
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f77840c91442f90800000000000000
+      internalID: -6979381384170733669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_11
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 175
+        width: 26
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c6fb372c99a43000800000000000000
+      internalID: 14823186927187654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_12
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 79
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfffb003997c6ba20800000000000000
+      internalID: 3077866856104329212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_13
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 71
+        width: 89
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5f199364380dd00800000000000000
+      internalID: 995439855285695905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_14
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 76
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42add4a894365de30800000000000000
+      internalID: 4527634167895022116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_15
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 67
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fb3f61482ffdd1c0800000000000000
+      internalID: -4477141906174821383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_16
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 73
+        width: 55
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f59c9ef37ff75bd20800000000000000
+      internalID: 3293679402397321567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_17
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 78
+        width: 75
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 701c5ecbaf89aade0800000000000000
+      internalID: -1321075338001399545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_18
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 65
+        width: 46
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a640ec6e7b15dde60800000000000000
+      internalID: 7988631164318254186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_19
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 38
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e8c6f5b717102950800000000000000
+      internalID: 6422158459234863333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_20
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 38
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12069e26c834b5660800000000000000
+      internalID: 7375563084983263265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_21
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 42
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4a4280dc0942f330800000000000000
+      internalID: 3743134559684938319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_22
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 36
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e631f934475faa0800000000000000
+      internalID: -6127863884187210175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_23
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 36
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53affb16d54a00a0800000000000000
+      internalID: -6914637491978919077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_24
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 37
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 814af28ef88d1ba00800000000000000
+      internalID: 770635123844424728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_25
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 33
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e5a0aedda3312750800000000000000
+      internalID: 6278356177388611049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_26
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 34
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c46c35218c7112c0800000000000000
+      internalID: -4462648861630110520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_27
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 36
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c6d69d9764c66480800000000000000
+      internalID: -8906215263773993271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_28
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 38
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 125b161d325aa5630800000000000000
+      internalID: 3916624399207347489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_29
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 36
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115d94648479032d0800000000000000
+      internalID: -3300972190189890287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_30
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 35
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ceeeef5696aafda0800000000000000
+      internalID: -5910228396185555255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_river_31
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 10
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20a83d4332881aa0800000000000000
+      internalID: -6190054530970247125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neighbor_river_0: 6588518185137343563
+      neighbor_river_1: 5789022844572549037
+      neighbor_river_10: -6979381384170733669
+      neighbor_river_11: 14823186927187654
+      neighbor_river_12: 3077866856104329212
+      neighbor_river_13: 995439855285695905
+      neighbor_river_14: 4527634167895022116
+      neighbor_river_15: -4477141906174821383
+      neighbor_river_16: 3293679402397321567
+      neighbor_river_17: -1321075338001399545
+      neighbor_river_18: 7988631164318254186
+      neighbor_river_19: 6422158459234863333
+      neighbor_river_2: 8488490102900845910
+      neighbor_river_20: 7375563084983263265
+      neighbor_river_21: 3743134559684938319
+      neighbor_river_22: -6127863884187210175
+      neighbor_river_23: -6914637491978919077
+      neighbor_river_24: 770635123844424728
+      neighbor_river_25: 6278356177388611049
+      neighbor_river_26: -4462648861630110520
+      neighbor_river_27: -8906215263773993271
+      neighbor_river_28: 3916624399207347489
+      neighbor_river_29: -3300972190189890287
+      neighbor_river_3: -8564363617990782065
+      neighbor_river_30: -5910228396185555255
+      neighbor_river_31: -6190054530970247125
+      neighbor_river_4: 544413972159763749
+      neighbor_river_5: -3908494649117951883
+      neighbor_river_6: 234750955285623674
+      neighbor_river_7: -7072530691114480663
+      neighbor_river_8: -6295194521859756917
+      neighbor_river_9: 2056708632466736977
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

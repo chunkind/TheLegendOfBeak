@@ -1,0 +1,7 @@
+# East exit to the forest, Y 64-67. Keep the original indices for the map editor.
+remove neuti95_nature 471
+remove neuti95_nature 473
+remove neuti95_nature 474
+remove neuti95_nature 476
+remove neuti95_nature 477
+remove neuti95_nature 479

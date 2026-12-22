@@ -1,0 +1,897 @@
+fileFormatVersion: 2
+guid: 09acf9dad4384dc42b7f83f848736eab
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8977164719425562923
+    second: hill_barber_0
+  - first:
+      213: -2642597484209209187
+    second: hill_barber_1
+  - first:
+      213: -1166846752548982652
+    second: hill_barber_2
+  - first:
+      213: -3636126227681172537
+    second: hill_barber_3
+  - first:
+      213: -3910990994501492720
+    second: hill_barber_4
+  - first:
+      213: -1633758449376105271
+    second: hill_barber_5
+  - first:
+      213: 1857096198068981591
+    second: hill_barber_6
+  - first:
+      213: 4034856146798156719
+    second: hill_barber_7
+  - first:
+      213: 9033150563788483416
+    second: hill_barber_8
+  - first:
+      213: 164784646560071515
+    second: hill_barber_9
+  - first:
+      213: -8788465465836985034
+    second: hill_barber_10
+  - first:
+      213: 8478427066928518745
+    second: hill_barber_11
+  - first:
+      213: 4183724036800990764
+    second: hill_barber_12
+  - first:
+      213: 4143110341521237646
+    second: hill_barber_13
+  - first:
+      213: -8256375379458465044
+    second: hill_barber_14
+  - first:
+      213: -828152366374516935
+    second: hill_barber_15
+  - first:
+      213: -4141545030387272951
+    second: hill_barber_16
+  - first:
+      213: 6081334647323380646
+    second: hill_barber_17
+  - first:
+      213: 6950515054348321421
+    second: hill_barber_18
+  - first:
+      213: -1288355096116687073
+    second: hill_barber_19
+  - first:
+      213: 3505702174512236738
+    second: hill_barber_20
+  - first:
+      213: 1061128223182265548
+    second: hill_barber_21
+  - first:
+      213: 6455080151175190264
+    second: hill_barber_22
+  - first:
+      213: 2036583221835974431
+    second: hill_barber_23
+  - first:
+      213: -6417326399347557060
+    second: hill_barber_24
+  - first:
+      213: -2662416436696389123
+    second: hill_barber_25
+  - first:
+      213: -6207446026110216800
+    second: hill_barber_26
+  - first:
+      213: 3234790290604124879
+    second: hill_barber_27
+  - first:
+      213: -9195956473983881158
+    second: hill_barber_28
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hill_barber_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 163
+        width: 92
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b29a78fcfbb459c70800000000000000
+      internalID: 8977164719425562923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_1
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 195
+        width: 61
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d908e55d69b935bd0800000000000000
+      internalID: -2642597484209209187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_2
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 220
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 480fffe8f078ecfe0800000000000000
+      internalID: -1166846752548982652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_3
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 195
+        width: 97
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c325900672e98dc0800000000000000
+      internalID: -3636126227681172537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_4
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 194
+        width: 47
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 010acfc696e59b9c0800000000000000
+      internalID: -3910990994501492720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_5
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 194
+        width: 92
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cce428a859b359e0800000000000000
+      internalID: -1633758449376105271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_6
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 225
+        width: 56
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75f41af172bb5c910800000000000000
+      internalID: 1857096198068981591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_7
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 111
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fab94b5b940bef730800000000000000
+      internalID: 4034856146798156719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_8
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 101
+        width: 43
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b6b3df3923c5d70800000000000000
+      internalID: 9033150563788483416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_9
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 100
+        width: 46
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5fb6a253ce694200800000000000000
+      internalID: 164784646560071515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_10
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 109
+        width: 30
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 635affbd839190680800000000000000
+      internalID: -8788465465836985034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_11
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 104
+        width: 37
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 956d45a2f7c69a570800000000000000
+      internalID: 8478427066928518745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_12
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 144
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2e49cb58d29f0a30800000000000000
+      internalID: 4183724036800990764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_13
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 111
+        width: 60
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e86ee9b87e84f7930800000000000000
+      internalID: 4143110341521237646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_14
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 96
+        width: 156
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce2e81726567b6d80800000000000000
+      internalID: -8256375379458465044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 35
+        width: 128
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 937095e7fcfc184f0800000000000000
+      internalID: -828152366374516935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_16
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 46
+        width: 75
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9037b7adcb64686c0800000000000000
+      internalID: -4141545030387272951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_17
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 64
+        width: 34
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab4cf534ad356450800000000000000
+      internalID: 6081334647323380646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d82cf64dd90357060800000000000000
+      internalID: 6950515054348321421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_19
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 64
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1f8667bdd7de1ee0800000000000000
+      internalID: -1288355096116687073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_20
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 69
+        width: 72
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c8cd10cd81c6a030800000000000000
+      internalID: 3505702174512236738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_21
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 68
+        width: 46
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccc9be33f72e9be00800000000000000
+      internalID: 1061128223182265548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_22
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 64
+        width: 31
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6d87f623d059950800000000000000
+      internalID: 6455080151175190264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_23
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 0
+        width: 127
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f17cd0566a5634c10800000000000000
+      internalID: 2036583221835974431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_24
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 96
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3df627e3a311f6a0800000000000000
+      internalID: -6417326399347557060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_25
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 0
+        width: 31
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df9ec8e5b523d0bd0800000000000000
+      internalID: -2662416436696389123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 2
+        width: 11
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a55a4b4ab8bad9a0800000000000000
+      internalID: -6207446026110216800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_27
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 0
+        width: 54
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca675271a844ec20800000000000000
+      internalID: 3234790290604124879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_barber_28
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 9
+        width: 74
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30bc362f46616080800000000000000
+      internalID: -9195956473983881158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hill_barber_0: 8977164719425562923
+      hill_barber_1: -2642597484209209187
+      hill_barber_10: -8788465465836985034
+      hill_barber_11: 8478427066928518745
+      hill_barber_12: 4183724036800990764
+      hill_barber_13: 4143110341521237646
+      hill_barber_14: -8256375379458465044
+      hill_barber_15: -828152366374516935
+      hill_barber_16: -4141545030387272951
+      hill_barber_17: 6081334647323380646
+      hill_barber_18: 6950515054348321421
+      hill_barber_19: -1288355096116687073
+      hill_barber_2: -1166846752548982652
+      hill_barber_20: 3505702174512236738
+      hill_barber_21: 1061128223182265548
+      hill_barber_22: 6455080151175190264
+      hill_barber_23: 2036583221835974431
+      hill_barber_24: -6417326399347557060
+      hill_barber_25: -2662416436696389123
+      hill_barber_26: -6207446026110216800
+      hill_barber_27: 3234790290604124879
+      hill_barber_28: -9195956473983881158
+      hill_barber_3: -3636126227681172537
+      hill_barber_4: -3910990994501492720
+      hill_barber_5: -1633758449376105271
+      hill_barber_6: 1857096198068981591
+      hill_barber_7: 4034856146798156719
+      hill_barber_8: 9033150563788483416
+      hill_barber_9: 164784646560071515
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

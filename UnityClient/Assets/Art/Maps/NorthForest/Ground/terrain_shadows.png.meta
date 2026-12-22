@@ -1,0 +1,1469 @@
+fileFormatVersion: 2
+guid: 1be34f22a7a9028439ea67b9b9420877
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7619748637720021074
+    second: terrain_shadows_0
+  - first:
+      213: 7815739060901886145
+    second: terrain_shadows_1
+  - first:
+      213: -1104592840201666695
+    second: terrain_shadows_2
+  - first:
+      213: 3775097009940593765
+    second: terrain_shadows_3
+  - first:
+      213: 7724161598859813030
+    second: terrain_shadows_4
+  - first:
+      213: -5733548380400715966
+    second: terrain_shadows_5
+  - first:
+      213: -6961745454093504495
+    second: terrain_shadows_6
+  - first:
+      213: -4714276006469993895
+    second: terrain_shadows_7
+  - first:
+      213: -1464922818980993301
+    second: terrain_shadows_8
+  - first:
+      213: 3623750790879679229
+    second: terrain_shadows_9
+  - first:
+      213: 4724782715807269817
+    second: terrain_shadows_10
+  - first:
+      213: 7730879484613668784
+    second: terrain_shadows_11
+  - first:
+      213: -24347307309437319
+    second: terrain_shadows_12
+  - first:
+      213: -5852555225194115653
+    second: terrain_shadows_13
+  - first:
+      213: -8600703374694821949
+    second: terrain_shadows_14
+  - first:
+      213: -4386058828179553198
+    second: terrain_shadows_15
+  - first:
+      213: 6582076671645440829
+    second: terrain_shadows_16
+  - first:
+      213: 7328913344265657969
+    second: terrain_shadows_17
+  - first:
+      213: 9100770564577269591
+    second: terrain_shadows_18
+  - first:
+      213: 1747179432332122027
+    second: terrain_shadows_19
+  - first:
+      213: 2778830893199215607
+    second: terrain_shadows_20
+  - first:
+      213: -5704129861407560148
+    second: terrain_shadows_21
+  - first:
+      213: -8677294651670357656
+    second: terrain_shadows_22
+  - first:
+      213: -4131607226327035020
+    second: terrain_shadows_23
+  - first:
+      213: -5248824338204045420
+    second: terrain_shadows_24
+  - first:
+      213: -6540318420903792437
+    second: terrain_shadows_25
+  - first:
+      213: -8838751337892195787
+    second: terrain_shadows_26
+  - first:
+      213: 1842215750169911443
+    second: terrain_shadows_27
+  - first:
+      213: -4305314214411750050
+    second: terrain_shadows_28
+  - first:
+      213: -3701117562726479860
+    second: terrain_shadows_29
+  - first:
+      213: 6422152371904551889
+    second: terrain_shadows_30
+  - first:
+      213: -139713851638090604
+    second: terrain_shadows_31
+  - first:
+      213: -5753709029824326794
+    second: terrain_shadows_32
+  - first:
+      213: -1362638273662283730
+    second: terrain_shadows_33
+  - first:
+      213: -8906537342949545264
+    second: terrain_shadows_34
+  - first:
+      213: -6021522938218591635
+    second: terrain_shadows_35
+  - first:
+      213: 6485040360835155685
+    second: terrain_shadows_36
+  - first:
+      213: -4424705593286342703
+    second: terrain_shadows_37
+  - first:
+      213: 7404488475589984976
+    second: terrain_shadows_38
+  - first:
+      213: -7221558578057522492
+    second: terrain_shadows_39
+  - first:
+      213: 2837044162073186580
+    second: terrain_shadows_40
+  - first:
+      213: 596781895044011821
+    second: terrain_shadows_41
+  - first:
+      213: 7048554580658895762
+    second: terrain_shadows_42
+  - first:
+      213: -6020576439831655125
+    second: terrain_shadows_43
+  - first:
+      213: 1854707438412296822
+    second: terrain_shadows_44
+  - first:
+      213: 3922667577861661144
+    second: terrain_shadows_45
+  - first:
+      213: 8147051608618993878
+    second: terrain_shadows_46
+  - first:
+      213: 7345320504974753851
+    second: terrain_shadows_47
+  - first:
+      213: -190309041476512707
+    second: terrain_shadows_48
+  - first:
+      213: -5787752850176223318
+    second: terrain_shadows_49
+  - first:
+      213: 1791190037176302965
+    second: terrain_shadows_50
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: terrain_shadows_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 924
+        width: 495
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 258811dc309ceb960800000000000000
+      internalID: 7619748637720021074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_1
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 956
+        width: 161
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c8b33e2445177c60800000000000000
+      internalID: 7815739060901886145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_2
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 988
+        width: 159
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ff65a0aa2bba0f0800000000000000
+      internalID: -1104592840201666695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_3
+      rect:
+        serializedVersion: 2
+        x: 1070
+        y: 956
+        width: 255
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56cf52eaab6d36430800000000000000
+      internalID: 3775097009940593765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_4
+      rect:
+        serializedVersion: 2
+        x: 1250
+        y: 924
+        width: 286
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0a0cfbc0cb13b60800000000000000
+      internalID: 7724161598859813030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 732
+        width: 867
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247f2bb20285e60b0800000000000000
+      internalID: -5733548380400715966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_6
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 476
+        width: 614
+        height: 477
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110f018f469e26f90800000000000000
+      internalID: -6961745454093504495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_7
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 444
+        width: 207
+        height: 285
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95a753d03f6839eb0800000000000000
+      internalID: -4714276006469993895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_8
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 598
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be62647257c8babe0800000000000000
+      internalID: -1464922818980993301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_9
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 567
+        width: 399
+        height: 161
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df29ce415262a4230800000000000000
+      internalID: 3623750790879679229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_10
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 575
+        width: 66
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b30998d8dcc19140800000000000000
+      internalID: 4724782715807269817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_11
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 573
+        width: 65
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfa0c96ee9994b60800000000000000
+      internalID: 7730879484613668784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_12
+      rect:
+        serializedVersion: 2
+        x: 890
+        y: 545
+        width: 89
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97e6594c04089aff0800000000000000
+      internalID: -24347307309437319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_13
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 508
+        width: 242
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbdc2f5e70c87cea0800000000000000
+      internalID: -5852555225194115653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_14
+      rect:
+        serializedVersion: 2
+        x: 771
+        y: 480
+        width: 33
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cfcfc469d924a880800000000000000
+      internalID: -8600703374694821949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_15
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 476
+        width: 90
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 254446eebb69123c0800000000000000
+      internalID: -4386058828179553198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_16
+      rect:
+        serializedVersion: 2
+        x: 216
+        y: 448
+        width: 59
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3bdfc90cdb385b50800000000000000
+      internalID: 6582076671645440829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_17
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 444
+        width: 107
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17e139a3bd785b560800000000000000
+      internalID: 7328913344265657969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_18
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 449
+        width: 57
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75795fb4c9e6c4e70800000000000000
+      internalID: 9100770564577269591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_19
+      rect:
+        serializedVersion: 2
+        x: 837
+        y: 446
+        width: 63
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7560fcf6a3f3810800000000000000
+      internalID: 1747179432332122027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_20
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 414
+        width: 63
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb450879f3609620800000000000000
+      internalID: 2778830893199215607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_21
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 414
+        width: 63
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2eaa12ec1cd6d0b0800000000000000
+      internalID: -5704129861407560148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_22
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 414
+        width: 78
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8699ac31d7e049780800000000000000
+      internalID: -8677294651670357656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_23
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 318
+        width: 63
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473175b2e1599a6c0800000000000000
+      internalID: -4131607226327035020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_24
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 320
+        width: 59
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49f4ce8e21e6827b0800000000000000
+      internalID: -5248824338204045420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_25
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 321
+        width: 57
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0f51c5c0f1c35a0800000000000000
+      internalID: -6540318420903792437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_26
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 289
+        width: 57
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5325de6ec72765580800000000000000
+      internalID: -8838751337892195787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_27
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 288
+        width: 59
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 390e18cd67dd09910800000000000000
+      internalID: 1842215750169911443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_28
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 284
+        width: 79
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e553c8358837044c0800000000000000
+      internalID: -4305314214411750050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_29
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 289
+        width: 57
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c088ab1af2df2acc0800000000000000
+      internalID: -3701117562726479860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_30
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 284
+        width: 111
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db9dc46e81102950800000000000000
+      internalID: 6422152371904551889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_31
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 0
+        width: 254
+        height: 314
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 494f8eefdf2af0ef0800000000000000
+      internalID: -139713851638090604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 190
+        width: 174
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6731d503f18b620b0800000000000000
+      internalID: -5753709029824326794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_33
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 28
+        width: 388
+        height: 223
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e20120da5bfe61de0800000000000000
+      internalID: -1362638273662283730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_34
+      rect:
+        serializedVersion: 2
+        x: 1187
+        y: 223
+        width: 97
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0daadb6b97f956480800000000000000
+      internalID: -8906537342949545264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_35
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 160
+        width: 33
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a4d948ac04f6ca0800000000000000
+      internalID: -6021522938218591635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_36
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 160
+        width: 33
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e686a559dd7ff950800000000000000
+      internalID: 6485040360835155685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_37
+      rect:
+        serializedVersion: 2
+        x: 1050
+        y: 161
+        width: 57
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d7cb7cb4b94892c0800000000000000
+      internalID: -4424705593286342703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_38
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 161
+        width: 57
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d2c303b90702c660800000000000000
+      internalID: 7404488475589984976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_39
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 129
+        width: 89
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2d4361cbed7cb90800000000000000
+      internalID: -7221558578057522492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_40
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 127
+        width: 145
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 411d77452a43f5720800000000000000
+      internalID: 2837044162073186580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_41
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 129
+        width: 57
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d279b7eb8f1384800800000000000000
+      internalID: 596781895044011821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_42
+      rect:
+        serializedVersion: 2
+        x: 698
+        y: 97
+        width: 57
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b3028db0f71d160800000000000000
+      internalID: 7048554580658895762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_43
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 0
+        width: 565
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2d8fb850ad927ca0800000000000000
+      internalID: -6020576439831655125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_44
+      rect:
+        serializedVersion: 2
+        x: 643
+        y: 64
+        width: 80
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672f6dca69e3db910800000000000000
+      internalID: 1854707438412296822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_45
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 33
+        width: 89
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d1e26ef06d107630800000000000000
+      internalID: 3922667577861661144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_46
+      rect:
+        serializedVersion: 2
+        x: 602
+        y: 33
+        width: 57
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d8828ae544201170800000000000000
+      internalID: 8147051608618993878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_47
+      rect:
+        serializedVersion: 2
+        x: 1274
+        y: 28
+        width: 90
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b30c9640512dfe560800000000000000
+      internalID: 7345320504974753851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 99
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d345f316fe2eb5df0800000000000000
+      internalID: -190309041476512707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_49
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 0
+        width: 114
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa7dd759275cdafa0800000000000000
+      internalID: -5787752850176223318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: terrain_shadows_50
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 0
+        width: 29
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57dbc1349d59bd810800000000000000
+      internalID: 1791190037176302965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      terrain_shadows_0: 7619748637720021074
+      terrain_shadows_1: 7815739060901886145
+      terrain_shadows_10: 4724782715807269817
+      terrain_shadows_11: 7730879484613668784
+      terrain_shadows_12: -24347307309437319
+      terrain_shadows_13: -5852555225194115653
+      terrain_shadows_14: -8600703374694821949
+      terrain_shadows_15: -4386058828179553198
+      terrain_shadows_16: 6582076671645440829
+      terrain_shadows_17: 7328913344265657969
+      terrain_shadows_18: 9100770564577269591
+      terrain_shadows_19: 1747179432332122027
+      terrain_shadows_2: -1104592840201666695
+      terrain_shadows_20: 2778830893199215607
+      terrain_shadows_21: -5704129861407560148
+      terrain_shadows_22: -8677294651670357656
+      terrain_shadows_23: -4131607226327035020
+      terrain_shadows_24: -5248824338204045420
+      terrain_shadows_25: -6540318420903792437
+      terrain_shadows_26: -8838751337892195787
+      terrain_shadows_27: 1842215750169911443
+      terrain_shadows_28: -4305314214411750050
+      terrain_shadows_29: -3701117562726479860
+      terrain_shadows_3: 3775097009940593765
+      terrain_shadows_30: 6422152371904551889
+      terrain_shadows_31: -139713851638090604
+      terrain_shadows_32: -5753709029824326794
+      terrain_shadows_33: -1362638273662283730
+      terrain_shadows_34: -8906537342949545264
+      terrain_shadows_35: -6021522938218591635
+      terrain_shadows_36: 6485040360835155685
+      terrain_shadows_37: -4424705593286342703
+      terrain_shadows_38: 7404488475589984976
+      terrain_shadows_39: -7221558578057522492
+      terrain_shadows_4: 7724161598859813030
+      terrain_shadows_40: 2837044162073186580
+      terrain_shadows_41: 596781895044011821
+      terrain_shadows_42: 7048554580658895762
+      terrain_shadows_43: -6020576439831655125
+      terrain_shadows_44: 1854707438412296822
+      terrain_shadows_45: 3922667577861661144
+      terrain_shadows_46: 8147051608618993878
+      terrain_shadows_47: 7345320504974753851
+      terrain_shadows_48: -190309041476512707
+      terrain_shadows_49: -5787752850176223318
+      terrain_shadows_5: -5733548380400715966
+      terrain_shadows_50: 1791190037176302965
+      terrain_shadows_6: -6961745454093504495
+      terrain_shadows_7: -4714276006469993895
+      terrain_shadows_8: -1464922818980993301
+      terrain_shadows_9: 3623750790879679229
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

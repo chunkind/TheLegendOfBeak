@@ -1,0 +1,1027 @@
+fileFormatVersion: 2
+guid: 13f60385c5224e24989c22c5f6f01a3c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -101467028575635873
+    second: arcade_items_0
+  - first:
+      213: -3913948415483993676
+    second: arcade_items_1
+  - first:
+      213: 2579586217381785455
+    second: arcade_items_2
+  - first:
+      213: 4107245830023989317
+    second: arcade_items_3
+  - first:
+      213: 7413432769671736149
+    second: arcade_items_4
+  - first:
+      213: -4072412116162759760
+    second: arcade_items_5
+  - first:
+      213: 421337887648760249
+    second: arcade_items_6
+  - first:
+      213: 4696394846767463077
+    second: arcade_items_7
+  - first:
+      213: -3877546914896244211
+    second: arcade_items_8
+  - first:
+      213: -4199396017328249340
+    second: arcade_items_9
+  - first:
+      213: 3558345753444995867
+    second: arcade_items_10
+  - first:
+      213: 6134053231437918519
+    second: arcade_items_11
+  - first:
+      213: 1445870803604353915
+    second: arcade_items_12
+  - first:
+      213: -4223672161145027384
+    second: arcade_items_13
+  - first:
+      213: 5950716282509841018
+    second: arcade_items_14
+  - first:
+      213: 223100491295593680
+    second: arcade_items_15
+  - first:
+      213: -2934808295787356337
+    second: arcade_items_16
+  - first:
+      213: 353293784947264480
+    second: arcade_items_17
+  - first:
+      213: 4159817206105009317
+    second: arcade_items_18
+  - first:
+      213: 5751154087354939196
+    second: arcade_items_19
+  - first:
+      213: 2858307625654178718
+    second: arcade_items_20
+  - first:
+      213: -3136665979650742093
+    second: arcade_items_21
+  - first:
+      213: -7761088498954326305
+    second: arcade_items_22
+  - first:
+      213: 1573838891561432419
+    second: arcade_items_23
+  - first:
+      213: -5997921014364638600
+    second: arcade_items_24
+  - first:
+      213: 4444245186835946944
+    second: arcade_items_25
+  - first:
+      213: -1258368129720804717
+    second: arcade_items_26
+  - first:
+      213: -2197277300798554560
+    second: arcade_items_27
+  - first:
+      213: -2693796366339164413
+    second: arcade_items_28
+  - first:
+      213: 6203873004667455119
+    second: arcade_items_29
+  - first:
+      213: 3102345099318855434
+    second: arcade_items_30
+  - first:
+      213: -410744117902328801
+    second: arcade_items_31
+  - first:
+      213: -5202308453556629565
+    second: arcade_items_32
+  - first:
+      213: -3942281510203317829
+    second: arcade_items_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: arcade_items_0
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 265
+        width: 397
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f56b55d6644879ef0800000000000000
+      internalID: -101467028575635873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_1
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 287
+        width: 66
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b1afd137acdea9c0800000000000000
+      internalID: -3913948415483993676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_2
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 360
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6fe88a5ff78cc320800000000000000
+      internalID: 2579586217381785455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_3
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 331
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 548c8cf325edff830800000000000000
+      internalID: 4107245830023989317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_4
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 299
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55b268273ddc1e660800000000000000
+      internalID: 7413432769671736149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_5
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 236
+        width: 40
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b33f15c1c2eb77c0800000000000000
+      internalID: -4072412116162759760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_6
+      rect:
+        serializedVersion: 2
+        x: 490
+        y: 264
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b1c7b39394e8d500800000000000000
+      internalID: 421337887648760249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_7
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 170
+        width: 183
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aabc860b32fc2140800000000000000
+      internalID: 4696394846767463077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_8
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 175
+        width: 186
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0292b100af203ac0800000000000000
+      internalID: -3877546914896244211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_9
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 223
+        width: 33
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 406a5f3529fb8b5c0800000000000000
+      internalID: -4199396017328249340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_10
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 232
+        width: 33
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b13db1e1c98c16130800000000000000
+      internalID: 3558345753444995867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_11
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 167
+        width: 61
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 731b1351ae8802550800000000000000
+      internalID: 6134053231437918519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_12
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 168
+        width: 61
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7332f7d5d3c01410800000000000000
+      internalID: 1445870803604353915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_13
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 109
+        width: 149
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c48e332c808265c0800000000000000
+      internalID: -4223672161145027384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_14
+      rect:
+        serializedVersion: 2
+        x: 170
+        y: 101
+        width: 43
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a72d1224ee0359250800000000000000
+      internalID: 5950716282509841018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_15
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 109
+        width: 36
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d493ecf6bc981300800000000000000
+      internalID: 223100491295593680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_16
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 130
+        width: 106
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f99bd77677547d0800000000000000
+      internalID: -2934808295787356337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_17
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 131
+        width: 79
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eb822953d627e400800000000000000
+      internalID: 353293784947264480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_18
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 101
+        width: 72
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac627495b3aab930800000000000000
+      internalID: 4159817206105009317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_19
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 31
+        width: 50
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c37b359eb2430df40800000000000000
+      internalID: 5751154087354939196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_20
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 105
+        width: 56
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9358ed34afbaa720800000000000000
+      internalID: 2858307625654178718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_21
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 31
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b86dd709e25874d0800000000000000
+      internalID: -3136665979650742093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_22
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 73
+        width: 56
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fde257551231b4490800000000000000
+      internalID: -7761088498954326305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_23
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 31
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 365b631222667d510800000000000000
+      internalID: 1573838891561432419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_24
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 73
+        width: 56
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 872f1f3ad9a13cca0800000000000000
+      internalID: -5997921014364638600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_25
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 31
+        width: 50
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd981863712dad30800000000000000
+      internalID: 4444245186835946944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_26
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 73
+        width: 56
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39a91576ad0698ee0800000000000000
+      internalID: -1258368129720804717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_27
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 73
+        width: 56
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e7fd4cfe3b181e0800000000000000
+      internalID: -2197277300798554560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_28
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 41
+        width: 56
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 307bd172a76bd9ad0800000000000000
+      internalID: -2693796366339164413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_29
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 41
+        width: 56
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f86c6d2d0a5981650800000000000000
+      internalID: 6203873004667455119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_30
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 41
+        width: 56
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a07039f4e6ebd0b20800000000000000
+      internalID: 3102345099318855434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_31
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 41
+        width: 56
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1cb9d6a66ebc4af0800000000000000
+      internalID: -410744117902328801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_32
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 2
+        width: 44
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cfceb54600bdc7b0800000000000000
+      internalID: -5202308453556629565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: arcade_items_33
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 4
+        width: 49
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb1adb38ad33a49c0800000000000000
+      internalID: -3942281510203317829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      arcade_items_0: -101467028575635873
+      arcade_items_1: -3913948415483993676
+      arcade_items_10: 3558345753444995867
+      arcade_items_11: 6134053231437918519
+      arcade_items_12: 1445870803604353915
+      arcade_items_13: -4223672161145027384
+      arcade_items_14: 5950716282509841018
+      arcade_items_15: 223100491295593680
+      arcade_items_16: -2934808295787356337
+      arcade_items_17: 353293784947264480
+      arcade_items_18: 4159817206105009317
+      arcade_items_19: 5751154087354939196
+      arcade_items_2: 2579586217381785455
+      arcade_items_20: 2858307625654178718
+      arcade_items_21: -3136665979650742093
+      arcade_items_22: -7761088498954326305
+      arcade_items_23: 1573838891561432419
+      arcade_items_24: -5997921014364638600
+      arcade_items_25: 4444245186835946944
+      arcade_items_26: -1258368129720804717
+      arcade_items_27: -2197277300798554560
+      arcade_items_28: -2693796366339164413
+      arcade_items_29: 6203873004667455119
+      arcade_items_3: 4107245830023989317
+      arcade_items_30: 3102345099318855434
+      arcade_items_31: -410744117902328801
+      arcade_items_32: -5202308453556629565
+      arcade_items_33: -3942281510203317829
+      arcade_items_4: 7413432769671736149
+      arcade_items_5: -4072412116162759760
+      arcade_items_6: 421337887648760249
+      arcade_items_7: 4696394846767463077
+      arcade_items_8: -3877546914896244211
+      arcade_items_9: -4199396017328249340
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

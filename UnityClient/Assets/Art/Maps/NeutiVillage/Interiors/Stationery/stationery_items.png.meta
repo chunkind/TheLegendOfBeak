@@ -1,0 +1,1937 @@
+fileFormatVersion: 2
+guid: 2d3ca9f366573ea42b6ecafde7333aad
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5691546751250535796
+    second: stationery_items_0
+  - first:
+      213: 8494487260178843006
+    second: stationery_items_1
+  - first:
+      213: 8586861200415398503
+    second: stationery_items_2
+  - first:
+      213: -2314334866824354729
+    second: stationery_items_3
+  - first:
+      213: -3121846907199349028
+    second: stationery_items_4
+  - first:
+      213: -5722739916727663080
+    second: stationery_items_5
+  - first:
+      213: -8459534492738019278
+    second: stationery_items_6
+  - first:
+      213: -441006140029303843
+    second: stationery_items_7
+  - first:
+      213: 3226290470132453398
+    second: stationery_items_8
+  - first:
+      213: -8104304743087263464
+    second: stationery_items_9
+  - first:
+      213: -9210259036977405739
+    second: stationery_items_10
+  - first:
+      213: -7692292718894619864
+    second: stationery_items_11
+  - first:
+      213: 6698365769459014725
+    second: stationery_items_12
+  - first:
+      213: -4806477744398788545
+    second: stationery_items_13
+  - first:
+      213: -181941090659073826
+    second: stationery_items_14
+  - first:
+      213: -4342323032297925374
+    second: stationery_items_15
+  - first:
+      213: 213626397279394033
+    second: stationery_items_16
+  - first:
+      213: 6993215042804124420
+    second: stationery_items_17
+  - first:
+      213: 1620704958744825376
+    second: stationery_items_18
+  - first:
+      213: -1609766205811370030
+    second: stationery_items_19
+  - first:
+      213: 8402690753738538506
+    second: stationery_items_20
+  - first:
+      213: 1490007987649943625
+    second: stationery_items_21
+  - first:
+      213: 4157282296714636043
+    second: stationery_items_22
+  - first:
+      213: -3825635598126435737
+    second: stationery_items_23
+  - first:
+      213: 5070584619655241657
+    second: stationery_items_24
+  - first:
+      213: -2723543769564408525
+    second: stationery_items_25
+  - first:
+      213: -1406755507321979432
+    second: stationery_items_26
+  - first:
+      213: -9039922357851678801
+    second: stationery_items_27
+  - first:
+      213: -769512422085945973
+    second: stationery_items_28
+  - first:
+      213: 4086487748341207474
+    second: stationery_items_29
+  - first:
+      213: -4999728457424790759
+    second: stationery_items_30
+  - first:
+      213: 7602639416392944530
+    second: stationery_items_31
+  - first:
+      213: 9009847439708806719
+    second: stationery_items_32
+  - first:
+      213: -1077046287249999298
+    second: stationery_items_33
+  - first:
+      213: -3348369710340633626
+    second: stationery_items_34
+  - first:
+      213: 3865382691786636088
+    second: stationery_items_35
+  - first:
+      213: 2099179673328574901
+    second: stationery_items_36
+  - first:
+      213: 512909162905880403
+    second: stationery_items_37
+  - first:
+      213: 5579847950919392178
+    second: stationery_items_38
+  - first:
+      213: -8060337197141258248
+    second: stationery_items_39
+  - first:
+      213: -8277278639285917886
+    second: stationery_items_40
+  - first:
+      213: -3076411960425023782
+    second: stationery_items_41
+  - first:
+      213: -6304214651299546849
+    second: stationery_items_42
+  - first:
+      213: -4101802339355366387
+    second: stationery_items_43
+  - first:
+      213: 76796334300846406
+    second: stationery_items_44
+  - first:
+      213: 5199966619017317143
+    second: stationery_items_45
+  - first:
+      213: -4632031946445522387
+    second: stationery_items_46
+  - first:
+      213: -5544512607071171678
+    second: stationery_items_47
+  - first:
+      213: -1837880851886513944
+    second: stationery_items_48
+  - first:
+      213: 8042492671754141028
+    second: stationery_items_49
+  - first:
+      213: 1555394353931158653
+    second: stationery_items_50
+  - first:
+      213: -8578793080715730137
+    second: stationery_items_51
+  - first:
+      213: -4883830914103286203
+    second: stationery_items_52
+  - first:
+      213: -8957656181360147482
+    second: stationery_items_53
+  - first:
+      213: 8795681563528633298
+    second: stationery_items_54
+  - first:
+      213: -5745296703225071880
+    second: stationery_items_55
+  - first:
+      213: -492967301679244467
+    second: stationery_items_56
+  - first:
+      213: 1494064079430583247
+    second: stationery_items_57
+  - first:
+      213: -3022052122702895029
+    second: stationery_items_58
+  - first:
+      213: 9108836158136159017
+    second: stationery_items_59
+  - first:
+      213: 9159337131679797978
+    second: stationery_items_60
+  - first:
+      213: -1071062836629144938
+    second: stationery_items_61
+  - first:
+      213: 2264043557307053117
+    second: stationery_items_62
+  - first:
+      213: 4646529952670647563
+    second: stationery_items_63
+  - first:
+      213: 968957039729356798
+    second: stationery_items_64
+  - first:
+      213: -302759764952527605
+    second: stationery_items_65
+  - first:
+      213: 4507128653054423560
+    second: stationery_items_66
+  - first:
+      213: -1770532300537058339
+    second: stationery_items_67
+  - first:
+      213: -556756568976759608
+    second: stationery_items_68
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: stationery_items_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 266
+        width: 184
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47511da7d9f6cfe40800000000000000
+      internalID: 5691546751250535796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_1
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 302
+        width: 58
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e758a0c482b72e570800000000000000
+      internalID: 8494487260178843006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_2
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 322
+        width: 156
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a185244c8aa2770800000000000000
+      internalID: 8586861200415398503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_3
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 205
+        width: 140
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75422a353b4d1efd0800000000000000
+      internalID: -2314334866824354729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_4
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 194
+        width: 126
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde1b3537c8fca4d0800000000000000
+      internalID: -3121846907199349028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_5
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 194
+        width: 96
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 816cf79bd5eb490b0800000000000000
+      internalID: -5722739916727663080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_6
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 199
+        width: 39
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230af2b0332b99a80800000000000000
+      internalID: -8459534492738019278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_7
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 193
+        width: 46
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd389cf804b31e9f0800000000000000
+      internalID: -441006140029303843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_8
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 140
+        width: 49
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6101976c61616cc20800000000000000
+      internalID: 3226290470132453398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_9
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 133
+        width: 39
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81135cc46c9b78f80800000000000000
+      internalID: -8104304743087263464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_10
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 131
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d061a334369e2080800000000000000
+      internalID: -9210259036977405739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_11
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 131
+        width: 32
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82366f5178c7f3590800000000000000
+      internalID: -7692292718894619864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_12
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 141
+        width: 30
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54c9d388d2065fc50800000000000000
+      internalID: 6698365769459014725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_13
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 170
+        width: 178
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f381a4015f5fb4db0800000000000000
+      internalID: -4806477744398788545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_14
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 165
+        width: 72
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed00831ca8d997df0800000000000000
+      internalID: -181941090659073826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_15
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 100
+        width: 49
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20592ef6538fcb3c0800000000000000
+      internalID: -4342323032297925374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_16
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 102
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f81c749314f6f200800000000000000
+      internalID: 213626397279394033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_17
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 102
+        width: 18
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b0240a704ec0160800000000000000
+      internalID: 6993215042804124420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_18
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 99
+        width: 26
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e03b7b296ed7610800000000000000
+      internalID: 1620704958744825376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_19
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 103
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d75f2b2a26f8a9e0800000000000000
+      internalID: -1609766205811370030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_20
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 103
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0e7b0e98ba5c9470800000000000000
+      internalID: 8402690753738538506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_21
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 103
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9489e50de529da410800000000000000
+      internalID: 1490007987649943625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_22
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 103
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0b22bef832a1b930800000000000000
+      internalID: 4157282296714636043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_23
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 103
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762b59d41bc98eac0800000000000000
+      internalID: -3825635598126435737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_24
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 95
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bf1c12b8d55e5640800000000000000
+      internalID: 5070584619655241657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_25
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 102
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33592ec1f57043ad0800000000000000
+      internalID: -2723543769564408525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_26
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 102
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ddbf34c1533a7ce0800000000000000
+      internalID: -1406755507321979432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_27
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 102
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa79327d28ebb8280800000000000000
+      internalID: -9039922357851678801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_28
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 102
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85115777842255f0800000000000000
+      internalID: -769512422085945973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_29
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 102
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b11ddab4fe16b830800000000000000
+      internalID: 4086487748341207474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_30
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 70
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b98c925756d9ab0800000000000000
+      internalID: -4999728457424790759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_31
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 70
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b0c79c440028960800000000000000
+      internalID: 7602639416392944530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_32
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 70
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3e5e4c9288690d70800000000000000
+      internalID: 9009847439708806719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_33
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 70
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a7fc1bb109d01f0800000000000000
+      internalID: -1077046287249999298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_34
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 70
+        width: 27
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eb08762d733881d0800000000000000
+      internalID: -3348369710340633626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_35
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 69
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83bb2e8141994a530800000000000000
+      internalID: 3865382691786636088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_36
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 69
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1687c7ac8c12d10800000000000000
+      internalID: 2099179673328574901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_37
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 69
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3574c098a283e1700800000000000000
+      internalID: 512909162905880403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_38
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 69
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbdd37e52a9f6d40800000000000000
+      internalID: 5579847950919392178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_39
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 69
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ff0782560ee32090800000000000000
+      internalID: -8060337197141258248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_40
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 71
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2472f66bee2312d80800000000000000
+      internalID: -8277278639285917886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_41
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 69
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad67a1c1f936e45d0800000000000000
+      internalID: -3076411960425023782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_42
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 69
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f193a710d2ee288a0800000000000000
+      internalID: -6304214651299546849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_43
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 69
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c6bdf21887317c0800000000000000
+      internalID: -4101802339355366387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_44
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 69
+        width: 19
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 649dd02fbd5d01100800000000000000
+      internalID: 76796334300846406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_45
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 68
+        width: 19
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b8a62e61ef92840800000000000000
+      internalID: 5199966619017317143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_46
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 43
+        width: 21
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2a7adb7c77b7bfb0800000000000000
+      internalID: -4632031946445522387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_47
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 36
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab09d2f82fed03b0800000000000000
+      internalID: -5544512607071171678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_48
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 36
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0efcb4a198e76e0800000000000000
+      internalID: -1837880851886513944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_49
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 36
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46d7698597cac9f60800000000000000
+      internalID: 8042492671754141028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_50
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 36
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7407bf8ceed59510800000000000000
+      internalID: 1555394353931158653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_51
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 36
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7232c5e352102f880800000000000000
+      internalID: -8578793080715730137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_52
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 34
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5466dc5c8a5293cb0800000000000000
+      internalID: -4883830914103286203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_53
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 31
+        width: 27
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e342f9a92300b380800000000000000
+      internalID: -8957656181360147482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_54
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 41
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db939fc7c9801a70800000000000000
+      internalID: 8795681563528633298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_55
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 41
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6fb0b961b9440b0800000000000000
+      internalID: -5745296703225071880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_56
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 41
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4b9689d9d0a829f0800000000000000
+      internalID: -492967301679244467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_57
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 41
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc381264d5bfbb410800000000000000
+      internalID: 1494064079430583247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_58
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 41
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48249d1b938f06d0800000000000000
+      internalID: -3022052122702895029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_59
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 35
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b80f2a936196e70800000000000000
+      internalID: 9108836158136159017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_60
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 35
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad2d1dfc7908c1f70800000000000000
+      internalID: 9159337131679797978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_61
+      rect:
+        serializedVersion: 2
+        x: 485
+        y: 35
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69af89a5602d221f0800000000000000
+      internalID: -1071062836629144938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_62
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 3
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d347c45be9f7b6f10800000000000000
+      internalID: 2264043557307053117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_63
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 3
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b058523af5acb7040800000000000000
+      internalID: 4646529952670647563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_64
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 8
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: effaeab3b4d627d00800000000000000
+      internalID: 968957039729356798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_65
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 8
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0d49bd09916ccbf0800000000000000
+      internalID: -302759764952527605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_66
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 8
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8023b4251a98c8e30800000000000000
+      internalID: 4507128653054423560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_67
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 8
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb222bd04ecd67e0800000000000000
+      internalID: -1770532300537058339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: stationery_items_68
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 8
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c466cfa9d00648f0800000000000000
+      internalID: -556756568976759608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      stationery_items_0: 5691546751250535796
+      stationery_items_1: 8494487260178843006
+      stationery_items_10: -9210259036977405739
+      stationery_items_11: -7692292718894619864
+      stationery_items_12: 6698365769459014725
+      stationery_items_13: -4806477744398788545
+      stationery_items_14: -181941090659073826
+      stationery_items_15: -4342323032297925374
+      stationery_items_16: 213626397279394033
+      stationery_items_17: 6993215042804124420
+      stationery_items_18: 1620704958744825376
+      stationery_items_19: -1609766205811370030
+      stationery_items_2: 8586861200415398503
+      stationery_items_20: 8402690753738538506
+      stationery_items_21: 1490007987649943625
+      stationery_items_22: 4157282296714636043
+      stationery_items_23: -3825635598126435737
+      stationery_items_24: 5070584619655241657
+      stationery_items_25: -2723543769564408525
+      stationery_items_26: -1406755507321979432
+      stationery_items_27: -9039922357851678801
+      stationery_items_28: -769512422085945973
+      stationery_items_29: 4086487748341207474
+      stationery_items_3: -2314334866824354729
+      stationery_items_30: -4999728457424790759
+      stationery_items_31: 7602639416392944530
+      stationery_items_32: 9009847439708806719
+      stationery_items_33: -1077046287249999298
+      stationery_items_34: -3348369710340633626
+      stationery_items_35: 3865382691786636088
+      stationery_items_36: 2099179673328574901
+      stationery_items_37: 512909162905880403
+      stationery_items_38: 5579847950919392178
+      stationery_items_39: -8060337197141258248
+      stationery_items_4: -3121846907199349028
+      stationery_items_40: -8277278639285917886
+      stationery_items_41: -3076411960425023782
+      stationery_items_42: -6304214651299546849
+      stationery_items_43: -4101802339355366387
+      stationery_items_44: 76796334300846406
+      stationery_items_45: 5199966619017317143
+      stationery_items_46: -4632031946445522387
+      stationery_items_47: -5544512607071171678
+      stationery_items_48: -1837880851886513944
+      stationery_items_49: 8042492671754141028
+      stationery_items_5: -5722739916727663080
+      stationery_items_50: 1555394353931158653
+      stationery_items_51: -8578793080715730137
+      stationery_items_52: -4883830914103286203
+      stationery_items_53: -8957656181360147482
+      stationery_items_54: 8795681563528633298
+      stationery_items_55: -5745296703225071880
+      stationery_items_56: -492967301679244467
+      stationery_items_57: 1494064079430583247
+      stationery_items_58: -3022052122702895029
+      stationery_items_59: 9108836158136159017
+      stationery_items_6: -8459534492738019278
+      stationery_items_60: 9159337131679797978
+      stationery_items_61: -1071062836629144938
+      stationery_items_62: 2264043557307053117
+      stationery_items_63: 4646529952670647563
+      stationery_items_64: 968957039729356798
+      stationery_items_65: -302759764952527605
+      stationery_items_66: 4507128653054423560
+      stationery_items_67: -1770532300537058339
+      stationery_items_68: -556756568976759608
+      stationery_items_7: -441006140029303843
+      stationery_items_8: 3226290470132453398
+      stationery_items_9: -8104304743087263464
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

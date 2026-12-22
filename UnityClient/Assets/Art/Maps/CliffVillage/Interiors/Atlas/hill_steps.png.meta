@@ -1,0 +1,1079 @@
+fileFormatVersion: 2
+guid: 23433142ab13e7848ab213f89e81f6bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6104848579664744225
+    second: hill_steps_0
+  - first:
+      213: -793491932802752774
+    second: hill_steps_1
+  - first:
+      213: -458192805973010670
+    second: hill_steps_2
+  - first:
+      213: 3833505520817884173
+    second: hill_steps_3
+  - first:
+      213: -5283081226704037775
+    second: hill_steps_4
+  - first:
+      213: -2211282509831610706
+    second: hill_steps_5
+  - first:
+      213: 9126451187915738304
+    second: hill_steps_6
+  - first:
+      213: 233323127309785941
+    second: hill_steps_7
+  - first:
+      213: 2968218621307650719
+    second: hill_steps_8
+  - first:
+      213: 842733652732824567
+    second: hill_steps_9
+  - first:
+      213: -337999469038115744
+    second: hill_steps_10
+  - first:
+      213: 7064402166710796559
+    second: hill_steps_11
+  - first:
+      213: -487635818998271987
+    second: hill_steps_12
+  - first:
+      213: 2050551328650119371
+    second: hill_steps_13
+  - first:
+      213: -608169402650196787
+    second: hill_steps_14
+  - first:
+      213: 1465310588222619011
+    second: hill_steps_15
+  - first:
+      213: -7308278689797068031
+    second: hill_steps_16
+  - first:
+      213: -5370335313586853352
+    second: hill_steps_17
+  - first:
+      213: -1411379773136146277
+    second: hill_steps_18
+  - first:
+      213: 4704164597982666722
+    second: hill_steps_19
+  - first:
+      213: 1434843966648680781
+    second: hill_steps_20
+  - first:
+      213: -1378742882786388298
+    second: hill_steps_21
+  - first:
+      213: 4659244061117194600
+    second: hill_steps_22
+  - first:
+      213: -4322482011641477350
+    second: hill_steps_23
+  - first:
+      213: -4603643173336961890
+    second: hill_steps_24
+  - first:
+      213: 693825317570025873
+    second: hill_steps_25
+  - first:
+      213: -40699713950535814
+    second: hill_steps_26
+  - first:
+      213: -7374089095711737019
+    second: hill_steps_27
+  - first:
+      213: -5033833830806042320
+    second: hill_steps_28
+  - first:
+      213: -4939885664008307732
+    second: hill_steps_29
+  - first:
+      213: -4149760976027814883
+    second: hill_steps_30
+  - first:
+      213: 3063350678667752232
+    second: hill_steps_31
+  - first:
+      213: -4401415586033544159
+    second: hill_steps_32
+  - first:
+      213: 7432266830835940091
+    second: hill_steps_33
+  - first:
+      213: -870862366814677628
+    second: hill_steps_34
+  - first:
+      213: 2540968840564654765
+    second: hill_steps_35
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hill_steps_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 271
+        width: 69
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd0f889cf88374ba0800000000000000
+      internalID: -6104848579664744225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_1
+      rect:
+        serializedVersion: 2
+        x: 103
+        y: 263
+        width: 55
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe572d8a43fcf4f0800000000000000
+      internalID: -793491932802752774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_2
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 270
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 217d651121c24a9f0800000000000000
+      internalID: -458192805973010670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_3
+      rect:
+        serializedVersion: 2
+        x: 237
+        y: 266
+        width: 37
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c49dcd5f8533530800000000000000
+      internalID: 3833505520817884173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_4
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 270
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17855c28d99bea6b0800000000000000
+      internalID: -5283081226704037775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_5
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 257
+        width: 160
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eaed37fe542ff41e0800000000000000
+      internalID: -2211282509831610706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_6
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 173
+        width: 46
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccc8ab500ba7ae70800000000000000
+      internalID: 9126451187915738304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_7
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 162
+        width: 61
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55bde29e52eec3300800000000000000
+      internalID: 233323127309785941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_8
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 207
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f920eba1c1b313920800000000000000
+      internalID: 2968218621307650719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_9
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 193
+        width: 163
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb486bcacdf1bb00800000000000000
+      internalID: 842733652732824567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_10
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 202
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06466b1164f2f4bf0800000000000000
+      internalID: -337999469038115744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_11
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 202
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f010c41875cc90260800000000000000
+      internalID: 7064402166710796559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_12
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 103
+        width: 89
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d00f9d46ec19b39f0800000000000000
+      internalID: -487635818998271987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_13
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 108
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc845e1b195057c10800000000000000
+      internalID: 2050551328650119371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_14
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 99
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc406c786295f87f0800000000000000
+      internalID: -608169402650196787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_15
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 105
+        width: 55
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38db0a86734d55410800000000000000
+      internalID: 1465310588222619011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_16
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 109
+        width: 42
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10ba617a047c39a90800000000000000
+      internalID: -7308278689797068031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_17
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 106
+        width: 38
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a6bec4c7cb875b0800000000000000
+      internalID: -5370335313586853352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_18
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 97
+        width: 46
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b907c0bf295c96ce0800000000000000
+      internalID: -1411379773136146277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_19
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 45
+        width: 58
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ef99b337cc884140800000000000000
+      internalID: 4704164597982666722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_20
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 70
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41053c4cf699e310800000000000000
+      internalID: 1434843966648680781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_21
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 70
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b65bea27a8bddce0800000000000000
+      internalID: -1378742882786388298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_22
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 74
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8612db0b9c5f8a040800000000000000
+      internalID: 4659244061117194600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_23
+      rect:
+        serializedVersion: 2
+        x: 174
+        y: 68
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a17081c03857304c0800000000000000
+      internalID: -4322482011641477350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_24
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 68
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9c299ccce29c10c0800000000000000
+      internalID: -4603643173336961890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_25
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 69
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1991fe54376f0a900800000000000000
+      internalID: 693825317570025873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_26
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 65
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7fa48763d76f6ff0800000000000000
+      internalID: -40699713950535814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 66
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b350c7909f9a990800000000000000
+      internalID: -7374089095711737019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_28
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 68
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03946702dca342ab0800000000000000
+      internalID: -5033833830806042320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_29
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 73
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb7db54920027bb0800000000000000
+      internalID: -4939885664008307732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_30
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 68
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d147511f0661966c0800000000000000
+      internalID: -4149760976027814883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_31
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 8
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82371704635338a20800000000000000
+      internalID: 3063350678667752232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_32
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 11
+        width: 36
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1245a9d18d70be2c0800000000000000
+      internalID: -4401415586033544159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_33
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 10
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfaf4e70e47b42760800000000000000
+      internalID: 7432266830835940091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_34
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 8
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48551c99a431ae3f0800000000000000
+      internalID: -870862366814677628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hill_steps_35
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 10
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da24137a2b5534320800000000000000
+      internalID: 2540968840564654765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hill_steps_0: -6104848579664744225
+      hill_steps_1: -793491932802752774
+      hill_steps_10: -337999469038115744
+      hill_steps_11: 7064402166710796559
+      hill_steps_12: -487635818998271987
+      hill_steps_13: 2050551328650119371
+      hill_steps_14: -608169402650196787
+      hill_steps_15: 1465310588222619011
+      hill_steps_16: -7308278689797068031
+      hill_steps_17: -5370335313586853352
+      hill_steps_18: -1411379773136146277
+      hill_steps_19: 4704164597982666722
+      hill_steps_2: -458192805973010670
+      hill_steps_20: 1434843966648680781
+      hill_steps_21: -1378742882786388298
+      hill_steps_22: 4659244061117194600
+      hill_steps_23: -4322482011641477350
+      hill_steps_24: -4603643173336961890
+      hill_steps_25: 693825317570025873
+      hill_steps_26: -40699713950535814
+      hill_steps_27: -7374089095711737019
+      hill_steps_28: -5033833830806042320
+      hill_steps_29: -4939885664008307732
+      hill_steps_3: 3833505520817884173
+      hill_steps_30: -4149760976027814883
+      hill_steps_31: 3063350678667752232
+      hill_steps_32: -4401415586033544159
+      hill_steps_33: 7432266830835940091
+      hill_steps_34: -870862366814677628
+      hill_steps_35: 2540968840564654765
+      hill_steps_4: -5283081226704037775
+      hill_steps_5: -2211282509831610706
+      hill_steps_6: 9126451187915738304
+      hill_steps_7: 233323127309785941
+      hill_steps_8: 2968218621307650719
+      hill_steps_9: 842733652732824567
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,1001 @@
+fileFormatVersion: 2
+guid: 8d8525630686c1d4b86dea4ea56bf9da
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7281339134109147153
+    second: neighbor_farm_0
+  - first:
+      213: 7254918934291450929
+    second: neighbor_farm_1
+  - first:
+      213: 5165483364276123504
+    second: neighbor_farm_2
+  - first:
+      213: 743928263279611662
+    second: neighbor_farm_3
+  - first:
+      213: 2644874934965909860
+    second: neighbor_farm_4
+  - first:
+      213: -965158568210974737
+    second: neighbor_farm_5
+  - first:
+      213: 6768830868917217835
+    second: neighbor_farm_6
+  - first:
+      213: -1899382320303151753
+    second: neighbor_farm_7
+  - first:
+      213: 8202612653283672002
+    second: neighbor_farm_8
+  - first:
+      213: -5693280181742636748
+    second: neighbor_farm_9
+  - first:
+      213: -3154443876630179586
+    second: neighbor_farm_10
+  - first:
+      213: -7154255810353223268
+    second: neighbor_farm_11
+  - first:
+      213: 3863540149370585556
+    second: neighbor_farm_12
+  - first:
+      213: 1490191269995742998
+    second: neighbor_farm_13
+  - first:
+      213: -3328133090731492615
+    second: neighbor_farm_14
+  - first:
+      213: -9217403133918936885
+    second: neighbor_farm_15
+  - first:
+      213: -1090392838681186799
+    second: neighbor_farm_16
+  - first:
+      213: 404628786782716352
+    second: neighbor_farm_17
+  - first:
+      213: -3994553512564620985
+    second: neighbor_farm_18
+  - first:
+      213: 2838425036786099433
+    second: neighbor_farm_19
+  - first:
+      213: 432962754725728660
+    second: neighbor_farm_20
+  - first:
+      213: 5567521417863311234
+    second: neighbor_farm_21
+  - first:
+      213: 7152220216737428801
+    second: neighbor_farm_22
+  - first:
+      213: 2296745295690273281
+    second: neighbor_farm_23
+  - first:
+      213: -1946942327688745379
+    second: neighbor_farm_24
+  - first:
+      213: 3013231499339047047
+    second: neighbor_farm_25
+  - first:
+      213: -901334949371866058
+    second: neighbor_farm_26
+  - first:
+      213: -8354965555833518003
+    second: neighbor_farm_27
+  - first:
+      213: -8258509764222834355
+    second: neighbor_farm_28
+  - first:
+      213: 4392377124819128011
+    second: neighbor_farm_29
+  - first:
+      213: 3801298176458053998
+    second: neighbor_farm_30
+  - first:
+      213: 5211051129952064663
+    second: neighbor_farm_31
+  - first:
+      213: -4680432106012085924
+    second: neighbor_farm_32
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neighbor_farm_0
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 170
+        width: 37
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110e9b14d538c0560800000000000000
+      internalID: 7281339134109147153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 174
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c82b02556aea460800000000000000
+      internalID: 7254918934291450929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 161
+        width: 160
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0773edc70cb7fa740800000000000000
+      internalID: 5165483364276123504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_3
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 173
+        width: 46
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0f872f50d6f25a00800000000000000
+      internalID: 743928263279611662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_4
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 194
+        width: 33
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4693afd7dbb74b420800000000000000
+      internalID: 2644874934965909860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_5
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 194
+        width: 33
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe73cd555611b92f0800000000000000
+      internalID: -965158568210974737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_6
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 194
+        width: 32
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a628effc7bfed50800000000000000
+      internalID: 6768830868917217835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_7
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 97
+        width: 87
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7756ca1d7d904a5e0800000000000000
+      internalID: -1899382320303151753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_8
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 111
+        width: 26
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cff815bfb885d170800000000000000
+      internalID: 8202612653283672002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_9
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 111
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4317578c6d76df0b0800000000000000
+      internalID: -5693280181742636748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_10
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 103
+        width: 89
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef05d85d10a2934d0800000000000000
+      internalID: -3154443876630179586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_11
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 109
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c992f9fce3af6bc90800000000000000
+      internalID: -7154255810353223268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_12
+      rect:
+        serializedVersion: 2
+        x: 357
+        y: 108
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d181b2cb4d0e9530800000000000000
+      internalID: 3863540149370585556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_13
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 99
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6170c7f80193ea410800000000000000
+      internalID: 1490191269995742998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_14
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 41
+        width: 55
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9faf9b1569810d1d0800000000000000
+      internalID: -3328133090731492615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_15
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 46
+        width: 75
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc080338fa4351080800000000000000
+      internalID: -9217403133918936885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_16
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 33
+        width: 94
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e27c88d752ed0f0800000000000000
+      internalID: -1090392838681186799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_17
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 70
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1c41edcb78d9500800000000000000
+      internalID: 404628786782716352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_18
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 70
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7410c4f8ebe7098c0800000000000000
+      internalID: -3994553512564620985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_19
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 74
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e4e537488c146720800000000000000
+      internalID: 2838425036786099433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_20
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 68
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491d66cd451320600800000000000000
+      internalID: 432962754725728660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_21
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 68
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f2f174b3fc34d40800000000000000
+      internalID: 5567521417863311234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_22
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 5
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 145700e946ac14360800000000000000
+      internalID: 7152220216737428801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_23
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 1
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1021b218dadafdf10800000000000000
+      internalID: 2296745295690273281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_24
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 0
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5ea0ffa4421bf4e0800000000000000
+      internalID: -1946942327688745379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_25
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 2
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7802f18751621d920800000000000000
+      internalID: 3013231499339047047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_26
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 2
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6349b0793a0dd73f0800000000000000
+      internalID: -901334949371866058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_27
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 6
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d484bede7133d0c80800000000000000
+      internalID: -8354965555833518003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_28
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 4
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d492769ff11e36d80800000000000000
+      internalID: -8258509764222834355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_29
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 0
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bce456429bbd4fc30800000000000000
+      internalID: 4392377124819128011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_30
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 3
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e695f152d8ce0c430800000000000000
+      internalID: 3801298176458053998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_31
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 5
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 794d033b46f515840800000000000000
+      internalID: 5211051129952064663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_farm_32
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 10
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c51f0dd2cc3cb0fb0800000000000000
+      internalID: -4680432106012085924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neighbor_farm_0: 7281339134109147153
+      neighbor_farm_1: 7254918934291450929
+      neighbor_farm_10: -3154443876630179586
+      neighbor_farm_11: -7154255810353223268
+      neighbor_farm_12: 3863540149370585556
+      neighbor_farm_13: 1490191269995742998
+      neighbor_farm_14: -3328133090731492615
+      neighbor_farm_15: -9217403133918936885
+      neighbor_farm_16: -1090392838681186799
+      neighbor_farm_17: 404628786782716352
+      neighbor_farm_18: -3994553512564620985
+      neighbor_farm_19: 2838425036786099433
+      neighbor_farm_2: 5165483364276123504
+      neighbor_farm_20: 432962754725728660
+      neighbor_farm_21: 5567521417863311234
+      neighbor_farm_22: 7152220216737428801
+      neighbor_farm_23: 2296745295690273281
+      neighbor_farm_24: -1946942327688745379
+      neighbor_farm_25: 3013231499339047047
+      neighbor_farm_26: -901334949371866058
+      neighbor_farm_27: -8354965555833518003
+      neighbor_farm_28: -8258509764222834355
+      neighbor_farm_29: 4392377124819128011
+      neighbor_farm_3: 743928263279611662
+      neighbor_farm_30: 3801298176458053998
+      neighbor_farm_31: 5211051129952064663
+      neighbor_farm_32: -4680432106012085924
+      neighbor_farm_4: 2644874934965909860
+      neighbor_farm_5: -965158568210974737
+      neighbor_farm_6: 6768830868917217835
+      neighbor_farm_7: -1899382320303151753
+      neighbor_farm_8: 8202612653283672002
+      neighbor_farm_9: -5693280181742636748
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

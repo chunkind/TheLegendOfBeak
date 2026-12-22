@@ -1,0 +1,1339 @@
+fileFormatVersion: 2
+guid: edcccb916ba44fa42be4cc7834ffcc08
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 759880587067492330
+    second: hero_home_furniture_0
+  - first:
+      213: -1819178733337961650
+    second: hero_home_furniture_1
+  - first:
+      213: -2280866009277298689
+    second: hero_home_furniture_2
+  - first:
+      213: 6328271077977874698
+    second: hero_home_furniture_3
+  - first:
+      213: 6831003904601178053
+    second: hero_home_furniture_4
+  - first:
+      213: -2975165396674077520
+    second: hero_home_furniture_5
+  - first:
+      213: -9050587191288584879
+    second: hero_home_furniture_6
+  - first:
+      213: -7860721605837504834
+    second: hero_home_furniture_7
+  - first:
+      213: -7119320094166862667
+    second: hero_home_furniture_8
+  - first:
+      213: -7195809264651670150
+    second: hero_home_furniture_9
+  - first:
+      213: -8870230419200609195
+    second: hero_home_furniture_10
+  - first:
+      213: -9048749235639773580
+    second: hero_home_furniture_11
+  - first:
+      213: 8025961239090572424
+    second: hero_home_furniture_12
+  - first:
+      213: 2800790376272844298
+    second: hero_home_furniture_13
+  - first:
+      213: -5985857895158200692
+    second: hero_home_furniture_14
+  - first:
+      213: -2595730515306201342
+    second: hero_home_furniture_15
+  - first:
+      213: -2566819754015353041
+    second: hero_home_furniture_16
+  - first:
+      213: 8905502737678598783
+    second: hero_home_furniture_17
+  - first:
+      213: -538541152889019805
+    second: hero_home_furniture_18
+  - first:
+      213: 8320260707284586446
+    second: hero_home_furniture_19
+  - first:
+      213: -1077103875075839683
+    second: hero_home_furniture_20
+  - first:
+      213: -2603691685445183334
+    second: hero_home_furniture_21
+  - first:
+      213: 1958492410660513861
+    second: hero_home_furniture_22
+  - first:
+      213: 4250575246210063767
+    second: hero_home_furniture_23
+  - first:
+      213: 2368510957441022237
+    second: hero_home_furniture_24
+  - first:
+      213: -3307895684898078484
+    second: hero_home_furniture_25
+  - first:
+      213: 3183623267788713674
+    second: hero_home_furniture_26
+  - first:
+      213: -2301106287467980210
+    second: hero_home_furniture_27
+  - first:
+      213: 2012318363940629749
+    second: hero_home_furniture_28
+  - first:
+      213: -7849533399080532229
+    second: hero_home_furniture_29
+  - first:
+      213: -1834075469529615488
+    second: hero_home_furniture_30
+  - first:
+      213: 6230541948520389593
+    second: hero_home_furniture_31
+  - first:
+      213: 488405416100401751
+    second: hero_home_furniture_32
+  - first:
+      213: 4586838159438349771
+    second: hero_home_furniture_33
+  - first:
+      213: -2958301551955533250
+    second: hero_home_furniture_34
+  - first:
+      213: -7153270123505915461
+    second: hero_home_furniture_35
+  - first:
+      213: -8988860875104903185
+    second: hero_home_furniture_36
+  - first:
+      213: 2796611954086992028
+    second: hero_home_furniture_37
+  - first:
+      213: -5000267435916398218
+    second: hero_home_furniture_38
+  - first:
+      213: 1591304030964173793
+    second: hero_home_furniture_39
+  - first:
+      213: -4492343680197350436
+    second: hero_home_furniture_40
+  - first:
+      213: 8764293459800157928
+    second: hero_home_furniture_41
+  - first:
+      213: -8578168772498225248
+    second: hero_home_furniture_42
+  - first:
+      213: 2101598739121737428
+    second: hero_home_furniture_43
+  - first:
+      213: 5903159065895488189
+    second: hero_home_furniture_44
+  - first:
+      213: 5227765296538812101
+    second: hero_home_furniture_45
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hero_home_furniture_0
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 206
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae78fdf2e53ab8a00800000000000000
+      internalID: 759880587067492330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 206
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4b1278949af0c6e0800000000000000
+      internalID: -1819178733337961650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_2
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 234
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff783c8f27cb850e0800000000000000
+      internalID: -2280866009277298689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_3
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 234
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a01ef3d440982d750800000000000000
+      internalID: 6328271077977874698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_4
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 238
+        width: 75
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cf3f09ebd99cce50800000000000000
+      internalID: 6831003904601178053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_5
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 239
+        width: 44
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc1537b5d616b6d0800000000000000
+      internalID: -2975165396674077520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_6
+      rect:
+        serializedVersion: 2
+        x: 461
+        y: 232
+        width: 37
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1552b8ec6ead56280800000000000000
+      internalID: -9050587191288584879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_7
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 272
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe31dde85b19e290800000000000000
+      internalID: -7860721605837504834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_8
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 197
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b432e81818133d90800000000000000
+      internalID: -7119320094166862667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_9
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 200
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7de8fc4999532c90800000000000000
+      internalID: -7195809264651670150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_10
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 193
+        width: 27
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 554fea32e6c96e480800000000000000
+      internalID: -8870230419200609195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_11
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 201
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4769a1433826c6280800000000000000
+      internalID: -9048749235639773580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_12
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 202
+        width: 29
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88c2c0d3931f16f60800000000000000
+      internalID: 8025961239090572424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_13
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 199
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a06531c02086ed620800000000000000
+      internalID: 2800790376272844298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_14
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 192
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c86c02375f5fdeca0800000000000000
+      internalID: -5985857895158200692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_15
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 198
+        width: 20
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20f388e59dc1afbd0800000000000000
+      internalID: -2595730515306201342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_16
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 198
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2795778803d06cd0800000000000000
+      internalID: -2566819754015353041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_17
+      rect:
+        serializedVersion: 2
+        x: 447
+        y: 193
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f720a997e83b69b70800000000000000
+      internalID: 8905502737678598783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 97
+        width: 160
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 362ee1dbca7b688f0800000000000000
+      internalID: -538541152889019805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_19
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 137
+        width: 55
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf8658d701877370800000000000000
+      internalID: 8320260707284586446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_20
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 164
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3968eb7bbb5d01f0800000000000000
+      internalID: -1077103875075839683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_21
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 140
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98d6600534dddbd0800000000000000
+      internalID: -2603691685445183334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_22
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 143
+        width: 26
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 548e7b09876fd2b10800000000000000
+      internalID: 1958492410660513861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_23
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 108
+        width: 46
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79d5b697aa31dfa30800000000000000
+      internalID: 4250575246210063767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_24
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 137
+        width: 19
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1974e8ba24aed020800000000000000
+      internalID: 2368510957441022237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_25
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 132
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce04a9b866ef712d0800000000000000
+      internalID: -3307895684898078484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_26
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 102
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acee6379e708e2c20800000000000000
+      internalID: 3183623267788713674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_27
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 102
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a9d09f504d010e0800000000000000
+      internalID: -2301106287467980210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_28
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 100
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc2da9e3e03deb10800000000000000
+      internalID: 2012318363940629749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_29
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 100
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf68d3f46fad01390800000000000000
+      internalID: -7849533399080532229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_30
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 97
+        width: 14
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083fd6be31e0c86e0800000000000000
+      internalID: -1834075469529615488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_31
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 14
+        width: 23
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9db5abf24e4577650800000000000000
+      internalID: 6230541948520389593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_32
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 39
+        width: 89
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7529a05632a27c600800000000000000
+      internalID: 488405416100401751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_33
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 35
+        width: 65
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5878ff009b7af30800000000000000
+      internalID: 4586838159438349771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_34
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 10
+        width: 37
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e322439896002f6d0800000000000000
+      internalID: -2958301551955533250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_35
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 11
+        width: 56
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb9e30ae8ba7abc90800000000000000
+      internalID: -7153270123505915461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_36
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 67
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fef17fbb8a6214380800000000000000
+      internalID: -8988860875104903185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_37
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 45
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9857f151cf8fc620800000000000000
+      internalID: 2796611954086992028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_38
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 5
+        width: 23
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671ff34724b7b9ab0800000000000000
+      internalID: -5000267435916398218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_39
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 39
+        width: 38
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb4447c592751610800000000000000
+      internalID: 1591304030964173793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_40
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 34
+        width: 29
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdbaddc693df7a1c0800000000000000
+      internalID: -4492343680197350436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eeeaaa677601a970800000000000000
+      internalID: 8764293459800157928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_42
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 6
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a705e353f834f880800000000000000
+      internalID: -8578168772498225248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_43
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 10
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4de82c12be06a2d10800000000000000
+      internalID: 2101598739121737428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_44
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 5
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbac357e4eb3ce150800000000000000
+      internalID: 5903159065895488189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_home_furniture_45
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 0
+        width: 35
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce7f4dd6d0cc8840800000000000000
+      internalID: 5227765296538812101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hero_home_furniture_0: 759880587067492330
+      hero_home_furniture_1: -1819178733337961650
+      hero_home_furniture_10: -8870230419200609195
+      hero_home_furniture_11: -9048749235639773580
+      hero_home_furniture_12: 8025961239090572424
+      hero_home_furniture_13: 2800790376272844298
+      hero_home_furniture_14: -5985857895158200692
+      hero_home_furniture_15: -2595730515306201342
+      hero_home_furniture_16: -2566819754015353041
+      hero_home_furniture_17: 8905502737678598783
+      hero_home_furniture_18: -538541152889019805
+      hero_home_furniture_19: 8320260707284586446
+      hero_home_furniture_2: -2280866009277298689
+      hero_home_furniture_20: -1077103875075839683
+      hero_home_furniture_21: -2603691685445183334
+      hero_home_furniture_22: 1958492410660513861
+      hero_home_furniture_23: 4250575246210063767
+      hero_home_furniture_24: 2368510957441022237
+      hero_home_furniture_25: -3307895684898078484
+      hero_home_furniture_26: 3183623267788713674
+      hero_home_furniture_27: -2301106287467980210
+      hero_home_furniture_28: 2012318363940629749
+      hero_home_furniture_29: -7849533399080532229
+      hero_home_furniture_3: 6328271077977874698
+      hero_home_furniture_30: -1834075469529615488
+      hero_home_furniture_31: 6230541948520389593
+      hero_home_furniture_32: 488405416100401751
+      hero_home_furniture_33: 4586838159438349771
+      hero_home_furniture_34: -2958301551955533250
+      hero_home_furniture_35: -7153270123505915461
+      hero_home_furniture_36: -8988860875104903185
+      hero_home_furniture_37: 2796611954086992028
+      hero_home_furniture_38: -5000267435916398218
+      hero_home_furniture_39: 1591304030964173793
+      hero_home_furniture_4: 6831003904601178053
+      hero_home_furniture_40: -4492343680197350436
+      hero_home_furniture_41: 8764293459800157928
+      hero_home_furniture_42: -8578168772498225248
+      hero_home_furniture_43: 2101598739121737428
+      hero_home_furniture_44: 5903159065895488189
+      hero_home_furniture_45: 5227765296538812101
+      hero_home_furniture_5: -2975165396674077520
+      hero_home_furniture_6: -9050587191288584879
+      hero_home_furniture_7: -7860721605837504834
+      hero_home_furniture_8: -7119320094166862667
+      hero_home_furniture_9: -7195809264651670150
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

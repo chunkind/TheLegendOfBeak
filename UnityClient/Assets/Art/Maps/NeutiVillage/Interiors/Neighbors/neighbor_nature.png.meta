@@ -1,0 +1,1027 @@
+fileFormatVersion: 2
+guid: 3c608f34cf654e444a594467fd85a994
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2495064232556708939
+    second: neighbor_nature_0
+  - first:
+      213: 5175433392299313355
+    second: neighbor_nature_1
+  - first:
+      213: -3207700153530211581
+    second: neighbor_nature_2
+  - first:
+      213: -74120820019993455
+    second: neighbor_nature_3
+  - first:
+      213: 7995875405187596466
+    second: neighbor_nature_4
+  - first:
+      213: 8019399893755422931
+    second: neighbor_nature_5
+  - first:
+      213: 4832480233497307511
+    second: neighbor_nature_6
+  - first:
+      213: -7367255542791090724
+    second: neighbor_nature_7
+  - first:
+      213: -9141671956497308525
+    second: neighbor_nature_8
+  - first:
+      213: -3442601576723663332
+    second: neighbor_nature_9
+  - first:
+      213: 6650406200585267897
+    second: neighbor_nature_10
+  - first:
+      213: 7141857971868685585
+    second: neighbor_nature_11
+  - first:
+      213: 3620413065079309792
+    second: neighbor_nature_12
+  - first:
+      213: 3126665224128045572
+    second: neighbor_nature_13
+  - first:
+      213: -2356670698572320068
+    second: neighbor_nature_14
+  - first:
+      213: 7692834362165962979
+    second: neighbor_nature_15
+  - first:
+      213: -3115223369257366550
+    second: neighbor_nature_16
+  - first:
+      213: -5970544483589997286
+    second: neighbor_nature_17
+  - first:
+      213: 2859706179291750679
+    second: neighbor_nature_18
+  - first:
+      213: -1320556299695268084
+    second: neighbor_nature_19
+  - first:
+      213: 4436866319941032592
+    second: neighbor_nature_20
+  - first:
+      213: 1000136711764270774
+    second: neighbor_nature_21
+  - first:
+      213: -5321418184967660441
+    second: neighbor_nature_22
+  - first:
+      213: -1187635594624673903
+    second: neighbor_nature_23
+  - first:
+      213: -8781037637870253379
+    second: neighbor_nature_24
+  - first:
+      213: 5714906391631807520
+    second: neighbor_nature_25
+  - first:
+      213: 5698951013881428795
+    second: neighbor_nature_26
+  - first:
+      213: -4384162106684528628
+    second: neighbor_nature_27
+  - first:
+      213: 5913515327413048008
+    second: neighbor_nature_28
+  - first:
+      213: 6143267581721524213
+    second: neighbor_nature_29
+  - first:
+      213: 8061854772894678079
+    second: neighbor_nature_30
+  - first:
+      213: -1650037987215236674
+    second: neighbor_nature_31
+  - first:
+      213: 475157108817907515
+    second: neighbor_nature_32
+  - first:
+      213: -8563113735089489384
+    second: neighbor_nature_33
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neighbor_nature_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 224
+        width: 184
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bbbca6cc40cf5dd0800000000000000
+      internalID: -2495064232556708939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_1
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 266
+        width: 73
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc802baef35d2d740800000000000000
+      internalID: 5175433392299313355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_2
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 270
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 303adda94b5fb73d0800000000000000
+      internalID: -3207700153530211581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_3
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 266
+        width: 37
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1946f34c18ba8fef0800000000000000
+      internalID: -74120820019993455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_4
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 270
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b04d7a215e07fe60800000000000000
+      internalID: 7995875405187596466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_5
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 130
+        width: 59
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d8e81bf6b1aa4f60800000000000000
+      internalID: 8019399893755422931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_6
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 161
+        width: 87
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77924b53b2b601340800000000000000
+      internalID: 4832480233497307511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_7
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 170
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cddc8620e1042c990800000000000000
+      internalID: -7367255542791090724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_8
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 170
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 394e3db4ac1422180800000000000000
+      internalID: -9141671956497308525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_9
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 167
+        width: 89
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c16bf2c0b1c6930d0800000000000000
+      internalID: -3442601576723663332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_10
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 172
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9baa0fd343dfa4c50800000000000000
+      internalID: 6650406200585267897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 67
+        width: 64
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11556897cf9fc1360800000000000000
+      internalID: 7141857971868685585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_12
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 73
+        width: 55
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e54c3c308a4e3230800000000000000
+      internalID: 3620413065079309792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_13
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 77
+        width: 42
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40228bf9475246b20800000000000000
+      internalID: 3126665224128045572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_14
+      rect:
+        serializedVersion: 2
+        x: 205
+        y: 74
+        width: 38
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb2760f5c7c6b4fd0800000000000000
+      internalID: -2356670698572320068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_15
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 65
+        width: 46
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e822d0181072ca60800000000000000
+      internalID: 7692834362165962979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_16
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 95
+        width: 31
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb4b6fc9d084c4d0800000000000000
+      internalID: -3115223369257366550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_17
+      rect:
+        serializedVersion: 2
+        x: 361
+        y: 97
+        width: 45
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1d33fbec6d542da0800000000000000
+      internalID: -5970544483589997286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_18
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 102
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 711aca26e97bfa720800000000000000
+      internalID: 2859706179291750679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_19
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 102
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f52c2ca017cade0800000000000000
+      internalID: -1320556299695268084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_20
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 106
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09adaf3196ae29d30800000000000000
+      internalID: 4436866319941032592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_21
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 36
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6be59875a0331ed00800000000000000
+      internalID: 1000136711764270774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_22
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 36
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76cd2b7da568626b0800000000000000
+      internalID: -5321418184967660441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_23
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 37
+        width: 38
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19759c318bba48fe0800000000000000
+      internalID: -1187635594624673903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_24
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 33
+        width: 34
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dba8863dacc732680800000000000000
+      internalID: -8781037637870253379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_25
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 34
+        width: 32
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 024c2d5951d6f4f40800000000000000
+      internalID: 5714906391631807520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_26
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 36
+        width: 25
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3b31c6b0cdb61f40800000000000000
+      internalID: 5698951013881428795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_27
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 41
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c082751dac35823c0800000000000000
+      internalID: -4384162106684528628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_28
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 36
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c25840fbd6011250800000000000000
+      internalID: 5913515327413048008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_29
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 31
+        width: 34
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f73fa03155414550800000000000000
+      internalID: 6143267581721524213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_30
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 33
+        width: 26
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3cbc21d33671ef60800000000000000
+      internalID: 8061854772894678079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_31
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 43
+        width: 36
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb1a2226133e919e0800000000000000
+      internalID: -1650037987215236674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_32
+      rect:
+        serializedVersion: 2
+        x: 491
+        y: 42
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3fc79b7fd8189600800000000000000
+      internalID: 475157108817907515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_nature_33
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 10
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81af8b06d65b92980800000000000000
+      internalID: -8563113735089489384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neighbor_nature_0: -2495064232556708939
+      neighbor_nature_1: 5175433392299313355
+      neighbor_nature_10: 6650406200585267897
+      neighbor_nature_11: 7141857971868685585
+      neighbor_nature_12: 3620413065079309792
+      neighbor_nature_13: 3126665224128045572
+      neighbor_nature_14: -2356670698572320068
+      neighbor_nature_15: 7692834362165962979
+      neighbor_nature_16: -3115223369257366550
+      neighbor_nature_17: -5970544483589997286
+      neighbor_nature_18: 2859706179291750679
+      neighbor_nature_19: -1320556299695268084
+      neighbor_nature_2: -3207700153530211581
+      neighbor_nature_20: 4436866319941032592
+      neighbor_nature_21: 1000136711764270774
+      neighbor_nature_22: -5321418184967660441
+      neighbor_nature_23: -1187635594624673903
+      neighbor_nature_24: -8781037637870253379
+      neighbor_nature_25: 5714906391631807520
+      neighbor_nature_26: 5698951013881428795
+      neighbor_nature_27: -4384162106684528628
+      neighbor_nature_28: 5913515327413048008
+      neighbor_nature_29: 6143267581721524213
+      neighbor_nature_3: -74120820019993455
+      neighbor_nature_30: 8061854772894678079
+      neighbor_nature_31: -1650037987215236674
+      neighbor_nature_32: 475157108817907515
+      neighbor_nature_33: -8563113735089489384
+      neighbor_nature_4: 7995875405187596466
+      neighbor_nature_5: 8019399893755422931
+      neighbor_nature_6: 4832480233497307511
+      neighbor_nature_7: -7367255542791090724
+      neighbor_nature_8: -9141671956497308525
+      neighbor_nature_9: -3442601576723663332
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

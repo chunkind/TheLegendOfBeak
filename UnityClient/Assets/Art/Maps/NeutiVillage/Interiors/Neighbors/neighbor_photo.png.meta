@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 8cfd21a32a3c8f3469bae1dcb162707c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6236836655299793330
+    second: neighbor_photo_0
+  - first:
+      213: -760834927113208950
+    second: neighbor_photo_1
+  - first:
+      213: -9027599470321632464
+    second: neighbor_photo_2
+  - first:
+      213: 7947011758192854927
+    second: neighbor_photo_3
+  - first:
+      213: -4585098564781619696
+    second: neighbor_photo_4
+  - first:
+      213: -1887648516776304205
+    second: neighbor_photo_5
+  - first:
+      213: -1882835882670323041
+    second: neighbor_photo_6
+  - first:
+      213: -8744860620546412915
+    second: neighbor_photo_7
+  - first:
+      213: -675086853173022515
+    second: neighbor_photo_8
+  - first:
+      213: -4572554954231446186
+    second: neighbor_photo_9
+  - first:
+      213: -6508648621952273758
+    second: neighbor_photo_10
+  - first:
+      213: 895048867610376019
+    second: neighbor_photo_11
+  - first:
+      213: -8824156791258945671
+    second: neighbor_photo_12
+  - first:
+      213: -4311114169426717733
+    second: neighbor_photo_13
+  - first:
+      213: -4564238473502602440
+    second: neighbor_photo_14
+  - first:
+      213: -150304117872575510
+    second: neighbor_photo_15
+  - first:
+      213: -6669736027513960354
+    second: neighbor_photo_16
+  - first:
+      213: -4566465838393259747
+    second: neighbor_photo_17
+  - first:
+      213: 4294671415095244201
+    second: neighbor_photo_18
+  - first:
+      213: 1138281808748960965
+    second: neighbor_photo_19
+  - first:
+      213: -2964869636101017137
+    second: neighbor_photo_20
+  - first:
+      213: -3117126378490405923
+    second: neighbor_photo_21
+  - first:
+      213: -6656782425399859865
+    second: neighbor_photo_22
+  - first:
+      213: -4407484316998452325
+    second: neighbor_photo_23
+  - first:
+      213: -3073715913569984391
+    second: neighbor_photo_24
+  - first:
+      213: 7961573661106837779
+    second: neighbor_photo_25
+  - first:
+      213: -6947458652619033025
+    second: neighbor_photo_26
+  - first:
+      213: -1113712535901085174
+    second: neighbor_photo_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neighbor_photo_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 174
+        width: 64
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b19741d4e1bd8650800000000000000
+      internalID: 6236836655299793330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_1
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 194
+        width: 63
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8bf4b43aa8f075f0800000000000000
+      internalID: -760834927113208950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_2
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 207
+        width: 69
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03b79fcac1687b280800000000000000
+      internalID: -9027599470321632464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_3
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 206
+        width: 48
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8700f8c615794e60800000000000000
+      internalID: 7947011758192854927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_4
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 206
+        width: 62
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016c902f5257e50c0800000000000000
+      internalID: -4585098564781619696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_5
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 193
+        width: 160
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b161c8dca9bdc5e0800000000000000
+      internalID: -1887648516776304205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 108
+        width: 95
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9a831b8db2ded5e0800000000000000
+      internalID: -1882835882670323041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_7
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 106
+        width: 41
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e670e099304a680800000000000000
+      internalID: -8744860620546412915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_8
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 106
+        width: 86
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc0f514751c91a6f0800000000000000
+      internalID: -675086853173022515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_9
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 108
+        width: 53
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 655051dde750b80c0800000000000000
+      internalID: -4572554954231446186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_10
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 105
+        width: 55
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2f2b80092aca5a0800000000000000
+      internalID: -6508648621952273758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_11
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 106
+        width: 62
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3573882f33adb6c00800000000000000
+      internalID: 895048867610376019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 52
+        width: 160
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977e8a6962c4a8580800000000000000
+      internalID: -8824156791258945671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_13
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 45
+        width: 42
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd3da211188db24c0800000000000000
+      internalID: -4311114169426717733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_14
+      rect:
+        serializedVersion: 2
+        x: 232
+        y: 36
+        width: 46
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83bc4bc6a4198a0c0800000000000000
+      internalID: -4564238473502602440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_15
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 33
+        width: 46
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb3ded73330aedf0800000000000000
+      internalID: -150304117872575510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_16
+      rect:
+        serializedVersion: 2
+        x: 366
+        y: 68
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58c766bb665073a0800000000000000
+      internalID: -6669736027513960354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_17
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 68
+        width: 35
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d190d9f9387a0a0c0800000000000000
+      internalID: -4566465838393259747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_18
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 5
+        width: 36
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a5b6cbd5ecb99b30800000000000000
+      internalID: 4294671415095244201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_19
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 9
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cc55c0364dfbcf00800000000000000
+      internalID: 1138281808748960965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_20
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 4
+        width: 15
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc17bd646caaad6d0800000000000000
+      internalID: -2964869636101017137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_21
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 0
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb5412f21ebdb4d0800000000000000
+      internalID: -3117126378490405923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_22
+      rect:
+        serializedVersion: 2
+        x: 169
+        y: 0
+        width: 46
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7656afa37ab5e93a0800000000000000
+      internalID: -6656782425399859865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_23
+      rect:
+        serializedVersion: 2
+        x: 238
+        y: 11
+        width: 36
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9bb3349d5875d2c0800000000000000
+      internalID: -4407484316998452325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_24
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 7
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 970223f69a7f755d0800000000000000
+      internalID: -3073715913569984391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_25
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 10
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 319116300113d7e60800000000000000
+      internalID: 7961573661106837779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_26
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 5
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f36bde62a2ba59f90800000000000000
+      internalID: -6947458652619033025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbor_photo_27
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 10
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0267bb695c4b80f0800000000000000
+      internalID: -1113712535901085174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neighbor_photo_0: 6236836655299793330
+      neighbor_photo_1: -760834927113208950
+      neighbor_photo_10: -6508648621952273758
+      neighbor_photo_11: 895048867610376019
+      neighbor_photo_12: -8824156791258945671
+      neighbor_photo_13: -4311114169426717733
+      neighbor_photo_14: -4564238473502602440
+      neighbor_photo_15: -150304117872575510
+      neighbor_photo_16: -6669736027513960354
+      neighbor_photo_17: -4566465838393259747
+      neighbor_photo_18: 4294671415095244201
+      neighbor_photo_19: 1138281808748960965
+      neighbor_photo_2: -9027599470321632464
+      neighbor_photo_20: -2964869636101017137
+      neighbor_photo_21: -3117126378490405923
+      neighbor_photo_22: -6656782425399859865
+      neighbor_photo_23: -4407484316998452325
+      neighbor_photo_24: -3073715913569984391
+      neighbor_photo_25: 7961573661106837779
+      neighbor_photo_26: -6947458652619033025
+      neighbor_photo_27: -1113712535901085174
+      neighbor_photo_3: 7947011758192854927
+      neighbor_photo_4: -4585098564781619696
+      neighbor_photo_5: -1887648516776304205
+      neighbor_photo_6: -1882835882670323041
+      neighbor_photo_7: -8744860620546412915
+      neighbor_photo_8: -675086853173022515
+      neighbor_photo_9: -4572554954231446186
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
