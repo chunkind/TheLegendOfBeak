@@ -1,0 +1,11 @@
+# Unity가 에셋 참조에 쓰는 GUID와 가져오기 설정을 보존한다.
+!/Assets/**/*.meta
+*.pdb.meta
+*.mdb.meta
+
+# 개인별 Unity 설정과 IDE가 자동 생성하는 프로젝트 파일은 제외한다.
+/UserSettings/
+/.vsconfig
+/*.sln
+/*.slnx
+/*.csproj
