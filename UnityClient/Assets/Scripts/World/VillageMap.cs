@@ -10,8 +10,10 @@ namespace Beak.World
         public const int RowOrder = 256;
         public const int Street = 1, Forest = 2, NeutiVillage = 3, Rooftop = 37, RoofRoom = 38;
         [HideInInspector] public GameObject westVillagePrefab;
+        [HideInInspector] public Texture2D sleepers, hosts;
         public string displayName;
         public static bool IsNeutiInterior(int id) => id >= 5 && id <= 20 && id != 9;
+        public static bool IsCliffHome(int id) => id == 4 || id >= 21 && id <= 30 || id == 35 || id == 36;
         public int mapId;
         public VillageAquarium aquarium { get; private set; }
         public Tilemap ground;
@@ -20,6 +22,8 @@ namespace Beak.World
         [HideInInspector] public VillagePortal[] passages;
         [HideInInspector] public SpriteRenderer fade;
         public VillagePlayer LocalPlayer { get; internal set; }
+        ResidentRoutes routes;
+        internal ResidentRoutes Routes => routes ??= new ResidentRoutes(this);
         VillageCamera clock;
         internal float Hour
         {
@@ -74,6 +78,7 @@ namespace Beak.World
 
         void Awake()
         {
+            if (mapId == Street) ConnectHomes();
             // 씬 편집 시 원본 가구가 개별 프리팹으로 교체되므로 실제 배치된 어항을 찾는다.
             if (mapId == RoofRoom) aquarium = GetComponentInChildren<VillageAquarium>(true);
             if (!westVillagePrefab) return;
@@ -97,6 +102,32 @@ namespace Beak.World
                 back.arrival = exit;
                 exit.arrival = back;
                 linked.Add(exit);
+            }
+            passages = linked.ToArray();
+        }
+
+        void ConnectHomes()
+        {
+            // 편집된 거리 씬은 유지하고 실내만 별도 위치에 불러온다. 창밖에 보이는 거리도 계속 동작한다.
+            var homes = Instantiate(Resources.Load<GameObject>("CliffHomes"), transform.parent);
+            homes.name = "CliffHomes";
+            homes.transform.localPosition = transform.localPosition + Vector3.right * (size.x + 64);
+            var doors = portals.GetComponentsInChildren<VillagePortal>(true);
+            var linked = new System.Collections.Generic.List<VillagePortal>(passages);
+            foreach (var room in homes.GetComponentsInChildren<VillageMap>(true))
+            {
+                var door = System.Array.Find(doors, p => p.destinationMap == room.mapId);
+                if (!door) continue;
+                // 실내 출구는 최대 세 칸이다. 중앙 칸으로 들어오고 어느 칸에서 나가도 같은 문으로 돌아온다.
+                foreach (var exit in room.passages)
+                {
+                    exit.arrival = door;
+                    exit.destinationCell = Cell(door.transform.localPosition);
+                    if (Cell(exit.transform.localPosition) == door.destinationCell) door.arrival = exit;
+                }
+                if (!door.arrival || room.IsBlocked(door.destinationCell))
+                    throw new System.InvalidOperationException($"주택 출입구를 확인하세요. {room.displayName}");
+                linked.Add(door);
             }
             passages = linked.ToArray();
         }

@@ -22,6 +22,10 @@ namespace Beak.World
             // 문턱을 기준으로 전후 거리와 좌우 거리를 따로 구해 폭 한 칸 안에 들어왔는지 확인한다.
             float along = Vector2.Dot(offset, direction);
             float across = Mathf.Abs(offset.x * direction.y - offset.y * direction.x);
+            // 라디오집 2층은 폭 한 칸인 외부 계단에서 바로 왼쪽으로 꺾는다.
+            // 계단을 오르며 벽 쪽으로 치우쳐도 문과 같은 칸이면 들어갈 수 있어야 한다.
+            if (direction.x != 0 && VillageMap.IsCliffHome(destinationMap))
+                return Mathf.Abs(along) <= .4f && across <= .5f;
             return along >= -.05f && along <= .4f && across <= .5f;
         }
 

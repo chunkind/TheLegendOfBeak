@@ -42,5 +42,7 @@ neighbor_river Maps/NeutiVillage/Interiors/Neighbors/neighbor_river.png
 shop Characters/NPCs/NeutiVillage/neuti95_shop.png
 school Characters/NPCs/School/school_people.png
 neighbors Characters/NPCs/Neighbors/neighbors_cast.png
+sleepers Characters/NPCs/NeutiVillage/town_sleepers.png
+hosts Characters/NPCs/Neighbors/home_sleepers.png
 boy Characters/NPCs/Arcade/arcade_boy.png
 owner Characters/NPCs/Arcade/arcade_owner.png

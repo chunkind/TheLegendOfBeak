@@ -5,7 +5,7 @@ namespace Beak.World
     // 마을별 원본 경로를 따라 순찰한다.
     // 모퉁이마다 멈추는 시간과 한 칸을 걷는 시간은 원본 맵의 밀리초 단위를 그대로 쓴다.
     [RequireComponent(typeof(SpriteRenderer))]
-    public sealed class VillageResident : MonoBehaviour
+    public sealed partial class VillageResident : MonoBehaviour
     {
         [System.Serializable]
         public struct Stop
@@ -36,7 +36,7 @@ namespace Beak.World
             ? transform.position + Vector3.up * (16f - frames[0].pivot.y) / VillageMap.PixelsPerCell
             : transform.position;
         public bool CanTalkOn(VillageMap area) =>
-            isActiveAndEnabled && map == area && stops != null && stops.Length > 0 && Portrait && (seated || frames.Length >= 12);
+            Present && !Sleeping && map == area && stops != null && stops.Length > 0 && Portrait && (seated || frames.Length >= 12);
 
         public void BeginTalk(Vector2 towardPlayer)
         {
@@ -44,12 +44,13 @@ namespace Beak.World
             int direction = Mathf.Abs(towardPlayer.x) > Mathf.Abs(towardPlayer.y)
                 ? (towardPlayer.x < 0 ? 1 : 2)
                 : (towardPlayer.y > 0 ? 3 : 0);
-            body.sprite = stops.Length == 1 ? frames[0] : frames[direction * 3];
+            body.sprite = stops.Length == 1 && !travelling ? frames[0] : frames[direction * 3];
         }
 
         public void EndTalk()
         {
             talking = false;
+            if (guest) body.sprite = frames[0];
         }
 
         void Awake()
@@ -60,14 +61,14 @@ namespace Beak.World
 
         void Update()
         {
+            // 대화가 끝날 때까지 출발과 이동을 보류한다.
+            if (talking || UpdateSchedule()) return;
             if (seated) return;
             if (stepMs < 1 || stops == null || stops.Length == 0 || frames == null || frames.Length < 12)
             {
                 enabled = false;
                 return;
             }
-            // 대화 중에는 경유지와 경과 시간을 보존해 끝난 자리에서 순찰을 이어 간다.
-            if (talking) return;
             double dt = Mathf.Min(.1f, Time.deltaTime) * 1000;
             double before = elapsedMs;
             int origin = stop;
@@ -126,7 +127,7 @@ namespace Beak.World
             if (map.LocalPlayer && map.LocalPlayer.Occupies(pos)) return false;
             transform.localPosition = pos;
             int order = VillageMap.ActorOrder(pos.y);
-            shadow.sortingOrder = order;
+            if (shadow) shadow.sortingOrder = order;
             body.sortingOrder = order + 1;
             body.sprite = frames[3 * facing + stride];
             return true;

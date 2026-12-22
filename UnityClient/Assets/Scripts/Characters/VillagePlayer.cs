@@ -172,7 +172,8 @@ namespace Beak.World
                 foreach (var portal in map.passages)
                 {
                     float distanceSq = ((Vector2)portal.transform.localPosition - position).sqrMagnitude;
-                    if (portal.direction.x != 0 && distanceSq <= 36) nearby = portal;
+                    if (portal.direction.x != 0 && distanceSq <= (VillageMap.IsCliffHome(portal.destinationMap) ? 4 : 36))
+                        nearby = portal;
                     if (portal.direction.y != 0 && portal.arrival && distanceSq <= 4) nearby = portal;
                     // 학교 양쪽 층의 계단은 같은 위치에서 위로 진입하므로 누른 채로 왕복하지 않게 한다.
                     if (holdingStairs && portal.direction.y > 0) continue;
@@ -189,7 +190,12 @@ namespace Beak.World
                 // 길목에 처음 들어올 때만 기존 알림 칸을 써서 진행 방향을 알려 준다.
                 if (quickSlots && !crossing)
                 {
-                    if (nearby && nearby.direction.y != 0 && nearby.destinationMap != nearbyBuilding)
+                    if (nearby && VillageMap.IsCliffHome(nearby.destinationMap))
+                    {
+                        if (nearby.destinationMap != nearbyBuilding)
+                            quickSlots.Notice((nearby.direction.x < 0 ? "← " : "↑ ") + nearby.arrival.area.displayName);
+                    }
+                    else if (nearby && nearby.direction.y != 0 && nearby.destinationMap != nearbyBuilding)
                     {
                         string place = nearby.arrival.area.displayName;
                         if (!string.IsNullOrEmpty(place))
@@ -465,7 +471,8 @@ namespace Beak.World
                 map.IsBlocked(VillageMap.Cell(point + new Vector2( x,  y)))) return false;
 
             foreach (var npc in residents)
-                if (npc && npc.isActiveAndEnabled && Overlap(point, npc.transform.localPosition)) return false;
+                if (npc && npc.Present && (Overlap(point, npc.transform.localPosition) ||
+                    npc.Sleeping && Overlap(point, (Vector2)npc.transform.localPosition + Vector2.up))) return false;
             return !forest || !forest.Blocks(point);
         }
 

@@ -80,6 +80,9 @@ namespace Beak.World
                 if (entry.pages == null || entry.pages.Length == 0 || !entries.TryAdd((area, entry.id), entry))
                     Debug.LogError($"대화 데이터의 주민 번호와 대사를 확인하세요. ({entry.id})", data);
                 if (entry.shop && area == VillageMap.Street) entries.Add((7, entry.id), entry);
+                int home = VillageResident.Home(area, entry.id);
+                if (area == VillageMap.NeutiVillage && home > 0)
+                    entries.Add((home, entry.id), entry);
             }
         }
 

@@ -13,7 +13,7 @@ namespace Beak.World.Editor
 {
     // 에디터에서 배치표와 이미지를 읽어 두 마을과 숲의 원본 프리팹을 만든다.
     // 실행 중에 배치표를 읽거나 에디터 API를 호출하지 않아도 되고, 텍스처의 CPU 복사본도 필요 없다.
-    [ScriptedImporter(15, "beakmap", 10)]
+    [ScriptedImporter(18, "beakmap", 10)]
     public sealed class CliffVillageImporter : ScriptedImporter
     {
         const string Data = "Assets/Resources/Data/Maps/";
@@ -32,6 +32,7 @@ namespace Beak.World.Editor
         const string NeutiAsset = "Assets/Maps/NeutiVillage.beakmap";
         static string[] GatherDependenciesFromSourceFile(string path)
         {
+            if (Path.GetFileNameWithoutExtension(path) == "CliffHomes") return Array.Empty<string>();
             string ground = Path.ChangeExtension(path, null) + "/Ground.beaktiles";
             return Path.GetFileNameWithoutExtension(path) == "Forest"
                 ? new[] { ground, NeutiAsset } : new[] { ground };
@@ -59,6 +60,22 @@ namespace Beak.World.Editor
             ctx.SetMainObject(root);
             textures.Add("ink", HouseView.Ink(ctx));
             blocked = CollisionTile();
+            if (area == "CliffHomes")
+            {
+                directory = "CliffVillage/";
+                foreach (var row in Read(Data + "Maps.txt").Where(r => r[0] == "map"))
+                {
+                    int id = Number(row[1]);
+                    if (!VillageMap.IsCliffHome(id)) continue;
+                    var floor = Child(root, string.Join(" ", row.Skip(2).Take(row.Length - 6)).Trim('"'));
+                    floor.SetActive(false);
+                    var roomMap = BuildMap(floor, id, "floor" + id);
+                    roomMap.displayName = floor.name;
+                    roomMap.passages = roomMap.portals.GetComponentsInChildren<VillagePortal>(true);
+                    AddTransition(floor, roomMap);
+                }
+                return;
+            }
             if (area == "NeutiVillage")
             {
                 BuildNeutiVillage(root);
@@ -200,7 +217,12 @@ namespace Beak.World.Editor
                 street || neuti ? new[] { "Buildings", "Nature", "Walls", "Props", "Foreground" } :
                 new[] { "Props" })
                 groups.Add(name, Child(environment, name));
-            bool interior = VillageMap.IsNeutiInterior(id);
+            bool interior = VillageMap.IsNeutiInterior(id) || VillageMap.IsCliffHome(id);
+            if (VillageMap.IsCliffHome(id) || id >= 12 && id <= 20)
+            {
+                map.sleepers = textures["sleepers"];
+                map.hosts = textures["hosts"];
+            }
             var residents = street || neuti || interior ? Child(root, "Residents") : null;
             // 남쪽 경계의 나무는 밑동이 맵 밖에 있어도 잎은 보인다. 정렬용 행만 늘린다.
             var order = new int[map.size.y + (neuti ? 4 : forest ? 1 : 0)];
@@ -624,7 +646,8 @@ namespace Beak.World.Editor
         {
             bool school = map.mapId == 5 || map.mapId == 6;
             string sheet = school ? "school" : "neighbors";
-            int id = Number(row[1]), column = Number(row[2]) - (school ? 7 : 19);
+            int first = VillageMap.IsCliffHome(map.mapId) ? 46 : school ? 7 : 19;
+            int id = Number(row[1]), column = Number(row[2]) - first;
             var start = Cell(row, 3);
             var end = Cell(row, 5);
             if (start == end)
