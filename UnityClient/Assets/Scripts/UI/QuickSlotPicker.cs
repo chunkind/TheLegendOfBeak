@@ -59,9 +59,10 @@ namespace Beak.World
                     var info = SkillInfo.For(skill);
                     slots.ShowIcon(row.icon, skill, weapon);
                     row.title.text = info.Name;
-                    row.detail.text = !SkillInfo.Compatible(skill, weapon)
+                    string detail = !SkillInfo.Compatible(skill, weapon)
                         ? (skill == Skill.Shot ? "활 장착 필요" : "활 해제 필요")
-                        : $"MP {info.Mana}   ·   {info.Cooldown}초";
+                        : $"MP {info.Mana}   {info.Cooldown}초";
+                    row.detail.text = $"Lv.{bag.SkillRank(skill)}   {detail}";
                     for (int n = 0; n < PlayerInventory.SlotCount; n++)
                         if (bag.SkillAt(n) == skill) assigned = n;
                 }

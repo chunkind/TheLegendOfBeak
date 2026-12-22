@@ -8,9 +8,9 @@ namespace Beak.World
 
     public sealed class PlayerInventory
     {
-        public const int MaxHP = 50, MaxMP = 100, PotionAmount = 30, SlotCount = 4;
+        public const int ExperiencePerLevel = 100, PotionAmount = 30, SlotCount = 4;
         public const float PotionCooldown = 1f;
-        const int CurrentVersion = 2;
+        const int CurrentVersion = 5;
 
         [Serializable]
         struct Record
@@ -22,23 +22,51 @@ namespace Beak.World
             public int hp, mp;
             public Potion[] items;
             public Skill[] skills;
+            public PlayerEquipment equipment;
+            public int experience;
+            public int[] skillRanks;
+
+            // 남은 포인트는 별도 저장하지 않는다. 누적 경험치와 강화 내역으로 매번 같은 값을 얻는다.
+            public int SkillPoints
+            {
+                get
+                {
+                    int points = Level - 1;
+                    for (int i = (int)Skill.Heal; i < skillRanks.Length; i++)
+                        points -= skillRanks[i] - 1;
+                    return points;
+                }
+            }
+
+            // PC판과 같은 누적 경험치만 저장한다. 레벨과 기본 능력치는 불러올 때도 같은 식으로 계산한다.
+            public int Level => 1 + experience / ExperiencePerLevel;
+            public int MaxHP => 50 + (Level - 1) * 10;
+            public int MaxMP => 100 + (Level - 1) * 10;
         }
 
         readonly string key;
         Record record;
         // 대기 시간은 슬롯이 아니라 종류에 귀속시켜 재배치로 우회할 수 없게 한다.
         readonly double[] potionReady = new double[(int)Potion.MP + 1];
-        readonly double[] skillReady = new double[(int)Skill.Dodge + 1];
+        readonly double[] skillReady = new double[SkillInfo.Count];
         double dodgeUntil;
 
         public int Money => record.money;
+        public PlayerEquipment Equipment => record.equipment;
+        public int Level => record.Level;
+        public int SkillPoints => Available ? record.SkillPoints : 0;
+        public int LevelExperience => record.experience % ExperiencePerLevel;
+        public int MaxHP => record.MaxHP;
+        public int MaxMP => record.MaxMP;
+        public int Attack => AttackWith(Equipment);
+        public int AttackWith(PlayerEquipment gear) => 20 + (Level - 1) * 2 + gear.AttackBonus;
         public int HP => record.hp;
         public int MP => record.mp;
         public bool Available => record.version == CurrentVersion;
         public bool Dodging => Time.timeAsDouble < dodgeUntil;
         public int Revision { get; private set; }
 
-        public PlayerInventory(string characterId)
+        public PlayerInventory(string characterId, PlayerWeapon startingWeapon = PlayerWeapon.Unarmed)
         {
             key = "Beak.Inventory." + characterId;
             try
@@ -51,15 +79,43 @@ namespace Beak.World
                 // 기존 상점 기록은 돈과 수량을 그대로 두고, 다음 저장 때 새 필드만 추가한다.
                 if (saved.version == 1)
                 {
-                    saved.version = CurrentVersion;
-                    saved.hp = MaxHP;
-                    saved.mp = MaxMP;
+                    saved.version = 2;
+                    saved.hp = saved.MaxHP;
+                    saved.mp = saved.MaxMP;
                     saved.items = new[] { Potion.HP, Potion.MP, Potion.None, Potion.None };
                     saved.skills = new[] { Skill.Heal, Skill.Punch, Skill.Shot, Skill.Dodge };
                 }
 
-                if (saved.version != CurrentVersion || (uint)saved.hp > MaxHP || (uint)saved.mp > MaxMP ||
-                    saved.items?.Length != SlotCount || saved.skills?.Length != SlotCount) return;
+                // 상점과 퀵슬롯 기록에는 무기가 없었다. 최초 한 번만 프리팹의 시작 무기를 가져온다.
+                if (saved.version == 2)
+                {
+                    saved.version = 3;
+                    saved.equipment = new PlayerEquipment { weapon = (Gear)startingWeapon };
+                }
+
+                if (saved.version == 3)
+                {
+                    saved.version = 4;
+                    saved.experience = 0;
+                }
+
+                if (saved.version == 4)
+                {
+                    // 기존 Unity 캐릭터는 회피까지 사용할 수 있었다. 등록 위치와 무관하게 모두 1단계로 이어받는다.
+                    saved.version = CurrentVersion;
+                    saved.skillRanks = new int[SkillInfo.Count];
+                    for (int i = (int)Skill.Basic; i < saved.skillRanks.Length; i++) saved.skillRanks[i] = 1;
+                }
+
+                if (saved.version != CurrentVersion || !saved.equipment.Valid || saved.experience < 0 ||
+                    (uint)saved.hp > saved.MaxHP || (uint)saved.mp > saved.MaxMP ||
+                    saved.items?.Length != SlotCount || saved.skills?.Length != SlotCount ||
+                    saved.skillRanks?.Length != SkillInfo.Count || saved.skillRanks[0] != 0 ||
+                    saved.skillRanks[(int)Skill.Basic] != 1) return;
+                for (int i = (int)Skill.Heal; i < saved.skillRanks.Length; i++)
+                    if (saved.skillRanks[i] < 1 || saved.skillRanks[i] > SkillInfo.MaxRank) return;
+                if (saved.SkillPoints < 0) return;
+
                 for (int i = 0; i < SlotCount; i++)
                 {
                     Potion item = saved.items[i];
@@ -76,6 +132,44 @@ namespace Beak.World
                 // 읽지 못한 기록은 초기값으로 덮어쓰지 않는다.
                 record = default;
             }
+        }
+
+        public bool TryGainExperience(int amount)
+        {
+            if (!Available || amount <= 0 || amount > int.MaxValue - record.experience) return false;
+            var next = record;
+            next.experience += amount;
+            // 레벨이 오르면 늘어난 최대치만큼만 채우고, 쓰러진 상태는 유지한다.
+            if (HP > 0) next.hp += next.MaxHP - MaxHP;
+            next.mp += next.MaxMP - MaxMP;
+            return Save(next);
+        }
+
+        public int SkillRank(Skill skill) => Available && (uint)skill < SkillInfo.Count
+            ? record.skillRanks[(int)skill] : 0;
+
+        public bool CanUpgrade(Skill skill) => skill >= Skill.Heal && skill <= Skill.Dodge &&
+            SkillPoints > 0 && SkillRank(skill) < SkillInfo.MaxRank;
+
+        public bool TryUpgradeSkill(Skill skill)
+        {
+            if (!CanUpgrade(skill)) return false;
+            var next = record;
+            next.skillRanks = (int[])record.skillRanks.Clone();
+            next.skillRanks[(int)skill]++;
+            return Save(next);
+        }
+
+        public int SkillAttack(Skill skill) => skill == Skill.Punch || skill == Skill.Shot
+            ? Attack + SkillInfo.For(skill).Power(SkillRank(skill)) : Attack;
+
+        public bool TryToggleGear(Gear item)
+        {
+            var choice = GearInfo.For(item);
+            if (!Available || choice.Item == Gear.None) return false;
+            var next = record;
+            next.equipment = Equipment.Toggle(choice);
+            return Save(next);
         }
 
         public int Count(Potion item) => item switch
@@ -160,11 +254,11 @@ namespace Beak.World
             return true;
         }
 
-        public bool TryCast(Skill skill, PlayerWeapon weapon, out string message)
+        public bool TryCast(Skill skill, out string message)
         {
             var info = SkillInfo.For(skill);
             if (!Available || info.Name == null) { message = "스킬을 사용할 수 없어요."; return false; }
-            if (!SkillInfo.Compatible(skill, weapon))
+            if (!SkillInfo.Compatible(skill, Equipment.Weapon))
             {
                 message = skill == Skill.Shot ? "활을 장착해야 해요." : "활을 들고는 강펀치를 쓸 수 없어요.";
                 return false;
@@ -175,11 +269,11 @@ namespace Beak.World
 
             var next = record;
             next.mp -= info.Mana;
-            if (skill == Skill.Heal) next.hp = Math.Min(MaxHP, HP + SkillInfo.HealAmount);
+            if (skill == Skill.Heal) next.hp = Math.Min(MaxHP, HP + info.Power(SkillRank(skill)));
             message = skill == Skill.Heal ? $"응급처치   체력 +{next.hp - HP}" : info.Name;
             if (info.Mana > 0 && !Save(next)) { message = "저장하지 못해 사용을 취소했어요."; return false; }
             skillReady[(int)skill] = Time.timeAsDouble + info.Cooldown;
-            if (skill == Skill.Dodge) dodgeUntil = Time.timeAsDouble + SkillInfo.DodgeDuration;
+            if (skill == Skill.Dodge) dodgeUntil = Time.timeAsDouble + info.Power(SkillRank(skill)) / 1000.0;
             return true;
         }
 
@@ -187,7 +281,8 @@ namespace Beak.World
         {
             if (!Available || Dodging || amount <= 0 || HP == 0) return false;
             var next = record;
-            next.hp = Math.Max(0, HP - amount);
+            // PC판처럼 방어력을 빼고도 유효한 공격은 최소 1의 피해를 준다.
+            next.hp = Math.Max(0, HP - Math.Max(1, amount - Equipment.Defence));
             return Save(next);
         }
 

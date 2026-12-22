@@ -1,0 +1,350 @@
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
+using UnityEngine.UI;
+using static Beak.World.VillageInventory;
+
+namespace Beak.World
+{
+    public sealed class VillageSkills : MonoBehaviour
+    {
+        [System.Serializable]
+        public class Row
+        {
+            public QuickSlotFrame frame;
+            public RawImage icon;
+            public Text title, rank;
+        }
+
+        public Text[] filters;
+        public RectTransform filterMark;
+        public Row[] rows;
+        public Text points, title, subtitle, cost, cooldown, description, effect, next, status;
+        public RawImage icon, upgrade, ghost;
+        public Text upgradeLabel, price, hint;
+        public Cell[] bindings;
+
+        static readonly string[] Shortcuts = { "J", "K", "L", ";" };
+        readonly Skill[] visible = new Skill[SkillInfo.Count - 1];
+        SkillGroup group;
+        int count, cursor;
+        Skill Selected => visible[cursor];
+        PlayerInventory bag;
+        VillageQuickSlots slots;
+        int lastSeconds;
+        double noticeUntil;
+
+        TouchControl touch;
+        Mouse mouse;
+        int finger, hoverSlot = -1;
+        Vector2 origin;
+
+        internal void Initialize(PlayerInventory inventory, VillageQuickSlots quickSlots)
+        {
+            bag = inventory;
+            slots = quickSlots;
+            Filter(SkillGroup.All, 1);
+        }
+
+        void Filter(SkillGroup category, int index = 0)
+        {
+            group = category;
+            count = 0;
+            for (var skill = Skill.Basic; skill <= Skill.Dodge; skill++)
+                if (group == SkillGroup.All || group == SkillInfo.For(skill).Group)
+                    visible[count++] = skill;
+            cursor = index;
+        }
+
+        internal void Refresh()
+        {
+            for (int i = 0; i < filters.Length; i++)
+                filters[i].color = i == (int)group ? Jade : Umber;
+            var mark = filterMark.anchoredPosition;
+            mark.x = filters[(int)group].rectTransform.anchoredPosition.x;
+            filterMark.anchoredPosition = mark;
+            points.text = bag.Available ? $"스킬 포인트  {bag.SkillPoints}점" : "스킬 포인트  —";
+
+            var hand = bag.Equipment.Weapon;
+            for (int i = 0; i < rows.Length; i++)
+            {
+                var row = rows[i];
+                row.frame.gameObject.SetActive(i < count);
+                if (i >= count) continue;
+                var skill = visible[i];
+                bool active = i == cursor;
+                Paint(row.frame, active);
+                slots.ShowIcon(row.icon, skill, hand);
+                row.title.text = SkillInfo.For(skill).Name;
+                row.title.color = active ? Paper : Ink;
+                row.rank.text = !bag.Available ? "—" : skill == Skill.Basic ? "고정" : $"Lv.{bag.SkillRank(skill)}";
+                row.rank.color = active ? Gold : Umber;
+            }
+
+            for (int i = 0; i < bindings.Length; i++)
+            {
+                var cell = bindings[i];
+                var bound = bag.SkillAt(i);
+                bool active = Selected == bound;
+                Paint(cell.frame, active);
+                cell.label.text = Shortcuts[i];
+                cell.label.color = active ? Gold : Umber;
+                cell.icon.enabled = bound != Skill.None;
+                cell.mark.SetActive(!cell.icon.enabled);
+                if (cell.icon.enabled) slots.ShowIcon(cell.icon, bound, hand);
+            }
+            RefreshDetail(hand);
+            if (noticeUntil == 0) RefreshHint();
+        }
+
+        static string Effect(Skill skill, int power) => skill switch
+        {
+            Skill.Heal => $"체력 {power} 회복",
+            Skill.Dodge => $"{power / 1000f:F1}초간 피해 회피",
+            _ => $"추가 공격력 +{power}"
+        };
+
+        void RefreshDetail(PlayerWeapon hand)
+        {
+            var skill = Selected;
+            var info = SkillInfo.For(skill);
+            int rank = bag.SkillRank(skill);
+            bool basic = skill == Skill.Basic;
+            bool maxed = rank >= SkillInfo.MaxRank;
+            slots.ShowIcon(icon, skill, hand);
+            title.text = info.Name;
+            subtitle.text = filters[(int)info.Group].text + (!bag.Available ? "" : basic ? "   ·   기본" : $"   ·   Lv.{rank}");
+            cost.text = $"MP {info.Mana}";
+            cooldown.text = $"대기 {info.Cooldown:0.##}초";
+            description.text = skill switch
+            {
+                Skill.Heal => "붕대로 상처를 치료해요.",
+                Skill.Punch => "맨손·권투 장갑 전용",
+                Skill.Shot => $"활 전용  ·  사거리 {SkillInfo.ShotRange}칸",
+                Skill.Dodge => "재빨리 몸을 피해요.",
+                _ => "장착 무기로 공격해요."
+            };
+            effect.text = !bag.Available ? "—" : basic ? $"공격력 {bag.Attack}" :
+                (skill == Skill.Punch || skill == Skill.Shot) && SkillInfo.Compatible(skill, hand)
+                    ? $"공격력 {bag.SkillAttack(skill)}  (+{info.Power(rank)})" :
+                Effect(skill, info.Power(rank));
+            next.text = !bag.Available ? "—" : basic ? hand switch
+            {
+                PlayerWeapon.Bow => "현재 무기   활",
+                PlayerWeapon.Gloves => "현재 무기   권투 장갑",
+                _ => "현재 무기   맨손"
+            } : maxed ? "최고 단계에 도달했어요." : "다음   " + Effect(skill, info.Power(rank + 1));
+
+            upgrade.uvRect = new Rect(bag.CanUpgrade(skill) ? 0 : 2f / 3, 28f / 144, 1f / 3, 44f / 144);
+            upgradeLabel.text = basic ? "기본" : "강화";
+            price.text = basic ? "고정" : maxed ? "완료" : "1점";
+            ShowStatus();
+        }
+
+        void ShowStatus()
+        {
+            lastSeconds = Mathf.CeilToInt(bag.Remaining(Selected));
+            string reason = !bag.Available ? "저장 기록을 확인해 주세요." :
+                !SkillInfo.Compatible(Selected, bag.Equipment.Weapon) ?
+                    (Selected == Skill.Shot ? "활을 장착해야 해요." : "활을 해제해야 해요.") :
+                lastSeconds > 0 ? $"{lastSeconds}초 후 사용 가능" :
+                bag.MP < SkillInfo.For(Selected).Mana ? "마나가 부족해요." :
+                Selected == Skill.Heal && bag.HP == bag.MaxHP ? "체력이 가득 찼어요." : null;
+            status.color = reason == null ? Green : Red;
+            status.text = reason ?? "사용 가능";
+        }
+
+        // 열린 동안에는 남은 초가 바뀔 때만 대기 문구를 다시 만든다.
+        void LateUpdate()
+        {
+            if (lastSeconds != Mathf.CeilToInt(bag.Remaining(Selected))) ShowStatus();
+            if (noticeUntil > 0 && Time.unscaledTimeAsDouble >= noticeUntil && !ghost.enabled) RefreshHint();
+        }
+
+        void RefreshHint()
+        {
+            noticeUntil = 0;
+            hint.color = Umber;
+            hint.text = Selected == Skill.Basic ? "기본 공격은 전용 공격 버튼을 사용해요." :
+                "칸을 눌러 등록하고 같은 칸을 눌러 해제하세요.";
+        }
+
+        void Notice(string message, bool success)
+        {
+            hint.text = message;
+            hint.color = success ? Green : Red;
+            noticeUntil = Time.unscaledTimeAsDouble + 1.8;
+        }
+
+        void Upgrade()
+        {
+            if (Selected == Skill.Basic) { Notice("기본 공격은 무기에 따라 바뀌어요.", false); return; }
+            if (bag.SkillRank(Selected) == SkillInfo.MaxRank) { Notice("이미 최고 단계예요.", false); return; }
+            if (bag.Available && bag.SkillPoints == 0) { Notice("레벨이 오르면 스킬 포인트를 1점 받아요.", false); return; }
+            bool ok = bag.TryUpgradeSkill(Selected);
+            Notice(ok ? $"{title.text}   Lv.{bag.SkillRank(Selected)} 강화 완료" : "강화 단계를 저장하지 못했어요.", ok);
+        }
+
+        int SlotAt(Vector2 point)
+        {
+            for (int i = 0; i < bindings.Length; i++)
+                if (RectTransformUtility.RectangleContainsScreenPoint(bindings[i].frame.rectTransform, point)) return i;
+            return slots.HitSkillSlot(point);
+        }
+
+        void Assign(int slot, bool clear = false)
+        {
+            if (!clear && Selected == Skill.Basic) { Notice("기본 공격은 전용 버튼에 고정돼 있어요.", false); return; }
+            bool remove = clear || bag.SkillAt(slot) == Selected;
+            if (clear && bag.SkillAt(slot) == Skill.None) return;
+            bool ok = bag.BindSkill(slot, remove ? Skill.None : Selected);
+            Notice(!ok ? "퀵슬롯을 저장하지 못했어요." : remove ? $"{Shortcuts[slot]} 칸을 비웠어요." :
+                $"{Shortcuts[slot]} 칸에 {title.text} 등록 완료", ok);
+        }
+
+        internal void Poll(bool pressed, Vector2 point)
+        {
+            var keys = Keyboard.current;
+            bool Down(Key key) => keys != null && keys[key].wasPressedThisFrame;
+            if (touch != null || mouse != null)
+            {
+                FollowDrag();
+                return;
+            }
+            if (pressed)
+            {
+                bool Hit(RectTransform area) => RectTransformUtility.RectangleContainsScreenPoint(area, point);
+                for (int i = 0; i < filters.Length; i++)
+                {
+                    if (!Hit(filters[i].rectTransform)) continue;
+                    Filter((SkillGroup)i);
+                    SelectRow(0);
+                    return;
+                }
+                for (int i = 0; i < count; i++)
+                {
+                    if (!Hit(rows[i].frame.rectTransform)) continue;
+                    SelectRow(i);
+                    if (Selected != Skill.Basic) BeginDrag(point);
+                    return;
+                }
+                if (Hit(upgrade.rectTransform)) { Upgrade(); return; }
+                int target = SlotAt(point);
+                if (target >= 0) Assign(target);
+                return;
+            }
+            if (Mouse.current?.rightButton.wasPressedThisFrame == true)
+            {
+                int target = SlotAt(Mouse.current.position.ReadValue());
+                if (target >= 0) Assign(target, true);
+                return;
+            }
+            int dx = Down(Key.LeftArrow) || Down(Key.A) ? -1 : Down(Key.RightArrow) || Down(Key.D) ? 1 : 0;
+            int dy = Down(Key.UpArrow) || Down(Key.W) ? -1 : Down(Key.DownArrow) || Down(Key.S) ? 1 : 0;
+            if (dx != 0)
+            {
+                Filter((SkillGroup)(((int)group + dx + filters.Length) % filters.Length));
+                SelectRow(0);
+            }
+            else if (dy != 0) SelectRow((cursor + dy + count) % count);
+            else if (Down(Key.U)) Upgrade();
+            else
+                for (int i = 0; i < bindings.Length; i++)
+                    if (Down(VillageQuickSlots.SkillKey(i))) { Assign(i); return; }
+        }
+
+        void SelectRow(int index)
+        {
+            cursor = index;
+            noticeUntil = 0;
+            Refresh();
+        }
+
+        // 여러 손가락이 닿아도 목록에서 누르기 시작한 손가락만 등록을 끝낼 수 있다.
+        void BeginDrag(Vector2 point)
+        {
+            origin = point;
+            var screen = Touchscreen.current;
+            if (screen != null)
+                foreach (var contact in screen.touches)
+                {
+                    if (!contact.press.wasPressedThisFrame) continue;
+                    touch = contact;
+                    finger = contact.touchId.ReadValue();
+                    return;
+                }
+            mouse = Mouse.current;
+        }
+
+        void FollowDrag()
+        {
+            Vector2 point;
+            bool held;
+            if (touch != null)
+            {
+                if (!touch.device.added || touch.touchId.ReadValue() != finger ||
+                    touch.phase.ReadValue() == UnityEngine.InputSystem.TouchPhase.Canceled)
+                {
+                    CancelDrag();
+                    return;
+                }
+                point = touch.position.ReadValue();
+                held = touch.press.isPressed;
+            }
+            else
+            {
+                if (!mouse.added) { CancelDrag(); return; }
+                point = mouse.position.ReadValue();
+                held = mouse.leftButton.isPressed;
+            }
+
+            if (!ghost.enabled && (point - origin).magnitude > 10 * transform.lossyScale.x)
+            {
+                slots.ShowIcon(ghost, Selected, bag.Equipment.Weapon);
+                ghost.enabled = true;
+                Notice("등록할 칸에 놓아 주세요.", true);
+            }
+            if (ghost.enabled)
+            {
+                ghost.rectTransform.position = point + Vector2.up * (24 * transform.lossyScale.y);
+                HighlightTarget(SlotAt(point));
+            }
+            if (held) return;
+
+            int target = ghost.enabled ? SlotAt(point) : -1;
+            CancelDrag();
+            if (target >= 0 && bag.SkillAt(target) != Selected) Assign(target);
+        }
+
+        void HighlightTarget(int target)
+        {
+            if (target >= 0 && bag.SkillAt(target) == Selected) target = -1;
+            if (target == hoverSlot) return;
+            if (hoverSlot >= 0) Paint(bindings[hoverSlot].frame, false);
+            hoverSlot = target;
+            if (target < 0) return;
+            var frame = bindings[target].frame;
+            frame.face = Gold;
+            frame.edge = Jade;
+            frame.SetVerticesDirty();
+        }
+
+        void CancelDrag()
+        {
+            touch = null;
+            mouse = null;
+            HighlightTarget(-1);
+            if (ghost.enabled) RefreshHint();
+            ghost.enabled = false;
+        }
+
+        void OnDisable()
+        {
+            CancelDrag();
+            noticeUntil = 0;
+        }
+
+        void OnApplicationPause(bool paused) { if (paused) CancelDrag(); }
+        void OnApplicationFocus(bool focused) { if (!focused) CancelDrag(); }
+    }
+}

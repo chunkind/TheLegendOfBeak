@@ -43,6 +43,9 @@ namespace Beak.World
         Rect visible, content;
         float scale;
 
+        internal bool Busy => current != null;
+        internal Rect Content => content;
+
         public void Initialize(VillageCamera cameraView, VirtualJoystick stick)
         {
             view = cameraView;

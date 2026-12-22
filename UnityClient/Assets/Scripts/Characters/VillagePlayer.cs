@@ -11,9 +11,13 @@ namespace Beak.World
         public VirtualJoystick joystick;
         public VillageDialogue dialoguePrefab;
         public VillageQuickSlots quickSlotsPrefab;
-        public PlayerWeapon weapon;
+        public VillageInventory inventoryPrefab;
+        public PlayerOutfit outfit = new();
+        [UnityEngine.Serialization.FormerlySerializedAs("weapon")]
+        [SerializeField] PlayerWeapon startingWeapon;
         public PlayerAttack attack = new();
         public bool Attacking => attack.Playing;
+        public string characterName = "하리";
         [SerializeField] string inventoryId = "Hari";
         public PlayerInventory Inventory { get; private set; }
         public SpriteRenderer shadow;
@@ -34,6 +38,7 @@ namespace Beak.World
         VillageCamera view;
         VillageDialogue dialogue;
         VillageQuickSlots quickSlots;
+        VillageInventory inventoryWindow;
         VillagePortal crossing;
         Vector2 approach;
         float elapsed;
@@ -41,8 +46,9 @@ namespace Beak.World
         void Awake()
         {
             if (!map) { enabled = false; return; }
-            Inventory = new PlayerInventory(inventoryId);
+            Inventory = new PlayerInventory(inventoryId, startingWeapon);
             body = GetComponent<SpriteRenderer>();
+            outfit.Initialize(body, shadow);
             residents = map.GetComponentsInChildren<VillageResident>(true);
             // 맵마다 월드 좌표상의 위치가 달라 이동과 충돌은 현재 맵의 원점을 기준으로 계산한다.
             position = transform.position - map.transform.position;
@@ -56,6 +62,11 @@ namespace Beak.World
                 {
                     quickSlots = Instantiate(quickSlotsPrefab, dialogue.safeArea, false);
                     quickSlots.Initialize(this, view);
+                    if (inventoryPrefab)
+                    {
+                        inventoryWindow = Instantiate(inventoryPrefab, dialogue.safeArea, false);
+                        inventoryWindow.Initialize(this, dialogue, quickSlots);
+                    }
                 }
             }
         }
@@ -70,12 +81,19 @@ namespace Beak.World
             if (map && map.LocalPlayer == this) map.LocalPlayer = null;
             attack.Stop();
             if (body) body.color = Color.white;
+            if (inventoryWindow)
+            {
+                inventoryWindow.Close();
+                inventoryWindow.ShowButtons(false);
+            }
             if (dialogue) dialogue.Clear();
             if (quickSlots) quickSlots.gameObject.SetActive(false);
         }
 
         void OnDestroy()
         {
+            attack.Dispose();
+            outfit.Dispose();
             if (dialogue) Destroy(dialogue.gameObject);
         }
 
@@ -98,7 +116,13 @@ namespace Beak.World
             // 대화를 끝낸 입력이 같은 프레임에 이동이나 출입까지 일으키지 않게 한다.
             if (dialogue) dialogue.Layout(quickSlots);
             bool editing = quickSlots && quickSlots.Editing;
-            bool interacting = !crossing && !editing && dialogue && dialogue.Interact(this, residents, quickSlots);
+            // 소지품과 대화 중 한 창만 입력을 받는다. 닫는 프레임도 해당 창에서 끝낸다.
+            bool interacting = false;
+            if (!crossing && !editing && dialogue)
+            {
+                bool usingInventory = !dialogue.Busy && inventoryWindow && inventoryWindow.Poll();
+                interacting = usingInventory || dialogue.Interact(this, residents, quickSlots);
+            }
             if (quickSlots)
             {
                 // 대화·거래 중에는 표시와 입력을 분리한다. 대화를 닫은 입력도 슬롯에 전달하지 않는다.
@@ -134,33 +158,37 @@ namespace Beak.World
                     break;
                 }
             }
+            if (inventoryWindow) inventoryWindow.ShowButtons(!crossing && !interacting);
             float distance = crossing ? 0 : Vector2.Distance(start, position);
+            int column;
             if (Attacking)
             {
                 walked = idleTime = 0;
-                body.sprite = attack.Pose();
+                body.sprite = attack.Pose(out column);
             }
             else if (distance > 0)
             {
                 // 세 칸을 걸을 때마다 8프레임을 한 번 재생해 이동 속도가 달라져도 보폭을 일정하게 유지한다.
                 walked = (walked + distance) % Stride;
                 idleTime = 0;
-                body.sprite = walk[(int)facing * 8 + Mathf.Min(7, (int)(walked * 8 / Stride))];
+                int step = Mathf.Min(7, (int)(walked * 8 / Stride));
+                body.sprite = walk[(int)facing * 8 + step];
+                column = PlayerOutfit.Walk + step;
             }
             else
             {
                 walked = 0;
                 idleTime = (idleTime + Time.deltaTime) % .8f;
-                body.sprite = idle[(int)facing * 5 + Mathf.Min(4, (int)(idleTime / .16f))];
+                column = Mathf.Min(4, (int)(idleTime / .16f));
+                body.sprite = idle[(int)facing * 5 + column];
             }
             // 화면에 그릴 위치만 픽셀 단위로 반올림해 한 픽셀보다 작은 이동량도 누적한다.
             Vector2 pixel = (Vector2)Vector2Int.RoundToInt(position * Ppu) / Ppu;
             transform.position = map.transform.position + (Vector3)pixel;
             int order = VillageMap.ActorOrder(pixel.y);
-            shadow.sortingOrder = order;
-            body.sortingOrder = order + 2;
             attack.UpdateArrow(map);
             body.color = Inventory.Dodging ? new Color(.72f, 1, 1, .65f) : Color.white;
+            outfit.Draw(Inventory.Equipment, (int)facing, column, order, body.color);
         }
 
         internal void StartAttack(Skill skill, Vector2 direction)
@@ -171,7 +199,13 @@ namespace Beak.World
         }
 
 #if UNITY_EDITOR
-        // 마을에는 적이 없으므로 에디터의 재생 모드에서만 포션과 회피 판정을 시험할 수 있다.
+        // 마을에는 적이 없으므로 재생 모드에서만 전투 후 수치 변화를 시험할 수 있다.
+        [ContextMenu("플레이 중 테스트/경험치 10 획득")]
+        void TestExperience()
+        {
+            if (Application.isPlaying && Inventory != null) Inventory.TryGainExperience(10);
+        }
+
         [ContextMenu("플레이 중 테스트/체력 35 피해")]
         void TestHit()
         {

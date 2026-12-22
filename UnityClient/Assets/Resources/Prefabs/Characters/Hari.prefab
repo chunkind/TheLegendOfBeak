@@ -109,8 +109,11 @@ MonoBehaviour:
   joystick: {fileID: 0}
   dialoguePrefab: {fileID: 1047672134618559866, guid: 150e8b67e5123d24e8b8dbfd9aca18c8, type: 3}
   quickSlotsPrefab: {fileID: 3345086396648025588, guid: 26133d3334bdb9c4ab3bd28699152461, type: 3}
-  inventoryId: Hari
-  weapon: 0
+  inventoryPrefab: {fileID: 8480632696200998245, guid: 5f5b093321593ad44a6ec34481d0c675, type: 3}
+  outfit:
+    gearSheet: {fileID: 2800000, guid: 7e91fecb0d761394dba3a7eefd8e66c8, type: 3}
+    clothesSheet: {fileID: 2800000, guid: bfc4f33c7ec0d1e408b062601df5f5f2, type: 3}
+  startingWeapon: 0
   attack:
     punch:
     - {fileID: -4896248793044580678, guid: 95925d5afc789904da4a11f38438fa72, type: 3}
@@ -175,6 +178,7 @@ MonoBehaviour:
     - {fileID: -4346244404228752641, guid: 7ee664f6a704a734cbd7a29c900498e0, type: 3}
     - {fileID: -6662812116773042688, guid: 7ee664f6a704a734cbd7a29c900498e0, type: 3}
     - {fileID: -2292719611878453243, guid: 7ee664f6a704a734cbd7a29c900498e0, type: 3}
+  inventoryId: Hari
   shadow: {fileID: 7241251387769923359}
   idle:
   - {fileID: -7027371023238059521, guid: 4471f143784f3734394815f2b6b08c97, type: 3}

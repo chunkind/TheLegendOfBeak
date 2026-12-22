@@ -39,7 +39,6 @@ namespace Beak.World
         VillagePlayer player;
         VillageCamera view;
         PlayerInventory bag;
-        PlayerWeapon weapon;
         TouchControl touch;
         Mouse mouse;
         Vector2 origin, aim;
@@ -113,6 +112,14 @@ namespace Beak.World
             for (int i = 0; i < buttons.Length; i++)
                 if (RectTransformUtility.RectangleContainsScreenPoint(buttons[i].area, point)) return i;
             return -1;
+        }
+
+        internal static Key SkillKey(int slot) => Keys[Count + slot];
+
+        internal int HitSkillSlot(Vector2 point)
+        {
+            int index = Hit(point);
+            return index >= Count && index < Basic ? index - Count : -1;
         }
 
         public bool Contains(Vector2 point) => isActiveAndEnabled && Hit(point) >= 0;
@@ -232,7 +239,7 @@ namespace Beak.World
             if (restoreStick) player.joystick.gameObject.SetActive(false);
             message.transform.parent.gameObject.SetActive(false);
             controls.SetActive(false);
-            picker.Open(index, bag, player.weapon);
+            picker.Open(index, bag, bag.Equipment.Weapon);
         }
 
         void ClosePicker()
@@ -257,8 +264,10 @@ namespace Beak.World
             Skill skill = SkillAt(index);
             if (skill == Skill.None) { OpenPicker(index); return; }
             if (player.Attacking) return;
-            bool cast = bag.TryCast(skill, player.weapon, out string note);
+            bool cast = bag.TryCast(skill, out string note);
             if (cast && SkillInfo.For(skill).Directional) player.StartAttack(skill, facing);
+            if (cast && (skill == Skill.Punch || skill == Skill.Shot))
+                note = $"{note}   공격력 {player.attack.Power}";
             if (!cast || skill != Skill.Basic) Feedback(note, cast ? Cream : Gold);
         }
 
@@ -292,11 +301,11 @@ namespace Beak.World
         void Refresh()
         {
             revision = bag.Revision;
-            weapon = player.weapon;
-            hpFill.rectTransform.sizeDelta = new Vector2(Mathf.Round(100f * bag.HP / PlayerInventory.MaxHP), 11);
-            mpFill.rectTransform.sizeDelta = new Vector2(Mathf.Round(100f * bag.MP / PlayerInventory.MaxMP), 11);
-            hpText.text = bag.Available ? $"{bag.HP} / {PlayerInventory.MaxHP}" : "—";
-            mpText.text = bag.Available ? $"{bag.MP} / {PlayerInventory.MaxMP}" : "—";
+            var weapon = bag.Equipment.Weapon;
+            hpFill.rectTransform.sizeDelta = new Vector2(Mathf.Round(100f * bag.HP / bag.MaxHP), 11);
+            mpFill.rectTransform.sizeDelta = new Vector2(Mathf.Round(100f * bag.MP / bag.MaxMP), 11);
+            hpText.text = bag.Available ? $"{bag.HP} / {bag.MaxHP}" : "—";
+            mpText.text = bag.Available ? $"{bag.MP} / {bag.MaxMP}" : "—";
             for (int i = 0; i < buttons.Length; i++)
             {
                 var button = buttons[i];
@@ -326,7 +335,7 @@ namespace Beak.World
                     {
                         ShowIcon(button.icon, skill, weapon);
                         bool enabled = bag.Available && bag.MP >= SkillInfo.For(skill).Mana &&
-                            SkillInfo.Compatible(skill, weapon) && (skill != Skill.Heal || bag.HP < PlayerInventory.MaxHP);
+                            SkillInfo.Compatible(skill, weapon) && (skill != Skill.Heal || bag.HP < bag.MaxHP);
                         button.icon.color = enabled ? Color.white : Dim;
                     }
                 }
@@ -338,7 +347,7 @@ namespace Beak.World
         void LateUpdate()
         {
             if (!player || Editing) return;
-            if (revision != bag.Revision || weapon != player.weapon) Refresh();
+            if (revision != bag.Revision) Refresh();
             if (message.transform.parent.gameObject.activeSelf &&
                 (Time.unscaledTimeAsDouble >= hideAt || noticeRevision != bag.Revision))
                 message.transform.parent.gameObject.SetActive(false);

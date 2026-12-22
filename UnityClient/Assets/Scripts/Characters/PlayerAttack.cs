@@ -19,15 +19,18 @@ namespace Beak.World
         Vector3 start;
         SpriteRenderer projectile;
 
+        // 발사 뒤에 무기나 스킬 단계가 바뀌어도 공격을 시작했던 시점의 수치를 쓴다.
+        public int Power { get; private set; }
         public bool Playing => frames != null && Time.timeAsDouble - started < duration;
 
         public void Start(VillagePlayer owner, Skill skill, int direction)
         {
             Stop();
+            Power = owner.Inventory.SkillAttack(skill);
             facing = direction;
             started = Time.timeAsDouble;
             duration = SkillInfo.For(Skill.Basic).Cooldown;
-            frames = owner.weapon == PlayerWeapon.Bow ? bow : punch;
+            frames = owner.Inventory.Equipment.Weapon == PlayerWeapon.Bow ? bow : punch;
             if (frames != bow) return;
 
             // 같은 화살을 재사용하되 문과 충돌 타일 너머로 날아가지는 않게 한다.
@@ -37,7 +40,8 @@ namespace Beak.World
                 projectile.sharedMaterial = owner.GetComponent<SpriteRenderer>().sharedMaterial;
                 projectile.enabled = false;
             }
-            projectile.transform.SetParent(owner.transform, false);
+            // 화살은 의상 정렬 그룹 밖에서 날아가는 위치의 발밑 순서를 따른다.
+            projectile.transform.SetParent(owner.map.transform, false);
             projectile.sprite = arrows[facing];
             start = owner.transform.position;
             int range = skill == Skill.Shot ? SkillInfo.ShotRange : 5;
@@ -51,10 +55,11 @@ namespace Beak.World
             }
         }
 
-        public Sprite Pose()
+        public Sprite Pose(out int column)
         {
             float elapsed = (float)(Time.timeAsDouble - started);
             int frame = Mathf.Min(Frames - 1, (int)(elapsed * Frames / duration));
+            column = (frames == bow ? PlayerOutfit.Bow : PlayerOutfit.Punch) + frame;
             return frames[facing * Frames + frame];
         }
 
@@ -76,9 +81,15 @@ namespace Beak.World
             projectile.enabled = true;
         }
 
+        internal void Dispose()
+        {
+            if (projectile) Object.Destroy(projectile.gameObject);
+        }
+
         public void Stop()
         {
             frames = null;
+            Power = 0;
             distance = 0;
             if (projectile) projectile.enabled = false;
         }
