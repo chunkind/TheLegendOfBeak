@@ -24,7 +24,8 @@ namespace Beak.World
         public Sprite[] idle;
         public Sprite[] walk;
         [Min(0)] public float speed = 200f;
-        public bool InTransit => crossing != null;
+        public bool InTransit => crossing != null || reviving;
+        internal bool InSafeZone => forest && forest.Safe(position);
         public Vector2Int CurrentCell => VillageMap.Cell(position);
 
         const float Ppu = VillageMap.PixelsPerCell;
@@ -40,6 +41,10 @@ namespace Beak.World
         VillageQuickSlots quickSlots;
         VillageInventory inventoryWindow;
         VillagePortal crossing;
+        ForestCombat forest;
+        VillageBed bed;
+        bool reviving, nearForest;
+        int lostExperience;
         Vector2 approach;
         float elapsed;
 
@@ -47,6 +52,8 @@ namespace Beak.World
         {
             if (!map) { enabled = false; return; }
             Inventory = new PlayerInventory(inventoryId, startingWeapon);
+            bed = map.GetComponentInChildren<VillageBed>(true);
+            forest = map.GetComponent<ForestCombat>();
             body = GetComponent<SpriteRenderer>();
             outfit.Initialize(body, shadow);
             residents = map.GetComponentsInChildren<VillageResident>(true);
@@ -113,6 +120,12 @@ namespace Beak.World
 
         void Update()
         {
+            if (reviving || (Inventory.Available && Inventory.HP == 0))
+            {
+                UpdateRevival();
+                return;
+            }
+            attack.Tick(this, forest);
             // 대화를 끝낸 입력이 같은 프레임에 이동이나 출입까지 일으키지 않게 한다.
             if (dialogue) dialogue.Layout(quickSlots);
             bool editing = quickSlots && quickSlots.Editing;
@@ -144,9 +157,13 @@ namespace Beak.World
             {
                 Face(input);
                 Move(input * (speed / Ppu * Mathf.Min(.1f, Time.deltaTime)));
+                bool approachForest = false;
                 // 진입을 시작한 위치를 저장해 현재 위치에서 문턱까지 부드럽게 이동한다.
                 foreach (var portal in map.passages)
                 {
+                    if (portal.destinationMap == VillageMap.Forest &&
+                        ((Vector2)portal.transform.localPosition - position).sqrMagnitude <= 36)
+                        approachForest = true;
                     if (!portal.Accepts(position, input)) continue;
                     if (dialogue) dialogue.Clear();
                     if (quickSlots) quickSlots.gameObject.SetActive(false);
@@ -157,11 +174,32 @@ namespace Beak.World
                     Face(portal.direction);
                     break;
                 }
+                // 길목에 처음 들어올 때만 기존 알림 칸을 써서 진행 방향을 알려 준다.
+                if (quickSlots && !crossing)
+                {
+                    if (approachForest && !nearForest) quickSlots.Notice("← 숲으로 가는 길");
+                    if (forest && forest.Safe(start) != forest.Safe(position))
+                        quickSlots.Notice(forest.Safe(position) ? "안전 지대" : "전투 지역");
+                }
+                nearForest = approachForest;
             }
             if (inventoryWindow) inventoryWindow.ShowButtons(!crossing && !interacting);
+            // 수첩과 슬롯 편집 중에는 화면 뒤에서 닭이 공격하지 않게 한다.
+            if (forest && !crossing && !interacting)
+                forest.Tick(this, position, Mathf.Min(Time.deltaTime, .1f));
             float distance = crossing ? 0 : Vector2.Distance(start, position);
+            Draw(distance);
+        }
+
+        void Draw(float distance, bool resting = false)
+        {
             int column;
-            if (Attacking)
+            if (resting)
+            {
+                column = 3;
+                body.sprite = idle[(int)Facing.Down * 5 + column];
+            }
+            else if (Attacking)
             {
                 walked = idleTime = 0;
                 body.sprite = attack.Pose(out column);
@@ -184,11 +222,12 @@ namespace Beak.World
             }
             // 화면에 그릴 위치만 픽셀 단위로 반올림해 한 픽셀보다 작은 이동량도 누적한다.
             Vector2 pixel = (Vector2)Vector2Int.RoundToInt(position * Ppu) / Ppu;
-            transform.position = map.transform.position + (Vector3)pixel;
+            transform.position = map.transform.position + (Vector3)pixel + (resting ? Vector3.up * (2 / Ppu) : Vector3.zero);
             int order = VillageMap.ActorOrder(pixel.y);
-            attack.UpdateArrow(map);
             body.color = Inventory.Dodging ? new Color(.72f, 1, 1, .65f) : Color.white;
-            outfit.Draw(Inventory.Equipment, (int)facing, column, order, body.color);
+            var gear = Inventory.Equipment;
+            if (resting) gear.weapon = Gear.None;
+            outfit.Draw(gear, (int)facing, column, order, body.color);
         }
 
         internal void StartAttack(Skill skill, Vector2 direction)
@@ -198,8 +237,75 @@ namespace Beak.World
             attack.Start(this, skill, (int)facing);
         }
 
+        internal void RewardKill()
+        {
+            int level = Inventory.Level, gold = Inventory.Money;
+            if (!Inventory.TryDefeatMonster())
+            {
+                if (quickSlots) quickSlots.Notice("처치 보상을 저장하지 못했어요.");
+                return;
+            }
+            if (!quickSlots) return;
+            string gain = $"경험치 +{PlayerInventory.KillExperience}   +{Inventory.Money - gold}원";
+            quickSlots.Notice(level < Inventory.Level ? $"레벨 {Inventory.Level} 달성!   {gain}" : gain);
+        }
+
+        internal void ShowHit(Vector2 feet, int damage, bool incoming)
+        {
+            if (quickSlots) quickSlots.ShowHit((Vector2)map.transform.position + feet, damage, incoming);
+        }
+
+        void UpdateRevival()
+        {
+            if (!reviving)
+            {
+                if (!bed)
+                {
+                    Debug.LogError("옥탑방의 부활 침대를 확인하세요.", this);
+                    enabled = false;
+                    return;
+                }
+                reviving = true;
+                elapsed = 0;
+                crossing = null;
+                attack.Stop();
+                if (inventoryWindow) { inventoryWindow.Close(); inventoryWindow.ShowButtons(false); }
+                if (dialogue) dialogue.Clear();
+                if (quickSlots) quickSlots.gameObject.SetActive(false);
+                if (joystick) joystick.BlockInput(true);
+            }
+            elapsed += Mathf.Min(.05f, Time.deltaTime);
+            if (Inventory.HP == 0 && elapsed >= .35f)
+            {
+                if (!Inventory.TryRevive(out lostExperience))
+                {
+                    Debug.LogError("부활 기록을 저장할 수 없습니다.", this);
+                    enabled = false;
+                    return;
+                }
+                Enter(bed.Room, bed.Cell, Vector2.down);
+                shadow.enabled = false;
+                bed.Cover(true);
+            }
+            Fade(1 - Mathf.Clamp01(Mathf.Abs(elapsed - .35f) / .32f));
+            if (elapsed >= 1.8f)
+            {
+                bed.Cover(false);
+                position = VillageMap.Center(bed.Bedside());
+                shadow.enabled = true;
+                reviving = false;
+                if (joystick) joystick.BlockInput(false);
+                if (quickSlots)
+                {
+                    quickSlots.gameObject.SetActive(true);
+                    quickSlots.Notice(lostExperience > 0 ? $"옥탑방에서 부활   경험치 -{lostExperience}" : "옥탑방에서 부활했어요.");
+                }
+            }
+            Draw(0, reviving && Inventory.HP > 0);
+        }
+
 #if UNITY_EDITOR
-        // 마을에는 적이 없으므로 재생 모드에서만 전투 후 수치 변화를 시험할 수 있다.
+        // 마을에서도 재생 모드로 전투 후 수치 변화를 시험할 수 있다.
         [ContextMenu("플레이 중 테스트/경험치 10 획득")]
         void TestExperience()
         {
@@ -227,7 +333,7 @@ namespace Beak.World
                 if (elapsed >= swap)
                 {
                     crossing.ShowDoor(0);
-                    Arrive(crossing.arrival);
+                    Enter(crossing.arrival.area, crossing.destinationCell, -crossing.arrival.direction);
                     elapsed = swap;
                 }
             }
@@ -235,25 +341,40 @@ namespace Beak.World
                 crossing.arrival.ShowDoor((end - elapsed) / .30f);
 
             // 맵이 바뀌는 순간 화면을 가장 어둡게 해 위치와 카메라가 바뀌는 장면을 가린다.
-            float strength = 1 - Mathf.Clamp01(Mathf.Abs(elapsed - swap) / .14f);
+            Fade(1 - Mathf.Clamp01(Mathf.Abs(elapsed - swap) / .14f));
+            if (elapsed >= end)
+            {
+                crossing = null;
+                if (forest && quickSlots)
+                {
+                    quickSlots.gameObject.SetActive(true);
+                    quickSlots.Notice("숲   ·   입구는 안전해요");
+                }
+            }
+        }
+
+        void Fade(float strength)
+        {
             var tint = map.fade.color;
             tint.a = strength;
             map.fade.color = tint;
             map.fade.enabled = strength > 0;
-            if (elapsed >= end) crossing = null;
         }
 
-        void Arrive(VillagePortal other)
+        void Enter(VillageMap next, Vector2Int cell, Vector2 direction)
         {
             var previous = map;
             previous.LocalPlayer = null;
-            map = other.area;
+            previous.fade.enabled = false;
+            map = next;
+            nearForest = previous.mapId == VillageMap.Forest && next.mapId == VillageMap.Street;
+            forest = map.GetComponent<ForestCombat>();
             map.SetCurrent(true);
             // 옥상과 옥탑방은 거리 위에 그리는 별도 그룹이므로 플레이어도 도착한 층의 그룹에 넣는다.
             transform.SetParent(map.mapId == VillageMap.Street ? null : map.transform, false);
-            previous.SetCurrent(false);
-            position = VillageMap.Center(crossing.destinationCell);
-            Face(-other.direction);
+            if (previous != map) previous.SetCurrent(false);
+            position = VillageMap.Center(cell);
+            Face(direction);
             walked = idleTime = 0;
             map.LocalPlayer = this;
             residents = map.GetComponentsInChildren<VillageResident>();
@@ -315,7 +436,7 @@ namespace Beak.World
 
             foreach (var npc in residents)
                 if (npc && npc.isActiveAndEnabled && Overlap(point, npc.transform.position)) return false;
-            return true;
+            return !forest || !forest.Blocks(point);
         }
 
         // 주민과 플레이어가 서로 같은 거리에서 멈추도록 양쪽에서 이 판정을 공유한다.

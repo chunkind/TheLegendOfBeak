@@ -1,0 +1,11 @@
+# 그림자가 겹치지 않는 표본의 왼쪽 위 좌표와 크기. 잠자리채 아래의 그림자는 절벽마을과 공유한다.
+forest_shadows 2486 325 107 28
+forest_shadows 884 230 80 28
+forest_shadows 153 239 134 28
+forest_shadows 2376 281 56 6
+forest_shadows 1832 273 56 12
+forest_shadows 1574 510 28 6
+forest_shadows 1865 542 85 6
+forest_shadows 137 2008 85 12
+forest_shadows 1317 346 158 42
+cliff_shadows 1446 1013 28 15

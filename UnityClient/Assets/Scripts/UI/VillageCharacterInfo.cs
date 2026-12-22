@@ -56,6 +56,7 @@ namespace Beak.World
             location.text = lastMap.mapId switch
             {
                 VillageMap.Street => "절벽마을",
+                VillageMap.Forest => "숲",
                 VillageMap.Rooftop => "라디오집 옥상",
                 VillageMap.RoofRoom => "옥탑방",
                 _ => "—"

@@ -45,6 +45,7 @@ namespace Beak.World
         int finger, held = -1, revision = -1, noticeRevision;
         bool dragged, restoreStick;
         double downAt, hideAt;
+        HitLabel incomingHit, outgoingHit;
         public bool Editing => picker && picker.gameObject.activeSelf;
 
         // 두 묶음은 안전 영역 아래쪽, 상태창은 위쪽을 기준으로 배치한다.
@@ -81,6 +82,8 @@ namespace Beak.World
         void OnDisable()
         {
             CancelInput();
+            incomingHit?.Hide();
+            outgoingHit?.Hide();
             if (Editing) ClosePicker();
         }
 
@@ -264,11 +267,69 @@ namespace Beak.World
             Skill skill = SkillAt(index);
             if (skill == Skill.None) { OpenPicker(index); return; }
             if (player.Attacking) return;
+            // 안전 지대에서는 피해를 줄 수 없으므로 공격 스킬의 마나와 재사용 시간도 소모하지 않는다.
+            if (player.InSafeZone && SkillInfo.For(skill).Directional)
+            {
+                Notice("안전 지대예요. 숲 안쪽에서 공격하세요.");
+                return;
+            }
             bool cast = bag.TryCast(skill, out string note);
             if (cast && SkillInfo.For(skill).Directional) player.StartAttack(skill, facing);
             if (cast && (skill == Skill.Punch || skill == Skill.Shot))
                 note = $"{note}   공격력 {player.attack.Power}";
             if (!cast || skill != Skill.Basic) Feedback(note, cast ? Cream : Gold);
+        }
+
+        internal void Notice(string text) => Feedback(text, Gold);
+
+        // 피격과 타격이 같은 프레임에 일어나도 서로 덮지 않도록 각 방향에 표시 하나씩만 재사용한다.
+        internal void ShowHit(Vector2 feet, int amount, bool incoming)
+        {
+            if (incoming) (incomingHit ??= new HitLabel(message, controls.transform)).Show(feet, amount, true);
+            else (outgoingHit ??= new HitLabel(message, controls.transform)).Show(feet, amount, false);
+        }
+
+        sealed class HitLabel
+        {
+            readonly Text label;
+            Vector2 point;
+            double started;
+
+            public HitLabel(Text original, Transform parent)
+            {
+                label = Instantiate(original, parent, false);
+                label.name = "Hit";
+                label.raycastTarget = false;
+                var rect = label.rectTransform;
+                rect.anchorMin = rect.anchorMax = Vector2.one * .5f;
+                rect.sizeDelta = new Vector2(68, 20);
+                var outline = label.gameObject.AddComponent<Outline>();
+                outline.effectColor = new Color32(49, 29, 34, 255);
+                outline.effectDistance = new Vector2(1, -1);
+            }
+
+            public void Show(Vector2 feet, int amount, bool incoming)
+            {
+                point = feet;
+                started = Time.timeAsDouble;
+                label.text = amount == 0 ? "회피" : $"-{amount}";
+                label.color = amount == 0 ? Blue : incoming ? new Color32(255, 152, 132, 255) : Cream;
+                label.enabled = true;
+            }
+
+            public void Hide() => label.enabled = false;
+
+            public void Follow(VillageCamera camera)
+            {
+                if (!label.enabled) return;
+                float t = (float)(Time.timeAsDouble - started) / .52f;
+                if (t >= 1) { Hide(); return; }
+                // 피격 순간의 월드 위치에서 위로 떠오른다. 카메라가 움직여도 발밑 좌표와 어긋나지 않는다.
+                Vector2 pixel = (point - (Vector2)camera.transform.position) * VillageMap.PixelsPerCell;
+                pixel.y += 67 + 15 * t;
+                label.rectTransform.position = camera.Viewport.center +
+                    (Vector2)Vector2Int.RoundToInt(pixel) * camera.DisplayScale;
+            }
         }
 
         void Feedback(string text, Color color)
@@ -347,6 +408,8 @@ namespace Beak.World
         void LateUpdate()
         {
             if (!player || Editing) return;
+            incomingHit?.Follow(view);
+            outgoingHit?.Follow(view);
             if (revision != bag.Revision) Refresh();
             if (message.transform.parent.gameObject.activeSelf &&
                 (Time.unscaledTimeAsDouble >= hideAt || noticeRevision != bag.Revision))

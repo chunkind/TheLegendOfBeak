@@ -1,0 +1,17 @@
+# 숲 바닥은 Ground.beaktiles에서 가져오고 그림자와 소품은 각각의 배치 기준점을 따른다.
+forest_shadows Maps/Forest/Ground/terrain_shadows.png
+cliff_shadows Maps/CliffVillage/Ground/terrain_shadows.png
+neuti95_nature Common/Atlas/neuti95_nature.png
+neuti95_props Common/Atlas/neuti95_props.png
+northforest_objects Maps/NorthForest/Atlas/northforest_objects.png
+
+# 방향별 원본 시트와 전투 표시
+idle Characters/Monsters/Chicken/chicken_idle.png
+move Characters/Monsters/Chicken/chicken_move.png
+peck Characters/Monsters/Chicken/chicken_peck.png
+hurt Characters/Monsters/Chicken/chicken_hurt.png
+death Characters/Monsters/Chicken/chicken_death.png
+shadow Characters/NPCs/NeutiVillage/neuti95_shadows.png
+hp UI/HUD/ui_monster.png
+hit Effects/Hit/PunchHit.png
+damage Effects/Hit/MonsterHit.png

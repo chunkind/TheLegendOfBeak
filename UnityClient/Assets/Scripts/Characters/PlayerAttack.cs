@@ -14,14 +14,14 @@ namespace Beak.World
         const float ReleaseTime = .18f;
         Sprite[] frames;
         int facing;
-        float duration, distance;
+        float duration, distance, traveled;
         double started;
-        Vector3 start;
+        Vector2 start;
         SpriteRenderer projectile;
 
         // 발사 뒤에 무기나 스킬 단계가 바뀌어도 공격을 시작했던 시점의 수치를 쓴다.
         public int Power { get; private set; }
-        public bool Playing => frames != null && Time.timeAsDouble - started < duration;
+        public bool Playing => frames != null && (distance > 0 || Time.timeAsDouble - started < duration);
 
         public void Start(VillagePlayer owner, Skill skill, int direction)
         {
@@ -31,6 +31,16 @@ namespace Beak.World
             started = Time.timeAsDouble;
             duration = SkillInfo.For(Skill.Basic).Cooldown;
             frames = owner.Inventory.Equipment.Weapon == PlayerWeapon.Bow ? bow : punch;
+            start = owner.transform.position - owner.map.transform.position;
+            int range = skill == Skill.Shot ? SkillInfo.ShotRange : 5;
+            distance = frames == bow ? range : 1.5f;
+            // 방향키 네 방향의 첫 벽까지만 진행한다. 벽 판정은 발 높이에서 하고 그림만 위에 띄운다.
+            for (float travel = .125f; travel <= distance; travel += .125f)
+            {
+                if (!owner.map.IsBlocked(VillageMap.Cell(start + Directions[facing] * travel))) continue;
+                distance = travel - .125f;
+                break;
+            }
             if (frames != bow) return;
 
             // 같은 화살을 재사용하되 문과 충돌 타일 너머로 날아가지는 않게 한다.
@@ -43,16 +53,6 @@ namespace Beak.World
             // 화살은 의상 정렬 그룹 밖에서 날아가는 위치의 발밑 순서를 따른다.
             projectile.transform.SetParent(owner.map.transform, false);
             projectile.sprite = arrows[facing];
-            start = owner.transform.position;
-            int range = skill == Skill.Shot ? SkillInfo.ShotRange : 5;
-            Vector2 feet = start - owner.map.transform.position;
-            distance = 0;
-            for (int step = 1; step <= range * 4; step++)
-            {
-                float travel = step / 4f;
-                if (owner.map.IsBlocked(VillageMap.Cell(feet + Directions[facing] * travel))) break;
-                distance = travel;
-            }
         }
 
         public Sprite Pose(out int column)
@@ -63,21 +63,26 @@ namespace Beak.World
             return frames[facing * Frames + frame];
         }
 
-        public void UpdateArrow(VillageMap map)
+        public void Tick(VillagePlayer player, ForestCombat forest)
         {
-            if (!projectile || distance <= 0) return;
-            float travel = ((float)(Time.timeAsDouble - started) - ReleaseTime) * 24f;
-            if (travel < 0) return;
-            if (travel > distance)
+            if (distance <= 0) return;
+            float elapsed = (float)(Time.timeAsDouble - started);
+            if (elapsed < ReleaseTime) return;
+            // 주먹은 뻗는 프레임에 한 번, 화살은 직전 위치부터 이번 위치까지 한 번씩만 검사한다.
+            float to = frames == bow ? Mathf.Min(distance, (elapsed - ReleaseTime) * 24f) : distance;
+            bool hit = forest && forest.Strike(player, start, Directions[facing], traveled, to, Power);
+            if (hit || to >= distance)
             {
-                projectile.enabled = false;
+                if (projectile) projectile.enabled = false;
                 distance = 0;
                 return;
             }
 
-            var feet = start + (Vector3)Directions[facing] * travel;
-            projectile.transform.position = feet + Vector3.up * .55f;
-            projectile.sortingOrder = VillageMap.ActorOrder(feet.y - map.transform.position.y) + 3;
+            traveled = to;
+            Vector2 feet = start + Directions[facing] * traveled;
+            projectile.transform.localPosition = (Vector2)Vector2Int.RoundToInt((feet + Vector2.up * .55f) *
+                VillageMap.PixelsPerCell) / VillageMap.PixelsPerCell;
+            projectile.sortingOrder = VillageMap.ActorOrder(feet.y) + 3;
             projectile.enabled = true;
         }
 
@@ -90,7 +95,7 @@ namespace Beak.World
         {
             frames = null;
             Power = 0;
-            distance = 0;
+            distance = traveled = 0;
             if (projectile) projectile.enabled = false;
         }
     }

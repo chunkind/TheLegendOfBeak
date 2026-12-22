@@ -1,0 +1,194 @@
+﻿using UnityEngine;
+
+namespace Beak.World
+{
+    // 방향은 원본 시트의 위·아래·왼쪽·오른쪽 순서다. 쪼기 다섯째 장에서만 피해를 판정한다.
+    internal sealed class ForestChicken
+    {
+        public const int MaxHP = 50, Attack = 10;
+        const float Ppu = VillageMap.PixelsPerCell;
+        static readonly int[] IdleEnds = { 420, 630, 890, 1120, 1400, 1560, 1660, 2000 };
+        static readonly int[] PeckEnds = { 100, 230, 440, 500, 580, 670, 780, 1000 };
+        static readonly int[] HurtEnds = { 50, 120, 210, 300 };
+        static readonly int[] DeathEnds = { 110, 250, 340, 410, 510, 620, 760, 1000 };
+
+        readonly ForestCombat forest;
+        readonly SpriteRenderer body, shadow, track, fill, effect;
+        int hp, facing;
+        float idle, cooldown, peck, hit;
+        public bool Alive => hp > 0;
+        public int HP => hp;
+        public double ReturnAt { get; private set; }
+        public Vector2 Position { get; private set; }
+        public Vector2Int Cell { get; private set; }
+        public Vector2Int Target { get; private set; }
+
+        public ForestChicken(ForestCombat forest, Transform parent, int index)
+        {
+            this.forest = forest;
+            body = new GameObject($"Chicken {index + 1:00}").AddComponent<SpriteRenderer>();
+            body.transform.SetParent(parent, false);
+            shadow = Part("Shadow", forest.shadow, 0);
+            track = Part("Health", forest.track, 52.5f);
+            fill = Part("Remaining", forest.fill, 52.5f);
+            effect = Part("Hit", null, 16.5f);
+            body.gameObject.SetActive(false);
+        }
+
+        SpriteRenderer Part(string name, Sprite sprite, float height)
+        {
+            var part = new GameObject(name).AddComponent<SpriteRenderer>();
+            part.transform.SetParent(body.transform, false);
+            part.transform.localPosition = Vector2.up * (height / Ppu);
+            part.sprite = sprite;
+            return part;
+        }
+
+        public void Spawn(Vector2Int cell)
+        {
+            Cell = Target = cell;
+            Position = VillageMap.Center(cell);
+            hp = MaxHP;
+            facing = Random.Range(0, 4);
+            idle = Random.value * 2;
+            hit = cooldown = peck = 0;
+            effect.enabled = track.enabled = fill.enabled = false;
+            shadow.enabled = true;
+            body.gameObject.SetActive(true);
+            Draw(forest.idle, Frame(IdleEnds, idle));
+        }
+
+        public void Leave()
+        {
+            // 10초 안에 왕복해도 죽은 닭은 되살리지 않는다. 떠나기 직전의 쪼기는 취소한다.
+            peck = hit = 0;
+            effect.enabled = false;
+            if (!Alive) body.gameObject.SetActive(false);
+        }
+
+        public bool Hit(int power)
+        {
+            if (!Alive || power <= 0) return false;
+            hp = Mathf.Max(0, hp - power);
+            hit = .42f;
+            track.enabled = fill.enabled = Alive;
+            if (!Alive)
+            {
+                ReturnAt = Time.timeAsDouble + ForestCombat.RespawnSeconds;
+                peck = 0;
+                return true;
+            }
+            // 원본 38픽셀 막대의 왼쪽 끝을 고정하고 정수 픽셀만큼 채운다.
+            int width = Mathf.Max(1, Mathf.RoundToInt(hp * 38f / MaxHP));
+            fill.transform.localScale = new Vector3(width / 38f, 1, 1);
+            fill.transform.localPosition = new Vector2((width - 38) * .5f, 52.5f) / Ppu;
+            return false;
+        }
+
+        public void Tick(ForestPaths paths, VillagePlayer player, Vector2 feet, float dt)
+        {
+            if (!body.gameObject.activeSelf) return;
+            if (hit > 0)
+            {
+                hit = Mathf.Max(0, hit - dt);
+                effect.enabled = hit > 0;
+                effect.sprite = forest.hit[Mathf.Min(5, (int)((.42f - hit) / .07f))];
+            }
+            if (!Alive)
+            {
+                float elapsed = (float)(Time.timeAsDouble - ReturnAt + ForestCombat.RespawnSeconds);
+                if (elapsed >= 1) body.gameObject.SetActive(false);
+                else Draw(forest.death, Frame(DeathEnds, elapsed));
+                return;
+            }
+
+            idle = (idle + dt) % 2;
+            cooldown = Mathf.Max(0, cooldown - dt);
+            Vector2 delta = feet - Position;
+            bool safe = paths.Safe(player.CurrentCell);
+            if (peck > 0)
+            {
+                // 준비 동작이 시작된 뒤에는 방향을 고정한다. 부리가 닿을 때 비켜나거나 회피할 수 있다.
+                float before = peck;
+                peck = Mathf.Max(0, peck - dt);
+                if (before > .5f && peck <= .5f && !safe && InReach(delta, facing) && paths.ClearLine(Position, feet))
+                    forest.Peck(player, feet);
+            }
+            else if (cooldown <= 0 && !safe && InReach(delta, Look(delta)) && paths.ClearLine(Position, feet))
+            {
+                facing = Look(delta);
+                peck = 1;
+            }
+            else
+            {
+                if (Cell == Target && cooldown <= 0 && !safe)
+                    Pursue(paths, player.CurrentCell);
+                if (Cell != Target)
+                {
+                    var dest = VillageMap.Center(Target);
+                    var next = Vector2.MoveTowards(Position, dest, 50f / Ppu * dt);
+                    if (!ForestCombat.Touching(next, feet))
+                    {
+                        facing = Look(dest - Position);
+                        Position = next;
+                        if (Position == dest) Cell = Target;
+                    }
+                }
+            }
+
+            // 피격 동작이 쪼기나 이동 시간을 초기화하지 않게 표시만 잠시 바꾼다.
+            if (hit > .12f) Draw(forest.hurt, Frame(HurtEnds, .42f - hit));
+            else if (peck > 0) Draw(forest.peck, Frame(PeckEnds, 1 - peck));
+            else if (Cell != Target) Draw(forest.move, (int)(idle * 8) % 4);
+            else Draw(forest.idle, Frame(IdleEnds, idle));
+        }
+
+        void Pursue(ForestPaths paths, Vector2Int player)
+        {
+            var gap = player - Cell;
+            if (Mathf.Abs(gap.x) + Mathf.Abs(gap.y) >= ForestPaths.Sight) return;
+            int best = paths.Cost(Cell);
+            if (best == int.MaxValue) return;
+            foreach (var step in ForestPaths.Steps)
+            {
+                var next = Cell + step;
+                int distance = paths.Cost(next);
+                if (distance >= best || distance == 0 || forest.Reserved(next, this)) continue;
+                best = distance;
+                Target = next;
+            }
+            if (Target != Cell) cooldown = 1;
+        }
+
+        static int Look(Vector2 delta) => Mathf.Abs(delta.x) > Mathf.Abs(delta.y)
+            ? (delta.x < 0 ? 2 : 3) : (delta.y > 0 ? 0 : 1);
+
+        static bool InReach(Vector2 delta, int dir)
+        {
+            Vector2 forward = ForestPaths.Steps[dir];
+            forward.y = -forward.y;
+            float along = Vector2.Dot(delta, forward);
+            return along > 0 && along <= 1.5f && Mathf.Abs(delta.x * forward.y - delta.y * forward.x) < .82f;
+        }
+
+        static int Frame(int[] ends, float time)
+        {
+            int i = 0;
+            while (i < ends.Length - 1 && time * 1000 >= ends[i]) ++i;
+            return i;
+        }
+
+        void Draw(Sprite[] frames, int column)
+        {
+            body.sprite = frames[facing * (frames.Length / 4) + column];
+            Vector2 pixel = (Vector2)Vector2Int.RoundToInt(Position * Ppu) / Ppu;
+            body.transform.localPosition = pixel;
+            int order = VillageMap.ActorOrder(pixel.y);
+            shadow.sortingOrder = order;
+            body.sortingOrder = order + 1;
+            effect.sortingOrder = order + 4;
+            track.sortingOrder = order + 5;
+            fill.sortingOrder = order + 6;
+        }
+    }
+}

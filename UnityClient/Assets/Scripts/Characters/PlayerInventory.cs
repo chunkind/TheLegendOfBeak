@@ -9,6 +9,7 @@ namespace Beak.World
     public sealed class PlayerInventory
     {
         public const int ExperiencePerLevel = 100, PotionAmount = 30, SlotCount = 4;
+        public const int KillExperience = 10, KillMoney = 50;
         public const float PotionCooldown = 1f;
         const int CurrentVersion = 5;
 
@@ -137,12 +138,40 @@ namespace Beak.World
         public bool TryGainExperience(int amount)
         {
             if (!Available || amount <= 0 || amount > int.MaxValue - record.experience) return false;
+            return TryReward(amount, 0);
+        }
+
+        public bool TryDefeatMonster()
+        {
+            if (!Available || HP == 0) return false;
+            return TryReward(KillExperience, KillMoney);
+        }
+
+        bool TryReward(int experience, int money)
+        {
+            // 한 번의 처치로 받은 경험치와 돈, 레벨업에 따른 회복을 같은 기록에 반영한다.
             var next = record;
-            next.experience += amount;
+            next.experience += Math.Min(experience, int.MaxValue - next.experience);
+            next.money += Math.Min(money, int.MaxValue - next.money);
             // 레벨이 오르면 늘어난 최대치만큼만 채우고, 쓰러진 상태는 유지한다.
             if (HP > 0) next.hp += next.MaxHP - MaxHP;
             next.mp += next.MaxMP - MaxMP;
             return Save(next);
+        }
+
+        public bool TryRevive(out int lost)
+        {
+            lost = 0;
+            if (!Available || HP != 0) return false;
+            // 사망 저장 직후 종료해도 차감과 부활은 한 번만 처리한다. 이전 레벨의 경험치는 보호한다.
+            var next = record;
+            int penalty = LevelExperience / 10;
+            next.experience -= penalty;
+            next.hp = next.MaxHP;
+            if (!Save(next)) return false;
+            dodgeUntil = 0;
+            lost = penalty;
+            return true;
         }
 
         public int SkillRank(Skill skill) => Available && (uint)skill < SkillInfo.Count
@@ -239,6 +268,7 @@ namespace Beak.World
         public bool TryUsePotion(Potion item, out string message)
         {
             if (!Available) { message = "소지품 기록을 확인해 주세요."; return false; }
+            if (HP == 0) { message = "부활 중이에요."; return false; }
             if (Count(item) <= 0) { message = "포션이 없어요."; return false; }
             if (Remaining(item) > 0) { message = "포션이 아직 준비 중이에요."; return false; }
             bool hp = item == Potion.HP;
@@ -257,7 +287,7 @@ namespace Beak.World
         public bool TryCast(Skill skill, out string message)
         {
             var info = SkillInfo.For(skill);
-            if (!Available || info.Name == null) { message = "스킬을 사용할 수 없어요."; return false; }
+            if (!Available || HP == 0 || info.Name == null) { message = "스킬을 사용할 수 없어요."; return false; }
             if (!SkillInfo.Compatible(skill, Equipment.Weapon))
             {
                 message = skill == Skill.Shot ? "활을 장착해야 해요." : "활을 들고는 강펀치를 쓸 수 없어요.";

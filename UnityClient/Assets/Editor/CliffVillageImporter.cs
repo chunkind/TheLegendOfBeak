@@ -11,13 +11,13 @@ using UnityEngine.Tilemaps;
 
 namespace Beak.World.Editor
 {
-    // 에디터에서 배치표와 이미지를 읽어 절벽마을의 원본 프리팹을 만든다.
+    // 에디터에서 배치표와 이미지를 읽어 절벽마을과 숲의 원본 프리팹을 만든다.
     // 실행 중에 배치표를 읽거나 에디터 API를 호출하지 않아도 되고, 텍스처의 CPU 복사본도 필요 없다.
-    [ScriptedImporter(5, "beakmap")]
+    [ScriptedImporter(9, "beakmap", 10)]
     public sealed class CliffVillageImporter : ScriptedImporter
     {
         const string Data = "Assets/Resources/Data/Maps/";
-        const string Village = Data + "CliffVillage/";
+        string directory;
         const int Ppu = VillageMap.PixelsPerCell;
 
         readonly Dictionary<string, Texture2D> textures = new();
@@ -26,6 +26,10 @@ namespace Beak.World.Editor
         VillageMap map;
         Tile blocked;
         SceneryShadows shadows;
+
+        // 처음 열 때 두 임포터가 동시에 예약돼도 바닥 타일이 만들어진 다음 맵을 조립한다.
+        static string[] GatherDependenciesFromSourceFile(string path) =>
+            new[] { Path.ChangeExtension(path, null) + "/Ground.beaktiles" };
 
         public override void OnImportAsset(AssetImportContext ctx)
         {
@@ -41,18 +45,28 @@ namespace Beak.World.Editor
                 textures.Add(row[0], image);
             }
 
-            GameObject root = new GameObject("CliffVillage");
+            bool forest = Path.GetFileNameWithoutExtension(ctx.assetPath) == "Forest";
+            directory = forest ? "Forest/" : "CliffVillage/";
+            GameObject root = new GameObject(forest ? "Forest" : "CliffVillage");
             ctx.AddObjectToAsset("village", root);
             ctx.SetMainObject(root);
             textures.Add("ink", HouseView.Ink(ctx));
             blocked = CollisionTile();
-            shadows = new SceneryShadows(ctx, textures, Read(Village + "Placements/Main01/shadow_bounds.txt"),
-                Read("Assets/Maps/CliffVillage/Shadows.txt"));
+            string outdoor = forest ? "Main02" : "Main01";
+            shadows = new SceneryShadows(ctx, textures, Read(Data + directory + $"Placements/{outdoor}/shadow_bounds.txt"),
+                Read("Assets/Maps/" + directory + "Shadows.txt"));
+            if (forest)
+            {
+                var woods = BuildMap(root, VillageMap.Forest, null);
+                woods.fade = Panel(root, "Transition", -32, -32, woods.size.x + 64, woods.size.y + 64, 31000);
+                woods.fade.enabled = false;
+                return;
+            }
             var street = BuildMap(root, VillageMap.Street, null);
 
             // 옥상과 창문에서 내려다보는 거리의 위치가 일치하도록 두 층의 원점을 맞춘다.
             // 창문은 별도 가구이므로 배치표에서 창틀 위치를 읽어 실제 유리 부분을 찾는다.
-            var window = Read(Village + "Placements/HillVillage/hill_roofroom.txt").First();
+            var window = Read(Data + directory + "Placements/HillVillage/hill_roofroom.txt").First();
             var frame = Cell(window, 2);
             var corner = Anchor(window) - Cell(window, 6);
             var glass = textures["room_depth"];
@@ -95,19 +109,25 @@ namespace Beak.World.Editor
 
             var groups = new Dictionary<string, GameObject>();
             bool street = id == VillageMap.Street;
-            foreach (string name in street ? new[] { "Buildings", "Nature", "Walls", "Props", "Foreground" } :
+            bool forest = id == VillageMap.Forest;
+            foreach (string name in forest ? new[] { "Nature", "Props" } :
+                street ? new[] { "Buildings", "Nature", "Walls", "Props", "Foreground" } :
                 new[] { "Props" })
                 groups.Add(name, Child(environment, name));
             var residents = street ? Child(root, "Residents") : null;
-            var order = new int[map.size.y];
+            // 숲 남쪽의 나무 네 그루는 밑동이 마지막 행 밖에 있고 잎만 맵 안으로 들어온다.
+            // 정렬용 행만 하나 늘려 원본 높이와 충돌 영역은 그대로 둔다.
+            var order = new int[map.size.y + (forest ? 1 : 0)];
             int layerCount = 0;
-            foreach (var row in rows.Skip(1).TakeWhile(r => r[0] != "map"))
+            var settings = rows.Skip(1).TakeWhile(r => r[0] != "map").ToArray();
+            if (forest) BuildEncounters(root, Number(rows[0][5]), settings);
+            foreach (var row in settings)
             {
                 switch (row[0])
                 {
                     case "layer":
                         Require(row[1] == "atlas", "Unsupported village layer " + row[1]);
-                        string folder = street ? "Main01" : row.Length > 3 ? row[3] : "HillVillage";
+                        string folder = forest ? "Main02" : street ? "Main01" : row.Length > 3 ? row[3] : "HillVillage";
                         Place(folder, row[2], groups, order);
                         layerCount++;
                         break;
@@ -117,6 +137,33 @@ namespace Beak.World.Editor
             }
             Require(layerCount > 0, "Missing village layers in Maps.txt");
             return map;
+        }
+
+        void BuildEncounters(GameObject root, int count, string[][] settings)
+        {
+            var combat = root.AddComponent<ForestCombat>();
+            combat.count = count;
+            combat.safe = Zones("safe");
+            combat.noSpawn = Zones("no_spawn");
+            // 자동 분할된 PNG는 투명 여백이 없어 발이 흔들린다. 원본 64픽셀 프레임을 통째로 쓴다.
+            combat.idle = Frames("idle", 8);
+            combat.move = Frames("move", 4);
+            combat.peck = Frames("peck", 8);
+            combat.hurt = Frames("hurt", 4);
+            combat.death = Frames("death", 8);
+            combat.shadow = Slice("shadow", 0, 0, 32, 32, 14);
+            combat.track = Slice("hp", 4, 2, 40, 5);
+            combat.fill = Slice("hp", 5, 10, 38, 3);
+            combat.hit = Effects("hit");
+            combat.damage = Effects("damage");
+
+            // 원본의 마지막 칸은 구역 안에 포함되지만 RectInt의 끝은 포함되지 않는다.
+            RectInt[] Zones(string tag) => settings.Where(r => r[0] == tag)
+                .Select(r => new RectInt(Cell(r, 1), Cell(r, 3) - Cell(r, 1) + Vector2Int.one)).ToArray();
+            Sprite[] Frames(string sheet, int columns) => Enumerable.Range(0, 4 * columns)
+                .Select(i => Slice(sheet, i % columns * 64, i / columns * 64, 64, 64, 48)).ToArray();
+            Sprite[] Effects(string sheet) => Enumerable.Range(0, 6)
+                .Select(i => Slice(sheet, i * 50, 0, 50, 47)).ToArray();
         }
 
         static void Require(bool condition, string reason)
@@ -200,7 +247,7 @@ namespace Beak.World.Editor
 
         void Place(string folder, string sheet, Dictionary<string, GameObject> groups, int[] order)
         {
-            string path = Village + $"Placements/{folder}/{sheet}.txt";
+            string path = Data + directory + $"Placements/{folder}/{sheet}.txt";
             int index = 0;
             foreach (var fields in Read(path))
             {
@@ -223,7 +270,9 @@ namespace Beak.World.Editor
                 var prop = placement.gameObject.AddComponent<VillageScenery>();
                 prop.anchorOffset = (int)pivot.y - height / 2;
                 prop.orderInRow = order[row] - 1;
-                if (map.mapId == VillageMap.Street)
+                if (map.mapId == VillageMap.RoofRoom && sheet == "hero_home_bed")
+                    placement.gameObject.AddComponent<VillageBed>();
+                if (map.mapId == VillageMap.Street || map.mapId == VillageMap.Forest)
                     shadows.Attach(placement.gameObject, sheet, x, y, width, height);
                 if (gate)
                 {
@@ -243,7 +292,7 @@ namespace Beak.World.Editor
 
         void BuildGrid(string file, string texture)
         {
-            using var rows = Read(Village + "Collision/" + file).GetEnumerator();
+            using var rows = Read(Data + directory + "Collision/" + file).GetEnumerator();
             int Dimension()
             {
                 Require(rows.MoveNext(), "Incomplete collision header");
@@ -264,11 +313,11 @@ namespace Beak.World.Editor
             }
             Require(!rows.MoveNext(), "Unexpected collision data");
 
-            bool street = map.mapId == VillageMap.Street;
+            bool outdoor = map.mapId == VillageMap.Street || map.mapId == VillageMap.Forest;
             var grid = Child(map.gameObject, "Grid");
             grid.AddComponent<Grid>();
             // 바닥을 다시 칠해도 통행 가능 여부가 달라지지 않도록 바닥과 충돌을 별도 타일맵으로 만든다.
-            map.ground = Layer("Ground", street ? -10 : -1);
+            map.ground = Layer("Ground", outdoor ? -10 : -1);
             map.ground.SetTilesBlock(rect, GroundTiles(rect, texture));
             map.ground.CompressBounds();
             map.collision = Layer("Collision", 29700);
@@ -294,11 +343,13 @@ namespace Beak.World.Editor
 
         TileBase[] GroundTiles(BoundsInt rect, string texture)
         {
-            if (map.mapId == VillageMap.Street)
+            if (map.mapId == VillageMap.Street || map.mapId == VillageMap.Forest)
             {
-                const string path = "Assets/Maps/CliffVillage/Ground.beaktiles";
+                string path = "Assets/Maps/" + directory + "Ground.beaktiles";
                 context.DependsOnArtifact(path);
-                var source = AssetDatabase.LoadAssetAtPath<GameObject>(path).GetComponentInChildren<Tilemap>();
+                var grid = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+                Require(grid, "Missing ground palette " + path);
+                var source = grid.GetComponentInChildren<Tilemap>();
                 Require(source.cellBounds == rect, "Terrain and collision dimensions differ");
                 return source.GetTilesBlock(rect);
             }

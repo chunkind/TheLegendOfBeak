@@ -403,6 +403,147 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3245180449773891967, guid: 75b43989249a018468d278f07dab261c, type: 3}
   m_PrefabInstance: {fileID: 11279704}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &12698629
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8049577506756513045, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: arrival
+      value:
+      objectReference: {fileID: 3762009807610428028}
+    - target: {fileID: -6180887393053654503, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -128
+      objectReference: {fileID: 0}
+    - target: {fileID: -6180887393053654503, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6180887393053654503, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6180887393053654503, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -6180887393053654503, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6180887393053654503, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6180887393053654503, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6180887393053654503, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6180887393053654503, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6180887393053654503, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -5099700322411810165, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: arrival
+      value:
+      objectReference: {fileID: 5880144793461646610}
+    - target: {fileID: -1550233663662475599, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: passages.Array.size
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: -1550233663662475599, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: 'passages.Array.data[0]'
+      value:
+      objectReference: {fileID: 12698633}
+    - target: {fileID: -1550233663662475599, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: 'passages.Array.data[1]'
+      value:
+      objectReference: {fileID: 12698632}
+    - target: {fileID: -1550233663662475599, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: 'passages.Array.data[2]'
+      value:
+      objectReference: {fileID: 12698631}
+    - target: {fileID: -1550233663662475599, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: 'passages.Array.data[3]'
+      value:
+      objectReference: {fileID: 12698630}
+    - target: {fileID: 5371861066645855275, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: arrival
+      value:
+      objectReference: {fileID: 5529981004561546786}
+    - target: {fileID: 5396051199559200273, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_Name
+      value: Forest
+      objectReference: {fileID: 0}
+    - target: {fileID: 5396051199559200273, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7504320764134267081, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+      propertyPath: arrival
+      value:
+      objectReference: {fileID: 773206777490825094}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 5493259711752122298, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+--- !u!114 &12698630 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -8049577506756513045, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+  m_PrefabInstance: {fileID: 12698629}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c84143385098a344976608cd4b64f8b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Beak.World.VillagePortal
+--- !u!114 &12698631 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: -5099700322411810165, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+  m_PrefabInstance: {fileID: 12698629}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c84143385098a344976608cd4b64f8b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Beak.World.VillagePortal
+--- !u!114 &12698632 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7504320764134267081, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+  m_PrefabInstance: {fileID: 12698629}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c84143385098a344976608cd4b64f8b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Beak.World.VillagePortal
+--- !u!114 &12698633 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5371861066645855275, guid: 1b37bc51148f6884b89dbfea053ee8ed, type: 3}
+  m_PrefabInstance: {fileID: 12698629}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8c84143385098a344976608cd4b64f8b, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::Beak.World.VillagePortal
 --- !u!1001 &15857874
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -71521,7 +71662,7 @@ MonoBehaviour:
   destinationMap: 2
   destinationCell: {x: 99, y: 89}
   area: {fileID: 5227649195978014127}
-  arrival: {fileID: 0}
+  arrival: {fileID: 12698632}
   door: {fileID: 0}
   frames: []
 --- !u!1 &794628013030353535
@@ -217477,7 +217618,7 @@ MonoBehaviour:
   destinationMap: 2
   destinationCell: {x: 99, y: 91}
   area: {fileID: 5227649195978014127}
-  arrival: {fileID: 0}
+  arrival: {fileID: 12698630}
   door: {fileID: 0}
   frames: []
 --- !u!212 &3769131474267448757
@@ -219359,6 +219500,10 @@ MonoBehaviour:
   portals: {fileID: 5183829249879875550}
   passages:
   - {fileID: 6053475378245688629}
+  - {fileID: 5529981004561546786}
+  - {fileID: 773206777490825094}
+  - {fileID: 5880144793461646610}
+  - {fileID: 3762009807610428028}
   fade: {fileID: 6111359080368229874}
   size: {x: 100, y: 100}
 --- !u!1 &5288706610162186491
@@ -219690,7 +219835,7 @@ MonoBehaviour:
   destinationMap: 2
   destinationCell: {x: 99, y: 88}
   area: {fileID: 5227649195978014127}
-  arrival: {fileID: 0}
+  arrival: {fileID: 12698633}
   door: {fileID: 0}
   frames: []
 --- !u!4 &5543025234985310534
@@ -220276,7 +220421,7 @@ MonoBehaviour:
   destinationMap: 2
   destinationCell: {x: 99, y: 90}
   area: {fileID: 5227649195978014127}
-  arrival: {fileID: 0}
+  arrival: {fileID: 12698631}
   door: {fileID: 0}
   frames: []
 --- !u!1 &5885552420341054191
@@ -270768,3 +270913,4 @@ SceneRoots:
   - {fileID: 619394802}
   - {fileID: 215578383248452732}
   - {fileID: 602349396}
+  - {fileID: 12698629}
