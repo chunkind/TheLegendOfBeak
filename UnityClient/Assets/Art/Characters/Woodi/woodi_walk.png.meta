@@ -1,0 +1,975 @@
+fileFormatVersion: 2
+guid: 0d8c9a48f40f91041af7af7307d85d72
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2221062369860364406
+    second: woodi_walk_0
+  - first:
+      213: -4316801845967256504
+    second: woodi_walk_1
+  - first:
+      213: 6220372132320618030
+    second: woodi_walk_2
+  - first:
+      213: -1312353273941328488
+    second: woodi_walk_3
+  - first:
+      213: 812566673075965004
+    second: woodi_walk_4
+  - first:
+      213: 5151875574567908887
+    second: woodi_walk_5
+  - first:
+      213: 5253954068344919319
+    second: woodi_walk_6
+  - first:
+      213: 6754733420836962072
+    second: woodi_walk_7
+  - first:
+      213: -2345118925992603955
+    second: woodi_walk_8
+  - first:
+      213: -2013114447103632601
+    second: woodi_walk_9
+  - first:
+      213: -5007156236705503941
+    second: woodi_walk_10
+  - first:
+      213: -6679912271432830160
+    second: woodi_walk_11
+  - first:
+      213: 7610686143797496967
+    second: woodi_walk_12
+  - first:
+      213: -6858610847573137809
+    second: woodi_walk_13
+  - first:
+      213: -1920000600560070702
+    second: woodi_walk_14
+  - first:
+      213: -2673619909153460478
+    second: woodi_walk_15
+  - first:
+      213: 473207082708091676
+    second: woodi_walk_16
+  - first:
+      213: 545128336235542328
+    second: woodi_walk_17
+  - first:
+      213: -5899735794423558311
+    second: woodi_walk_18
+  - first:
+      213: 8313209082260594990
+    second: woodi_walk_19
+  - first:
+      213: -5806826386563605425
+    second: woodi_walk_20
+  - first:
+      213: -3591931144732994759
+    second: woodi_walk_21
+  - first:
+      213: -2223116056534904977
+    second: woodi_walk_22
+  - first:
+      213: 7278461988865448757
+    second: woodi_walk_23
+  - first:
+      213: -7420717601999939771
+    second: woodi_walk_24
+  - first:
+      213: 2517386045015890325
+    second: woodi_walk_25
+  - first:
+      213: -5815812491988796673
+    second: woodi_walk_26
+  - first:
+      213: -1193385626446885631
+    second: woodi_walk_27
+  - first:
+      213: -6830136408459045327
+    second: woodi_walk_28
+  - first:
+      213: 8410552945000163049
+    second: woodi_walk_29
+  - first:
+      213: 1127160601494913848
+    second: woodi_walk_30
+  - first:
+      213: 1717951298217350394
+    second: woodi_walk_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: woodi_walk_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 192
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 678a38b257cc2de10800000000000000
+      internalID: 2221062369860364406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_1
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 193
+        width: 33
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8440f5da793a714c0800000000000000
+      internalID: -4316801845967256504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 192
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e26a5b55f73335650800000000000000
+      internalID: 6220372132320618030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_3
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 192
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89df7e686a599cde0800000000000000
+      internalID: -1312353273941328488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_4
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 192
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c83018511d64b00800000000000000
+      internalID: 812566673075965004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_5
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 193
+        width: 33
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 716b12d0a832f7740800000000000000
+      internalID: 5151875574567908887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_6
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 192
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 715dae5736bc9e840800000000000000
+      internalID: 5253954068344919319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_7
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 192
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81f32751242adbd50800000000000000
+      internalID: 6754733420836962072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_8
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 128
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce4a2403c6747fd0800000000000000
+      internalID: -2345118925992603955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_9
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 128
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72b5e28831bff04e0800000000000000
+      internalID: -2013114447103632601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_10
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 128
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3569488ee1038ab0800000000000000
+      internalID: -5007156236705503941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_11
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 129
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 033397a4e2f2c43a0800000000000000
+      internalID: -6679912271432830160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_12
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 128
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c890289b69e9960800000000000000
+      internalID: 7610686143797496967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_13
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 128
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6623c9c5c151d0a0800000000000000
+      internalID: -6858610847573137809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_14
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 128
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df841b50a9ca55e0800000000000000
+      internalID: -1920000600560070702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_15
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 129
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20fee7aabd465ead0800000000000000
+      internalID: -2673619909153460478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_16
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 64
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c13c306a55b219600800000000000000
+      internalID: 473207082708091676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_17
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 64
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 837b156655fa09700800000000000000
+      internalID: 545128336235542328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_18
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 64
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f0ab89d8def1ea0800000000000000
+      internalID: -5899735794423558311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_19
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 64
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e21a1b37d937e5370800000000000000
+      internalID: 8313209082260594990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_20
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 64
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cd284da220a6fa0800000000000000
+      internalID: -5806826386563605425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_21
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 64
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 933178c97a5e62ec0800000000000000
+      internalID: -3591931144732994759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_22
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 64
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f05c3a9b7e521e0800000000000000
+      internalID: -2223116056534904977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_23
+      rect:
+        serializedVersion: 2
+        x: 465
+        y: 64
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b128dad9a420560800000000000000
+      internalID: 7278461988865448757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_24
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 0
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5471e4a58a0540990800000000000000
+      internalID: -7420717601999939771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_25
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 0
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59992bf254d8fe220800000000000000
+      internalID: 2517386045015890325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_26
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 0
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa7abe1a551a4fa0800000000000000
+      internalID: -5815812491988796673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_27
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 0
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d8397781e307fe0800000000000000
+      internalID: -1193385626446885631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_28
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 0
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1361656cf1b7631a0800000000000000
+      internalID: -6830136408459045327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_29
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 0
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6a95ba75948b470800000000000000
+      internalID: 8410552945000163049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_30
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 0
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8338be8589a74af00800000000000000
+      internalID: 1127160601494913848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_walk_31
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 0
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af49aa78a9367d710800000000000000
+      internalID: 1717951298217350394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      woodi_walk_0: 2221062369860364406
+      woodi_walk_1: -4316801845967256504
+      woodi_walk_10: -5007156236705503941
+      woodi_walk_11: -6679912271432830160
+      woodi_walk_12: 7610686143797496967
+      woodi_walk_13: -6858610847573137809
+      woodi_walk_14: -1920000600560070702
+      woodi_walk_15: -2673619909153460478
+      woodi_walk_16: 473207082708091676
+      woodi_walk_17: 545128336235542328
+      woodi_walk_18: -5899735794423558311
+      woodi_walk_19: 8313209082260594990
+      woodi_walk_2: 6220372132320618030
+      woodi_walk_20: -5806826386563605425
+      woodi_walk_21: -3591931144732994759
+      woodi_walk_22: -2223116056534904977
+      woodi_walk_23: 7278461988865448757
+      woodi_walk_24: -7420717601999939771
+      woodi_walk_25: 2517386045015890325
+      woodi_walk_26: -5815812491988796673
+      woodi_walk_27: -1193385626446885631
+      woodi_walk_28: -6830136408459045327
+      woodi_walk_29: 8410552945000163049
+      woodi_walk_3: -1312353273941328488
+      woodi_walk_30: 1127160601494913848
+      woodi_walk_31: 1717951298217350394
+      woodi_walk_4: 812566673075965004
+      woodi_walk_5: 5151875574567908887
+      woodi_walk_6: 5253954068344919319
+      woodi_walk_7: 6754733420836962072
+      woodi_walk_8: -2345118925992603955
+      woodi_walk_9: -2013114447103632601
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

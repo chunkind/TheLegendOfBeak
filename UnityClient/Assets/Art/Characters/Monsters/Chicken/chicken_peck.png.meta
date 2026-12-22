@@ -1,0 +1,1183 @@
+fileFormatVersion: 2
+guid: 9cda35ef2ce94b149af06e6076520c49
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8134851397052261777
+    second: chicken_peck_0
+  - first:
+      213: 6676247265159610049
+    second: chicken_peck_1
+  - first:
+      213: -4579186052021914702
+    second: chicken_peck_2
+  - first:
+      213: 8492301723938652901
+    second: chicken_peck_3
+  - first:
+      213: -6024851485571586553
+    second: chicken_peck_4
+  - first:
+      213: -4368047693436857978
+    second: chicken_peck_5
+  - first:
+      213: 1470293964548169292
+    second: chicken_peck_6
+  - first:
+      213: -1646455935207191313
+    second: chicken_peck_7
+  - first:
+      213: -8466361332934235110
+    second: chicken_peck_8
+  - first:
+      213: -3950030799390677059
+    second: chicken_peck_9
+  - first:
+      213: -6185513640016526888
+    second: chicken_peck_10
+  - first:
+      213: 2381859861108022824
+    second: chicken_peck_11
+  - first:
+      213: -3813590703392192339
+    second: chicken_peck_12
+  - first:
+      213: 4892660024727713577
+    second: chicken_peck_13
+  - first:
+      213: 774131670300467985
+    second: chicken_peck_14
+  - first:
+      213: -3727739483099589087
+    second: chicken_peck_15
+  - first:
+      213: 5494487049035635453
+    second: chicken_peck_16
+  - first:
+      213: 7290859086910381103
+    second: chicken_peck_17
+  - first:
+      213: 8428306562042445910
+    second: chicken_peck_18
+  - first:
+      213: 3708734210771873031
+    second: chicken_peck_19
+  - first:
+      213: -2558510650816632913
+    second: chicken_peck_20
+  - first:
+      213: 1763492883121415683
+    second: chicken_peck_21
+  - first:
+      213: -151974157499442522
+    second: chicken_peck_22
+  - first:
+      213: -7885201684096088768
+    second: chicken_peck_23
+  - first:
+      213: -3235756950004271110
+    second: chicken_peck_24
+  - first:
+      213: 6630526697576495858
+    second: chicken_peck_25
+  - first:
+      213: -2998153589222554504
+    second: chicken_peck_26
+  - first:
+      213: -8960325872288693619
+    second: chicken_peck_27
+  - first:
+      213: 151481369139083575
+    second: chicken_peck_28
+  - first:
+      213: 6439262169306000321
+    second: chicken_peck_29
+  - first:
+      213: 7310271488916580188
+    second: chicken_peck_30
+  - first:
+      213: -3515781252331129938
+    second: chicken_peck_31
+  - first:
+      213: -3215593226503347565
+    second: chicken_peck_32
+  - first:
+      213: 1917870144457013073
+    second: chicken_peck_33
+  - first:
+      213: 8715669992755071396
+    second: chicken_peck_34
+  - first:
+      213: -1989659309787667368
+    second: chicken_peck_35
+  - first:
+      213: -423417314402112138
+    second: chicken_peck_36
+  - first:
+      213: 8076747225400856697
+    second: chicken_peck_37
+  - first:
+      213: -1084263721313940073
+    second: chicken_peck_38
+  - first:
+      213: -9071819473320621244
+    second: chicken_peck_39
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chicken_peck_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 195
+        width: 48
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6a1c1231c33b1f80800000000000000
+      internalID: -8134851397052261777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 195
+        width: 48
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cef280f38bc6ac50800000000000000
+      internalID: 6676247265159610049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_2
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 195
+        width: 52
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b37fc81c867370c0800000000000000
+      internalID: -4579186052021914702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_3
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 195
+        width: 58
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e20dcc7c67bad570800000000000000
+      internalID: 8492301723938652901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_4
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 250
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7066502be7d636ca0800000000000000
+      internalID: -6024851485571586553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_5
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 250
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6815bb604c39163c0800000000000000
+      internalID: -4368047693436857978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_6
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 195
+        width: 58
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4e5b402298876410800000000000000
+      internalID: 1470293964548169292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_7
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 247
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec44abdc0d9629e0800000000000000
+      internalID: -1646455935207191313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_8
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 247
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c2a527931718a80800000000000000
+      internalID: -8466361332934235110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_9
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 195
+        width: 52
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db767768aebae29c0800000000000000
+      internalID: -3950030799390677059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_10
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 195
+        width: 48
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d14b7ddd14a82aa0800000000000000
+      internalID: -6185513640016526888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_11
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 195
+        width: 48
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82eda1e8ce01e0120800000000000000
+      internalID: 2381859861108022824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_12
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 131
+        width: 48
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da88395e577631bc0800000000000000
+      internalID: -3813590703392192339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_13
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 131
+        width: 48
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92736acbe5836e340800000000000000
+      internalID: 4892660024727713577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_14
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 131
+        width: 48
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113a3a117a44eba00800000000000000
+      internalID: 774131670300467985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_15
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 131
+        width: 52
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12696a6c0b8644cc0800000000000000
+      internalID: -3727739483099589087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_16
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 128
+        width: 60
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfad0cc2cd6504c40800000000000000
+      internalID: 5494487049035635453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_17
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 128
+        width: 60
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2cd8bef5b55e2560800000000000000
+      internalID: 7290859086910381103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_18
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 129
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65042a0c92c57f470800000000000000
+      internalID: 8428306562042445910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_19
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 129
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d656f6d12187330800000000000000
+      internalID: 3708734210771873031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_20
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 131
+        width: 52
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa765006e185e7cd0800000000000000
+      internalID: -2558510650816632913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_21
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 131
+        width: 48
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306a16e0f6f297810800000000000000
+      internalID: 1763492883121415683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_22
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 67
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aad4371f4414edf0800000000000000
+      internalID: -151974157499442522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_23
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 67
+        width: 55
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045042d88d2229290800000000000000
+      internalID: -7885201684096088768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_24
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 67
+        width: 53
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af77e7f92384813d0800000000000000
+      internalID: -3235756950004271110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_25
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 67
+        width: 60
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa7ac2c6ec540c50800000000000000
+      internalID: 6630526697576495858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 65
+        width: 60
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 874c35c023b6466d0800000000000000
+      internalID: -2998153589222554504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_27
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 67
+        width: 60
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d828d7ec71786a380800000000000000
+      internalID: -8960325872288693619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_28
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 66
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 739ff9da08b2a1200800000000000000
+      internalID: 151481369139083575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_29
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 67
+        width: 57
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb681983dadc5950800000000000000
+      internalID: 6439262169306000321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_30
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 67
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57e98c003d437560800000000000000
+      internalID: 7310271488916580188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_31
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 3
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea333d2149f653fc0800000000000000
+      internalID: -3515781252331129938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_32
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 3
+        width: 55
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 392ad185ffaef53d0800000000000000
+      internalID: -3215593226503347565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_33
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 3
+        width: 53
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157ffad2cb4ad9a10800000000000000
+      internalID: 1917870144457013073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_34
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 3
+        width: 60
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a982b94ea744f870800000000000000
+      internalID: 8715669992755071396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_35
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 1
+        width: 60
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 854ae00466f4364e0800000000000000
+      internalID: -1989659309787667368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_36
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 3
+        width: 60
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67def472238bf1af0800000000000000
+      internalID: -423417314402112138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_37
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 2
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 970d3ae1fce561070800000000000000
+      internalID: 8076747225400856697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_38
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 3
+        width: 57
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79d4d30e3ebe3f0f0800000000000000
+      internalID: -1084263721313940073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_peck_39
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 3
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44bc04ae04c6a1280800000000000000
+      internalID: -9071819473320621244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chicken_peck_0: -8134851397052261777
+      chicken_peck_1: 6676247265159610049
+      chicken_peck_10: -6185513640016526888
+      chicken_peck_11: 2381859861108022824
+      chicken_peck_12: -3813590703392192339
+      chicken_peck_13: 4892660024727713577
+      chicken_peck_14: 774131670300467985
+      chicken_peck_15: -3727739483099589087
+      chicken_peck_16: 5494487049035635453
+      chicken_peck_17: 7290859086910381103
+      chicken_peck_18: 8428306562042445910
+      chicken_peck_19: 3708734210771873031
+      chicken_peck_2: -4579186052021914702
+      chicken_peck_20: -2558510650816632913
+      chicken_peck_21: 1763492883121415683
+      chicken_peck_22: -151974157499442522
+      chicken_peck_23: -7885201684096088768
+      chicken_peck_24: -3235756950004271110
+      chicken_peck_25: 6630526697576495858
+      chicken_peck_26: -2998153589222554504
+      chicken_peck_27: -8960325872288693619
+      chicken_peck_28: 151481369139083575
+      chicken_peck_29: 6439262169306000321
+      chicken_peck_3: 8492301723938652901
+      chicken_peck_30: 7310271488916580188
+      chicken_peck_31: -3515781252331129938
+      chicken_peck_32: -3215593226503347565
+      chicken_peck_33: 1917870144457013073
+      chicken_peck_34: 8715669992755071396
+      chicken_peck_35: -1989659309787667368
+      chicken_peck_36: -423417314402112138
+      chicken_peck_37: 8076747225400856697
+      chicken_peck_38: -1084263721313940073
+      chicken_peck_39: -9071819473320621244
+      chicken_peck_4: -6024851485571586553
+      chicken_peck_5: -4368047693436857978
+      chicken_peck_6: 1470293964548169292
+      chicken_peck_7: -1646455935207191313
+      chicken_peck_8: -8466361332934235110
+      chicken_peck_9: -3950030799390677059
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

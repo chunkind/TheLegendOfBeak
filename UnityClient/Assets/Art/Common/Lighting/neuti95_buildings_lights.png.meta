@@ -1,0 +1,5187 @@
+fileFormatVersion: 2
+guid: 86d5ef995725c094b919e7842365225f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9206367116472109685
+    second: neuti95_buildings_lights_0
+  - first:
+      213: -6541154846774615775
+    second: neuti95_buildings_lights_1
+  - first:
+      213: 2643344996617693671
+    second: neuti95_buildings_lights_2
+  - first:
+      213: -2659021736142523534
+    second: neuti95_buildings_lights_3
+  - first:
+      213: 2025461867647283820
+    second: neuti95_buildings_lights_4
+  - first:
+      213: 6815357177077413683
+    second: neuti95_buildings_lights_5
+  - first:
+      213: -4035237913575133228
+    second: neuti95_buildings_lights_6
+  - first:
+      213: 4612685211169989509
+    second: neuti95_buildings_lights_7
+  - first:
+      213: -5148705082717286228
+    second: neuti95_buildings_lights_8
+  - first:
+      213: -4410634585543498902
+    second: neuti95_buildings_lights_9
+  - first:
+      213: 6712168626573458085
+    second: neuti95_buildings_lights_10
+  - first:
+      213: 3939645099510178229
+    second: neuti95_buildings_lights_11
+  - first:
+      213: 936016917994799422
+    second: neuti95_buildings_lights_12
+  - first:
+      213: -2310984737245951380
+    second: neuti95_buildings_lights_13
+  - first:
+      213: 8577397023087327499
+    second: neuti95_buildings_lights_14
+  - first:
+      213: -3048345551831818499
+    second: neuti95_buildings_lights_15
+  - first:
+      213: 5503253430333509069
+    second: neuti95_buildings_lights_16
+  - first:
+      213: -8839357034851150862
+    second: neuti95_buildings_lights_17
+  - first:
+      213: 6106368592049324393
+    second: neuti95_buildings_lights_18
+  - first:
+      213: -6488215328175379467
+    second: neuti95_buildings_lights_19
+  - first:
+      213: -8569746054741938300
+    second: neuti95_buildings_lights_20
+  - first:
+      213: 8145077068304202002
+    second: neuti95_buildings_lights_21
+  - first:
+      213: 2440421341095332790
+    second: neuti95_buildings_lights_22
+  - first:
+      213: -4811679443873787330
+    second: neuti95_buildings_lights_23
+  - first:
+      213: -75846651293480541
+    second: neuti95_buildings_lights_24
+  - first:
+      213: -1416661040632787107
+    second: neuti95_buildings_lights_25
+  - first:
+      213: -6911109990864506512
+    second: neuti95_buildings_lights_26
+  - first:
+      213: 6604503412174626869
+    second: neuti95_buildings_lights_27
+  - first:
+      213: 1152716239362814340
+    second: neuti95_buildings_lights_28
+  - first:
+      213: 123342797035223338
+    second: neuti95_buildings_lights_29
+  - first:
+      213: -4158062301312746031
+    second: neuti95_buildings_lights_30
+  - first:
+      213: 1983504216600365611
+    second: neuti95_buildings_lights_31
+  - first:
+      213: 1362326866809753156
+    second: neuti95_buildings_lights_32
+  - first:
+      213: 9036443554574258820
+    second: neuti95_buildings_lights_33
+  - first:
+      213: 3257378022524955032
+    second: neuti95_buildings_lights_34
+  - first:
+      213: 8917457854473080372
+    second: neuti95_buildings_lights_35
+  - first:
+      213: -4871621950730131452
+    second: neuti95_buildings_lights_36
+  - first:
+      213: -3947877051689288523
+    second: neuti95_buildings_lights_37
+  - first:
+      213: -3815738040350832673
+    second: neuti95_buildings_lights_38
+  - first:
+      213: -1593541070452420383
+    second: neuti95_buildings_lights_39
+  - first:
+      213: 4849810710038526315
+    second: neuti95_buildings_lights_40
+  - first:
+      213: 4732100641899623663
+    second: neuti95_buildings_lights_41
+  - first:
+      213: 8687256124165898949
+    second: neuti95_buildings_lights_42
+  - first:
+      213: -1802466265892665269
+    second: neuti95_buildings_lights_43
+  - first:
+      213: -4381213678704002978
+    second: neuti95_buildings_lights_44
+  - first:
+      213: -4924652017237856333
+    second: neuti95_buildings_lights_45
+  - first:
+      213: 8921426500309360891
+    second: neuti95_buildings_lights_46
+  - first:
+      213: -8923990089059477543
+    second: neuti95_buildings_lights_47
+  - first:
+      213: -5882786801891707590
+    second: neuti95_buildings_lights_48
+  - first:
+      213: 8986657193676176020
+    second: neuti95_buildings_lights_49
+  - first:
+      213: -2059870691730629762
+    second: neuti95_buildings_lights_50
+  - first:
+      213: -4536184086858186108
+    second: neuti95_buildings_lights_51
+  - first:
+      213: -2321014801670360084
+    second: neuti95_buildings_lights_52
+  - first:
+      213: 5094529011291975577
+    second: neuti95_buildings_lights_53
+  - first:
+      213: -8152229346310529406
+    second: neuti95_buildings_lights_54
+  - first:
+      213: 4308145085098115960
+    second: neuti95_buildings_lights_55
+  - first:
+      213: 8177359890037360384
+    second: neuti95_buildings_lights_56
+  - first:
+      213: 6401654340860245018
+    second: neuti95_buildings_lights_57
+  - first:
+      213: -5088126951803304127
+    second: neuti95_buildings_lights_58
+  - first:
+      213: 5091775752412879110
+    second: neuti95_buildings_lights_59
+  - first:
+      213: 6736622196225221556
+    second: neuti95_buildings_lights_60
+  - first:
+      213: 7634313914597292711
+    second: neuti95_buildings_lights_61
+  - first:
+      213: 1513317986095967106
+    second: neuti95_buildings_lights_62
+  - first:
+      213: 4882757978658623097
+    second: neuti95_buildings_lights_63
+  - first:
+      213: -827834889410105862
+    second: neuti95_buildings_lights_64
+  - first:
+      213: -4487609358722545080
+    second: neuti95_buildings_lights_65
+  - first:
+      213: -8913079355715371065
+    second: neuti95_buildings_lights_66
+  - first:
+      213: 3245331336945929727
+    second: neuti95_buildings_lights_67
+  - first:
+      213: 6644703330276572594
+    second: neuti95_buildings_lights_68
+  - first:
+      213: -2314225977194251523
+    second: neuti95_buildings_lights_69
+  - first:
+      213: -8654999142575554680
+    second: neuti95_buildings_lights_70
+  - first:
+      213: 7817338857438042152
+    second: neuti95_buildings_lights_71
+  - first:
+      213: 4367300673663715750
+    second: neuti95_buildings_lights_72
+  - first:
+      213: 1708521263126719550
+    second: neuti95_buildings_lights_73
+  - first:
+      213: -5028208468111009805
+    second: neuti95_buildings_lights_74
+  - first:
+      213: -2597960166234034000
+    second: neuti95_buildings_lights_75
+  - first:
+      213: -722824957915592738
+    second: neuti95_buildings_lights_76
+  - first:
+      213: 5154703462939479274
+    second: neuti95_buildings_lights_77
+  - first:
+      213: -734710278512466458
+    second: neuti95_buildings_lights_78
+  - first:
+      213: 8251255534691055990
+    second: neuti95_buildings_lights_79
+  - first:
+      213: 3736813758415557957
+    second: neuti95_buildings_lights_80
+  - first:
+      213: 5026469383301310162
+    second: neuti95_buildings_lights_81
+  - first:
+      213: 9220590988994543756
+    second: neuti95_buildings_lights_82
+  - first:
+      213: -2822606639812543128
+    second: neuti95_buildings_lights_83
+  - first:
+      213: -247420764089885919
+    second: neuti95_buildings_lights_84
+  - first:
+      213: -6689824162579334530
+    second: neuti95_buildings_lights_85
+  - first:
+      213: -1316338859391411028
+    second: neuti95_buildings_lights_86
+  - first:
+      213: 8183631887214111705
+    second: neuti95_buildings_lights_87
+  - first:
+      213: 5040745296923092043
+    second: neuti95_buildings_lights_88
+  - first:
+      213: 2253815830134623327
+    second: neuti95_buildings_lights_89
+  - first:
+      213: -6767001525868688421
+    second: neuti95_buildings_lights_90
+  - first:
+      213: -7061983081504331989
+    second: neuti95_buildings_lights_91
+  - first:
+      213: -1892456185517243787
+    second: neuti95_buildings_lights_92
+  - first:
+      213: -9186558385612215048
+    second: neuti95_buildings_lights_93
+  - first:
+      213: -7635473901875025575
+    second: neuti95_buildings_lights_94
+  - first:
+      213: -3585805939957704818
+    second: neuti95_buildings_lights_95
+  - first:
+      213: 5732058265809682944
+    second: neuti95_buildings_lights_96
+  - first:
+      213: 8966543729506194160
+    second: neuti95_buildings_lights_97
+  - first:
+      213: -1882549017009013532
+    second: neuti95_buildings_lights_98
+  - first:
+      213: -2741928963145169512
+    second: neuti95_buildings_lights_99
+  - first:
+      213: 3641821506611264417
+    second: neuti95_buildings_lights_100
+  - first:
+      213: 7865995128903365174
+    second: neuti95_buildings_lights_101
+  - first:
+      213: 725277580685268660
+    second: neuti95_buildings_lights_102
+  - first:
+      213: -997735506193524839
+    second: neuti95_buildings_lights_103
+  - first:
+      213: 2382693280690349915
+    second: neuti95_buildings_lights_104
+  - first:
+      213: 6385007169920748514
+    second: neuti95_buildings_lights_105
+  - first:
+      213: 317597297938305917
+    second: neuti95_buildings_lights_106
+  - first:
+      213: -5553929482704782842
+    second: neuti95_buildings_lights_107
+  - first:
+      213: 6558445918999875308
+    second: neuti95_buildings_lights_108
+  - first:
+      213: 5471419328257007718
+    second: neuti95_buildings_lights_109
+  - first:
+      213: -3618844073008755694
+    second: neuti95_buildings_lights_110
+  - first:
+      213: 3913903874838704381
+    second: neuti95_buildings_lights_111
+  - first:
+      213: -5878182106233845710
+    second: neuti95_buildings_lights_112
+  - first:
+      213: -2181333500221583562
+    second: neuti95_buildings_lights_113
+  - first:
+      213: 6414101490555606916
+    second: neuti95_buildings_lights_114
+  - first:
+      213: 6292698540372410332
+    second: neuti95_buildings_lights_115
+  - first:
+      213: 3049560581797284538
+    second: neuti95_buildings_lights_116
+  - first:
+      213: 849177109314129681
+    second: neuti95_buildings_lights_117
+  - first:
+      213: 3016499682967394932
+    second: neuti95_buildings_lights_118
+  - first:
+      213: 2752695187592101443
+    second: neuti95_buildings_lights_119
+  - first:
+      213: 2536180466411182288
+    second: neuti95_buildings_lights_120
+  - first:
+      213: -3043984798167019179
+    second: neuti95_buildings_lights_121
+  - first:
+      213: 6398974686978288352
+    second: neuti95_buildings_lights_122
+  - first:
+      213: 3369895348837685374
+    second: neuti95_buildings_lights_123
+  - first:
+      213: -2754321235673170309
+    second: neuti95_buildings_lights_124
+  - first:
+      213: 3623627355531234536
+    second: neuti95_buildings_lights_125
+  - first:
+      213: 4944180861110209527
+    second: neuti95_buildings_lights_126
+  - first:
+      213: 1536089440587478265
+    second: neuti95_buildings_lights_127
+  - first:
+      213: 1029796782645080921
+    second: neuti95_buildings_lights_128
+  - first:
+      213: 386332576785233536
+    second: neuti95_buildings_lights_129
+  - first:
+      213: 7203641435035096834
+    second: neuti95_buildings_lights_130
+  - first:
+      213: 8472055992876532075
+    second: neuti95_buildings_lights_131
+  - first:
+      213: -1753958822239299633
+    second: neuti95_buildings_lights_132
+  - first:
+      213: -5768375907474608228
+    second: neuti95_buildings_lights_133
+  - first:
+      213: 8334853204275015594
+    second: neuti95_buildings_lights_134
+  - first:
+      213: 2525225640946897523
+    second: neuti95_buildings_lights_135
+  - first:
+      213: 3521121935489727839
+    second: neuti95_buildings_lights_136
+  - first:
+      213: 7137782108294459407
+    second: neuti95_buildings_lights_137
+  - first:
+      213: -6470806215265014331
+    second: neuti95_buildings_lights_138
+  - first:
+      213: 79682631144981454
+    second: neuti95_buildings_lights_139
+  - first:
+      213: 2140747162429807398
+    second: neuti95_buildings_lights_140
+  - first:
+      213: -6995845232141307834
+    second: neuti95_buildings_lights_141
+  - first:
+      213: 1055059468091512896
+    second: neuti95_buildings_lights_142
+  - first:
+      213: 4541776445629632965
+    second: neuti95_buildings_lights_143
+  - first:
+      213: 1399978110250853519
+    second: neuti95_buildings_lights_144
+  - first:
+      213: -3926655858298408851
+    second: neuti95_buildings_lights_145
+  - first:
+      213: -2037434826062557652
+    second: neuti95_buildings_lights_146
+  - first:
+      213: 4947189699987129767
+    second: neuti95_buildings_lights_147
+  - first:
+      213: 5934504013024229743
+    second: neuti95_buildings_lights_148
+  - first:
+      213: -7226482414917111423
+    second: neuti95_buildings_lights_149
+  - first:
+      213: 4489149821824813290
+    second: neuti95_buildings_lights_150
+  - first:
+      213: -8756459100248471848
+    second: neuti95_buildings_lights_151
+  - first:
+      213: 3486067132565845199
+    second: neuti95_buildings_lights_152
+  - first:
+      213: 3372717896034154674
+    second: neuti95_buildings_lights_153
+  - first:
+      213: 6331061190957863567
+    second: neuti95_buildings_lights_154
+  - first:
+      213: 8839578305550058823
+    second: neuti95_buildings_lights_155
+  - first:
+      213: 7073273434803433545
+    second: neuti95_buildings_lights_156
+  - first:
+      213: -1810181560246404984
+    second: neuti95_buildings_lights_157
+  - first:
+      213: 3916974555829867043
+    second: neuti95_buildings_lights_158
+  - first:
+      213: -7452568664921135953
+    second: neuti95_buildings_lights_159
+  - first:
+      213: -4308814714904527145
+    second: neuti95_buildings_lights_160
+  - first:
+      213: -6680157212596172428
+    second: neuti95_buildings_lights_161
+  - first:
+      213: -5417114443849516091
+    second: neuti95_buildings_lights_162
+  - first:
+      213: 7905373854782353955
+    second: neuti95_buildings_lights_163
+  - first:
+      213: 859639656186185273
+    second: neuti95_buildings_lights_164
+  - first:
+      213: 3178971100516339406
+    second: neuti95_buildings_lights_165
+  - first:
+      213: 7876967089915526439
+    second: neuti95_buildings_lights_166
+  - first:
+      213: 1586730518194942511
+    second: neuti95_buildings_lights_167
+  - first:
+      213: -5359220129291115287
+    second: neuti95_buildings_lights_168
+  - first:
+      213: -1915810494835321356
+    second: neuti95_buildings_lights_169
+  - first:
+      213: 1028506835337952994
+    second: neuti95_buildings_lights_170
+  - first:
+      213: -1247446774558903561
+    second: neuti95_buildings_lights_171
+  - first:
+      213: -2276000908651900458
+    second: neuti95_buildings_lights_172
+  - first:
+      213: -8647893101680588917
+    second: neuti95_buildings_lights_173
+  - first:
+      213: -5276245227226252408
+    second: neuti95_buildings_lights_174
+  - first:
+      213: -4673742384421758267
+    second: neuti95_buildings_lights_175
+  - first:
+      213: -6134267981227308725
+    second: neuti95_buildings_lights_176
+  - first:
+      213: 8074931199410903395
+    second: neuti95_buildings_lights_177
+  - first:
+      213: -910615476588181921
+    second: neuti95_buildings_lights_178
+  - first:
+      213: -5578496972106868136
+    second: neuti95_buildings_lights_179
+  - first:
+      213: 8429563948642055928
+    second: neuti95_buildings_lights_180
+  - first:
+      213: -2546904607065413093
+    second: neuti95_buildings_lights_181
+  - first:
+      213: -3097919371940320777
+    second: neuti95_buildings_lights_182
+  - first:
+      213: -5993012718675616952
+    second: neuti95_buildings_lights_183
+  - first:
+      213: 7280244224399118499
+    second: neuti95_buildings_lights_184
+  - first:
+      213: -1040728703300488980
+    second: neuti95_buildings_lights_185
+  - first:
+      213: -2246695196853408167
+    second: neuti95_buildings_lights_186
+  - first:
+      213: -5527906603408740578
+    second: neuti95_buildings_lights_187
+  - first:
+      213: -1651927451991640585
+    second: neuti95_buildings_lights_188
+  - first:
+      213: 8489204144374678355
+    second: neuti95_buildings_lights_189
+  - first:
+      213: 8432659074938869083
+    second: neuti95_buildings_lights_190
+  - first:
+      213: 8281013314268954810
+    second: neuti95_buildings_lights_191
+  - first:
+      213: 1079997328217094150
+    second: neuti95_buildings_lights_192
+  - first:
+      213: -5771690343915147342
+    second: neuti95_buildings_lights_193
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_0
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 535
+        width: 151
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a48217d1693cf70800000000000000
+      internalID: 9206367116472109685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_1
+      rect:
+        serializedVersion: 2
+        x: 841
+        y: 535
+        width: 111
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 121ac29c2562935a0800000000000000
+      internalID: -6541154846774615775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_2
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 508
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e92436f44c0fa420800000000000000
+      internalID: 2643344996617693671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_3
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 478
+        width: 14
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 273be2fa1d1491bd0800000000000000
+      internalID: -2659021736142523534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_4
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 508
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62373756d2eb1c10800000000000000
+      internalID: 2025461867647283820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_5
+      rect:
+        serializedVersion: 2
+        x: 93
+        y: 478
+        width: 14
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337bb154e33059e50800000000000000
+      internalID: 6815357177077413683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_6
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 508
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4df6a294f74fff7c0800000000000000
+      internalID: -4035237913575133228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_7
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 478
+        width: 14
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5832c70b2cc830040800000000000000
+      internalID: 4612685211169989509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_8
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 509
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca0536b91002c88b0800000000000000
+      internalID: -5148705082717286228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_9
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 498
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a63a0a686374ac2c0800000000000000
+      internalID: -4410634585543498902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_10
+      rect:
+        serializedVersion: 2
+        x: 612
+        y: 509
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aabe63adc9662d50800000000000000
+      internalID: 6712168626573458085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_11
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 509
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1a969485e6ca630800000000000000
+      internalID: 3939645099510178229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_12
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 498
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3106dc7d666dfc00800000000000000
+      internalID: 936016917994799422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_13
+      rect:
+        serializedVersion: 2
+        x: 627
+        y: 509
+        width: 14
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a0b1720abbdefd0800000000000000
+      internalID: -2310984737245951380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_14
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 498
+        width: 23
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09fc92c529090770800000000000000
+      internalID: 8577397023087327499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_15
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 509
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfe1c661fd912b5d0800000000000000
+      internalID: -3048345551831818499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_16
+      rect:
+        serializedVersion: 2
+        x: 647
+        y: 509
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd8aff56db7f5c40800000000000000
+      internalID: 5503253430333509069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_17
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 498
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f3d8d61c9b445580800000000000000
+      internalID: -8839357034851150862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_18
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 509
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 961c3bca1ed2eb450800000000000000
+      internalID: 6106368592049324393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_19
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 509
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fbacd9f88a35f5a0800000000000000
+      internalID: -6488215328175379467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_20
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 509
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48f2dcf1e55221980800000000000000
+      internalID: -8569746054741938300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_21
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 509
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 219b37c6070290170800000000000000
+      internalID: 8145077068304202002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_22
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 498
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb0542a74e1ed120800000000000000
+      internalID: 2440421341095332790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_23
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 504
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e329ad60a0b793db0800000000000000
+      internalID: -4811679443873787330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_24
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 504
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a9cf3c5fd982fef0800000000000000
+      internalID: -75846651293480541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_25
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 509
+        width: 22
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5f82f11a42075ce0800000000000000
+      internalID: -1416661040632787107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_26
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 487
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0713ed6741ec610a0800000000000000
+      internalID: -6911109990864506512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_27
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 497
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53026887cd8e7ab50800000000000000
+      internalID: 6604503412174626869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_28
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 497
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4817b06ff454fff00800000000000000
+      internalID: 1152716239362814340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_29
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 476
+        width: 20
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2933e2de9336b100800000000000000
+      internalID: 123342797035223338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_30
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 476
+        width: 20
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dd7f480e589b46c0800000000000000
+      internalID: -4158062301312746031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_31
+      rect:
+        serializedVersion: 2
+        x: 923
+        y: 497
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a44f07392d68b10800000000000000
+      internalID: 1983504216600365611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_32
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 497
+        width: 23
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44e8a244115f7e210800000000000000
+      internalID: 1362326866809753156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_33
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 493
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48254472985e76d70800000000000000
+      internalID: 9036443554574258820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_34
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 470
+        width: 12
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 899a3cb9d08843d20800000000000000
+      internalID: 3257378022524955032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_35
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 493
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43e82630cac21cb70800000000000000
+      internalID: 8917457854473080372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_36
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 470
+        width: 12
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4082cb295a5846cb0800000000000000
+      internalID: -4871621950730131452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_37
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 493
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bcb42dfcb25639c0800000000000000
+      internalID: -3947877051689288523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_38
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 470
+        width: 12
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd781fc0876cb0bc0800000000000000
+      internalID: -3815738040350832673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_39
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 493
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e010b0e6da92e9e0800000000000000
+      internalID: -1593541070452420383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_40
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 470
+        width: 12
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b693bb7352dfd4340800000000000000
+      internalID: 4849810710038526315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_41
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 493
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe433d9467ccba140800000000000000
+      internalID: 4732100641899623663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_42
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 470
+        width: 12
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c2ceb9fa655f8870800000000000000
+      internalID: 8687256124165898949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_43
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 493
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b48c7d52b7a5cf6e0800000000000000
+      internalID: -1802466265892665269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_44
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 470
+        width: 12
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58f3c33f5dc233c0800000000000000
+      internalID: -4381213678704002978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_45
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 487
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf602e051f18abb0800000000000000
+      internalID: -4924652017237856333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_46
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 487
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf022b062264fcb70800000000000000
+      internalID: 8921426500309360891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_47
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 487
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d7d08a9b4e972480800000000000000
+      internalID: -8923990089059477543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_48
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 487
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3573ef62942c5ea0800000000000000
+      internalID: -5882786801891707590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_49
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 487
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49af643ba1507bc70800000000000000
+      internalID: 8986657193676176020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_50
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 482
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7b5820058ed963e0800000000000000
+      internalID: -2059870691730629762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_51
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 482
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482c9035b9c3c01c0800000000000000
+      internalID: -4536184086858186108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_52
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 472
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3b30cc5591acfd0800000000000000
+      internalID: -2321014801670360084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_53
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 472
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99feaffc42763b640800000000000000
+      internalID: 5094529011291975577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_54
+      rect:
+        serializedVersion: 2
+        x: 618
+        y: 472
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e55a51a967dde80800000000000000
+      internalID: -8152229346310529406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_55
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 472
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8734e1e112b99cb30800000000000000
+      internalID: 4308145085098115960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_56
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 472
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00744369e71db7170800000000000000
+      internalID: 8177359890037360384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_57
+      rect:
+        serializedVersion: 2
+        x: 687
+        y: 472
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14ffc1a4be37d850800000000000000
+      internalID: 6401654340860245018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_58
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 437
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1474ca1de775369b0800000000000000
+      internalID: -5088126951803304127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_59
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 407
+        width: 14
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6095486c11f99a640800000000000000
+      internalID: 5091775752412879110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_60
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 437
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b32400023a4d7d50800000000000000
+      internalID: 6736622196225221556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_61
+      rect:
+        serializedVersion: 2
+        x: 468
+        y: 407
+        width: 14
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aab4679e0882f960800000000000000
+      internalID: 7634313914597292711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_62
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 407
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28ba571c0b2600510800000000000000
+      internalID: 1513317986095967106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_63
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 437
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ec62af28a03c340800000000000000
+      internalID: 4882757978658623097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_64
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 390
+        width: 19
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afd290cdd80f284f0800000000000000
+      internalID: -827834889410105862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_65
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 390
+        width: 19
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84acf9a801fc8b1c0800000000000000
+      internalID: -4487609358722545080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_66
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 390
+        width: 19
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cfb7bbac816e4480800000000000000
+      internalID: -8913079355715371065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_67
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 390
+        width: 19
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd0b1d08abb90d20800000000000000
+      internalID: 3245331336945929727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_68
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 279
+        width: 104
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bd7df6497ab63c50800000000000000
+      internalID: 6644703330276572594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_69
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 279
+        width: 111
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfafa5b2cb732efd0800000000000000
+      internalID: -2314225977194251523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_70
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 228
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88f397fc22443e780800000000000000
+      internalID: -8654999142575554680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_71
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 245
+        width: 25
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828d376d544cc7c60800000000000000
+      internalID: 7817338857438042152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_72
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 248
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a9cc01e2d4cb9c30800000000000000
+      internalID: 4367300673663715750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_73
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 248
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3caed36903e5b710800000000000000
+      internalID: 1708521263126719550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_74
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 228
+        width: 22
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f7d1a1f907383ab0800000000000000
+      internalID: -5028208468111009805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_75
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 245
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0710f4ef032fbd0800000000000000
+      internalID: -2597960166234034000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_76
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 253
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed787acc78208f5f0800000000000000
+      internalID: -722824957915592738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_77
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 242
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeccbfe1d7f298740800000000000000
+      internalID: 5154703462939479274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_78
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 253
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e5af64f4e8cdc5f0800000000000000
+      internalID: -734710278512466458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_79
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 248
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6797c381139528270800000000000000
+      internalID: 8251255534691055990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_80
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 248
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 545d6269054dbd330800000000000000
+      internalID: 3736813758415557957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_81
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 253
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d62d02d54b91c540800000000000000
+      internalID: 5026469383301310162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_82
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 242
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c800036d6ae16ff70800000000000000
+      internalID: 9220590988994543756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_83
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 253
+        width: 16
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d7055473614d8d0800000000000000
+      internalID: -2822606639812543128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_84
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 242
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12bdd5e302cf09cf0800000000000000
+      internalID: -247420764089885919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_85
+      rect:
+        serializedVersion: 2
+        x: 307
+        y: 253
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a32ab4e58f823a0800000000000000
+      internalID: -6689824162579334530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_86
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 253
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac9ee918cc6bbde0800000000000000
+      internalID: -1316338859391411028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_87
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 253
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dbe4f9b7d9129170800000000000000
+      internalID: 8183631887214111705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_88
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 242
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b44625af32354f540800000000000000
+      internalID: 5040745296923092043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_89
+      rect:
+        serializedVersion: 2
+        x: 337
+        y: 253
+        width: 15
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5c83586e89274f10800000000000000
+      internalID: 2253815830134623327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_90
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 253
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdb021027f7c612a0800000000000000
+      internalID: -6767001525868688421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_91
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 242
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b27ad19adcbcefd90800000000000000
+      internalID: -7061983081504331989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_92
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 228
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 572014d3025acb5e0800000000000000
+      internalID: -1892456185517243787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_93
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 226
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fca23d12d9c28080800000000000000
+      internalID: -9186558385612215048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_94
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 226
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95929f2d0f8590690800000000000000
+      internalID: -7635473901875025575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_95
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 228
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e87d55bfe78ac3ec0800000000000000
+      internalID: -3585805939957704818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_96
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 231
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0028d6d7f9c5c8f40800000000000000
+      internalID: 5732058265809682944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_97
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 216
+        width: 13
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f21934e3009f6c70800000000000000
+      internalID: 8966543729506194160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_98
+      rect:
+        serializedVersion: 2
+        x: 233
+        y: 226
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ecbae8a4a7dfd5e0800000000000000
+      internalID: -1882549017009013532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_99
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 226
+        width: 20
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8958068a226b2f9d0800000000000000
+      internalID: -2741928963145169512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_100
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 231
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ab31f47d595a8230800000000000000
+      internalID: 3641821506611264417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_101
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 216
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 632fc37d4e0a92d60800000000000000
+      internalID: 7865995128903365174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_102
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 231
+        width: 23
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b6dc40fd14b01a00800000000000000
+      internalID: 725277580685268660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_103
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 216
+        width: 23
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9975a85e7d45722f0800000000000000
+      internalID: -997735506193524839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_104
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 216
+        width: 33
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b57224c2ae6011120800000000000000
+      internalID: 2382693280690349915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_105
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 231
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ebc27b113a1c9850800000000000000
+      internalID: 6385007169920748514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_106
+      rect:
+        serializedVersion: 2
+        x: 329
+        y: 220
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d739c3d4f05586400800000000000000
+      internalID: 317597297938305917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_107
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 70
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60affcbbf8a7ce2b0800000000000000
+      internalID: -5553929482704782842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_108
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 70
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cee0990b0d7440b50800000000000000
+      internalID: 6558445918999875308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_109
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 70
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66027f5e3e26eeb40800000000000000
+      internalID: 5471419328257007718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_110
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 70
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21c09c23d7847cdc0800000000000000
+      internalID: -3618844073008755694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_111
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 57
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df039c066daf05630800000000000000
+      internalID: 3913903874838704381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_112
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 53
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 238cfd0b4808c6ea0800000000000000
+      internalID: -5878182106233845710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_113
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 53
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63f02ae1db85ab1e0800000000000000
+      internalID: -2181333500221583562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_114
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 53
+        width: 13
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 487ded18257730950800000000000000
+      internalID: 6414101490555606916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_115
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 74
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf34897bf7245750800000000000000
+      internalID: 6292698540372410332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_116
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 49
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba8f0f1137325a20800000000000000
+      internalID: 3049560581797284538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_117
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 74
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11fcf00f412e8cb00800000000000000
+      internalID: 849177109314129681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_118
+      rect:
+        serializedVersion: 2
+        x: 326
+        y: 49
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a9954ca72ccd920800000000000000
+      internalID: 3016499682967394932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_119
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 74
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34eba5f40b9833620800000000000000
+      internalID: 2752695187592101443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_120
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 49
+        width: 6
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d819ba62b2523320800000000000000
+      internalID: 2536180466411182288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_121
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 74
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 551d09b24f791c5d0800000000000000
+      internalID: -3043984798167019179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_122
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 49
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eaae081399bdc850800000000000000
+      internalID: 6398974686978288352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_123
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 74
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7816bd17f544ce20800000000000000
+      internalID: 3369895348837685374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_124
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 49
+        width: 6
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7eb26edd6fa6c9d0800000000000000
+      internalID: -2754321235673170309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_125
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 59
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ecc3dc81e5b94230800000000000000
+      internalID: 3623627355531234536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_126
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 59
+        width: 16
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb42cb3c424d9440800000000000000
+      internalID: 4944180861110209527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_127
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 74
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f4f1792539415510800000000000000
+      internalID: 1536089440587478265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_128
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 49
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 953766cb7b29a4e00800000000000000
+      internalID: 1029796782645080921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_129
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 74
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 086f1748e678c5500800000000000000
+      internalID: 386332576785233536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_130
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 49
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2075d88f7b978f360800000000000000
+      internalID: 7203641435035096834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_131
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 74
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6100a4e90ac29570800000000000000
+      internalID: 8472055992876532075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_132
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 49
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc793c97ebfa8a7e0800000000000000
+      internalID: -1753958822239299633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_133
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 74
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9fed00acac92ffa0800000000000000
+      internalID: -5768375907474608228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_134
+      rect:
+        serializedVersion: 2
+        x: 561
+        y: 49
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aafa6df44d85ba370800000000000000
+      internalID: 8334853204275015594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_135
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 74
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 372195a57576b0320800000000000000
+      internalID: 2525225640946897523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_136
+      rect:
+        serializedVersion: 2
+        x: 568
+        y: 49
+        width: 9
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5d73bf9eb98dd030800000000000000
+      internalID: 3521121935489727839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_137
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 74
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00b709820f7e0360800000000000000
+      internalID: 7137782108294459407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_138
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 63
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd2db0f7041336a0800000000000000
+      internalID: -6470806215265014331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_139
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 74
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec34a2c4ee61b1100800000000000000
+      internalID: 79682631144981454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_140
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 63
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62bdd8ab33675bd10800000000000000
+      internalID: 2140747162429807398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_141
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 74
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6407b92b3d3c9ee90800000000000000
+      internalID: -6995845232141307834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_142
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 63
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048d18c0ff254ae00800000000000000
+      internalID: 1055059468091512896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_143
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 74
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c19dfa2d91a70f30800000000000000
+      internalID: 4541776445629632965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_144
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 63
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8423d28ca8bd6310800000000000000
+      internalID: 1399978110250853519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_145
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 74
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d60baea1d47b189c0800000000000000
+      internalID: -3926655858298408851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_146
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 63
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2e088b02d399b3e0800000000000000
+      internalID: -2037434826062557652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_147
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 74
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a5443022d2f7a440800000000000000
+      internalID: 4947189699987129767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_148
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 63
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f69707e15f79b5250800000000000000
+      internalID: 5934504013024229743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_149
+      rect:
+        serializedVersion: 2
+        x: 827
+        y: 65
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181324bf78066bb90800000000000000
+      internalID: -7226482414917111423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_150
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 65
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae840697af9ac4e30800000000000000
+      internalID: 4489149821824813290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_151
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 74
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d6047f87deca7680800000000000000
+      internalID: -8756459100248471848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_152
+      rect:
+        serializedVersion: 2
+        x: 839
+        y: 65
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc470cb469ff06030800000000000000
+      internalID: 3486067132565845199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_153
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 74
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8f7b89e0d4ece20800000000000000
+      internalID: 3372717896034154674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_154
+      rect:
+        serializedVersion: 2
+        x: 851
+        y: 65
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f821e4a1c927cd750800000000000000
+      internalID: 6331061190957863567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_155
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 52
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7458f8282ad7caa70800000000000000
+      internalID: 8839578305550058823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_156
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 52
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9407aa096b0592260800000000000000
+      internalID: 7073273434803433545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_157
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 52
+        width: 8
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 888fc823671f0e6e0800000000000000
+      internalID: -1810181560246404984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_158
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 52
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3229b720b93eb5630800000000000000
+      internalID: 3916974555829867043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_159
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 57
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa42b2fd848239890800000000000000
+      internalID: -7452568664921135953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_160
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 53
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7deb32b88d30434c0800000000000000
+      internalID: -4308814714904527145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_161
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 63
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479017b78605b43a0800000000000000
+      internalID: -6680157212596172428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_162
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 53
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb36ba4d1b82d4b0800000000000000
+      internalID: -5417114443849516091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_163
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 53
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32276fee2a785bd60800000000000000
+      internalID: 7905373854782353955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_164
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 63
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93601d576bd0eeb00800000000000000
+      internalID: 859639656186185273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_165
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 53
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ece428d7f59fd1c20800000000000000
+      internalID: 3178971100516339406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_166
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 53
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d7bd595db905d60800000000000000
+      internalID: 7876967089915526439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_167
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 63
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f22f74bdff2350610800000000000000
+      internalID: 1586730518194942511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_168
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 53
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e4ea70dfa930a5b0800000000000000
+      internalID: -5359220129291115287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_169
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 53
+        width: 8
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f5106e518ca965e0800000000000000
+      internalID: -1915810494835321356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_170
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 63
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee3169748df54e00800000000000000
+      internalID: 1028506835337952994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_171
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 53
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2b53e84cd20bee0800000000000000
+      internalID: -1247446774558903561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_172
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 57
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1565b7b350a60e0800000000000000
+      internalID: -2276000908651900458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_173
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 57
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8707c2ea038cf780800000000000000
+      internalID: -8647893101680588917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_174
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 49
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b345babe207c6b0800000000000000
+      internalID: -5276245227226252408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_175
+      rect:
+        serializedVersion: 2
+        x: 766
+        y: 49
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ca9adc5018832fb0800000000000000
+      internalID: -4673742384421758267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_176
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 49
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b49c4e595c3bedaa0800000000000000
+      internalID: -6134267981227308725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_177
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 49
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3691b9e942bef0070800000000000000
+      internalID: 8074931199410903395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_178
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 49
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f560df67c08dc53f0800000000000000
+      internalID: -910615476588181921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_179
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 49
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a5afc5f823592b0800000000000000
+      internalID: -5578496972106868136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_180
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 51
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6bf32efb3dbf470800000000000000
+      internalID: 8429563948642055928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_181
+      rect:
+        serializedVersion: 2
+        x: 838
+        y: 51
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1a6f0301c397acd0800000000000000
+      internalID: -2546904607065413093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_182
+      rect:
+        serializedVersion: 2
+        x: 849
+        y: 51
+        width: 6
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f922b4aebaf105d0800000000000000
+      internalID: -3097919371940320777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_183
+      rect:
+        serializedVersion: 2
+        x: 854
+        y: 51
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b11f84faa84dca0800000000000000
+      internalID: -5993012718675616952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_184
+      rect:
+        serializedVersion: 2
+        x: 489
+        y: 45
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a01669bc8f980560800000000000000
+      internalID: 7280244224399118499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_185
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 45
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce0b83422c69e81f0800000000000000
+      internalID: -1040728703300488980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_186
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 45
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95ee9f83f9222d0e0800000000000000
+      internalID: -2246695196853408167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_187
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 45
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1f29487b3ee843b0800000000000000
+      internalID: -5527906603408740578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_188
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 45
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f572551cbc2319e0800000000000000
+      internalID: -1651927451991640585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_189
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 45
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3530a3b0136bfc570800000000000000
+      internalID: 8489204144374678355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_190
+      rect:
+        serializedVersion: 2
+        x: 616
+        y: 45
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5594b120c2d60570800000000000000
+      internalID: 8432659074938869083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_191
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 45
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab008411cb11ce270800000000000000
+      internalID: 8281013314268954810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_192
+      rect:
+        serializedVersion: 2
+        x: 706
+        y: 51
+        width: 18
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60830c219dbecfe00800000000000000
+      internalID: 1079997328217094150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_buildings_lights_193
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 51
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bfa2614636d6efa0800000000000000
+      internalID: -5771690343915147342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neuti95_buildings_lights_0: 9206367116472109685
+      neuti95_buildings_lights_1: -6541154846774615775
+      neuti95_buildings_lights_10: 6712168626573458085
+      neuti95_buildings_lights_100: 3641821506611264417
+      neuti95_buildings_lights_101: 7865995128903365174
+      neuti95_buildings_lights_102: 725277580685268660
+      neuti95_buildings_lights_103: -997735506193524839
+      neuti95_buildings_lights_104: 2382693280690349915
+      neuti95_buildings_lights_105: 6385007169920748514
+      neuti95_buildings_lights_106: 317597297938305917
+      neuti95_buildings_lights_107: -5553929482704782842
+      neuti95_buildings_lights_108: 6558445918999875308
+      neuti95_buildings_lights_109: 5471419328257007718
+      neuti95_buildings_lights_11: 3939645099510178229
+      neuti95_buildings_lights_110: -3618844073008755694
+      neuti95_buildings_lights_111: 3913903874838704381
+      neuti95_buildings_lights_112: -5878182106233845710
+      neuti95_buildings_lights_113: -2181333500221583562
+      neuti95_buildings_lights_114: 6414101490555606916
+      neuti95_buildings_lights_115: 6292698540372410332
+      neuti95_buildings_lights_116: 3049560581797284538
+      neuti95_buildings_lights_117: 849177109314129681
+      neuti95_buildings_lights_118: 3016499682967394932
+      neuti95_buildings_lights_119: 2752695187592101443
+      neuti95_buildings_lights_12: 936016917994799422
+      neuti95_buildings_lights_120: 2536180466411182288
+      neuti95_buildings_lights_121: -3043984798167019179
+      neuti95_buildings_lights_122: 6398974686978288352
+      neuti95_buildings_lights_123: 3369895348837685374
+      neuti95_buildings_lights_124: -2754321235673170309
+      neuti95_buildings_lights_125: 3623627355531234536
+      neuti95_buildings_lights_126: 4944180861110209527
+      neuti95_buildings_lights_127: 1536089440587478265
+      neuti95_buildings_lights_128: 1029796782645080921
+      neuti95_buildings_lights_129: 386332576785233536
+      neuti95_buildings_lights_13: -2310984737245951380
+      neuti95_buildings_lights_130: 7203641435035096834
+      neuti95_buildings_lights_131: 8472055992876532075
+      neuti95_buildings_lights_132: -1753958822239299633
+      neuti95_buildings_lights_133: -5768375907474608228
+      neuti95_buildings_lights_134: 8334853204275015594
+      neuti95_buildings_lights_135: 2525225640946897523
+      neuti95_buildings_lights_136: 3521121935489727839
+      neuti95_buildings_lights_137: 7137782108294459407
+      neuti95_buildings_lights_138: -6470806215265014331
+      neuti95_buildings_lights_139: 79682631144981454
+      neuti95_buildings_lights_14: 8577397023087327499
+      neuti95_buildings_lights_140: 2140747162429807398
+      neuti95_buildings_lights_141: -6995845232141307834
+      neuti95_buildings_lights_142: 1055059468091512896
+      neuti95_buildings_lights_143: 4541776445629632965
+      neuti95_buildings_lights_144: 1399978110250853519
+      neuti95_buildings_lights_145: -3926655858298408851
+      neuti95_buildings_lights_146: -2037434826062557652
+      neuti95_buildings_lights_147: 4947189699987129767
+      neuti95_buildings_lights_148: 5934504013024229743
+      neuti95_buildings_lights_149: -7226482414917111423
+      neuti95_buildings_lights_15: -3048345551831818499
+      neuti95_buildings_lights_150: 4489149821824813290
+      neuti95_buildings_lights_151: -8756459100248471848
+      neuti95_buildings_lights_152: 3486067132565845199
+      neuti95_buildings_lights_153: 3372717896034154674
+      neuti95_buildings_lights_154: 6331061190957863567
+      neuti95_buildings_lights_155: 8839578305550058823
+      neuti95_buildings_lights_156: 7073273434803433545
+      neuti95_buildings_lights_157: -1810181560246404984
+      neuti95_buildings_lights_158: 3916974555829867043
+      neuti95_buildings_lights_159: -7452568664921135953
+      neuti95_buildings_lights_16: 5503253430333509069
+      neuti95_buildings_lights_160: -4308814714904527145
+      neuti95_buildings_lights_161: -6680157212596172428
+      neuti95_buildings_lights_162: -5417114443849516091
+      neuti95_buildings_lights_163: 7905373854782353955
+      neuti95_buildings_lights_164: 859639656186185273
+      neuti95_buildings_lights_165: 3178971100516339406
+      neuti95_buildings_lights_166: 7876967089915526439
+      neuti95_buildings_lights_167: 1586730518194942511
+      neuti95_buildings_lights_168: -5359220129291115287
+      neuti95_buildings_lights_169: -1915810494835321356
+      neuti95_buildings_lights_17: -8839357034851150862
+      neuti95_buildings_lights_170: 1028506835337952994
+      neuti95_buildings_lights_171: -1247446774558903561
+      neuti95_buildings_lights_172: -2276000908651900458
+      neuti95_buildings_lights_173: -8647893101680588917
+      neuti95_buildings_lights_174: -5276245227226252408
+      neuti95_buildings_lights_175: -4673742384421758267
+      neuti95_buildings_lights_176: -6134267981227308725
+      neuti95_buildings_lights_177: 8074931199410903395
+      neuti95_buildings_lights_178: -910615476588181921
+      neuti95_buildings_lights_179: -5578496972106868136
+      neuti95_buildings_lights_18: 6106368592049324393
+      neuti95_buildings_lights_180: 8429563948642055928
+      neuti95_buildings_lights_181: -2546904607065413093
+      neuti95_buildings_lights_182: -3097919371940320777
+      neuti95_buildings_lights_183: -5993012718675616952
+      neuti95_buildings_lights_184: 7280244224399118499
+      neuti95_buildings_lights_185: -1040728703300488980
+      neuti95_buildings_lights_186: -2246695196853408167
+      neuti95_buildings_lights_187: -5527906603408740578
+      neuti95_buildings_lights_188: -1651927451991640585
+      neuti95_buildings_lights_189: 8489204144374678355
+      neuti95_buildings_lights_19: -6488215328175379467
+      neuti95_buildings_lights_190: 8432659074938869083
+      neuti95_buildings_lights_191: 8281013314268954810
+      neuti95_buildings_lights_192: 1079997328217094150
+      neuti95_buildings_lights_193: -5771690343915147342
+      neuti95_buildings_lights_2: 2643344996617693671
+      neuti95_buildings_lights_20: -8569746054741938300
+      neuti95_buildings_lights_21: 8145077068304202002
+      neuti95_buildings_lights_22: 2440421341095332790
+      neuti95_buildings_lights_23: -4811679443873787330
+      neuti95_buildings_lights_24: -75846651293480541
+      neuti95_buildings_lights_25: -1416661040632787107
+      neuti95_buildings_lights_26: -6911109990864506512
+      neuti95_buildings_lights_27: 6604503412174626869
+      neuti95_buildings_lights_28: 1152716239362814340
+      neuti95_buildings_lights_29: 123342797035223338
+      neuti95_buildings_lights_3: -2659021736142523534
+      neuti95_buildings_lights_30: -4158062301312746031
+      neuti95_buildings_lights_31: 1983504216600365611
+      neuti95_buildings_lights_32: 1362326866809753156
+      neuti95_buildings_lights_33: 9036443554574258820
+      neuti95_buildings_lights_34: 3257378022524955032
+      neuti95_buildings_lights_35: 8917457854473080372
+      neuti95_buildings_lights_36: -4871621950730131452
+      neuti95_buildings_lights_37: -3947877051689288523
+      neuti95_buildings_lights_38: -3815738040350832673
+      neuti95_buildings_lights_39: -1593541070452420383
+      neuti95_buildings_lights_4: 2025461867647283820
+      neuti95_buildings_lights_40: 4849810710038526315
+      neuti95_buildings_lights_41: 4732100641899623663
+      neuti95_buildings_lights_42: 8687256124165898949
+      neuti95_buildings_lights_43: -1802466265892665269
+      neuti95_buildings_lights_44: -4381213678704002978
+      neuti95_buildings_lights_45: -4924652017237856333
+      neuti95_buildings_lights_46: 8921426500309360891
+      neuti95_buildings_lights_47: -8923990089059477543
+      neuti95_buildings_lights_48: -5882786801891707590
+      neuti95_buildings_lights_49: 8986657193676176020
+      neuti95_buildings_lights_5: 6815357177077413683
+      neuti95_buildings_lights_50: -2059870691730629762
+      neuti95_buildings_lights_51: -4536184086858186108
+      neuti95_buildings_lights_52: -2321014801670360084
+      neuti95_buildings_lights_53: 5094529011291975577
+      neuti95_buildings_lights_54: -8152229346310529406
+      neuti95_buildings_lights_55: 4308145085098115960
+      neuti95_buildings_lights_56: 8177359890037360384
+      neuti95_buildings_lights_57: 6401654340860245018
+      neuti95_buildings_lights_58: -5088126951803304127
+      neuti95_buildings_lights_59: 5091775752412879110
+      neuti95_buildings_lights_6: -4035237913575133228
+      neuti95_buildings_lights_60: 6736622196225221556
+      neuti95_buildings_lights_61: 7634313914597292711
+      neuti95_buildings_lights_62: 1513317986095967106
+      neuti95_buildings_lights_63: 4882757978658623097
+      neuti95_buildings_lights_64: -827834889410105862
+      neuti95_buildings_lights_65: -4487609358722545080
+      neuti95_buildings_lights_66: -8913079355715371065
+      neuti95_buildings_lights_67: 3245331336945929727
+      neuti95_buildings_lights_68: 6644703330276572594
+      neuti95_buildings_lights_69: -2314225977194251523
+      neuti95_buildings_lights_7: 4612685211169989509
+      neuti95_buildings_lights_70: -8654999142575554680
+      neuti95_buildings_lights_71: 7817338857438042152
+      neuti95_buildings_lights_72: 4367300673663715750
+      neuti95_buildings_lights_73: 1708521263126719550
+      neuti95_buildings_lights_74: -5028208468111009805
+      neuti95_buildings_lights_75: -2597960166234034000
+      neuti95_buildings_lights_76: -722824957915592738
+      neuti95_buildings_lights_77: 5154703462939479274
+      neuti95_buildings_lights_78: -734710278512466458
+      neuti95_buildings_lights_79: 8251255534691055990
+      neuti95_buildings_lights_8: -5148705082717286228
+      neuti95_buildings_lights_80: 3736813758415557957
+      neuti95_buildings_lights_81: 5026469383301310162
+      neuti95_buildings_lights_82: 9220590988994543756
+      neuti95_buildings_lights_83: -2822606639812543128
+      neuti95_buildings_lights_84: -247420764089885919
+      neuti95_buildings_lights_85: -6689824162579334530
+      neuti95_buildings_lights_86: -1316338859391411028
+      neuti95_buildings_lights_87: 8183631887214111705
+      neuti95_buildings_lights_88: 5040745296923092043
+      neuti95_buildings_lights_89: 2253815830134623327
+      neuti95_buildings_lights_9: -4410634585543498902
+      neuti95_buildings_lights_90: -6767001525868688421
+      neuti95_buildings_lights_91: -7061983081504331989
+      neuti95_buildings_lights_92: -1892456185517243787
+      neuti95_buildings_lights_93: -9186558385612215048
+      neuti95_buildings_lights_94: -7635473901875025575
+      neuti95_buildings_lights_95: -3585805939957704818
+      neuti95_buildings_lights_96: 5732058265809682944
+      neuti95_buildings_lights_97: 8966543729506194160
+      neuti95_buildings_lights_98: -1882549017009013532
+      neuti95_buildings_lights_99: -2741928963145169512
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

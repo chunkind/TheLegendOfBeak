@@ -1,0 +1,3887 @@
+fileFormatVersion: 2
+guid: e0842bcea7841344d9a10218e83b138c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7369051871843590121
+    second: school_people_0
+  - first:
+      213: -30435820986912759
+    second: school_people_1
+  - first:
+      213: 4997970998924013216
+    second: school_people_2
+  - first:
+      213: 7173892775530683910
+    second: school_people_3
+  - first:
+      213: -6573032100295719414
+    second: school_people_4
+  - first:
+      213: -1540914994197376155
+    second: school_people_5
+  - first:
+      213: -5361043934915014674
+    second: school_people_6
+  - first:
+      213: 5247508152369242768
+    second: school_people_7
+  - first:
+      213: -6904288224657929221
+    second: school_people_8
+  - first:
+      213: -1675851713811281757
+    second: school_people_9
+  - first:
+      213: 2906095403659569758
+    second: school_people_10
+  - first:
+      213: -605336837398510577
+    second: school_people_11
+  - first:
+      213: 4737332970623964409
+    second: school_people_12
+  - first:
+      213: 4366943880501668877
+    second: school_people_13
+  - first:
+      213: 4664248236485186929
+    second: school_people_14
+  - first:
+      213: -2755025824606762413
+    second: school_people_15
+  - first:
+      213: 7788201632560656334
+    second: school_people_16
+  - first:
+      213: 3931021910226130029
+    second: school_people_17
+  - first:
+      213: -301893577522253026
+    second: school_people_18
+  - first:
+      213: 2935685493415858616
+    second: school_people_19
+  - first:
+      213: 518461559669878362
+    second: school_people_20
+  - first:
+      213: 8700850767147170974
+    second: school_people_21
+  - first:
+      213: -7657113756278825894
+    second: school_people_22
+  - first:
+      213: 6416519272262305097
+    second: school_people_23
+  - first:
+      213: 7297342881637594671
+    second: school_people_24
+  - first:
+      213: 8097003695591719704
+    second: school_people_25
+  - first:
+      213: 3221260687588992105
+    second: school_people_26
+  - first:
+      213: 1056566644185142196
+    second: school_people_27
+  - first:
+      213: -1721165122613161181
+    second: school_people_28
+  - first:
+      213: -1369393777930145053
+    second: school_people_29
+  - first:
+      213: 2977003719600462949
+    second: school_people_30
+  - first:
+      213: 7122379564005926860
+    second: school_people_31
+  - first:
+      213: 8388122558875745510
+    second: school_people_32
+  - first:
+      213: -8843375937646427009
+    second: school_people_33
+  - first:
+      213: -8807327339546917907
+    second: school_people_34
+  - first:
+      213: -6184661257119150976
+    second: school_people_35
+  - first:
+      213: 4062921267821032890
+    second: school_people_36
+  - first:
+      213: -1003738954764964607
+    second: school_people_37
+  - first:
+      213: -1181991453872190059
+    second: school_people_38
+  - first:
+      213: -8403366303219142081
+    second: school_people_39
+  - first:
+      213: 6009209871836126676
+    second: school_people_40
+  - first:
+      213: -1705482716921015150
+    second: school_people_41
+  - first:
+      213: -9207919238786859822
+    second: school_people_42
+  - first:
+      213: 3306617005519903893
+    second: school_people_43
+  - first:
+      213: 8314016199340005181
+    second: school_people_44
+  - first:
+      213: 3851762721599957796
+    second: school_people_45
+  - first:
+      213: 7251786235303197274
+    second: school_people_46
+  - first:
+      213: -2838071486092241104
+    second: school_people_47
+  - first:
+      213: 3912706717816447253
+    second: school_people_48
+  - first:
+      213: -5395593156106967390
+    second: school_people_49
+  - first:
+      213: -781657754423543695
+    second: school_people_50
+  - first:
+      213: 554405241708601579
+    second: school_people_51
+  - first:
+      213: 2653609492127348623
+    second: school_people_52
+  - first:
+      213: 6231962575058078139
+    second: school_people_53
+  - first:
+      213: 5956351776877052403
+    second: school_people_54
+  - first:
+      213: -3013290755525339669
+    second: school_people_55
+  - first:
+      213: 1492119729328527460
+    second: school_people_56
+  - first:
+      213: -9177251671709241416
+    second: school_people_57
+  - first:
+      213: -965831166795018192
+    second: school_people_58
+  - first:
+      213: 6433559368486018310
+    second: school_people_59
+  - first:
+      213: -5369177584178512185
+    second: school_people_60
+  - first:
+      213: -6354015050475627854
+    second: school_people_61
+  - first:
+      213: 3111194513635754895
+    second: school_people_62
+  - first:
+      213: 1482494728612077383
+    second: school_people_63
+  - first:
+      213: 8584225460975255964
+    second: school_people_64
+  - first:
+      213: 8858555538997820091
+    second: school_people_65
+  - first:
+      213: 1196383078627567030
+    second: school_people_66
+  - first:
+      213: 6009033721686481402
+    second: school_people_67
+  - first:
+      213: -4069263198133904500
+    second: school_people_68
+  - first:
+      213: 1538864029703607029
+    second: school_people_69
+  - first:
+      213: -7877359820446741829
+    second: school_people_70
+  - first:
+      213: -856043817994103797
+    second: school_people_71
+  - first:
+      213: -3470013926736813269
+    second: school_people_72
+  - first:
+      213: 2008665996514093888
+    second: school_people_73
+  - first:
+      213: 2269582984195574712
+    second: school_people_74
+  - first:
+      213: -2249986626606651305
+    second: school_people_75
+  - first:
+      213: -1207142292410611094
+    second: school_people_76
+  - first:
+      213: 5910216320112656417
+    second: school_people_77
+  - first:
+      213: 8915583093506518396
+    second: school_people_78
+  - first:
+      213: 4389139129421857302
+    second: school_people_79
+  - first:
+      213: 8173701142636430689
+    second: school_people_80
+  - first:
+      213: -9199918995828467233
+    second: school_people_81
+  - first:
+      213: 1801425467772983964
+    second: school_people_82
+  - first:
+      213: -1387125134696776914
+    second: school_people_83
+  - first:
+      213: 2703248962060505783
+    second: school_people_84
+  - first:
+      213: -6531959460801688088
+    second: school_people_85
+  - first:
+      213: 5804761852816054097
+    second: school_people_86
+  - first:
+      213: 1222501521843690575
+    second: school_people_87
+  - first:
+      213: -8111953241753305289
+    second: school_people_88
+  - first:
+      213: -3489180239199729295
+    second: school_people_89
+  - first:
+      213: -9128848654606432126
+    second: school_people_90
+  - first:
+      213: -4407043349587689358
+    second: school_people_91
+  - first:
+      213: -6953793138782451192
+    second: school_people_92
+  - first:
+      213: 2770743506707139356
+    second: school_people_93
+  - first:
+      213: -1912067533564436805
+    second: school_people_94
+  - first:
+      213: -8651936109511767380
+    second: school_people_95
+  - first:
+      213: 490401120008024884
+    second: school_people_96
+  - first:
+      213: -7754728470885588618
+    second: school_people_97
+  - first:
+      213: 9146429374534460777
+    second: school_people_98
+  - first:
+      213: 5482996452691081219
+    second: school_people_99
+  - first:
+      213: 2970449379723169988
+    second: school_people_100
+  - first:
+      213: -8221434061194662099
+    second: school_people_101
+  - first:
+      213: 8260207252360981109
+    second: school_people_102
+  - first:
+      213: -9151565785664733776
+    second: school_people_103
+  - first:
+      213: 2479754500923060303
+    second: school_people_104
+  - first:
+      213: -3203669713372584503
+    second: school_people_105
+  - first:
+      213: 1327074419491056200
+    second: school_people_106
+  - first:
+      213: -6897745797706008990
+    second: school_people_107
+  - first:
+      213: -5485886649389192334
+    second: school_people_108
+  - first:
+      213: 2552635257989665313
+    second: school_people_109
+  - first:
+      213: -4863812086279521738
+    second: school_people_110
+  - first:
+      213: -480491100824590070
+    second: school_people_111
+  - first:
+      213: -3251138935832624240
+    second: school_people_112
+  - first:
+      213: -6702054034132065527
+    second: school_people_113
+  - first:
+      213: -3620741392147079757
+    second: school_people_114
+  - first:
+      213: 5535314317497755176
+    second: school_people_115
+  - first:
+      213: 5251723831785532128
+    second: school_people_116
+  - first:
+      213: -475864980079757687
+    second: school_people_117
+  - first:
+      213: 7470990871053839496
+    second: school_people_118
+  - first:
+      213: 6533879300092123930
+    second: school_people_119
+  - first:
+      213: 3503814484276010710
+    second: school_people_120
+  - first:
+      213: 933947258716712439
+    second: school_people_121
+  - first:
+      213: 2353560645175946383
+    second: school_people_122
+  - first:
+      213: -5962974230916539086
+    second: school_people_123
+  - first:
+      213: 4681635908500891237
+    second: school_people_124
+  - first:
+      213: -5090179034045632577
+    second: school_people_125
+  - first:
+      213: 9173894444629957215
+    second: school_people_126
+  - first:
+      213: -7850963179404716149
+    second: school_people_127
+  - first:
+      213: 5483470597420536121
+    second: school_people_128
+  - first:
+      213: -2375959546572023038
+    second: school_people_129
+  - first:
+      213: -6901060283430672591
+    second: school_people_130
+  - first:
+      213: 3398009309200367108
+    second: school_people_131
+  - first:
+      213: -1978960094520213286
+    second: school_people_132
+  - first:
+      213: -520010655870274722
+    second: school_people_133
+  - first:
+      213: -7414047823750629557
+    second: school_people_134
+  - first:
+      213: 5546331845254181199
+    second: school_people_135
+  - first:
+      213: -4446497768287650687
+    second: school_people_136
+  - first:
+      213: -9125864185357540099
+    second: school_people_137
+  - first:
+      213: 3218756217702572759
+    second: school_people_138
+  - first:
+      213: 891680539310182933
+    second: school_people_139
+  - first:
+      213: 5913501241811289398
+    second: school_people_140
+  - first:
+      213: 3635987212151924104
+    second: school_people_141
+  - first:
+      213: -2812260838772681529
+    second: school_people_142
+  - first:
+      213: -7361658260643313511
+    second: school_people_143
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: school_people_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 704
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef1aa072a1244660800000000000000
+      internalID: 7369051871843590121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 704
+        width: 31
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 900b0a538ced39ff0800000000000000
+      internalID: -30435820986912759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 704
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aee194a42c5c5540800000000000000
+      internalID: 4997970998924013216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_3
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 640
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60e5f3e6879ce8360800000000000000
+      internalID: 7173892775530683910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_4
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 704
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0642a45126e7c4a0800000000000000
+      internalID: -6573032100295719414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_5
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 640
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 563dac51af19d9ae0800000000000000
+      internalID: -1540914994197376155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_6
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 704
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eefc02af1feb995b0800000000000000
+      internalID: -5361043934915014674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_7
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 704
+        width: 26
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0926fe1bcd4e2d840800000000000000
+      internalID: 5247508152369242768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_8
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 704
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfb0a5ea07a0f20a0800000000000000
+      internalID: -6904288224657929221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_9
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 704
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a88c0ecebd2eb8e0800000000000000
+      internalID: -1675851713811281757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_10
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 704
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a268a5f56845820800000000000000
+      internalID: 2906095403659569758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_11
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 704
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0447658a596997f0800000000000000
+      internalID: -605336837398510577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_12
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 704
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f499c0cc336eb140800000000000000
+      internalID: 4737332970623964409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_13
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 704
+        width: 26
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0c2e5f72508a9c30800000000000000
+      internalID: 4366943880501668877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17511ff0f0dbab040800000000000000
+      internalID: 4664248236485186929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_15
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 640
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a4949fb9e24c9d0800000000000000
+      internalID: -2755025824606762413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_16
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 576
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf25e30f10451c60800000000000000
+      internalID: 7788201632560656334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_17
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 576
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d645e43999bcd8630800000000000000
+      internalID: 3931021910226130029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_18
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1370d704657fcbf0800000000000000
+      internalID: -301893577522253026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_19
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 640
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b1d15ff666adb820800000000000000
+      internalID: 2935685493415858616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_20
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 640
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5e61d5aa02f13700800000000000000
+      internalID: 518461559669878362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_21
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 640
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9cfd737ca1afb870800000000000000
+      internalID: 8700850767147170974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_22
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 640
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5c5e389b977cb590800000000000000
+      internalID: -7657113756278825894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_23
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 640
+        width: 31
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94584ad284e0c0950800000000000000
+      internalID: 6416519272262305097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_24
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 640
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f26fb3810be554560800000000000000
+      internalID: 7297342881637594671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_25
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 640
+        width: 26
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81305cc16f55e5070800000000000000
+      internalID: 8097003695591719704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9642ca4478734bc20800000000000000
+      internalID: 3221260687588992105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_27
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 576
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b39e24d3cda9ae00800000000000000
+      internalID: 1056566644185142196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_28
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 512
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 323d9daa0713d18e0800000000000000
+      internalID: -1721165122613161181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_29
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 512
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e2f7d44d9feefce0800000000000000
+      internalID: -1369393777930145053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_30
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 576
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56c5dc13c11705920800000000000000
+      internalID: 2977003719600462949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_31
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 576
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc7231c3a76c7d260800000000000000
+      internalID: 7122379564005926860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_32
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 576
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ecba3e6609986470800000000000000
+      internalID: 8388122558875745510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_33
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 576
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f74095d5074064580800000000000000
+      internalID: -8843375937646427009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_34
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 576
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de348b9a27616c580800000000000000
+      internalID: -8807327339546917907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_35
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 576
+        width: 31
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08cca49ba5bab2aa0800000000000000
+      internalID: -6184661257119150976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_36
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 576
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab53ad6ed55626830800000000000000
+      internalID: 4062921267821032890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_37
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 576
+        width: 26
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d230a1db00212f0800000000000000
+      internalID: -1003738954764964607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_38
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 31
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59d86600909b89fe0800000000000000
+      internalID: -1181991453872190059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_39
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 512
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f32b223cede316b80800000000000000
+      internalID: -8403366303219142081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_40
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 448
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd109f4a80056350800000000000000
+      internalID: 6009209871836126676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_41
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 448
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 294da574188e458e0800000000000000
+      internalID: -1705482716921015150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_42
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 512
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dcbf9bec36e63080800000000000000
+      internalID: -9207919238786859822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_43
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 512
+        width: 29
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c9746b5a673ed20800000000000000
+      internalID: 3306617005519903893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_44
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 512
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d37118a0fa1516370800000000000000
+      internalID: 8314016199340005181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_45
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 512
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42bae0ca9c5347530800000000000000
+      internalID: 3851762721599957796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_46
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5a705ec82583a460800000000000000
+      internalID: 7251786235303197274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_47
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 512
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0379e4825052d98d0800000000000000
+      internalID: -2838071486092241104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_48
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 512
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 511ebb9870abc4630800000000000000
+      internalID: 3912706717816447253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_49
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 512
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a627b19c900f15b0800000000000000
+      internalID: -5395593156106967390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 31
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 178b7abe96ef625f0800000000000000
+      internalID: -781657754423543695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_51
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 448
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0e7a541a4a1b700800000000000000
+      internalID: 554405241708601579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_52
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 384
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f87fade06c383d420800000000000000
+      internalID: 2653609492127348623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_53
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 384
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb98dd391f06c7650800000000000000
+      internalID: 6231962575058078139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_54
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 448
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f1060a026639a250800000000000000
+      internalID: 5956351776877052403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_55
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 448
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be591ffd504ae26d0800000000000000
+      internalID: -3013290755525339669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_56
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 448
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4689afcfcf215b410800000000000000
+      internalID: 1492119729328527460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_57
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 448
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf296d4a3ad3a080800000000000000
+      internalID: -9177251671709241416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_58
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 448
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0309e26cbada892f0800000000000000
+      internalID: -965831166795018192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_59
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 448
+        width: 28
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60ddeffb828984950800000000000000
+      internalID: 6433559368486018310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_60
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 448
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cebc0f2f69dc75b0800000000000000
+      internalID: -5369177584178512185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_61
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 448
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ba1ae20af002d7a0800000000000000
+      internalID: -6354015050475627854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 31
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8347642dee2d2b20800000000000000
+      internalID: 3111194513635754895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_63
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 384
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74fdf40e911e29410800000000000000
+      internalID: 1482494728612077383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_64
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 320
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c914b49539b412770800000000000000
+      internalID: 8584225460975255964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_65
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 320
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbab80df359efea70800000000000000
+      internalID: 8858555538997820091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_66
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 384
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b562e042186a9010800000000000000
+      internalID: 1196383078627567030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_67
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 384
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af957782550646350800000000000000
+      internalID: 6009033721686481402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_68
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 384
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b98a16ea21787c0800000000000000
+      internalID: -4069263198133904500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_69
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 384
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f21c188ea42b5510800000000000000
+      internalID: 1538864029703607029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_70
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bba4656bafefda290800000000000000
+      internalID: -7877359820446741829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_71
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 384
+        width: 28
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b04da4cdea8be14f0800000000000000
+      internalID: -856043817994103797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_72
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b23a133f7b808dfc0800000000000000
+      internalID: -3470013926736813269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_73
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 384
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04be0aad41730eb10800000000000000
+      internalID: 2008665996514093888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_74
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 320
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bb8f3903bd2f7f10800000000000000
+      internalID: 2269582984195574712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_75
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 320
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7582bb3851176c0e0800000000000000
+      internalID: -2249986626606651305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_76
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 256
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6ac3831b7e5f3fe0800000000000000
+      internalID: -1207142292410611094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_77
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 256
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1200802fd6e450250800000000000000
+      internalID: 5910216320112656417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_78
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 320
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d2fe536938abb70800000000000000
+      internalID: 8915583093506518396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_79
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 320
+        width: 29
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61205f698ca59ec30800000000000000
+      internalID: 4389139129421857302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_80
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 320
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1658c0312e1de6170800000000000000
+      internalID: 8173701142636430689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_81
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 320
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd99643aa62535080800000000000000
+      internalID: -9199918995828467233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_82
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 320
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9a53f72be2fff810800000000000000
+      internalID: 1801425467772983964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_83
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 320
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2bf16f0a01ffbce0800000000000000
+      internalID: -1387125134696776914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_84
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 320
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b25f0bcb9ed38520800000000000000
+      internalID: 2703248962060505783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_85
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 320
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8edc9ab6a71d955a0800000000000000
+      internalID: -6531959460801688088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_86
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 256
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157d6d27628ae8050800000000000000
+      internalID: 5804761852816054097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_87
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 256
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c1ed238a237f010800000000000000
+      internalID: 1222501521843690575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_88
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 192
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f37be618d8c6f80800000000000000
+      internalID: -8111953241753305289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_89
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 192
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17900351f01f39fc0800000000000000
+      internalID: -3489180239199729295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_90
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 256
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28881ede380df4180800000000000000
+      internalID: -9128848654606432126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_91
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 256
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 270041e4c6907d2c0800000000000000
+      internalID: -4407043349587689358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_92
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 256
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80ac259abf92f7f90800000000000000
+      internalID: -6953793138782451192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_93
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 256
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1bcff01a88a37620800000000000000
+      internalID: 2770743506707139356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_94
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 256
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbe955375b8f675e0800000000000000
+      internalID: -1912067533564436805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_95
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 256
+        width: 28
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa0d25c2f52ee780800000000000000
+      internalID: -8651936109511767380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_96
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 256
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 433388b68314ec600800000000000000
+      internalID: 490401120008024884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_97
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 256
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 671a143ca8ba16490800000000000000
+      internalID: -7754728470885588618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_98
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 192
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96523586e05aeee70800000000000000
+      internalID: 9146429374534460777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_99
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 192
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 308f06b3934871c40800000000000000
+      internalID: 5482996452691081219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_100
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 128
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0dda509f7293920800000000000000
+      internalID: 2970449379723169988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_101
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 128
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2fe136c74997ed80800000000000000
+      internalID: -8221434061194662099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_102
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 192
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ae4184bb622a270800000000000000
+      internalID: 8260207252360981109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_103
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 192
+        width: 29
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bdb5dea76b1ff080800000000000000
+      internalID: -9151565785664733776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_104
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 192
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f40f1bd849bd96220800000000000000
+      internalID: 2479754500923060303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_105
+      rect:
+        serializedVersion: 2
+        x: 227
+        y: 192
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5efb49e574a83d0800000000000000
+      internalID: -3203669713372584503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_106
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 192
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84aa5444727ba6210800000000000000
+      internalID: 1327074419491056200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_107
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 192
+        width: 28
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2663ac82eb84640a0800000000000000
+      internalID: -6897745797706008990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_108
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 192
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b691968273ed3b0800000000000000
+      internalID: -5485886649389192334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_109
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 192
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1229c912e38cc6320800000000000000
+      internalID: 2552635257989665313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_110
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63abe075da4408cb0800000000000000
+      internalID: -4863812086279521738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_111
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 128
+        width: 31
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a092d99b3e3f459f0800000000000000
+      internalID: -480491100824590070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_112
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 64
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0934146fc52a1e2d0800000000000000
+      internalID: -3251138935832624240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_113
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 64
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 903a51e6d558df2a0800000000000000
+      internalID: -6702054034132065527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_114
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd158923ea80cdc0800000000000000
+      internalID: -3620741392147079757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_115
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 128
+        width: 26
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826669e5b0361dc40800000000000000
+      internalID: 5535314317497755176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_116
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 128
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eaa70c000fd1e840800000000000000
+      internalID: 5251723831785532128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_117
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 128
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9863c4562536569f0800000000000000
+      internalID: -475864980079757687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_118
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 128
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ca95d3d9a4ea760800000000000000
+      internalID: 7470990871053839496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_119
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 128
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1bd44ffa900daa50800000000000000
+      internalID: 6533879300092123930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_120
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 128
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ded32e95bc00a030800000000000000
+      internalID: 3503814484276010710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_121
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 128
+        width: 26
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd62c2651c06fc00800000000000000
+      internalID: 933947258716712439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_122
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8c2d05efe689a020800000000000000
+      internalID: 2353560645175946383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_123
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d5969b7824f3da0800000000000000
+      internalID: -5962974230916539086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_124
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 0
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 566a8eded0388f040800000000000000
+      internalID: 4681635908500891237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_125
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbfa190332d0c59b0800000000000000
+      internalID: -5090179034045632577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_126
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a191b5468305f70800000000000000
+      internalID: 9173894444629957215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_127
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 64
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8719e2a596cb0390800000000000000
+      internalID: -7850963179404716149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_128
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 64
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 931dc87a473391c40800000000000000
+      internalID: 5483470597420536121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_129
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 64
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b50e97165e60fd0800000000000000
+      internalID: -2375959546572023038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_130
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 64
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 137ee805c328a30a0800000000000000
+      internalID: -6901060283430672591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_131
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 64
+        width: 31
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ebb5a9677282f20800000000000000
+      internalID: 3398009309200367108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_132
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 64
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0037d67425984e0800000000000000
+      internalID: -1978960094520213286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_133
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 64
+        width: 26
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e533f69401d88c8f0800000000000000
+      internalID: -520010655870274722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_134
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b47f59d19c20c1990800000000000000
+      internalID: -7414047823750629557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_135
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f41ffc27d6788fc40800000000000000
+      internalID: 5546331845254181199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_136
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18cb5aa96ddda42c0800000000000000
+      internalID: -4446497768287650687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_137
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 0
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4ed43dfda6a5180800000000000000
+      internalID: -9125864185357540099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_138
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 0
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d2edbee9b15bac20800000000000000
+      internalID: 3218756217702572759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_139
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 0
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51256b6e9b2ef5c00800000000000000
+      internalID: 891680539310182933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_140
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 0
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6354ef06c0af01250800000000000000
+      internalID: 5913501241811289398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_141
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 0
+        width: 31
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885ad2cea1f957230800000000000000
+      internalID: 3635987212151924104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_142
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 0
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c45639caa7d8f8d0800000000000000
+      internalID: -2812260838772681529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: school_people_143
+      rect:
+        serializedVersion: 2
+        x: 355
+        y: 0
+        width: 26
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9980980d0d226d990800000000000000
+      internalID: -7361658260643313511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      school_people_0: 7369051871843590121
+      school_people_1: -30435820986912759
+      school_people_10: 2906095403659569758
+      school_people_100: 2970449379723169988
+      school_people_101: -8221434061194662099
+      school_people_102: 8260207252360981109
+      school_people_103: -9151565785664733776
+      school_people_104: 2479754500923060303
+      school_people_105: -3203669713372584503
+      school_people_106: 1327074419491056200
+      school_people_107: -6897745797706008990
+      school_people_108: -5485886649389192334
+      school_people_109: 2552635257989665313
+      school_people_11: -605336837398510577
+      school_people_110: -4863812086279521738
+      school_people_111: -480491100824590070
+      school_people_112: -3251138935832624240
+      school_people_113: -6702054034132065527
+      school_people_114: -3620741392147079757
+      school_people_115: 5535314317497755176
+      school_people_116: 5251723831785532128
+      school_people_117: -475864980079757687
+      school_people_118: 7470990871053839496
+      school_people_119: 6533879300092123930
+      school_people_12: 4737332970623964409
+      school_people_120: 3503814484276010710
+      school_people_121: 933947258716712439
+      school_people_122: 2353560645175946383
+      school_people_123: -5962974230916539086
+      school_people_124: 4681635908500891237
+      school_people_125: -5090179034045632577
+      school_people_126: 9173894444629957215
+      school_people_127: -7850963179404716149
+      school_people_128: 5483470597420536121
+      school_people_129: -2375959546572023038
+      school_people_13: 4366943880501668877
+      school_people_130: -6901060283430672591
+      school_people_131: 3398009309200367108
+      school_people_132: -1978960094520213286
+      school_people_133: -520010655870274722
+      school_people_134: -7414047823750629557
+      school_people_135: 5546331845254181199
+      school_people_136: -4446497768287650687
+      school_people_137: -9125864185357540099
+      school_people_138: 3218756217702572759
+      school_people_139: 891680539310182933
+      school_people_14: 4664248236485186929
+      school_people_140: 5913501241811289398
+      school_people_141: 3635987212151924104
+      school_people_142: -2812260838772681529
+      school_people_143: -7361658260643313511
+      school_people_15: -2755025824606762413
+      school_people_16: 7788201632560656334
+      school_people_17: 3931021910226130029
+      school_people_18: -301893577522253026
+      school_people_19: 2935685493415858616
+      school_people_2: 4997970998924013216
+      school_people_20: 518461559669878362
+      school_people_21: 8700850767147170974
+      school_people_22: -7657113756278825894
+      school_people_23: 6416519272262305097
+      school_people_24: 7297342881637594671
+      school_people_25: 8097003695591719704
+      school_people_26: 3221260687588992105
+      school_people_27: 1056566644185142196
+      school_people_28: -1721165122613161181
+      school_people_29: -1369393777930145053
+      school_people_3: 7173892775530683910
+      school_people_30: 2977003719600462949
+      school_people_31: 7122379564005926860
+      school_people_32: 8388122558875745510
+      school_people_33: -8843375937646427009
+      school_people_34: -8807327339546917907
+      school_people_35: -6184661257119150976
+      school_people_36: 4062921267821032890
+      school_people_37: -1003738954764964607
+      school_people_38: -1181991453872190059
+      school_people_39: -8403366303219142081
+      school_people_4: -6573032100295719414
+      school_people_40: 6009209871836126676
+      school_people_41: -1705482716921015150
+      school_people_42: -9207919238786859822
+      school_people_43: 3306617005519903893
+      school_people_44: 8314016199340005181
+      school_people_45: 3851762721599957796
+      school_people_46: 7251786235303197274
+      school_people_47: -2838071486092241104
+      school_people_48: 3912706717816447253
+      school_people_49: -5395593156106967390
+      school_people_5: -1540914994197376155
+      school_people_50: -781657754423543695
+      school_people_51: 554405241708601579
+      school_people_52: 2653609492127348623
+      school_people_53: 6231962575058078139
+      school_people_54: 5956351776877052403
+      school_people_55: -3013290755525339669
+      school_people_56: 1492119729328527460
+      school_people_57: -9177251671709241416
+      school_people_58: -965831166795018192
+      school_people_59: 6433559368486018310
+      school_people_6: -5361043934915014674
+      school_people_60: -5369177584178512185
+      school_people_61: -6354015050475627854
+      school_people_62: 3111194513635754895
+      school_people_63: 1482494728612077383
+      school_people_64: 8584225460975255964
+      school_people_65: 8858555538997820091
+      school_people_66: 1196383078627567030
+      school_people_67: 6009033721686481402
+      school_people_68: -4069263198133904500
+      school_people_69: 1538864029703607029
+      school_people_7: 5247508152369242768
+      school_people_70: -7877359820446741829
+      school_people_71: -856043817994103797
+      school_people_72: -3470013926736813269
+      school_people_73: 2008665996514093888
+      school_people_74: 2269582984195574712
+      school_people_75: -2249986626606651305
+      school_people_76: -1207142292410611094
+      school_people_77: 5910216320112656417
+      school_people_78: 8915583093506518396
+      school_people_79: 4389139129421857302
+      school_people_8: -6904288224657929221
+      school_people_80: 8173701142636430689
+      school_people_81: -9199918995828467233
+      school_people_82: 1801425467772983964
+      school_people_83: -1387125134696776914
+      school_people_84: 2703248962060505783
+      school_people_85: -6531959460801688088
+      school_people_86: 5804761852816054097
+      school_people_87: 1222501521843690575
+      school_people_88: -8111953241753305289
+      school_people_89: -3489180239199729295
+      school_people_9: -1675851713811281757
+      school_people_90: -9128848654606432126
+      school_people_91: -4407043349587689358
+      school_people_92: -6953793138782451192
+      school_people_93: 2770743506707139356
+      school_people_94: -1912067533564436805
+      school_people_95: -8651936109511767380
+      school_people_96: 490401120008024884
+      school_people_97: -7754728470885588618
+      school_people_98: 9146429374534460777
+      school_people_99: 5482996452691081219
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

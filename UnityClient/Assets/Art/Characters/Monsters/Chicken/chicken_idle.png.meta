@@ -1,0 +1,975 @@
+fileFormatVersion: 2
+guid: 4205e102069de1d4faf658a9ae782aec
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7941936156974729709
+    second: chicken_idle_0
+  - first:
+      213: 7365515590398028723
+    second: chicken_idle_1
+  - first:
+      213: 4731811290780012222
+    second: chicken_idle_2
+  - first:
+      213: 4185401505680819387
+    second: chicken_idle_3
+  - first:
+      213: 476217300823379279
+    second: chicken_idle_4
+  - first:
+      213: 9212783367463356214
+    second: chicken_idle_5
+  - first:
+      213: 5168870201683050609
+    second: chicken_idle_6
+  - first:
+      213: 8900234947418786590
+    second: chicken_idle_7
+  - first:
+      213: -6975580873024772800
+    second: chicken_idle_8
+  - first:
+      213: 3524065290517591592
+    second: chicken_idle_9
+  - first:
+      213: -8107842893390871428
+    second: chicken_idle_10
+  - first:
+      213: -4690551669942373349
+    second: chicken_idle_11
+  - first:
+      213: 537719822354762841
+    second: chicken_idle_12
+  - first:
+      213: -2446483105525310338
+    second: chicken_idle_13
+  - first:
+      213: -5087182612813081331
+    second: chicken_idle_14
+  - first:
+      213: -1933827003069892156
+    second: chicken_idle_15
+  - first:
+      213: 782952408416950911
+    second: chicken_idle_16
+  - first:
+      213: 5626068238138256901
+    second: chicken_idle_17
+  - first:
+      213: 7131384489676168484
+    second: chicken_idle_18
+  - first:
+      213: 6229436275808005040
+    second: chicken_idle_19
+  - first:
+      213: -5138558999468761291
+    second: chicken_idle_20
+  - first:
+      213: -7135970858984116830
+    second: chicken_idle_21
+  - first:
+      213: -7379857751152456935
+    second: chicken_idle_22
+  - first:
+      213: -3689553665272652864
+    second: chicken_idle_23
+  - first:
+      213: 6885382994580003948
+    second: chicken_idle_24
+  - first:
+      213: 1425499689904685677
+    second: chicken_idle_25
+  - first:
+      213: -7324674677072876535
+    second: chicken_idle_26
+  - first:
+      213: 8601339358886231878
+    second: chicken_idle_27
+  - first:
+      213: 7962794529058893340
+    second: chicken_idle_28
+  - first:
+      213: -4173834815463943085
+    second: chicken_idle_29
+  - first:
+      213: -6746519520521667399
+    second: chicken_idle_30
+  - first:
+      213: -5480025744997131740
+    second: chicken_idle_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chicken_idle_0
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 195
+        width: 48
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 316b0b6b42398c190800000000000000
+      internalID: -7941936156974729709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_1
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 195
+        width: 48
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bba641c761973660800000000000000
+      internalID: 7365515590398028723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_2
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 195
+        width: 50
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebe002b7c45caa140800000000000000
+      internalID: 4731811290780012222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_3
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 195
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb48d748e78851a30800000000000000
+      internalID: 4185401505680819387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_4
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 195
+        width: 48
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d097bac1ddb9600800000000000000
+      internalID: 476217300823379279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_5
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 195
+        width: 48
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 637c74a49a16adf70800000000000000
+      internalID: 9212783367463356214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_6
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 195
+        width: 48
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1708b6500148bb740800000000000000
+      internalID: 5168870201683050609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_7
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 195
+        width: 48
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1b0a6a778cf38b70800000000000000
+      internalID: 8900234947418786590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_8
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 131
+        width: 48
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04569597722c13f90800000000000000
+      internalID: -6975580873024772800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_9
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 131
+        width: 48
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826b59ed5bef7e030800000000000000
+      internalID: 3524065290517591592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_10
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 131
+        width: 50
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7403cc78d72b7f80800000000000000
+      internalID: -8107842893390871428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_11
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 131
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1438789b10d7eeb0800000000000000
+      internalID: -4690551669942373349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_12
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 131
+        width: 48
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95c4428545d567700800000000000000
+      internalID: 537719822354762841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_13
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 131
+        width: 48
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7c5b2ad3985c0ed0800000000000000
+      internalID: -2446483105525310338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_14
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 131
+        width: 48
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d059bbfdd52b669b0800000000000000
+      internalID: -5087182612813081331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_15
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 131
+        width: 48
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c9f5f8269aa925e0800000000000000
+      internalID: -1933827003069892156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_16
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 67
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a9ab3311b9dda00800000000000000
+      internalID: 782952408416950911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_17
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 67
+        width: 54
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50ea650214fc31e40800000000000000
+      internalID: 5626068238138256901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_18
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 67
+        width: 54
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42dd0efd864c7f260800000000000000
+      internalID: 7131384489676168484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_19
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 67
+        width: 54
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbe772b947637650800000000000000
+      internalID: 6229436275808005040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_20
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 67
+        width: 54
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53f1743b0db20b8b0800000000000000
+      internalID: -5138558999468761291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_21
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 67
+        width: 54
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ad66becf40f7fc90800000000000000
+      internalID: -7135970858984116830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_22
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 67
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91b05a9b97a759990800000000000000
+      internalID: -7379857751152456935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_23
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 67
+        width: 54
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cbdea15d721cccc0800000000000000
+      internalID: -3689553665272652864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_24
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 3
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6cd47e6a5bcd8f50800000000000000
+      internalID: 6885382994580003948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_25
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 3
+        width: 54
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d62c2345a6468c310800000000000000
+      internalID: 1425499689904685677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_26
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 3
+        width: 54
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ca5c16037895a90800000000000000
+      internalID: -7324674677072876535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_27
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 3
+        width: 54
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64ffff633981e5770800000000000000
+      internalID: 8601339358886231878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_28
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 3
+        width: 54
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1eaafb7f67818e60800000000000000
+      internalID: 7962794529058893340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_29
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 3
+        width: 54
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3541d19695f8316c0800000000000000
+      internalID: -4173834815463943085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_30
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 3
+        width: 54
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc311d9d3c8f52a0800000000000000
+      internalID: -6746519520521667399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_idle_31
+      rect:
+        serializedVersion: 2
+        x: 453
+        y: 3
+        width: 54
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42a537d8e9903f3b0800000000000000
+      internalID: -5480025744997131740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chicken_idle_0: -7941936156974729709
+      chicken_idle_1: 7365515590398028723
+      chicken_idle_10: -8107842893390871428
+      chicken_idle_11: -4690551669942373349
+      chicken_idle_12: 537719822354762841
+      chicken_idle_13: -2446483105525310338
+      chicken_idle_14: -5087182612813081331
+      chicken_idle_15: -1933827003069892156
+      chicken_idle_16: 782952408416950911
+      chicken_idle_17: 5626068238138256901
+      chicken_idle_18: 7131384489676168484
+      chicken_idle_19: 6229436275808005040
+      chicken_idle_2: 4731811290780012222
+      chicken_idle_20: -5138558999468761291
+      chicken_idle_21: -7135970858984116830
+      chicken_idle_22: -7379857751152456935
+      chicken_idle_23: -3689553665272652864
+      chicken_idle_24: 6885382994580003948
+      chicken_idle_25: 1425499689904685677
+      chicken_idle_26: -7324674677072876535
+      chicken_idle_27: 8601339358886231878
+      chicken_idle_28: 7962794529058893340
+      chicken_idle_29: -4173834815463943085
+      chicken_idle_3: 4185401505680819387
+      chicken_idle_30: -6746519520521667399
+      chicken_idle_31: -5480025744997131740
+      chicken_idle_4: 476217300823379279
+      chicken_idle_5: 9212783367463356214
+      chicken_idle_6: 5168870201683050609
+      chicken_idle_7: 8900234947418786590
+      chicken_idle_8: -6975580873024772800
+      chicken_idle_9: 3524065290517591592
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

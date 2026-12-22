@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: e15b798dd3e80f146be7d7a7af3873aa
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7353229588517342323
+    second: woodi_bow_0
+  - first:
+      213: 2682679590784093841
+    second: woodi_bow_1
+  - first:
+      213: 7967743075011576481
+    second: woodi_bow_2
+  - first:
+      213: 4289777327561828360
+    second: woodi_bow_3
+  - first:
+      213: 6246362346905066911
+    second: woodi_bow_4
+  - first:
+      213: -3915586617034372340
+    second: woodi_bow_5
+  - first:
+      213: -6197914827411587950
+    second: woodi_bow_6
+  - first:
+      213: 6306725680627077290
+    second: woodi_bow_7
+  - first:
+      213: 3477992468493581168
+    second: woodi_bow_8
+  - first:
+      213: -2792438698606169296
+    second: woodi_bow_9
+  - first:
+      213: -8154992871953762210
+    second: woodi_bow_10
+  - first:
+      213: 2973665182286910674
+    second: woodi_bow_11
+  - first:
+      213: -8019166042690223212
+    second: woodi_bow_12
+  - first:
+      213: 7845275664112404400
+    second: woodi_bow_13
+  - first:
+      213: -4839306172671123793
+    second: woodi_bow_14
+  - first:
+      213: 1881323899648076082
+    second: woodi_bow_15
+  - first:
+      213: 8731914835257486830
+    second: woodi_bow_16
+  - first:
+      213: -1121832431861394191
+    second: woodi_bow_17
+  - first:
+      213: 4120812273390435484
+    second: woodi_bow_18
+  - first:
+      213: 8143693614604456262
+    second: woodi_bow_19
+  - first:
+      213: 8898017057132346199
+    second: woodi_bow_20
+  - first:
+      213: 9008584936587521973
+    second: woodi_bow_21
+  - first:
+      213: 1399318674018209314
+    second: woodi_bow_22
+  - first:
+      213: -3997979342354901440
+    second: woodi_bow_23
+  - first:
+      213: 7004949744992232691
+    second: woodi_bow_24
+  - first:
+      213: -1854874339863708367
+    second: woodi_bow_25
+  - first:
+      213: 6712682324955411431
+    second: woodi_bow_26
+  - first:
+      213: -1081303174988445543
+    second: woodi_bow_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: woodi_bow_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 192
+        width: 47
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37cc7770a5beb0660800000000000000
+      internalID: 7353229588517342323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_1
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 192
+        width: 55
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e40e6dfdaca3520800000000000000
+      internalID: 2682679590784093841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_2
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 192
+        width: 55
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2c4af9c1c139e60800000000000000
+      internalID: 7967743075011576481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_3
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 192
+        width: 60
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808e8de40c9588b30800000000000000
+      internalID: 4289777327561828360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_4
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 192
+        width: 57
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9dd6a9b5798fa650800000000000000
+      internalID: 6246362346905066911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_5
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 192
+        width: 47
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0b846ca7ba09a9c0800000000000000
+      internalID: -3915586617034372340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_6
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 192
+        width: 46
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c710c6d459cf9a0800000000000000
+      internalID: -6197914827411587950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_7
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 128
+        width: 40
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa05c91979df58750800000000000000
+      internalID: 6306725680627077290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_8
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 128
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b3b0019bf444030800000000000000
+      internalID: 3477992468493581168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_9
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 128
+        width: 51
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03376807cc34f39d0800000000000000
+      internalID: -2792438698606169296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_10
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 128
+        width: 55
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e587a51a035a3de80800000000000000
+      internalID: -8154992871953762210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_11
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 128
+        width: 52
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d498276ab4944920800000000000000
+      internalID: 2973665182286910674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_12
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 128
+        width: 44
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4930396b8f236b090800000000000000
+      internalID: -8019166042690223212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_13
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 128
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b7cf6486a400ec60800000000000000
+      internalID: 7845275664112404400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_14
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 64
+        width: 48
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae159afca457dcb0800000000000000
+      internalID: -4839306172671123793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_15
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 239e9f97e1ecb1a10800000000000000
+      internalID: 1881323899648076082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_16
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 64
+        width: 50
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eed6c7c674efd2970800000000000000
+      internalID: 8731914835257486830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_17
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 64
+        width: 53
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f49361d8537e60f0800000000000000
+      internalID: -1121832431861394191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_18
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 64
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9cb18dfde0103930800000000000000
+      internalID: 4120812273390435484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_19
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 64
+        width: 42
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6419d120236340170800000000000000
+      internalID: 8143693614604456262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_20
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 64
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b7db7ae5b1c7b70800000000000000
+      internalID: 8898017057132346199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_21
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 0
+        width: 48
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bfeb32354ce40d70800000000000000
+      internalID: 9008584936587521973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_22
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 0
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e0d6c8be06b6310800000000000000
+      internalID: 1399318674018209314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_23
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 0
+        width: 50
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046169768f25488c0800000000000000
+      internalID: -3997979342354901440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_24
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 0
+        width: 53
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4a9b3eda4963160800000000000000
+      internalID: 7004949744992232691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_25
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 0
+        width: 50
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13dbf6d8d992246e0800000000000000
+      internalID: -1854874339863708367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_26
+      rect:
+        serializedVersion: 2
+        x: 334
+        y: 0
+        width: 42
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e3b20d520d382d50800000000000000
+      internalID: 6712682324955411431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_bow_27
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 0
+        width: 43
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 998cf48cd707ef0f0800000000000000
+      internalID: -1081303174988445543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      woodi_bow_0: 7353229588517342323
+      woodi_bow_1: 2682679590784093841
+      woodi_bow_10: -8154992871953762210
+      woodi_bow_11: 2973665182286910674
+      woodi_bow_12: -8019166042690223212
+      woodi_bow_13: 7845275664112404400
+      woodi_bow_14: -4839306172671123793
+      woodi_bow_15: 1881323899648076082
+      woodi_bow_16: 8731914835257486830
+      woodi_bow_17: -1121832431861394191
+      woodi_bow_18: 4120812273390435484
+      woodi_bow_19: 8143693614604456262
+      woodi_bow_2: 7967743075011576481
+      woodi_bow_20: 8898017057132346199
+      woodi_bow_21: 9008584936587521973
+      woodi_bow_22: 1399318674018209314
+      woodi_bow_23: -3997979342354901440
+      woodi_bow_24: 7004949744992232691
+      woodi_bow_25: -1854874339863708367
+      woodi_bow_26: 6712682324955411431
+      woodi_bow_27: -1081303174988445543
+      woodi_bow_3: 4289777327561828360
+      woodi_bow_4: 6246362346905066911
+      woodi_bow_5: -3915586617034372340
+      woodi_bow_6: -6197914827411587950
+      woodi_bow_7: 6306725680627077290
+      woodi_bow_8: 3477992468493581168
+      woodi_bow_9: -2792438698606169296
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,871 @@
+fileFormatVersion: 2
+guid: 97b6048187cbc4140b9adee96d2375b4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8907690291480386769
+    second: hari_bow_0
+  - first:
+      213: 29914291712308135
+    second: hari_bow_1
+  - first:
+      213: -7945108638772771431
+    second: hari_bow_2
+  - first:
+      213: 4742306887147994045
+    second: hari_bow_3
+  - first:
+      213: -5457546544332278762
+    second: hari_bow_4
+  - first:
+      213: -1842473516595650028
+    second: hari_bow_5
+  - first:
+      213: 7423197775023346083
+    second: hari_bow_6
+  - first:
+      213: -6890763139129833027
+    second: hari_bow_7
+  - first:
+      213: -1047219552011885115
+    second: hari_bow_8
+  - first:
+      213: 710986145825877962
+    second: hari_bow_9
+  - first:
+      213: -4220712144405606858
+    second: hari_bow_10
+  - first:
+      213: 3849083752195982926
+    second: hari_bow_11
+  - first:
+      213: -3422557353047014880
+    second: hari_bow_12
+  - first:
+      213: 320988842347596224
+    second: hari_bow_13
+  - first:
+      213: 7384982027014827528
+    second: hari_bow_14
+  - first:
+      213: -5017206292066827097
+    second: hari_bow_15
+  - first:
+      213: -5416502218670048444
+    second: hari_bow_16
+  - first:
+      213: -4798072015505659292
+    second: hari_bow_17
+  - first:
+      213: 1658259577647113968
+    second: hari_bow_18
+  - first:
+      213: 4848385984819247831
+    second: hari_bow_19
+  - first:
+      213: -18029702168760856
+    second: hari_bow_20
+  - first:
+      213: -941789498177488991
+    second: hari_bow_21
+  - first:
+      213: 8293409356721442896
+    second: hari_bow_22
+  - first:
+      213: 7612504425228928802
+    second: hari_bow_23
+  - first:
+      213: 4323234836584018208
+    second: hari_bow_24
+  - first:
+      213: -2926753004517252661
+    second: hari_bow_25
+  - first:
+      213: 5779443997279752430
+    second: hari_bow_26
+  - first:
+      213: -6560747112834263322
+    second: hari_bow_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hari_bow_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 192
+        width: 49
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc52e800297e9b70800000000000000
+      internalID: 8907690291480386769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_1
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 192
+        width: 55
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a3383bc3e64a6000800000000000000
+      internalID: 29914291712308135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_2
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 192
+        width: 55
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 995cf0cb9cd4db190800000000000000
+      internalID: -7945108638772771431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_3
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 128
+        width: 51
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb3850fcfe00d140800000000000000
+      internalID: 4742306887147994045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_4
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 192
+        width: 60
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 614f9ef4556e244b0800000000000000
+      internalID: -5457546544332278762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_5
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 128
+        width: 55
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 412604739183e66e0800000000000000
+      internalID: -1842473516595650028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_6
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 192
+        width: 57
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a19cbdeb0f740760800000000000000
+      internalID: 7423197775023346083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_7
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 192
+        width: 48
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db98fcc0f671f50a0800000000000000
+      internalID: -6890763139129833027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_8
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 192
+        width: 50
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5ec78ad578771f0800000000000000
+      internalID: -1047219552011885115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_9
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 128
+        width: 47
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acfec26f12eedd900800000000000000
+      internalID: 710986145825877962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_10
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 128
+        width: 44
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ec68dbaa40d65c0800000000000000
+      internalID: -4220712144405606858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_11
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 128
+        width: 50
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e468e508741ba6530800000000000000
+      internalID: 3849083752195982926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_12
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 64
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0224b3c8832a080d0800000000000000
+      internalID: -3422557353047014880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_13
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 64
+        width: 53
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c90ef4c6a1647400800000000000000
+      internalID: 320988842347596224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_14
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 128
+        width: 52
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80eecd8b60abc7660800000000000000
+      internalID: 7384982027014827528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_15
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 128
+        width: 44
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a4808ca57d4f5ab0800000000000000
+      internalID: -5017206292066827097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_16
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 64
+        width: 44
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b7e031ee7b4d4b0800000000000000
+      internalID: -5416502218670048444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_17
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 64
+        width: 49
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46aea055ce2d96db0800000000000000
+      internalID: -4798072015505659292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_18
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f6ab0fcc42530710800000000000000
+      internalID: 1658259577647113968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_19
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 0
+        width: 52
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da32278d5de84340800000000000000
+      internalID: 4848385984819247831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_20
+      rect:
+        serializedVersion: 2
+        x: 202
+        y: 0
+        width: 53
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ed23d6d412ffbff0800000000000000
+      internalID: -18029702168760856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_21
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 64
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a7ffe3f0771ee2f0800000000000000
+      internalID: -941789498177488991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_22
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 64
+        width: 43
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050584c9edb181370800000000000000
+      internalID: 8293409356721442896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_23
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 0
+        width: 44
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2270cd4217c05a960800000000000000
+      internalID: 7612504425228928802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_24
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 0
+        width: 49
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0213f2bad273ffb30800000000000000
+      internalID: 4323234836584018208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_25
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 0
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc1217426a51267d0800000000000000
+      internalID: -2926753004517252661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_26
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 0
+        width: 51
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee09f19d1b5b43050800000000000000
+      internalID: 5779443997279752430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hari_bow_27
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 0
+        width: 43
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e6185ed24b83f4a0800000000000000
+      internalID: -6560747112834263322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hari_bow_0: 8907690291480386769
+      hari_bow_1: 29914291712308135
+      hari_bow_10: -4220712144405606858
+      hari_bow_11: 3849083752195982926
+      hari_bow_12: -3422557353047014880
+      hari_bow_13: 320988842347596224
+      hari_bow_14: 7384982027014827528
+      hari_bow_15: -5017206292066827097
+      hari_bow_16: -5416502218670048444
+      hari_bow_17: -4798072015505659292
+      hari_bow_18: 1658259577647113968
+      hari_bow_19: 4848385984819247831
+      hari_bow_2: -7945108638772771431
+      hari_bow_20: -18029702168760856
+      hari_bow_21: -941789498177488991
+      hari_bow_22: 8293409356721442896
+      hari_bow_23: 7612504425228928802
+      hari_bow_24: 4323234836584018208
+      hari_bow_25: -2926753004517252661
+      hari_bow_26: 5779443997279752430
+      hari_bow_27: -6560747112834263322
+      hari_bow_3: 4742306887147994045
+      hari_bow_4: -5457546544332278762
+      hari_bow_5: -1842473516595650028
+      hari_bow_6: 7423197775023346083
+      hari_bow_7: -6890763139129833027
+      hari_bow_8: -1047219552011885115
+      hari_bow_9: 710986145825877962
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

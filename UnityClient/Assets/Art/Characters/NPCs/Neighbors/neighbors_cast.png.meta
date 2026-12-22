@@ -1,0 +1,3575 @@
+fileFormatVersion: 2
+guid: 1432f6a925f2b124a9223a865d4d260f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5445855506235163392
+    second: neighbors_cast_0
+  - first:
+      213: 4453163842191389016
+    second: neighbors_cast_1
+  - first:
+      213: 6395440055214366239
+    second: neighbors_cast_2
+  - first:
+      213: -1963148334704363641
+    second: neighbors_cast_3
+  - first:
+      213: -3294087875775349236
+    second: neighbors_cast_4
+  - first:
+      213: -2404279190183421597
+    second: neighbors_cast_5
+  - first:
+      213: -4274374966370632746
+    second: neighbors_cast_6
+  - first:
+      213: -1825514691006411991
+    second: neighbors_cast_7
+  - first:
+      213: -5934555687320356233
+    second: neighbors_cast_8
+  - first:
+      213: -6266728425214303607
+    second: neighbors_cast_9
+  - first:
+      213: 8820533196495163742
+    second: neighbors_cast_10
+  - first:
+      213: 391286035173493990
+    second: neighbors_cast_11
+  - first:
+      213: -5045957246396580619
+    second: neighbors_cast_12
+  - first:
+      213: 7250656501440673429
+    second: neighbors_cast_13
+  - first:
+      213: -4385520934683491928
+    second: neighbors_cast_14
+  - first:
+      213: 1756171699072218370
+    second: neighbors_cast_15
+  - first:
+      213: 6555555641272299031
+    second: neighbors_cast_16
+  - first:
+      213: 9186458800326736844
+    second: neighbors_cast_17
+  - first:
+      213: 5419265373265235128
+    second: neighbors_cast_18
+  - first:
+      213: -7971692958862657873
+    second: neighbors_cast_19
+  - first:
+      213: -2193678281212164698
+    second: neighbors_cast_20
+  - first:
+      213: -4262116012765689400
+    second: neighbors_cast_21
+  - first:
+      213: 5592831978042462568
+    second: neighbors_cast_22
+  - first:
+      213: -6769785637005606560
+    second: neighbors_cast_23
+  - first:
+      213: 5742492953945268525
+    second: neighbors_cast_24
+  - first:
+      213: -1102584054168192738
+    second: neighbors_cast_25
+  - first:
+      213: 4157086341961648429
+    second: neighbors_cast_26
+  - first:
+      213: 2273176117682104905
+    second: neighbors_cast_27
+  - first:
+      213: -7600678854804042272
+    second: neighbors_cast_28
+  - first:
+      213: -6600803031568047939
+    second: neighbors_cast_29
+  - first:
+      213: 7084564154699113941
+    second: neighbors_cast_30
+  - first:
+      213: 4227710751513827735
+    second: neighbors_cast_31
+  - first:
+      213: 1167512298458887930
+    second: neighbors_cast_32
+  - first:
+      213: 2135964130352248175
+    second: neighbors_cast_33
+  - first:
+      213: 8791707051837357243
+    second: neighbors_cast_34
+  - first:
+      213: 518735836878859202
+    second: neighbors_cast_35
+  - first:
+      213: -1586129995634878480
+    second: neighbors_cast_36
+  - first:
+      213: -1642205763923970319
+    second: neighbors_cast_37
+  - first:
+      213: -3212537512034658480
+    second: neighbors_cast_38
+  - first:
+      213: -6852531917822097070
+    second: neighbors_cast_39
+  - first:
+      213: -7657245212496565206
+    second: neighbors_cast_40
+  - first:
+      213: 2133636087477455497
+    second: neighbors_cast_41
+  - first:
+      213: 1605877069038756692
+    second: neighbors_cast_42
+  - first:
+      213: 278193742539057805
+    second: neighbors_cast_43
+  - first:
+      213: -4985228966755597619
+    second: neighbors_cast_44
+  - first:
+      213: -7510337679555092413
+    second: neighbors_cast_45
+  - first:
+      213: 7939616017415509724
+    second: neighbors_cast_46
+  - first:
+      213: 6457468152051709085
+    second: neighbors_cast_47
+  - first:
+      213: 4816090897265962844
+    second: neighbors_cast_48
+  - first:
+      213: -2857898272396898606
+    second: neighbors_cast_49
+  - first:
+      213: -2365264382796312597
+    second: neighbors_cast_50
+  - first:
+      213: 3917266140875371686
+    second: neighbors_cast_51
+  - first:
+      213: -2796696899276080993
+    second: neighbors_cast_52
+  - first:
+      213: 6916492275349683711
+    second: neighbors_cast_53
+  - first:
+      213: 4794987291313062816
+    second: neighbors_cast_54
+  - first:
+      213: -5642708387075983690
+    second: neighbors_cast_55
+  - first:
+      213: 4074755588499341285
+    second: neighbors_cast_56
+  - first:
+      213: -6718994187755821241
+    second: neighbors_cast_57
+  - first:
+      213: -2734020022311159104
+    second: neighbors_cast_58
+  - first:
+      213: 2915470514996341559
+    second: neighbors_cast_59
+  - first:
+      213: 1686682689073829449
+    second: neighbors_cast_60
+  - first:
+      213: -1418645719972020827
+    second: neighbors_cast_61
+  - first:
+      213: 5127568689771684131
+    second: neighbors_cast_62
+  - first:
+      213: 7819585433445606868
+    second: neighbors_cast_63
+  - first:
+      213: -730009381045393488
+    second: neighbors_cast_64
+  - first:
+      213: 640969054168529765
+    second: neighbors_cast_65
+  - first:
+      213: 6506806191664124010
+    second: neighbors_cast_66
+  - first:
+      213: -9101605779333550682
+    second: neighbors_cast_67
+  - first:
+      213: 8202598738556815176
+    second: neighbors_cast_68
+  - first:
+      213: 5718167293377053368
+    second: neighbors_cast_69
+  - first:
+      213: -5947626514490908469
+    second: neighbors_cast_70
+  - first:
+      213: 3224647015021218566
+    second: neighbors_cast_71
+  - first:
+      213: -5637335183099031287
+    second: neighbors_cast_72
+  - first:
+      213: 1914389689761067895
+    second: neighbors_cast_73
+  - first:
+      213: -3292126720754278895
+    second: neighbors_cast_74
+  - first:
+      213: -7977853576898630343
+    second: neighbors_cast_75
+  - first:
+      213: 8582342498711586156
+    second: neighbors_cast_76
+  - first:
+      213: 4850405863481079635
+    second: neighbors_cast_77
+  - first:
+      213: -673354535827123885
+    second: neighbors_cast_78
+  - first:
+      213: 1972057084122281053
+    second: neighbors_cast_79
+  - first:
+      213: 7009116699216015232
+    second: neighbors_cast_80
+  - first:
+      213: 8737239754613206674
+    second: neighbors_cast_81
+  - first:
+      213: -4193984753742892474
+    second: neighbors_cast_82
+  - first:
+      213: -5533370941964283229
+    second: neighbors_cast_83
+  - first:
+      213: 9203748484837928162
+    second: neighbors_cast_84
+  - first:
+      213: -2592143595545040889
+    second: neighbors_cast_85
+  - first:
+      213: -8798048316393456434
+    second: neighbors_cast_86
+  - first:
+      213: -4836536405432714932
+    second: neighbors_cast_87
+  - first:
+      213: 4921367127656789088
+    second: neighbors_cast_88
+  - first:
+      213: 4437526673705632141
+    second: neighbors_cast_89
+  - first:
+      213: 5412914145520428516
+    second: neighbors_cast_90
+  - first:
+      213: -2931457748678065124
+    second: neighbors_cast_91
+  - first:
+      213: 720534611814130147
+    second: neighbors_cast_92
+  - first:
+      213: -6993662966127196247
+    second: neighbors_cast_93
+  - first:
+      213: 5493642303275742631
+    second: neighbors_cast_94
+  - first:
+      213: -7914657872194920482
+    second: neighbors_cast_95
+  - first:
+      213: 374408433622517143
+    second: neighbors_cast_96
+  - first:
+      213: -8203963925568302138
+    second: neighbors_cast_97
+  - first:
+      213: -947117741069924106
+    second: neighbors_cast_98
+  - first:
+      213: 1617932144254669241
+    second: neighbors_cast_99
+  - first:
+      213: -8626307095336503152
+    second: neighbors_cast_100
+  - first:
+      213: -2107460777715359344
+    second: neighbors_cast_101
+  - first:
+      213: 215756047386309239
+    second: neighbors_cast_102
+  - first:
+      213: -8701476792515011663
+    second: neighbors_cast_103
+  - first:
+      213: 6555399063444855010
+    second: neighbors_cast_104
+  - first:
+      213: -4132386444624318885
+    second: neighbors_cast_105
+  - first:
+      213: -8877116694423504738
+    second: neighbors_cast_106
+  - first:
+      213: 4755422163395834077
+    second: neighbors_cast_107
+  - first:
+      213: -1162455181201828724
+    second: neighbors_cast_108
+  - first:
+      213: -3775988053508168265
+    second: neighbors_cast_109
+  - first:
+      213: 2699304740178911642
+    second: neighbors_cast_110
+  - first:
+      213: 269823887786523676
+    second: neighbors_cast_111
+  - first:
+      213: 1281706589504242220
+    second: neighbors_cast_112
+  - first:
+      213: -2383890060729202973
+    second: neighbors_cast_113
+  - first:
+      213: -6255401482712276096
+    second: neighbors_cast_114
+  - first:
+      213: 8260172805166428880
+    second: neighbors_cast_115
+  - first:
+      213: -7510202033072135877
+    second: neighbors_cast_116
+  - first:
+      213: 4885533641628021816
+    second: neighbors_cast_117
+  - first:
+      213: 4558076017545907149
+    second: neighbors_cast_118
+  - first:
+      213: 1192748232589519469
+    second: neighbors_cast_119
+  - first:
+      213: -5096818405988995275
+    second: neighbors_cast_120
+  - first:
+      213: 6449529804850610329
+    second: neighbors_cast_121
+  - first:
+      213: 1522150316654200685
+    second: neighbors_cast_122
+  - first:
+      213: -4649439975967554320
+    second: neighbors_cast_123
+  - first:
+      213: 7547646456592995647
+    second: neighbors_cast_124
+  - first:
+      213: -5491679724050393241
+    second: neighbors_cast_125
+  - first:
+      213: 7936812767364575741
+    second: neighbors_cast_126
+  - first:
+      213: 7122095279821012342
+    second: neighbors_cast_127
+  - first:
+      213: -2307696960719741459
+    second: neighbors_cast_128
+  - first:
+      213: -2185267354028697081
+    second: neighbors_cast_129
+  - first:
+      213: -1186074876919912593
+    second: neighbors_cast_130
+  - first:
+      213: -2420125602177448317
+    second: neighbors_cast_131
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neighbors_cast_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 704
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0038043cab0939b40800000000000000
+      internalID: 5445855506235163392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 704
+        width: 31
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8517e6cabe0dccd30800000000000000
+      internalID: 4453163842191389016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 704
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1e5b5188da21c850800000000000000
+      internalID: 6395440055214366239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_3
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 704
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787fb84adfe71c4e0800000000000000
+      internalID: -1963148334704363641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_4
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 640
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e3d71a78c0942d0800000000000000
+      internalID: -3294087875775349236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_5
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 704
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 369d040a0d842aed0800000000000000
+      internalID: -2404279190183421597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_6
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 640
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dbf7ac5d9e5ea4c0800000000000000
+      internalID: -4274374966370632746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_7
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 704
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92b4e4e7f087aa6e0800000000000000
+      internalID: -1825514691006411991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 704
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77afe758b0934ada0800000000000000
+      internalID: -5934555687320356233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_9
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 704
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982224723bb1809a0800000000000000
+      internalID: -6266728425214303607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 704
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5192a28534d86a70800000000000000
+      internalID: 8820533196495163742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_11
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 704
+        width: 28
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ec461c63902e6500800000000000000
+      internalID: 391286035173493990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_12
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 704
+        width: 26
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fc39b87e9829f9b0800000000000000
+      internalID: -5045957246396580619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5967fb42ca18f9460800000000000000
+      internalID: 7250656501440673429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_14
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 640
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a1c62502ff7323c0800000000000000
+      internalID: -4385520934683491928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_15
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 640
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2053bcf0bdc2f5810800000000000000
+      internalID: 1756171699072218370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_16
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 576
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ee7577f130afa50800000000000000
+      internalID: 6555555641272299031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_17
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 576
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb7c316b9bdc7f70800000000000000
+      internalID: 9186458800326736844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_18
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 640
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc8c0df429153b40800000000000000
+      internalID: 5419265373265235128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_19
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 640
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa632806d7bde5190800000000000000
+      internalID: -7971692958862657873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_20
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 640
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a50cd0d93d7e81e0800000000000000
+      internalID: -2193678281212164698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_21
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9c89b611ce9d4c0800000000000000
+      internalID: -4262116012765689400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_22
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 640
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8619aab4d0bbd9d40800000000000000
+      internalID: 5592831978042462568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_23
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 640
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0614dbcb4d3ec02a0800000000000000
+      internalID: -6769785637005606560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d216715aaee61bf40800000000000000
+      internalID: 5742492953945268525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_25
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 576
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e197b4cf4a5d2b0f0800000000000000
+      internalID: -1102584054168192738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_26
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 576
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d298049b000f0b930800000000000000
+      internalID: 4157086341961648429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_27
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 512
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94ae75e92a1fb8f10800000000000000
+      internalID: 2273176117682104905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_28
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 512
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ed05970ad6f48690800000000000000
+      internalID: -7600678854804042272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_29
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 576
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0a0178d9c3564a0800000000000000
+      internalID: -6600803031568047939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_30
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d56e45209d615260800000000000000
+      internalID: 7084564154699113941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_31
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 576
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799d4157788dbaa30800000000000000
+      internalID: 4227710751513827735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_32
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 576
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af6ba8cef36d33010800000000000000
+      internalID: 1167512298458887930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_33
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 576
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f653f9a4f0874ad10800000000000000
+      internalID: 2135964130352248175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_34
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 576
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbcff02bbfa620a70800000000000000
+      internalID: 8791707051837357243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_35
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cbed69ce7be23700800000000000000
+      internalID: 518735836878859202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_36
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 512
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f757923c2fecf9e0800000000000000
+      internalID: -1586129995634878480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_37
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 512
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f67639fe86b539e0800000000000000
+      internalID: -1642205763923970319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_38
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 448
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0579e8f4726ca63d0800000000000000
+      internalID: -3212537512034658480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_39
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 448
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259003ae68ae6e0a0800000000000000
+      internalID: -6852531917822097070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_40
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 512
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ce41f8c000cb590800000000000000
+      internalID: -7657245212496565206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_41
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 512
+        width: 30
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98a4c0297b23c9d10800000000000000
+      internalID: 2133636087477455497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_42
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 512
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 453200d9fa8394610800000000000000
+      internalID: 1605877069038756692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_43
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 512
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ae6c22cb75cd300800000000000000
+      internalID: 278193742539057805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_44
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 512
+        width: 31
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc28b88eaa8e0dab0800000000000000
+      internalID: -4985228966755597619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_45
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 512
+        width: 26
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34023e20cabe5c790800000000000000
+      internalID: -7510337679555092413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_46
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 31
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd69d03b3be2f2e60800000000000000
+      internalID: 7939616017415509724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_47
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 448
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d94b07732198d9950800000000000000
+      internalID: 6457468152051709085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_48
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 448
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5fa781872136d240800000000000000
+      internalID: 4816090897265962844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_49
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 384
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2de849db9a4b658d0800000000000000
+      internalID: -2857898272396898606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_50
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 384
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: befca875394ec2fd0800000000000000
+      internalID: -2365264382796312597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_51
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 448
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a4ba81fcccec5630800000000000000
+      internalID: 3917266140875371686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_52
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 448
+        width: 30
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f987636dcf22039d0800000000000000
+      internalID: -2796696899276080993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_53
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 448
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd73fb44115cff50800000000000000
+      internalID: 6916492275349683711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_54
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 448
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a34a3959873b8240800000000000000
+      internalID: 4794987291313062816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_55
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 448
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b6f7394e9211b1b0800000000000000
+      internalID: -5642708387075983690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_56
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 448
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef7a076e907c8830800000000000000
+      internalID: 4074755588499341285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_57
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 31
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74766ee826651c2a0800000000000000
+      internalID: -6718994187755821241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_58
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 384
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca7651764fce0ad0800000000000000
+      internalID: -2734020022311159104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_59
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 384
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b6b7f8cf4d57820800000000000000
+      internalID: 2915470514996341559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_60
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 320
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 946db0328fc486710800000000000000
+      internalID: 1686682689073829449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_61
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 320
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ad70f6eb35ff4ce0800000000000000
+      internalID: -1418645719972020827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_62
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 384
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 321a14b6e88c82740800000000000000
+      internalID: 5127568689771684131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_63
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 30
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d52853958fb48c60800000000000000
+      internalID: 7819585433445606868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_64
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 384
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b72610f55c7ed5f0800000000000000
+      internalID: -730009381045393488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_65
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 384
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56bbbb175fd25e800800000000000000
+      internalID: 640969054168529765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_66
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 384
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60d37cb1c1dc4a50800000000000000
+      internalID: 6506806191664124010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_67
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 384
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ad6e2d14c990b180800000000000000
+      internalID: -9101605779333550682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_68
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 320
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8470fbee71c75d170800000000000000
+      internalID: 8202598738556815176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_69
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 320
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b20fff6bd20b5f40800000000000000
+      internalID: 5718167293377053368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_70
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 320
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0231b6239c57da0800000000000000
+      internalID: -5947626514490908469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_71
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 256
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60b0d50106f30cc20800000000000000
+      internalID: 3224647015021218566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_72
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 256
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9011293d48924c1b0800000000000000
+      internalID: -5637335183099031287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_73
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 320
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773f0eba747419a10800000000000000
+      internalID: 1914389689761067895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_74
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 320
+        width: 30
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e9edd90340052d0800000000000000
+      internalID: -3292126720754278895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_75
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 320
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93da0e6b078f84190800000000000000
+      internalID: -7977853576898630343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_76
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 320
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c654178080b9a1770800000000000000
+      internalID: 8582342498711586156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_77
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 320
+        width: 31
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 357f24d2f6a105340800000000000000
+      internalID: 4850405863481079635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_78
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 320
+        width: 26
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35150240e93c7a6f0800000000000000
+      internalID: -673354535827123885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_79
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 256
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54b6e738772e5b10800000000000000
+      internalID: 1972057084122281053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_80
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 256
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08f67068082654160800000000000000
+      internalID: 7009116699216015232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_81
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 256
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e2423d349e04970800000000000000
+      internalID: 8737239754613206674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_82
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 192
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64230cf4619fbc5c0800000000000000
+      internalID: -4193984753742892474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_83
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 192
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a210c102748533b0800000000000000
+      internalID: -5533370941964283229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_84
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 256
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ecedc0cb784abf70800000000000000
+      internalID: 9203748484837928162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_85
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 256
+        width: 30
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 708ebb4322bd60cd0800000000000000
+      internalID: -2592143595545040889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_86
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 256
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eccf4a89bad07e580800000000000000
+      internalID: -8798048316393456434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_87
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 256
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4930faa3cb21ecb0800000000000000
+      internalID: -4836536405432714932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_88
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 256
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 064744df3553c4440800000000000000
+      internalID: 4921367127656789088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_89
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 256
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d818b8baff2459d30800000000000000
+      internalID: 4437526673705632141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_90
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 192
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e5ae6b8cb88e1b40800000000000000
+      internalID: 5412914145520428516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_91
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 192
+        width: 28
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c144af785be5157d0800000000000000
+      internalID: -2931457748678065124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_92
+      rect:
+        serializedVersion: 2
+        x: 65
+        y: 192
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e12e81796adff900800000000000000
+      internalID: 720534611814130147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_93
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 128
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a70f29169481fe90800000000000000
+      internalID: -6993662966127196247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_94
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 128
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a53fc971965d3c40800000000000000
+      internalID: 5493642303275742631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_95
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 192
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edf9211599c792290800000000000000
+      internalID: -7914657872194920482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_96
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 192
+        width: 30
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7950bf69c7a223500800000000000000
+      internalID: 374408433622517143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_97
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 192
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3d162b64aa52e80800000000000000
+      internalID: -8203963925568302138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_98
+      rect:
+        serializedVersion: 2
+        x: 257
+        y: 192
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f88e0bbe692bd2f0800000000000000
+      internalID: -947117741069924106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_99
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 192
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b15cf886bc047610800000000000000
+      internalID: 1617932144254669241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_100
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 192
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0983903a663394880800000000000000
+      internalID: -8626307095336503152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_101
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0912536a69bc0c2e0800000000000000
+      internalID: -2107460777715359344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_102
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 128
+        width: 31
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7727a926bf48ef200800000000000000
+      internalID: 215756047386309239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_103
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb56d8a5f42e3780800000000000000
+      internalID: -8701476792515011663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_104
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 64
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e81f8957b479fa50800000000000000
+      internalID: 6555399063444855010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_105
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 64
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5e27854c60d6a6c0800000000000000
+      internalID: -4132386444624318885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_106
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 128
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e98723f36652ec480800000000000000
+      internalID: -8877116694423504738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_107
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd07a362347aef140800000000000000
+      internalID: 4755422163395834077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_108
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 128
+        width: 32
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c841721fb212edfe0800000000000000
+      internalID: -1162455181201828724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_109
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 32
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b5e6821fdef89bc0800000000000000
+      internalID: -3775988053508168265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_110
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 128
+        width: 28
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9164e21c5bd57520800000000000000
+      internalID: 2699304740178911642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_111
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 128
+        width: 26
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1c3e67756b9eb300800000000000000
+      internalID: 269823887786523676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c228da53a5989c110800000000000000
+      internalID: 1281706589504242220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_113
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e6c6a2ce98baeed0800000000000000
+      internalID: -2383890060729202973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_114
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 083ab777e795039a0800000000000000
+      internalID: -6255401482712276096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_115
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d2794be66702a270800000000000000
+      internalID: 8260172805166428880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_116
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 0
+        width: 28
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b31a15baa0766c790800000000000000
+      internalID: -7510202033072135877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_117
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 64
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834757f56f6ecc340800000000000000
+      internalID: 4885533641628021816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_118
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb0d0dfcf9814f30800000000000000
+      internalID: 4558076017545907149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_119
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 64
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a29f5b23e7d8010800000000000000
+      internalID: 1192748232589519469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_120
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53f6a52f9a67449b0800000000000000
+      internalID: -5096818405988995275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_121
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 64
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9904a6abf25518950800000000000000
+      internalID: 6449529804850610329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_122
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 64
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d670ce6f5a3cf1510800000000000000
+      internalID: 1522150316654200685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_123
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f404f3c9fed97fb0800000000000000
+      internalID: -4649439975967554320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_124
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f35167f8670aeb860800000000000000
+      internalID: 7547646456592995647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_125
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767d2cb1362a9c3b0800000000000000
+      internalID: -5491679724050393241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_126
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 0
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df1fc8f2929352e60800000000000000
+      internalID: 7936812767364575741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_127
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67db73a2ce3c6d260800000000000000
+      internalID: 7122095279821012342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_128
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 32
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded1d0747d969ffd0800000000000000
+      internalID: -2307696960719741459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_129
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 32
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70a9cd76bee5ca1e0800000000000000
+      internalID: -2185267354028697081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_130
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 0
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f676c2cfe273a8fe0800000000000000
+      internalID: -1186074876919912593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neighbors_cast_131
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 0
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3868262569cf96ed0800000000000000
+      internalID: -2420125602177448317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neighbors_cast_0: 5445855506235163392
+      neighbors_cast_1: 4453163842191389016
+      neighbors_cast_10: 8820533196495163742
+      neighbors_cast_100: -8626307095336503152
+      neighbors_cast_101: -2107460777715359344
+      neighbors_cast_102: 215756047386309239
+      neighbors_cast_103: -8701476792515011663
+      neighbors_cast_104: 6555399063444855010
+      neighbors_cast_105: -4132386444624318885
+      neighbors_cast_106: -8877116694423504738
+      neighbors_cast_107: 4755422163395834077
+      neighbors_cast_108: -1162455181201828724
+      neighbors_cast_109: -3775988053508168265
+      neighbors_cast_11: 391286035173493990
+      neighbors_cast_110: 2699304740178911642
+      neighbors_cast_111: 269823887786523676
+      neighbors_cast_112: 1281706589504242220
+      neighbors_cast_113: -2383890060729202973
+      neighbors_cast_114: -6255401482712276096
+      neighbors_cast_115: 8260172805166428880
+      neighbors_cast_116: -7510202033072135877
+      neighbors_cast_117: 4885533641628021816
+      neighbors_cast_118: 4558076017545907149
+      neighbors_cast_119: 1192748232589519469
+      neighbors_cast_12: -5045957246396580619
+      neighbors_cast_120: -5096818405988995275
+      neighbors_cast_121: 6449529804850610329
+      neighbors_cast_122: 1522150316654200685
+      neighbors_cast_123: -4649439975967554320
+      neighbors_cast_124: 7547646456592995647
+      neighbors_cast_125: -5491679724050393241
+      neighbors_cast_126: 7936812767364575741
+      neighbors_cast_127: 7122095279821012342
+      neighbors_cast_128: -2307696960719741459
+      neighbors_cast_129: -2185267354028697081
+      neighbors_cast_13: 7250656501440673429
+      neighbors_cast_130: -1186074876919912593
+      neighbors_cast_131: -2420125602177448317
+      neighbors_cast_14: -4385520934683491928
+      neighbors_cast_15: 1756171699072218370
+      neighbors_cast_16: 6555555641272299031
+      neighbors_cast_17: 9186458800326736844
+      neighbors_cast_18: 5419265373265235128
+      neighbors_cast_19: -7971692958862657873
+      neighbors_cast_2: 6395440055214366239
+      neighbors_cast_20: -2193678281212164698
+      neighbors_cast_21: -4262116012765689400
+      neighbors_cast_22: 5592831978042462568
+      neighbors_cast_23: -6769785637005606560
+      neighbors_cast_24: 5742492953945268525
+      neighbors_cast_25: -1102584054168192738
+      neighbors_cast_26: 4157086341961648429
+      neighbors_cast_27: 2273176117682104905
+      neighbors_cast_28: -7600678854804042272
+      neighbors_cast_29: -6600803031568047939
+      neighbors_cast_3: -1963148334704363641
+      neighbors_cast_30: 7084564154699113941
+      neighbors_cast_31: 4227710751513827735
+      neighbors_cast_32: 1167512298458887930
+      neighbors_cast_33: 2135964130352248175
+      neighbors_cast_34: 8791707051837357243
+      neighbors_cast_35: 518735836878859202
+      neighbors_cast_36: -1586129995634878480
+      neighbors_cast_37: -1642205763923970319
+      neighbors_cast_38: -3212537512034658480
+      neighbors_cast_39: -6852531917822097070
+      neighbors_cast_4: -3294087875775349236
+      neighbors_cast_40: -7657245212496565206
+      neighbors_cast_41: 2133636087477455497
+      neighbors_cast_42: 1605877069038756692
+      neighbors_cast_43: 278193742539057805
+      neighbors_cast_44: -4985228966755597619
+      neighbors_cast_45: -7510337679555092413
+      neighbors_cast_46: 7939616017415509724
+      neighbors_cast_47: 6457468152051709085
+      neighbors_cast_48: 4816090897265962844
+      neighbors_cast_49: -2857898272396898606
+      neighbors_cast_5: -2404279190183421597
+      neighbors_cast_50: -2365264382796312597
+      neighbors_cast_51: 3917266140875371686
+      neighbors_cast_52: -2796696899276080993
+      neighbors_cast_53: 6916492275349683711
+      neighbors_cast_54: 4794987291313062816
+      neighbors_cast_55: -5642708387075983690
+      neighbors_cast_56: 4074755588499341285
+      neighbors_cast_57: -6718994187755821241
+      neighbors_cast_58: -2734020022311159104
+      neighbors_cast_59: 2915470514996341559
+      neighbors_cast_6: -4274374966370632746
+      neighbors_cast_60: 1686682689073829449
+      neighbors_cast_61: -1418645719972020827
+      neighbors_cast_62: 5127568689771684131
+      neighbors_cast_63: 7819585433445606868
+      neighbors_cast_64: -730009381045393488
+      neighbors_cast_65: 640969054168529765
+      neighbors_cast_66: 6506806191664124010
+      neighbors_cast_67: -9101605779333550682
+      neighbors_cast_68: 8202598738556815176
+      neighbors_cast_69: 5718167293377053368
+      neighbors_cast_7: -1825514691006411991
+      neighbors_cast_70: -5947626514490908469
+      neighbors_cast_71: 3224647015021218566
+      neighbors_cast_72: -5637335183099031287
+      neighbors_cast_73: 1914389689761067895
+      neighbors_cast_74: -3292126720754278895
+      neighbors_cast_75: -7977853576898630343
+      neighbors_cast_76: 8582342498711586156
+      neighbors_cast_77: 4850405863481079635
+      neighbors_cast_78: -673354535827123885
+      neighbors_cast_79: 1972057084122281053
+      neighbors_cast_8: -5934555687320356233
+      neighbors_cast_80: 7009116699216015232
+      neighbors_cast_81: 8737239754613206674
+      neighbors_cast_82: -4193984753742892474
+      neighbors_cast_83: -5533370941964283229
+      neighbors_cast_84: 9203748484837928162
+      neighbors_cast_85: -2592143595545040889
+      neighbors_cast_86: -8798048316393456434
+      neighbors_cast_87: -4836536405432714932
+      neighbors_cast_88: 4921367127656789088
+      neighbors_cast_89: 4437526673705632141
+      neighbors_cast_9: -6266728425214303607
+      neighbors_cast_90: 5412914145520428516
+      neighbors_cast_91: -2931457748678065124
+      neighbors_cast_92: 720534611814130147
+      neighbors_cast_93: -6993662966127196247
+      neighbors_cast_94: 5493642303275742631
+      neighbors_cast_95: -7914657872194920482
+      neighbors_cast_96: 374408433622517143
+      neighbors_cast_97: -8203963925568302138
+      neighbors_cast_98: -947117741069924106
+      neighbors_cast_99: 1617932144254669241
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

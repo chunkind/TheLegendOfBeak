@@ -1,0 +1,923 @@
+fileFormatVersion: 2
+guid: 1ee0f0f189a02b14bb2a6138545e0bcd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5962236165690243358
+    second: woodi_punch_0
+  - first:
+      213: -4706999833567915914
+    second: woodi_punch_1
+  - first:
+      213: 5486429061095401319
+    second: woodi_punch_2
+  - first:
+      213: -3770575696867996443
+    second: woodi_punch_3
+  - first:
+      213: -1960948498436945648
+    second: woodi_punch_4
+  - first:
+      213: -4561423185020436651
+    second: woodi_punch_5
+  - first:
+      213: 7098718829663937916
+    second: woodi_punch_6
+  - first:
+      213: -2569645841683522325
+    second: woodi_punch_7
+  - first:
+      213: 1143727467975190855
+    second: woodi_punch_8
+  - first:
+      213: -5916296517472571558
+    second: woodi_punch_9
+  - first:
+      213: -288018313369115777
+    second: woodi_punch_10
+  - first:
+      213: 8280044692089303505
+    second: woodi_punch_11
+  - first:
+      213: -441303310997584936
+    second: woodi_punch_12
+  - first:
+      213: 1907396365973807308
+    second: woodi_punch_13
+  - first:
+      213: -5588962241809104632
+    second: woodi_punch_14
+  - first:
+      213: 7298937593511210259
+    second: woodi_punch_15
+  - first:
+      213: -7431925333158345903
+    second: woodi_punch_16
+  - first:
+      213: 3638304464999051656
+    second: woodi_punch_17
+  - first:
+      213: 2711507434047361691
+    second: woodi_punch_18
+  - first:
+      213: 8334759928037682888
+    second: woodi_punch_19
+  - first:
+      213: 124858585796650610
+    second: woodi_punch_20
+  - first:
+      213: -898980269144005418
+    second: woodi_punch_21
+  - first:
+      213: 1276296740177338238
+    second: woodi_punch_22
+  - first:
+      213: 9198763384330172560
+    second: woodi_punch_23
+  - first:
+      213: 3685977759281032922
+    second: woodi_punch_24
+  - first:
+      213: -3007826743523114282
+    second: woodi_punch_25
+  - first:
+      213: 8743455234435451910
+    second: woodi_punch_26
+  - first:
+      213: 2487104874665454259
+    second: woodi_punch_27
+  - first:
+      213: -6091031488535710087
+    second: woodi_punch_28
+  - first:
+      213: -3074932047422324299
+    second: woodi_punch_29
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: woodi_punch_0
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 192
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1934f2143e1eb250800000000000000
+      internalID: 5962236165690243358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_1
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 192
+        width: 35
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6709c5217906daeb0800000000000000
+      internalID: -4706999833567915914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 192
+        width: 38
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 767a8f7a926b32c40800000000000000
+      internalID: 5486429061095401319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_3
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 192
+        width: 45
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec467d81693cabc0800000000000000
+      internalID: -3770575696867996443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_4
+      rect:
+        serializedVersion: 2
+        x: 267
+        y: 192
+        width: 48
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01984dfeabf49c4e0800000000000000
+      internalID: -1960948498436945648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_5
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 192
+        width: 36
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55f30aad7c192b0c0800000000000000
+      internalID: -4561423185020436651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_6
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 192
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75ee7a3a27b38260800000000000000
+      internalID: 7098718829663937916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_7
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 128
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: becd4e7b8b8c65cd0800000000000000
+      internalID: -2569645841683522325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_8
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 128
+        width: 34
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 749a48882165fdf00800000000000000
+      internalID: 1143727467975190855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_9
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 128
+        width: 33
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5faa2ac9a715eda0800000000000000
+      internalID: -5916296517472571558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_10
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 154
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f73a3d6bed0c00cf0800000000000000
+      internalID: -288018313369115777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_11
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 128
+        width: 33
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d1775427c0a8e270800000000000000
+      internalID: 8280044692089303505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_12
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 128
+        width: 40
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d309cd0afc20e9f0800000000000000
+      internalID: -441303310997584936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_13
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 128
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc06db793ee687a10800000000000000
+      internalID: 1907396365973807308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_14
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 128
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 801c5e1e3740072b0800000000000000
+      internalID: -5588962241809104632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_15
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 143
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31deaf2e1190b4560800000000000000
+      internalID: 7298937593511210259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_16
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 64
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 153ced7194f7cd890800000000000000
+      internalID: -7431925333158345903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_17
+      rect:
+        serializedVersion: 2
+        x: 81
+        y: 64
+        width: 36
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8817cf462aadd7230800000000000000
+      internalID: 3638304464999051656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_18
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 64
+        width: 38
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b92593425a531a520800000000000000
+      internalID: 2711507434047361691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_19
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 44
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cea8debef30ba370800000000000000
+      internalID: 8334759928037682888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_20
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 45
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2762195e8369bb100800000000000000
+      internalID: 124858585796650610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_21
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 64
+        width: 33
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d4269d453e2683f0800000000000000
+      internalID: -898980269144005418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_22
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 64
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7f52428f1156b110800000000000000
+      internalID: 1276296740177338238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_23
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 0
+        width: 33
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 098bed79f8298af70800000000000000
+      internalID: 9198763384330172560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_24
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 0
+        width: 36
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adeafef2e39372330800000000000000
+      internalID: 3685977759281032922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_25
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 38
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d2826e438d0246d0800000000000000
+      internalID: -3007826743523114282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_26
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 0
+        width: 44
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c0e0ef53ef65970800000000000000
+      internalID: 8743455234435451910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_27
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 0
+        width: 45
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3baa39dc4b8f38220800000000000000
+      internalID: 2487104874665454259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_28
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 0
+        width: 33
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9763c12022f487ba0800000000000000
+      internalID: -6091031488535710087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodi_punch_29
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 0
+        width: 33
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b18de43895a355d0800000000000000
+      internalID: -3074932047422324299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      woodi_punch_0: 5962236165690243358
+      woodi_punch_1: -4706999833567915914
+      woodi_punch_10: -288018313369115777
+      woodi_punch_11: 8280044692089303505
+      woodi_punch_12: -441303310997584936
+      woodi_punch_13: 1907396365973807308
+      woodi_punch_14: -5588962241809104632
+      woodi_punch_15: 7298937593511210259
+      woodi_punch_16: -7431925333158345903
+      woodi_punch_17: 3638304464999051656
+      woodi_punch_18: 2711507434047361691
+      woodi_punch_19: 8334759928037682888
+      woodi_punch_2: 5486429061095401319
+      woodi_punch_20: 124858585796650610
+      woodi_punch_21: -898980269144005418
+      woodi_punch_22: 1276296740177338238
+      woodi_punch_23: 9198763384330172560
+      woodi_punch_24: 3685977759281032922
+      woodi_punch_25: -3007826743523114282
+      woodi_punch_26: 8743455234435451910
+      woodi_punch_27: 2487104874665454259
+      woodi_punch_28: -6091031488535710087
+      woodi_punch_29: -3074932047422324299
+      woodi_punch_3: -3770575696867996443
+      woodi_punch_4: -1960948498436945648
+      woodi_punch_5: -4561423185020436651
+      woodi_punch_6: 7098718829663937916
+      woodi_punch_7: -2569645841683522325
+      woodi_punch_8: 1143727467975190855
+      woodi_punch_9: -5916296517472571558
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

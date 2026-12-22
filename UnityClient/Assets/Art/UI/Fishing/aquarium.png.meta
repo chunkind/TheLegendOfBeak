@@ -1,0 +1,7657 @@
+fileFormatVersion: 2
+guid: a45fdfa31e963384c8d733e87886de13
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3600201726564085677
+    second: aquarium_0
+  - first:
+      213: -6055920080035656120
+    second: aquarium_1
+  - first:
+      213: 3955745993977523976
+    second: aquarium_2
+  - first:
+      213: -1211944596887429921
+    second: aquarium_3
+  - first:
+      213: 8491112910916897525
+    second: aquarium_4
+  - first:
+      213: 1091598369141189012
+    second: aquarium_5
+  - first:
+      213: -7341826179009270314
+    second: aquarium_6
+  - first:
+      213: 482344643236538273
+    second: aquarium_7
+  - first:
+      213: 7952674716197600825
+    second: aquarium_8
+  - first:
+      213: 7555705765146305063
+    second: aquarium_9
+  - first:
+      213: -9106512088668805311
+    second: aquarium_10
+  - first:
+      213: 6921125515696410960
+    second: aquarium_11
+  - first:
+      213: -7511035729694049580
+    second: aquarium_12
+  - first:
+      213: 1519012733285853695
+    second: aquarium_13
+  - first:
+      213: -4033302925258594340
+    second: aquarium_14
+  - first:
+      213: -3176263751669787067
+    second: aquarium_15
+  - first:
+      213: 99646185613163972
+    second: aquarium_16
+  - first:
+      213: 3481822568847691498
+    second: aquarium_17
+  - first:
+      213: 9040549370391607140
+    second: aquarium_18
+  - first:
+      213: -4000643782117792647
+    second: aquarium_19
+  - first:
+      213: 683177486829889628
+    second: aquarium_20
+  - first:
+      213: -6323938679788878714
+    second: aquarium_21
+  - first:
+      213: -910810630560518530
+    second: aquarium_22
+  - first:
+      213: -7292419171975416283
+    second: aquarium_23
+  - first:
+      213: 5560908237652341772
+    second: aquarium_24
+  - first:
+      213: -267992860333629917
+    second: aquarium_25
+  - first:
+      213: 7493873843664209503
+    second: aquarium_26
+  - first:
+      213: -322386818770667420
+    second: aquarium_27
+  - first:
+      213: 8583024224631981623
+    second: aquarium_28
+  - first:
+      213: -4583377569568291585
+    second: aquarium_29
+  - first:
+      213: -3413152609833182690
+    second: aquarium_30
+  - first:
+      213: -6189676916191069391
+    second: aquarium_31
+  - first:
+      213: -7868071585407235257
+    second: aquarium_32
+  - first:
+      213: 1470852450119154623
+    second: aquarium_33
+  - first:
+      213: 4104610540500011834
+    second: aquarium_34
+  - first:
+      213: -7371230278064928660
+    second: aquarium_35
+  - first:
+      213: 6682390926014472705
+    second: aquarium_36
+  - first:
+      213: -7510569949999703034
+    second: aquarium_37
+  - first:
+      213: 85247222380532842
+    second: aquarium_38
+  - first:
+      213: -4817147589402760045
+    second: aquarium_39
+  - first:
+      213: -3434079377961305492
+    second: aquarium_40
+  - first:
+      213: 4892799927996769098
+    second: aquarium_41
+  - first:
+      213: 7357517284833037923
+    second: aquarium_42
+  - first:
+      213: 6624385282630503114
+    second: aquarium_43
+  - first:
+      213: -4150175560094265381
+    second: aquarium_44
+  - first:
+      213: -6170166261557181197
+    second: aquarium_45
+  - first:
+      213: 2549303412176474560
+    second: aquarium_46
+  - first:
+      213: 4969740316220684785
+    second: aquarium_47
+  - first:
+      213: 8954454461079094058
+    second: aquarium_48
+  - first:
+      213: 4787636961705313943
+    second: aquarium_49
+  - first:
+      213: -1890531088029783065
+    second: aquarium_50
+  - first:
+      213: 1825402975264572793
+    second: aquarium_51
+  - first:
+      213: 3467429498833363017
+    second: aquarium_52
+  - first:
+      213: -1221738211561409948
+    second: aquarium_53
+  - first:
+      213: 6500876283865159995
+    second: aquarium_54
+  - first:
+      213: 5333066233460247125
+    second: aquarium_55
+  - first:
+      213: 645090636151743575
+    second: aquarium_56
+  - first:
+      213: 5295826243503234780
+    second: aquarium_57
+  - first:
+      213: -521295031517707253
+    second: aquarium_58
+  - first:
+      213: -6082765770414821762
+    second: aquarium_59
+  - first:
+      213: 4605078926374905285
+    second: aquarium_60
+  - first:
+      213: 549779153056738726
+    second: aquarium_61
+  - first:
+      213: 3519925096020826996
+    second: aquarium_62
+  - first:
+      213: -5084685585447947341
+    second: aquarium_63
+  - first:
+      213: -2973480691869745931
+    second: aquarium_64
+  - first:
+      213: 8070915082483673531
+    second: aquarium_65
+  - first:
+      213: -5692529956603772466
+    second: aquarium_66
+  - first:
+      213: -7236995600559661277
+    second: aquarium_67
+  - first:
+      213: 5410424090394371529
+    second: aquarium_68
+  - first:
+      213: 2600197722213267591
+    second: aquarium_69
+  - first:
+      213: 5819991323693463616
+    second: aquarium_70
+  - first:
+      213: 1488487017326166681
+    second: aquarium_71
+  - first:
+      213: -4704054641705883361
+    second: aquarium_72
+  - first:
+      213: -6101643966894018994
+    second: aquarium_73
+  - first:
+      213: -3071499204387997972
+    second: aquarium_74
+  - first:
+      213: -5872704795779923771
+    second: aquarium_75
+  - first:
+      213: 8212229626301386503
+    second: aquarium_76
+  - first:
+      213: -2825047811013698675
+    second: aquarium_77
+  - first:
+      213: -6722414444523567513
+    second: aquarium_78
+  - first:
+      213: -7942097131010701168
+    second: aquarium_79
+  - first:
+      213: 277328343952452936
+    second: aquarium_80
+  - first:
+      213: -2030305855786444149
+    second: aquarium_81
+  - first:
+      213: -8676479880097286423
+    second: aquarium_82
+  - first:
+      213: -7953362178055418908
+    second: aquarium_83
+  - first:
+      213: -2115965813663549215
+    second: aquarium_84
+  - first:
+      213: -7824963606000320724
+    second: aquarium_85
+  - first:
+      213: 1454393811222986822
+    second: aquarium_86
+  - first:
+      213: -2649049992875670724
+    second: aquarium_87
+  - first:
+      213: 8063998371076615210
+    second: aquarium_88
+  - first:
+      213: -451598009656945147
+    second: aquarium_89
+  - first:
+      213: -549879336580881280
+    second: aquarium_90
+  - first:
+      213: 8253431975838861248
+    second: aquarium_91
+  - first:
+      213: -737773306712096508
+    second: aquarium_92
+  - first:
+      213: 6950401830075265854
+    second: aquarium_93
+  - first:
+      213: -4206921308881641254
+    second: aquarium_94
+  - first:
+      213: 6431728982829941558
+    second: aquarium_95
+  - first:
+      213: 4913699850297358952
+    second: aquarium_96
+  - first:
+      213: 8561051840853571309
+    second: aquarium_97
+  - first:
+      213: 5918496379011164927
+    second: aquarium_98
+  - first:
+      213: -4975467134578645295
+    second: aquarium_99
+  - first:
+      213: 8175466967117000422
+    second: aquarium_100
+  - first:
+      213: 5779205240755110648
+    second: aquarium_101
+  - first:
+      213: 1224984337469182727
+    second: aquarium_102
+  - first:
+      213: 403628656020615833
+    second: aquarium_103
+  - first:
+      213: -5378021085822774371
+    second: aquarium_104
+  - first:
+      213: -6380012602044179492
+    second: aquarium_105
+  - first:
+      213: -7874092817985170608
+    second: aquarium_106
+  - first:
+      213: -6727200163527786135
+    second: aquarium_107
+  - first:
+      213: -3935161661052696870
+    second: aquarium_108
+  - first:
+      213: -833391655184819412
+    second: aquarium_109
+  - first:
+      213: 7892330694806090246
+    second: aquarium_110
+  - first:
+      213: 6130397263310000102
+    second: aquarium_111
+  - first:
+      213: -4096929903900527109
+    second: aquarium_112
+  - first:
+      213: -5049561086475551328
+    second: aquarium_113
+  - first:
+      213: -1882879195044449380
+    second: aquarium_114
+  - first:
+      213: -3048711953787425528
+    second: aquarium_115
+  - first:
+      213: -7771598486254637627
+    second: aquarium_116
+  - first:
+      213: -3905642978846235952
+    second: aquarium_117
+  - first:
+      213: 1649250433864257872
+    second: aquarium_118
+  - first:
+      213: -3492265045116380263
+    second: aquarium_119
+  - first:
+      213: 2921521890022471911
+    second: aquarium_120
+  - first:
+      213: 8821479546867280984
+    second: aquarium_121
+  - first:
+      213: 2592366832570840215
+    second: aquarium_122
+  - first:
+      213: -1825677274400096458
+    second: aquarium_123
+  - first:
+      213: 3833707307314763413
+    second: aquarium_124
+  - first:
+      213: 6174661105108631155
+    second: aquarium_125
+  - first:
+      213: -8116028859583631479
+    second: aquarium_126
+  - first:
+      213: -60110274193005225
+    second: aquarium_127
+  - first:
+      213: -7366901256546628428
+    second: aquarium_128
+  - first:
+      213: 3508081142664696698
+    second: aquarium_129
+  - first:
+      213: -6685501570841971260
+    second: aquarium_130
+  - first:
+      213: -4101388644907893649
+    second: aquarium_131
+  - first:
+      213: 5364904749544343497
+    second: aquarium_132
+  - first:
+      213: -678959128568932086
+    second: aquarium_133
+  - first:
+      213: -221049315598251411
+    second: aquarium_134
+  - first:
+      213: 855048307034170940
+    second: aquarium_135
+  - first:
+      213: 5713940943906215993
+    second: aquarium_136
+  - first:
+      213: -7100311107845331697
+    second: aquarium_137
+  - first:
+      213: 2554603728284520512
+    second: aquarium_138
+  - first:
+      213: -8305620938058852190
+    second: aquarium_139
+  - first:
+      213: -6822616076563425351
+    second: aquarium_140
+  - first:
+      213: 1049465243648013758
+    second: aquarium_141
+  - first:
+      213: -4633307525250288284
+    second: aquarium_142
+  - first:
+      213: 3704212760948853369
+    second: aquarium_143
+  - first:
+      213: -847552544461101936
+    second: aquarium_144
+  - first:
+      213: 373261494010576942
+    second: aquarium_145
+  - first:
+      213: -6757258836505265345
+    second: aquarium_146
+  - first:
+      213: 8614121649158354695
+    second: aquarium_147
+  - first:
+      213: -4448748639053385529
+    second: aquarium_148
+  - first:
+      213: 3712038043849334840
+    second: aquarium_149
+  - first:
+      213: 1698608938918738732
+    second: aquarium_150
+  - first:
+      213: -8009364264357237657
+    second: aquarium_151
+  - first:
+      213: 4025061052336188986
+    second: aquarium_152
+  - first:
+      213: 6702459872722081839
+    second: aquarium_153
+  - first:
+      213: 2982467268150061236
+    second: aquarium_154
+  - first:
+      213: 940021837172750754
+    second: aquarium_155
+  - first:
+      213: 4753577654636247550
+    second: aquarium_156
+  - first:
+      213: 2815921488540483365
+    second: aquarium_157
+  - first:
+      213: -5239906348294816699
+    second: aquarium_158
+  - first:
+      213: -5497007110863999289
+    second: aquarium_159
+  - first:
+      213: -2619173221563023402
+    second: aquarium_160
+  - first:
+      213: 111985947456483246
+    second: aquarium_161
+  - first:
+      213: -5495995757263779759
+    second: aquarium_162
+  - first:
+      213: -8018405930061821490
+    second: aquarium_163
+  - first:
+      213: 6145432493468863664
+    second: aquarium_164
+  - first:
+      213: -1822892826221817233
+    second: aquarium_165
+  - first:
+      213: -5642593067349449266
+    second: aquarium_166
+  - first:
+      213: 643300195872615403
+    second: aquarium_167
+  - first:
+      213: -3634167595030062917
+    second: aquarium_168
+  - first:
+      213: -7056395060919531122
+    second: aquarium_169
+  - first:
+      213: 2266802343538197749
+    second: aquarium_170
+  - first:
+      213: 2757058061810908073
+    second: aquarium_171
+  - first:
+      213: 3933887001777175406
+    second: aquarium_172
+  - first:
+      213: 7788160363551643799
+    second: aquarium_173
+  - first:
+      213: -5109580608094546457
+    second: aquarium_174
+  - first:
+      213: -8163998296304025378
+    second: aquarium_175
+  - first:
+      213: -4271573356020341843
+    second: aquarium_176
+  - first:
+      213: -3422496383125348846
+    second: aquarium_177
+  - first:
+      213: -5924801801170491177
+    second: aquarium_178
+  - first:
+      213: 8067539625241531593
+    second: aquarium_179
+  - first:
+      213: -1466204500532744436
+    second: aquarium_180
+  - first:
+      213: -4807270310233371894
+    second: aquarium_181
+  - first:
+      213: 4841680841559124807
+    second: aquarium_182
+  - first:
+      213: -1430503012010708406
+    second: aquarium_183
+  - first:
+      213: -44330729449537078
+    second: aquarium_184
+  - first:
+      213: 6158853654102522711
+    second: aquarium_185
+  - first:
+      213: 2218222006446955743
+    second: aquarium_186
+  - first:
+      213: -3959923829856297414
+    second: aquarium_187
+  - first:
+      213: -7216081414150127432
+    second: aquarium_188
+  - first:
+      213: 4506465676452354068
+    second: aquarium_189
+  - first:
+      213: 4837145884050981672
+    second: aquarium_190
+  - first:
+      213: -5095242965939059325
+    second: aquarium_191
+  - first:
+      213: 9187157040421135846
+    second: aquarium_192
+  - first:
+      213: -4327853510682032879
+    second: aquarium_193
+  - first:
+      213: 5858172849194341011
+    second: aquarium_194
+  - first:
+      213: 8833238455215752368
+    second: aquarium_195
+  - first:
+      213: -702194700844833746
+    second: aquarium_196
+  - first:
+      213: 7924976814839816591
+    second: aquarium_197
+  - first:
+      213: -3952382295308408613
+    second: aquarium_198
+  - first:
+      213: 6619220992034872556
+    second: aquarium_199
+  - first:
+      213: -2833475935584468729
+    second: aquarium_200
+  - first:
+      213: 5323176449183317462
+    second: aquarium_201
+  - first:
+      213: 7042180482923863969
+    second: aquarium_202
+  - first:
+      213: 2326876431152286111
+    second: aquarium_203
+  - first:
+      213: 111840380684746099
+    second: aquarium_204
+  - first:
+      213: -4963666904929041531
+    second: aquarium_205
+  - first:
+      213: -6645491294676208167
+    second: aquarium_206
+  - first:
+      213: 2502079302745223282
+    second: aquarium_207
+  - first:
+      213: -5815461820703879140
+    second: aquarium_208
+  - first:
+      213: 3698452482124945177
+    second: aquarium_209
+  - first:
+      213: 6315797995852320784
+    second: aquarium_210
+  - first:
+      213: -34863721933739159
+    second: aquarium_211
+  - first:
+      213: -7577025995642871204
+    second: aquarium_212
+  - first:
+      213: 373393170487935409
+    second: aquarium_213
+  - first:
+      213: 8160321366989268290
+    second: aquarium_214
+  - first:
+      213: 7981072214136079480
+    second: aquarium_215
+  - first:
+      213: -5232146203899682372
+    second: aquarium_216
+  - first:
+      213: -8603946990314285005
+    second: aquarium_217
+  - first:
+      213: -7762247522360411966
+    second: aquarium_218
+  - first:
+      213: 3621132515978490381
+    second: aquarium_219
+  - first:
+      213: -714695006477739751
+    second: aquarium_220
+  - first:
+      213: -3433344112582392222
+    second: aquarium_221
+  - first:
+      213: 6207194833182401899
+    second: aquarium_222
+  - first:
+      213: 4395432131707354030
+    second: aquarium_223
+  - first:
+      213: -125178458932791573
+    second: aquarium_224
+  - first:
+      213: -5495283462614374100
+    second: aquarium_225
+  - first:
+      213: 14315618377139043
+    second: aquarium_226
+  - first:
+      213: -2391850621720222509
+    second: aquarium_227
+  - first:
+      213: 6416422567288418754
+    second: aquarium_228
+  - first:
+      213: -1613369323312071999
+    second: aquarium_229
+  - first:
+      213: -3346937357016867154
+    second: aquarium_230
+  - first:
+      213: 5553452775524572573
+    second: aquarium_231
+  - first:
+      213: 4097141147633303510
+    second: aquarium_232
+  - first:
+      213: -7249845442607443344
+    second: aquarium_233
+  - first:
+      213: 7301293934666157712
+    second: aquarium_234
+  - first:
+      213: 8284369969188103514
+    second: aquarium_235
+  - first:
+      213: 2502198283152024221
+    second: aquarium_236
+  - first:
+      213: 59661400308094681
+    second: aquarium_237
+  - first:
+      213: -8732555250569797753
+    second: aquarium_238
+  - first:
+      213: -7904467607205895927
+    second: aquarium_239
+  - first:
+      213: -6140403975550966759
+    second: aquarium_240
+  - first:
+      213: 3351404085297968417
+    second: aquarium_241
+  - first:
+      213: -286856227091517219
+    second: aquarium_242
+  - first:
+      213: 8920567135939167288
+    second: aquarium_243
+  - first:
+      213: 6051793115034046974
+    second: aquarium_244
+  - first:
+      213: -154436920461341143
+    second: aquarium_245
+  - first:
+      213: -6395019582082821308
+    second: aquarium_246
+  - first:
+      213: -2232151578181115714
+    second: aquarium_247
+  - first:
+      213: -6119171200302414265
+    second: aquarium_248
+  - first:
+      213: -4802430193908461030
+    second: aquarium_249
+  - first:
+      213: 6109420079413971413
+    second: aquarium_250
+  - first:
+      213: -7596901400481014411
+    second: aquarium_251
+  - first:
+      213: -3735817693299609634
+    second: aquarium_252
+  - first:
+      213: -5955099486360465774
+    second: aquarium_253
+  - first:
+      213: 8722863186784597939
+    second: aquarium_254
+  - first:
+      213: 2477270627798534619
+    second: aquarium_255
+  - first:
+      213: -7062218118662674080
+    second: aquarium_256
+  - first:
+      213: 3795998967344514310
+    second: aquarium_257
+  - first:
+      213: 2214160415252371266
+    second: aquarium_258
+  - first:
+      213: -2860339607196822785
+    second: aquarium_259
+  - first:
+      213: -4465386214945785513
+    second: aquarium_260
+  - first:
+      213: -3935815418035315698
+    second: aquarium_261
+  - first:
+      213: -8719094867042136772
+    second: aquarium_262
+  - first:
+      213: -8942526270194452444
+    second: aquarium_263
+  - first:
+      213: 4591843269005716221
+    second: aquarium_264
+  - first:
+      213: 189024969489437374
+    second: aquarium_265
+  - first:
+      213: -1804647511787763256
+    second: aquarium_266
+  - first:
+      213: -897427100006070543
+    second: aquarium_267
+  - first:
+      213: 5028651049925046030
+    second: aquarium_268
+  - first:
+      213: -6877491834944760056
+    second: aquarium_269
+  - first:
+      213: -6848477908275253311
+    second: aquarium_270
+  - first:
+      213: -1484087974928869096
+    second: aquarium_271
+  - first:
+      213: -4038866246410750205
+    second: aquarium_272
+  - first:
+      213: 1910464332869780487
+    second: aquarium_273
+  - first:
+      213: 8491299742111642769
+    second: aquarium_274
+  - first:
+      213: 2093058487683133914
+    second: aquarium_275
+  - first:
+      213: 4977156430454612974
+    second: aquarium_276
+  - first:
+      213: 5848361060818983610
+    second: aquarium_277
+  - first:
+      213: 4273075134448353089
+    second: aquarium_278
+  - first:
+      213: 8111855151633410963
+    second: aquarium_279
+  - first:
+      213: 832342238809999136
+    second: aquarium_280
+  - first:
+      213: 5048882498594046456
+    second: aquarium_281
+  - first:
+      213: -5321315343059814364
+    second: aquarium_282
+  - first:
+      213: 3874574141100994327
+    second: aquarium_283
+  - first:
+      213: -1643011738894553033
+    second: aquarium_284
+  - first:
+      213: -5213466458480219674
+    second: aquarium_285
+  - first:
+      213: -8668511908102465142
+    second: aquarium_286
+  - first:
+      213: 6019947482264475043
+    second: aquarium_287
+  - first:
+      213: -3227173300830356062
+    second: aquarium_288
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: aquarium_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 863
+        width: 421
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dafa997456c76f130800000000000000
+      internalID: 3600201726564085677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_1
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 835
+        width: 53
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84ec159d5cc05fba0800000000000000
+      internalID: -6055920080035656120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_2
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 833
+        width: 60
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80f64b8e502a5e630800000000000000
+      internalID: 3955745993977523976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_3
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 835
+        width: 53
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc121f6fce4e2fe0800000000000000
+      internalID: -1211944596887429921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_4
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 833
+        width: 60
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fa4fe2643e76d570800000000000000
+      internalID: 8491112910916897525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_5
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 837
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4996e06eee2262f00800000000000000
+      internalID: 1091598369141189012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_6
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 836
+        width: 46
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dd2d752df79c1a90800000000000000
+      internalID: -7341826179009270314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_7
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 837
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a72d6fb5e1a1b600800000000000000
+      internalID: 482344643236538273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_8
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 836
+        width: 46
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e3031f4839d5e60800000000000000
+      internalID: 7952674716197600825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_9
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 805
+        width: 39
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 722aaee8c524bd860800000000000000
+      internalID: 7555705765146305063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_10
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 804
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1476814f08b2f9180800000000000000
+      internalID: -9106512088668805311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_11
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 803
+        width: 53
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0511af0acf6cc0060800000000000000
+      internalID: 6921125515696410960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_12
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 801
+        width: 60
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dab15c8cc073c790800000000000000
+      internalID: -7511035729694049580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_13
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 805
+        width: 39
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff96cc8680e941510800000000000000
+      internalID: 1519012733285853695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_14
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 804
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd7ea6cdb54d608c0800000000000000
+      internalID: -4033302925258594340
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_15
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 803
+        width: 53
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546d5c842f4abe3d0800000000000000
+      internalID: -3176263751669787067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_16
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 801
+        width: 60
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cdf1b88da3026100800000000000000
+      internalID: 99646185613163972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_17
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 772
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeeca1bcd2be15030800000000000000
+      internalID: 3481822568847691498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_18
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 770
+        width: 46
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467b294e0cb767d70800000000000000
+      internalID: 9040549370391607140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_19
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 768
+        width: 53
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9746efd2dabda78c0800000000000000
+      internalID: -4000643782117792647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_20
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 767
+        width: 60
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c582a0dfd422b7900800000000000000
+      internalID: 683177486829889628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_21
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 772
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 684c4d1c64bdc38a0800000000000000
+      internalID: -6323938679788878714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_22
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 770
+        width: 46
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7e6ac3ae862c53f0800000000000000
+      internalID: -910810630560518530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_23
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 768
+        width: 53
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5263825666f1cca90800000000000000
+      internalID: -7292419171975416283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_24
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 767
+        width: 60
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c04bfc544905c2d40800000000000000
+      internalID: 5560908237652341772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_25
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 742
+        width: 39
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e1975d9e5e74cf0800000000000000
+      internalID: -267992860333629917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_26
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 740
+        width: 46
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f56423b7e869ff760800000000000000
+      internalID: 7493873843664209503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_27
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 739
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 468f7ea75e6a68bf0800000000000000
+      internalID: -322386818770667420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_28
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 738
+        width: 60
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73603c7be070d1770800000000000000
+      internalID: 8583024224631981623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_29
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 742
+        width: 39
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff4836e52629460c0800000000000000
+      internalID: -4583377569568291585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_30
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 740
+        width: 46
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1a12b6f8cb02a0d0800000000000000
+      internalID: -3413152609833182690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_31
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 739
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13bfef793a9d91aa0800000000000000
+      internalID: -6189676916191069391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_32
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 738
+        width: 60
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b0574749efec290800000000000000
+      internalID: -7868071585407235257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_33
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 710
+        width: 39
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbb7d5ea284896410800000000000000
+      internalID: 1470852450119154623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_34
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 708
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3bc3d71a8186f830800000000000000
+      internalID: 4104610540500011834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_35
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 707
+        width: 53
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c680656dd1124b990800000000000000
+      internalID: -7371230278064928660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_36
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 706
+        width: 60
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 102e263742f9cbc50800000000000000
+      internalID: 6682390926014472705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_37
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 710
+        width: 39
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c5b855c6815c790800000000000000
+      internalID: -7510569949999703034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_38
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 708
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a649418a5ebde2100800000000000000
+      internalID: 85247222380532842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_39
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 707
+        width: 53
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ce40f2acd062db0800000000000000
+      internalID: -4817147589402760045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_40
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 706
+        width: 60
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a3f121003b750d0800000000000000
+      internalID: -3434079377961305492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_41
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 677
+        width: 39
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a43ed418c97b6e340800000000000000
+      internalID: 4892799927996769098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_42
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 675
+        width: 46
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36e054f1df62b1660800000000000000
+      internalID: 7357517284833037923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_43
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 673
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca448a215b8eeb50800000000000000
+      internalID: 6624385282630503114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_44
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 671
+        width: 60
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdfc211115d9766c0800000000000000
+      internalID: -4150175560094265381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_45
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 677
+        width: 39
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f4c8ced97a2f5aa0800000000000000
+      internalID: -6170166261557181197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_46
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 675
+        width: 46
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1587352f1f06320800000000000000
+      internalID: 2549303412176474560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_47
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 673
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9754e9c7018f440800000000000000
+      internalID: 4969740316220684785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_48
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 671
+        width: 60
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a23080eb3ec944c70800000000000000
+      internalID: 8954454461079094058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_49
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 648
+        width: 41
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 796c9ff537a117240800000000000000
+      internalID: 4787636961705313943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_50
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 646
+        width: 48
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ebe62dedfb73c5e0800000000000000
+      internalID: -1890531088029783065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_51
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 645
+        width: 55
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9750698a552255910800000000000000
+      internalID: 1825402975264572793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_52
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 644
+        width: 62
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9406ca902c8ce1030800000000000000
+      internalID: 3467429498833363017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_53
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 648
+        width: 41
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4627c53d1938b0fe0800000000000000
+      internalID: -1221738211561409948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_54
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 646
+        width: 48
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b395b8c7980c73a50800000000000000
+      internalID: 6500876283865159995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_55
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 645
+        width: 55
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a4709cb7bd20a40800000000000000
+      internalID: 5333066233460247125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_56
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 644
+        width: 62
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75461c70482d3f800800000000000000
+      internalID: 645090636151743575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_57
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 616
+        width: 41
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cde9334f8ed8e7940800000000000000
+      internalID: 5295826243503234780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_58
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 614
+        width: 48
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0406374eecf3c8f0800000000000000
+      internalID: -521295031517707253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_59
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 613
+        width: 55
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7ee48a72cca59ba0800000000000000
+      internalID: -6082765770414821762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_60
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 612
+        width: 62
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5a63182e688ef30800000000000000
+      internalID: 4605078926374905285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_61
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 616
+        width: 41
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6adacd21a3531a700800000000000000
+      internalID: 549779153056738726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_62
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 614
+        width: 48
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47bdd48b93949d030800000000000000
+      internalID: 3519925096020826996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_63
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 613
+        width: 55
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b373dc56619f69b0800000000000000
+      internalID: -5084685585447947341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_64
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 612
+        width: 62
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fcfe9e90131cb6d0800000000000000
+      internalID: -2973480691869745931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_65
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 583
+        width: 41
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb928c78186a10070800000000000000
+      internalID: 8070915082483673531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_66
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 581
+        width: 48
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec1cc5f2a221001b0800000000000000
+      internalID: -5692529956603772466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_67
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 580
+        width: 55
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f939338d6019b90800000000000000
+      internalID: -7236995600559661277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_68
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 578
+        width: 62
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c52c286b00b51b40800000000000000
+      internalID: 5410424090394371529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_69
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 583
+        width: 41
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7883d4a4d02c51420800000000000000
+      internalID: 2600197722213267591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_70
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 581
+        width: 48
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 048ba94f543c4c050800000000000000
+      internalID: 5819991323693463616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_71
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 580
+        width: 55
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992c1805e0b28a410800000000000000
+      internalID: 1488487017326166681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_72
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 578
+        width: 62
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f19e71df937d7beb0800000000000000
+      internalID: -4704054641705883361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_73
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 553
+        width: 39
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e6067d32b925ba0800000000000000
+      internalID: -6101643966894018994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_74
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 552
+        width: 46
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce6fe824fb7df55d0800000000000000
+      internalID: -3071499204387997972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_75
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 551
+        width: 53
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c00ec86a16ff7ea0800000000000000
+      internalID: -5872704795779923771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_76
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 551
+        width: 60
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70f02a9b553b7f170800000000000000
+      internalID: 8212229626301386503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_77
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 553
+        width: 39
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8b980fcbf96bc8d0800000000000000
+      internalID: -2825047811013698675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_78
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 552
+        width: 46
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 766c739fdaf25b2a0800000000000000
+      internalID: -6722414444523567513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_79
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 551
+        width: 53
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09845760db008c190800000000000000
+      internalID: -7942097131010701168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_80
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 551
+        width: 60
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84dee63d8a449d300800000000000000
+      internalID: 277328343952452936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_81
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 521
+        width: 39
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8a1478c497e2d3e0800000000000000
+      internalID: -2030305855786444149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_82
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 520
+        width: 46
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e63afdd483f69780800000000000000
+      internalID: -8676479880097286423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_83
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 519
+        width: 53
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ebcafedc3bff9190800000000000000
+      internalID: -7953362178055418908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_84
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 519
+        width: 60
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e8b6b7ad4492a2e0800000000000000
+      internalID: -2115965813663549215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_85
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 521
+        width: 39
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2fbdfb0f05286390800000000000000
+      internalID: -7824963606000320724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_86
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 520
+        width: 46
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6400971377b0f2410800000000000000
+      internalID: 1454393811222986822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_87
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 519
+        width: 53
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c330566111fac3bd0800000000000000
+      internalID: -2649049992875670724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_88
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 519
+        width: 60
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ca9592bc319ef60800000000000000
+      internalID: 8063998371076615210
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_89
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 488
+        width: 39
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 506df1db00a9bb9f0800000000000000
+      internalID: -451598009656945147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_90
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 487
+        width: 46
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084e4c128af6e58f0800000000000000
+      internalID: -549879336580881280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_91
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 487
+        width: 53
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c7c9b947a41a8270800000000000000
+      internalID: 8253431975838861248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_92
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 485
+        width: 60
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40109a02617e2c5f0800000000000000
+      internalID: -737773306712096508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_93
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 488
+        width: 39
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e337cdfb3a9c47060800000000000000
+      internalID: 6950401830075265854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_94
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 487
+        width: 46
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0a61adb530e95c0800000000000000
+      internalID: -4206921308881641254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_95
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 487
+        width: 53
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633c921ee67124950800000000000000
+      internalID: 6431728982829941558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_96
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 485
+        width: 60
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86a3ddddaf7f03440800000000000000
+      internalID: 4913699850297358952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_97
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 454
+        width: 39
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6f7c57a47fec670800000000000000
+      internalID: 8561051840853571309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_98
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 453
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa65636919b22250800000000000000
+      internalID: 5918496379011164927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_99
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 451
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d62fc3900793fab0800000000000000
+      internalID: -4975467134578645295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_100
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 450
+        width: 60
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eee2ff14e7157170800000000000000
+      internalID: 8175466967117000422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_101
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 454
+        width: 39
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2c8430c8cd33050800000000000000
+      internalID: 5779205240755110648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_102
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 453
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7039442c3c4000110800000000000000
+      internalID: 1224984337469182727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_103
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 451
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992f647cf1af99500800000000000000
+      internalID: 403628656020615833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_104
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 450
+        width: 60
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9319f0015e6d55b0800000000000000
+      internalID: -5378021085822774371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_105
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 422
+        width: 39
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdb14a85754a577a0800000000000000
+      internalID: -6380012602044179492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_106
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 421
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0531a8ffc4a99b290800000000000000
+      internalID: -7874092817985170608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_107
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 419
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9610affe71f24a2a0800000000000000
+      internalID: -6727200163527786135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_108
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 418
+        width: 60
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6c733915f7369c0800000000000000
+      internalID: -3935161661052696870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_109
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 422
+        width: 39
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b1fe184b23f64f0800000000000000
+      internalID: -833391655184819412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_110
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 421
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60234d993f0378d60800000000000000
+      internalID: 7892330694806090246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_111
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 419
+        width: 53
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef8e9ba4db831550800000000000000
+      internalID: 6130397263310000102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_112
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 418
+        width: 60
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5755875f7c427c0800000000000000
+      internalID: -4096929903900527109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_113
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 389
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ad3df012fa5ce9b0800000000000000
+      internalID: -5049561086475551328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_114
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 387
+        width: 46
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c93f668195baed5e0800000000000000
+      internalID: -1882879195044449380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_115
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 386
+        width: 53
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80d630c71acc0b5d0800000000000000
+      internalID: -3048711953787425528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_116
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 383
+        width: 60
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cd24d93a5cb52490800000000000000
+      internalID: -7771598486254637627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_117
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 389
+        width: 39
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d22f5a576e5cc9c0800000000000000
+      internalID: -3905642978846235952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_118
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 387
+        width: 46
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0515320188053e610800000000000000
+      internalID: 1649250433864257872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_119
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 386
+        width: 53
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99b135cb17bf88fc0800000000000000
+      internalID: -3492265045116380263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_120
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 383
+        width: 60
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e8315a1ea45b8820800000000000000
+      internalID: 2921521890022471911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_121
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 358
+        width: 39
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85ce560e8e03c6a70800000000000000
+      internalID: 8821479546867280984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_122
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 356
+        width: 46
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 794b3e636efe9f320800000000000000
+      internalID: 2592366832570840215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_123
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 354
+        width: 53
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ff0e81134e9a6e0800000000000000
+      internalID: -1825677274400096458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_124
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 353
+        width: 60
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596d051fb70143530800000000000000
+      internalID: 3833707307314763413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_125
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 358
+        width: 39
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37ebb627f8dc0b550800000000000000
+      internalID: 6174661105108631155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_126
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 356
+        width: 46
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98fe2b5b0c21e5f80800000000000000
+      internalID: -8116028859583631479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_127
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 354
+        width: 53
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 755ef5b26027a2ff0800000000000000
+      internalID: -60110274193005225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_128
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 353
+        width: 60
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bcc824b65283c990800000000000000
+      internalID: -7366901256546628428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_129
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 327
+        width: 39
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7396cf66353fa030800000000000000
+      internalID: 3508081142664696698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_130
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 325
+        width: 46
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c5f5ac1eb35833a0800000000000000
+      internalID: -6685501570841971260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_131
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 324
+        width: 53
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cb17ee1c0f417c0800000000000000
+      internalID: -4101388644907893649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_132
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 323
+        width: 60
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c7856af178f37a40800000000000000
+      internalID: 5364904749544343497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_133
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 327
+        width: 39
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a09d3a4154ad396f0800000000000000
+      internalID: -678959128568932086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_134
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 325
+        width: 46
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a4ce191dcaeecf0800000000000000
+      internalID: -221049315598251411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_135
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 324
+        width: 53
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c36229ea7edbddb00800000000000000
+      internalID: 855048307034170940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_136
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 323
+        width: 60
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9381715c30ffb4f40800000000000000
+      internalID: 5713940943906215993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_137
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 295
+        width: 39
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f056e1e9aa0a67d90800000000000000
+      internalID: -7100311107845331697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_138
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 294
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04099465e86c37320800000000000000
+      internalID: 2554603728284520512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_139
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 293
+        width: 53
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a894fb03c18cbc80800000000000000
+      internalID: -8305620938058852190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_140
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 292
+        width: 60
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b7519d73d23151a0800000000000000
+      internalID: -6822616076563425351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_141
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 295
+        width: 39
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb532cb2413709e00800000000000000
+      internalID: 1049465243648013758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_142
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 294
+        width: 46
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 465ff46aa5f23bfb0800000000000000
+      internalID: -4633307525250288284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_143
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 293
+        width: 53
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a43dc51e1086330800000000000000
+      internalID: 3704212760948853369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_144
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 292
+        width: 60
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 094eaea8373ec34f0800000000000000
+      internalID: -847552544461101936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_145
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 274
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2005d6e9571e2500800000000000000
+      internalID: 373261494010576942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_146
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 274
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3bfbb2c3e46932a0800000000000000
+      internalID: -6757258836505265345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_147
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 273
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 707f51610028b8770800000000000000
+      internalID: 8614121649158354695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_148
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 273
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c0783aeeaed242c0800000000000000
+      internalID: -4448748639053385529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_149
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 274
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83020640feec38330800000000000000
+      internalID: 3712038043849334840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_150
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 274
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2bfd8094dba29710800000000000000
+      internalID: 1698608938918738732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_151
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 273
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c674213a509d090800000000000000
+      internalID: -8009364264357237657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_152
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 273
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e22cf83b3ebd730800000000000000
+      internalID: 4025061052336188986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_153
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 258
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f28d8ea3ebbe30d50800000000000000
+      internalID: 6702459872722081839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_154
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 258
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b86058bd2ad36920800000000000000
+      internalID: 2982467268150061236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_155
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 257
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a9bac561e0ab0d00800000000000000
+      internalID: 940021837172750754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_156
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 257
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9f3dcf0b918f140800000000000000
+      internalID: 4753577654636247550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_157
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 258
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f38d7aca9241720800000000000000
+      internalID: 2815921488540483365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_158
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 258
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54cb29d30fc1847b0800000000000000
+      internalID: -5239906348294816699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_159
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 257
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cea7253825b6b3b0800000000000000
+      internalID: -5497007110863999289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_160
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 257
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6df358bf4d3d6abd0800000000000000
+      internalID: -2619173221563023402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_161
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 242
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eafaaf930aadd8100800000000000000
+      internalID: 111985947456483246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_162
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 242
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1580d315afc4ab3b0800000000000000
+      internalID: -5495995757263779759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_163
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 240
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec987c93a46e8b090800000000000000
+      internalID: -8018405930061821490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_164
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 240
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bcca5cfa46f84550800000000000000
+      internalID: 6145432493468863664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_165
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 242
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f62d075f1a8c3b6e0800000000000000
+      internalID: -1822892826221817233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_166
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 242
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec5ed80408b71b1b0800000000000000
+      internalID: -5642593067349449266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_167
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 240
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb2deaae167de800800000000000000
+      internalID: 643300195872615403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_168
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 240
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb85ff3b3d7d09dc0800000000000000
+      internalID: -3634167595030062917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_169
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 226
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8902171416a21e90800000000000000
+      internalID: -7056395060919531122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_170
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 226
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f40e9ea8bc457f10800000000000000
+      internalID: 2266802343538197749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_171
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 225
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9abbd5f13b9034620800000000000000
+      internalID: 2757058061810908073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_172
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 225
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6b747fa269f79630800000000000000
+      internalID: 3933887001777175406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_173
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 226
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 798d543569a151c60800000000000000
+      internalID: 7788160363551643799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_174
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 226
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e5dc47328f1719b0800000000000000
+      internalID: -5109580608094546457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_175
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 225
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed087e1edc6a3be80800000000000000
+      internalID: -8163998296304025378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_176
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 225
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da3626a1aa258b4c0800000000000000
+      internalID: -4271573356020341843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_177
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 210
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e11c63ca9d080d0800000000000000
+      internalID: -3422496383125348846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_178
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 210
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d863ac1720e6cda0800000000000000
+      internalID: -5924801801170491177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_179
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 209
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c4d8e5ab88a5ff60800000000000000
+      internalID: 8067539625241531593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_180
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 209
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0faaa966cef6abe0800000000000000
+      internalID: -1466204500532744436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_181
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 210
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0b02437f15294db0800000000000000
+      internalID: -4807270310233371894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_182
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 210
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b22f4b21b113340800000000000000
+      internalID: 4841680841559124807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_183
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 209
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a42b9f6f615d52ce0800000000000000
+      internalID: -1430503012010708406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_184
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 209
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac1c68abf61826ff0800000000000000
+      internalID: -44330729449537078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_185
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 194
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75bb56474c4a87550800000000000000
+      internalID: 6158853654102522711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_186
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 194
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc99378925b8ce10800000000000000
+      internalID: 2218222006446955743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_187
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 192
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e9fcfd1468b09c0800000000000000
+      internalID: -3959923829856297414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_188
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 192
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0884faf245bdb90800000000000000
+      internalID: -7216081414150127432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_189
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 194
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 418de6d08ae2a8e30800000000000000
+      internalID: 4506465676452354068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_190
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 194
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8230a91ad8ef02340800000000000000
+      internalID: 4837145884050981672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_191
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 192
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38505eaa48f0a49b0800000000000000
+      internalID: -5095242965939059325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_192
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 192
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e5e70217a65f7f70800000000000000
+      internalID: 9187157040421135846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_193
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 179
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115ced7792060f3c0800000000000000
+      internalID: -4327853510682032879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_194
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 179
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 392111d1b296c4150800000000000000
+      internalID: 5858172849194341011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_195
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 178
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b484731397f59a70800000000000000
+      internalID: 8833238455215752368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_196
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 178
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e246bf4d3ad4146f0800000000000000
+      internalID: -702194700844833746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_197
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 179
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f81ebbdbc6c2bfd60800000000000000
+      internalID: 7924976814839816591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_198
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 179
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd869973e315629c0800000000000000
+      internalID: -3952382295308408613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_199
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 178
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cec1c001c623cdb50800000000000000
+      internalID: 6619220992034872556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_200
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 178
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 701ced326a87da8d0800000000000000
+      internalID: -2833475935584468729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_201
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 163
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ddfb42f6c8bfd940800000000000000
+      internalID: 5323176449183317462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_202
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 163
+        width: 22
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1af9dd096d9dab160800000000000000
+      internalID: 7042180482923863969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_203
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 162
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f998f0b29c9ba4020800000000000000
+      internalID: 2326876431152286111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_204
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 162
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37d3242db365d8100800000000000000
+      internalID: 111840380684746099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_205
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 163
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5838754af338d1bb0800000000000000
+      internalID: -4963666904929041531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_206
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 163
+        width: 22
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5bfd670e876c3a0800000000000000
+      internalID: -6645491294676208167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_207
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 162
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2707cf78edb29b220800000000000000
+      internalID: 2502079302745223282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_208
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 162
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10591429445b4fa0800000000000000
+      internalID: -5815461820703879140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_209
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 147
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91718bfefea835330800000000000000
+      internalID: 3698452482124945177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_210
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 146
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 010d6ef80d836a750800000000000000
+      internalID: 6315797995852320784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_211
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 146
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b679e21a3248ff0800000000000000
+      internalID: -34863721933739159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_212
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 146
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c526ec3700ff8d690800000000000000
+      internalID: -7577025995642871204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_213
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 147
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b18d783c1f8e2500800000000000000
+      internalID: 373393170487935409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_214
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 146
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 245ec6c4c094f3170800000000000000
+      internalID: 8160321366989268290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_215
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 146
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 874425aa4e672ce60800000000000000
+      internalID: 7981072214136079480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_216
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 146
+        width: 26
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb1a6a7afbea367b0800000000000000
+      internalID: -5232146203899682372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_217
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 132
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33896084cc3a89880800000000000000
+      internalID: -8603946990314285005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_218
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 131
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c83d0b2105f64490800000000000000
+      internalID: -7762247522360411966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_219
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 131
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d02b38376d8d04230800000000000000
+      internalID: 3621132515978490381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_220
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 131
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9191620ada4e416f0800000000000000
+      internalID: -714695006477739751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_221
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 132
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26609d168bf4a50d0800000000000000
+      internalID: -3433344112582392222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_222
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 131
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b652a7b40d2642650800000000000000
+      internalID: 6207194833182401899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_223
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 131
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab31cc5c36bffc30800000000000000
+      internalID: 4395432131707354030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_224
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 131
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be6b7c5dad6434ef0800000000000000
+      internalID: -125178458932791573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_225
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 116
+        width: 18
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c29aac65ec4dcb3b0800000000000000
+      internalID: -5495283462614374100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_226
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 115
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3630c14aafbd23000800000000000000
+      internalID: 14315618377139043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_227
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 115
+        width: 22
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4a19838807eced0800000000000000
+      internalID: -2391850621720222509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_228
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 115
+        width: 24
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1b60c4456bb0950800000000000000
+      internalID: 6416422567288418754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_229
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 116
+        width: 18
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cab87006292c99e0800000000000000
+      internalID: -1613369323312071999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_230
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 115
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae5685e43a4d81d0800000000000000
+      internalID: -3346937357016867154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_231
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 115
+        width: 22
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d9c0a30e3d11d40800000000000000
+      internalID: 5553452775524572573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_232
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 115
+        width: 24
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dfb15b8a28fbd830800000000000000
+      internalID: 4097141147633303510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_233
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 99
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07216e43bff536b90800000000000000
+      internalID: -7249845442607443344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_234
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 99
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09e8d705628635560800000000000000
+      internalID: 7301293934666157712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_235
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 98
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a55ee51389ef7f270800000000000000
+      internalID: 8284369969188103514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_236
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 98
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d926ed0d41899b220800000000000000
+      internalID: 2502198283152024221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_237
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 99
+        width: 18
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d69a2c3ab5f3d000800000000000000
+      internalID: 59661400308094681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_238
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 99
+        width: 20
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78f9054444bbfc680800000000000000
+      internalID: -8732555250569797753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_239
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 98
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90129e54790bd4290800000000000000
+      internalID: -7904467607205895927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_240
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 98
+        width: 24
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91463e31e17e8caa0800000000000000
+      internalID: -6140403975550966759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_241
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 83
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1257af25244928e20800000000000000
+      internalID: 3351404085297968417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_242
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 82
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd0f99208c1e40cf0800000000000000
+      internalID: -286856227091517219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_243
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 81
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8348da40c883ccb70800000000000000
+      internalID: 8920567135939167288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_244
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 81
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef152cb36c94cf350800000000000000
+      internalID: 6051793115034046974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_245
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 83
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92e42b760745bddf0800000000000000
+      internalID: -154436920461341143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_246
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 82
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443594682935047a0800000000000000
+      internalID: -6395019582082821308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_247
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 81
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb0efa157fdc501e0800000000000000
+      internalID: -2232151578181115714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_248
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 81
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7468c2ec636541ba0800000000000000
+      internalID: -6119171200302414265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_249
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 67
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a12d979de275a5db0800000000000000
+      internalID: -4802430193908461030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_250
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 66
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d9cb11713509c450800000000000000
+      internalID: 6109420079413971413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_251
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 65
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d59a62d62629690800000000000000
+      internalID: -7596901400481014411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_252
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 65
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edfe145e995b72cc0800000000000000
+      internalID: -3735817693299609634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_253
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 67
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29e8f51919c3b5da0800000000000000
+      internalID: -5955099486360465774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_254
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 66
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b7b0a84ad5dd0970800000000000000
+      internalID: 8722863186784597939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_255
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 65
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9c076c288016220800000000000000
+      internalID: 2477270627798534619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_256
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 65
+        width: 24
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 069a8cec906fdfd90800000000000000
+      internalID: -7062218118662674080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_257
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 50
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605c150e2f81ea430800000000000000
+      internalID: 3795998967344514310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_258
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 50
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24759d2aa274abe10800000000000000
+      internalID: 2214160415252371266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_259
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 48
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff29d0038480e48d0800000000000000
+      internalID: -2860339607196822785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_260
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 48
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 759fa3965e2c702c0800000000000000
+      internalID: -4465386214945785513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_261
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 50
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0cdf7aeabc2169c0800000000000000
+      internalID: -3935815418035315698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_262
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 50
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3d85070a6d8ff680800000000000000
+      internalID: -8719094867042136772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_263
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 48
+        width: 22
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428f57e9cb3c5e380800000000000000
+      internalID: -8942526270194452444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_264
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 48
+        width: 24
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfaaa51ef1189bf30800000000000000
+      internalID: 4591843269005716221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_265
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 34
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2d810553d8f9200800000000000000
+      internalID: 189024969489437374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_266
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 34
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9091346aa94f6e0800000000000000
+      internalID: -1804647511787763256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_267
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 33
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f6445caec2bb83f0800000000000000
+      internalID: -897427100006070543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_268
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 33
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0f6d2aac7b59c540800000000000000
+      internalID: 5028651049925046030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_269
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 34
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 807d7785d9d3e80a0800000000000000
+      internalID: -6877491834944760056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_270
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 34
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cfa42190a155f0a0800000000000000
+      internalID: -6848477908275253311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_271
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 33
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8199fee89d5776be0800000000000000
+      internalID: -1484087974928869096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_272
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 33
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3073f573c8013f7c0800000000000000
+      internalID: -4038866246410750205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_273
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 19
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 704c1cc4035538a10800000000000000
+      internalID: 1910464332869780487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_274
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 18
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1943ee9602827d570800000000000000
+      internalID: 8491299742111642769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_275
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 18
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad13874ea990c0d10800000000000000
+      internalID: 2093058487683133914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_276
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 18
+        width: 24
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee36cc44769621540800000000000000
+      internalID: 4977156430454612974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_277
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 19
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba975c166d892150800000000000000
+      internalID: 5848361060818983610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_278
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 18
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14f395fe1330d4b30800000000000000
+      internalID: 4273075134448353089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_279
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 18
+        width: 22
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39b288e2849139070800000000000000
+      internalID: 8111855151633410963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_280
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 18
+        width: 24
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 027c2d33bd21d8b00800000000000000
+      internalID: 832342238809999136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_281
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 3
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f18261e1eb311640800000000000000
+      internalID: 5048882498594046456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_282
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 3
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428751793e3e626b0800000000000000
+      internalID: -5321315343059814364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_283
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 2
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71f2d3827a045c530800000000000000
+      internalID: 3874574141100994327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_284
+      rect:
+        serializedVersion: 2
+        x: 73
+        y: 2
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 730b46d4789d239e0800000000000000
+      internalID: -1643011738894553033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_285
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 3
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e96fddc0eb06a7b0800000000000000
+      internalID: -5213466458480219674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_286
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 3
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a891f4ae85243b780800000000000000
+      internalID: -8668511908102465142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_287
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 2
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a591ee07562b8350800000000000000
+      internalID: 6019947482264475043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: aquarium_288
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 2
+        width: 24
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2adb16f2bf6c633d0800000000000000
+      internalID: -3227173300830356062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      aquarium_0: 3600201726564085677
+      aquarium_1: -6055920080035656120
+      aquarium_10: -9106512088668805311
+      aquarium_100: 8175466967117000422
+      aquarium_101: 5779205240755110648
+      aquarium_102: 1224984337469182727
+      aquarium_103: 403628656020615833
+      aquarium_104: -5378021085822774371
+      aquarium_105: -6380012602044179492
+      aquarium_106: -7874092817985170608
+      aquarium_107: -6727200163527786135
+      aquarium_108: -3935161661052696870
+      aquarium_109: -833391655184819412
+      aquarium_11: 6921125515696410960
+      aquarium_110: 7892330694806090246
+      aquarium_111: 6130397263310000102
+      aquarium_112: -4096929903900527109
+      aquarium_113: -5049561086475551328
+      aquarium_114: -1882879195044449380
+      aquarium_115: -3048711953787425528
+      aquarium_116: -7771598486254637627
+      aquarium_117: -3905642978846235952
+      aquarium_118: 1649250433864257872
+      aquarium_119: -3492265045116380263
+      aquarium_12: -7511035729694049580
+      aquarium_120: 2921521890022471911
+      aquarium_121: 8821479546867280984
+      aquarium_122: 2592366832570840215
+      aquarium_123: -1825677274400096458
+      aquarium_124: 3833707307314763413
+      aquarium_125: 6174661105108631155
+      aquarium_126: -8116028859583631479
+      aquarium_127: -60110274193005225
+      aquarium_128: -7366901256546628428
+      aquarium_129: 3508081142664696698
+      aquarium_13: 1519012733285853695
+      aquarium_130: -6685501570841971260
+      aquarium_131: -4101388644907893649
+      aquarium_132: 5364904749544343497
+      aquarium_133: -678959128568932086
+      aquarium_134: -221049315598251411
+      aquarium_135: 855048307034170940
+      aquarium_136: 5713940943906215993
+      aquarium_137: -7100311107845331697
+      aquarium_138: 2554603728284520512
+      aquarium_139: -8305620938058852190
+      aquarium_14: -4033302925258594340
+      aquarium_140: -6822616076563425351
+      aquarium_141: 1049465243648013758
+      aquarium_142: -4633307525250288284
+      aquarium_143: 3704212760948853369
+      aquarium_144: -847552544461101936
+      aquarium_145: 373261494010576942
+      aquarium_146: -6757258836505265345
+      aquarium_147: 8614121649158354695
+      aquarium_148: -4448748639053385529
+      aquarium_149: 3712038043849334840
+      aquarium_15: -3176263751669787067
+      aquarium_150: 1698608938918738732
+      aquarium_151: -8009364264357237657
+      aquarium_152: 4025061052336188986
+      aquarium_153: 6702459872722081839
+      aquarium_154: 2982467268150061236
+      aquarium_155: 940021837172750754
+      aquarium_156: 4753577654636247550
+      aquarium_157: 2815921488540483365
+      aquarium_158: -5239906348294816699
+      aquarium_159: -5497007110863999289
+      aquarium_16: 99646185613163972
+      aquarium_160: -2619173221563023402
+      aquarium_161: 111985947456483246
+      aquarium_162: -5495995757263779759
+      aquarium_163: -8018405930061821490
+      aquarium_164: 6145432493468863664
+      aquarium_165: -1822892826221817233
+      aquarium_166: -5642593067349449266
+      aquarium_167: 643300195872615403
+      aquarium_168: -3634167595030062917
+      aquarium_169: -7056395060919531122
+      aquarium_17: 3481822568847691498
+      aquarium_170: 2266802343538197749
+      aquarium_171: 2757058061810908073
+      aquarium_172: 3933887001777175406
+      aquarium_173: 7788160363551643799
+      aquarium_174: -5109580608094546457
+      aquarium_175: -8163998296304025378
+      aquarium_176: -4271573356020341843
+      aquarium_177: -3422496383125348846
+      aquarium_178: -5924801801170491177
+      aquarium_179: 8067539625241531593
+      aquarium_18: 9040549370391607140
+      aquarium_180: -1466204500532744436
+      aquarium_181: -4807270310233371894
+      aquarium_182: 4841680841559124807
+      aquarium_183: -1430503012010708406
+      aquarium_184: -44330729449537078
+      aquarium_185: 6158853654102522711
+      aquarium_186: 2218222006446955743
+      aquarium_187: -3959923829856297414
+      aquarium_188: -7216081414150127432
+      aquarium_189: 4506465676452354068
+      aquarium_19: -4000643782117792647
+      aquarium_190: 4837145884050981672
+      aquarium_191: -5095242965939059325
+      aquarium_192: 9187157040421135846
+      aquarium_193: -4327853510682032879
+      aquarium_194: 5858172849194341011
+      aquarium_195: 8833238455215752368
+      aquarium_196: -702194700844833746
+      aquarium_197: 7924976814839816591
+      aquarium_198: -3952382295308408613
+      aquarium_199: 6619220992034872556
+      aquarium_2: 3955745993977523976
+      aquarium_20: 683177486829889628
+      aquarium_200: -2833475935584468729
+      aquarium_201: 5323176449183317462
+      aquarium_202: 7042180482923863969
+      aquarium_203: 2326876431152286111
+      aquarium_204: 111840380684746099
+      aquarium_205: -4963666904929041531
+      aquarium_206: -6645491294676208167
+      aquarium_207: 2502079302745223282
+      aquarium_208: -5815461820703879140
+      aquarium_209: 3698452482124945177
+      aquarium_21: -6323938679788878714
+      aquarium_210: 6315797995852320784
+      aquarium_211: -34863721933739159
+      aquarium_212: -7577025995642871204
+      aquarium_213: 373393170487935409
+      aquarium_214: 8160321366989268290
+      aquarium_215: 7981072214136079480
+      aquarium_216: -5232146203899682372
+      aquarium_217: -8603946990314285005
+      aquarium_218: -7762247522360411966
+      aquarium_219: 3621132515978490381
+      aquarium_22: -910810630560518530
+      aquarium_220: -714695006477739751
+      aquarium_221: -3433344112582392222
+      aquarium_222: 6207194833182401899
+      aquarium_223: 4395432131707354030
+      aquarium_224: -125178458932791573
+      aquarium_225: -5495283462614374100
+      aquarium_226: 14315618377139043
+      aquarium_227: -2391850621720222509
+      aquarium_228: 6416422567288418754
+      aquarium_229: -1613369323312071999
+      aquarium_23: -7292419171975416283
+      aquarium_230: -3346937357016867154
+      aquarium_231: 5553452775524572573
+      aquarium_232: 4097141147633303510
+      aquarium_233: -7249845442607443344
+      aquarium_234: 7301293934666157712
+      aquarium_235: 8284369969188103514
+      aquarium_236: 2502198283152024221
+      aquarium_237: 59661400308094681
+      aquarium_238: -8732555250569797753
+      aquarium_239: -7904467607205895927
+      aquarium_24: 5560908237652341772
+      aquarium_240: -6140403975550966759
+      aquarium_241: 3351404085297968417
+      aquarium_242: -286856227091517219
+      aquarium_243: 8920567135939167288
+      aquarium_244: 6051793115034046974
+      aquarium_245: -154436920461341143
+      aquarium_246: -6395019582082821308
+      aquarium_247: -2232151578181115714
+      aquarium_248: -6119171200302414265
+      aquarium_249: -4802430193908461030
+      aquarium_25: -267992860333629917
+      aquarium_250: 6109420079413971413
+      aquarium_251: -7596901400481014411
+      aquarium_252: -3735817693299609634
+      aquarium_253: -5955099486360465774
+      aquarium_254: 8722863186784597939
+      aquarium_255: 2477270627798534619
+      aquarium_256: -7062218118662674080
+      aquarium_257: 3795998967344514310
+      aquarium_258: 2214160415252371266
+      aquarium_259: -2860339607196822785
+      aquarium_26: 7493873843664209503
+      aquarium_260: -4465386214945785513
+      aquarium_261: -3935815418035315698
+      aquarium_262: -8719094867042136772
+      aquarium_263: -8942526270194452444
+      aquarium_264: 4591843269005716221
+      aquarium_265: 189024969489437374
+      aquarium_266: -1804647511787763256
+      aquarium_267: -897427100006070543
+      aquarium_268: 5028651049925046030
+      aquarium_269: -6877491834944760056
+      aquarium_27: -322386818770667420
+      aquarium_270: -6848477908275253311
+      aquarium_271: -1484087974928869096
+      aquarium_272: -4038866246410750205
+      aquarium_273: 1910464332869780487
+      aquarium_274: 8491299742111642769
+      aquarium_275: 2093058487683133914
+      aquarium_276: 4977156430454612974
+      aquarium_277: 5848361060818983610
+      aquarium_278: 4273075134448353089
+      aquarium_279: 8111855151633410963
+      aquarium_28: 8583024224631981623
+      aquarium_280: 832342238809999136
+      aquarium_281: 5048882498594046456
+      aquarium_282: -5321315343059814364
+      aquarium_283: 3874574141100994327
+      aquarium_284: -1643011738894553033
+      aquarium_285: -5213466458480219674
+      aquarium_286: -8668511908102465142
+      aquarium_287: 6019947482264475043
+      aquarium_288: -3227173300830356062
+      aquarium_29: -4583377569568291585
+      aquarium_3: -1211944596887429921
+      aquarium_30: -3413152609833182690
+      aquarium_31: -6189676916191069391
+      aquarium_32: -7868071585407235257
+      aquarium_33: 1470852450119154623
+      aquarium_34: 4104610540500011834
+      aquarium_35: -7371230278064928660
+      aquarium_36: 6682390926014472705
+      aquarium_37: -7510569949999703034
+      aquarium_38: 85247222380532842
+      aquarium_39: -4817147589402760045
+      aquarium_4: 8491112910916897525
+      aquarium_40: -3434079377961305492
+      aquarium_41: 4892799927996769098
+      aquarium_42: 7357517284833037923
+      aquarium_43: 6624385282630503114
+      aquarium_44: -4150175560094265381
+      aquarium_45: -6170166261557181197
+      aquarium_46: 2549303412176474560
+      aquarium_47: 4969740316220684785
+      aquarium_48: 8954454461079094058
+      aquarium_49: 4787636961705313943
+      aquarium_5: 1091598369141189012
+      aquarium_50: -1890531088029783065
+      aquarium_51: 1825402975264572793
+      aquarium_52: 3467429498833363017
+      aquarium_53: -1221738211561409948
+      aquarium_54: 6500876283865159995
+      aquarium_55: 5333066233460247125
+      aquarium_56: 645090636151743575
+      aquarium_57: 5295826243503234780
+      aquarium_58: -521295031517707253
+      aquarium_59: -6082765770414821762
+      aquarium_6: -7341826179009270314
+      aquarium_60: 4605078926374905285
+      aquarium_61: 549779153056738726
+      aquarium_62: 3519925096020826996
+      aquarium_63: -5084685585447947341
+      aquarium_64: -2973480691869745931
+      aquarium_65: 8070915082483673531
+      aquarium_66: -5692529956603772466
+      aquarium_67: -7236995600559661277
+      aquarium_68: 5410424090394371529
+      aquarium_69: 2600197722213267591
+      aquarium_7: 482344643236538273
+      aquarium_70: 5819991323693463616
+      aquarium_71: 1488487017326166681
+      aquarium_72: -4704054641705883361
+      aquarium_73: -6101643966894018994
+      aquarium_74: -3071499204387997972
+      aquarium_75: -5872704795779923771
+      aquarium_76: 8212229626301386503
+      aquarium_77: -2825047811013698675
+      aquarium_78: -6722414444523567513
+      aquarium_79: -7942097131010701168
+      aquarium_8: 7952674716197600825
+      aquarium_80: 277328343952452936
+      aquarium_81: -2030305855786444149
+      aquarium_82: -8676479880097286423
+      aquarium_83: -7953362178055418908
+      aquarium_84: -2115965813663549215
+      aquarium_85: -7824963606000320724
+      aquarium_86: 1454393811222986822
+      aquarium_87: -2649049992875670724
+      aquarium_88: 8063998371076615210
+      aquarium_89: -451598009656945147
+      aquarium_9: 7555705765146305063
+      aquarium_90: -549879336580881280
+      aquarium_91: 8253431975838861248
+      aquarium_92: -737773306712096508
+      aquarium_93: 6950401830075265854
+      aquarium_94: -4206921308881641254
+      aquarium_95: 6431728982829941558
+      aquarium_96: 4913699850297358952
+      aquarium_97: 8561051840853571309
+      aquarium_98: 5918496379011164927
+      aquarium_99: -4975467134578645295
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

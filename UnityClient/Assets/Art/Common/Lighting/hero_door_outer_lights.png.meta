@@ -1,0 +1,793 @@
+fileFormatVersion: 2
+guid: 1cdfff8dd25fb064f9e7686b8b84cde1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4871014179249003121
+    second: hero_door_outer_lights_0
+  - first:
+      213: 7787248020503622060
+    second: hero_door_outer_lights_1
+  - first:
+      213: -695220691060679717
+    second: hero_door_outer_lights_2
+  - first:
+      213: -6693456211280897701
+    second: hero_door_outer_lights_3
+  - first:
+      213: 7852844924382788375
+    second: hero_door_outer_lights_4
+  - first:
+      213: -7381221662106512285
+    second: hero_door_outer_lights_5
+  - first:
+      213: -4623470153807077717
+    second: hero_door_outer_lights_6
+  - first:
+      213: -4913998893867068372
+    second: hero_door_outer_lights_7
+  - first:
+      213: -7802359688649449180
+    second: hero_door_outer_lights_8
+  - first:
+      213: -6772716995956001391
+    second: hero_door_outer_lights_9
+  - first:
+      213: -7751973416542835046
+    second: hero_door_outer_lights_10
+  - first:
+      213: 3232468575200759513
+    second: hero_door_outer_lights_11
+  - first:
+      213: 6808028148348321133
+    second: hero_door_outer_lights_12
+  - first:
+      213: 2010327919033974934
+    second: hero_door_outer_lights_13
+  - first:
+      213: -7046193221969691288
+    second: hero_door_outer_lights_14
+  - first:
+      213: 6910670603198001325
+    second: hero_door_outer_lights_15
+  - first:
+      213: -9054906753605599483
+    second: hero_door_outer_lights_16
+  - first:
+      213: 5592069793724111821
+    second: hero_door_outer_lights_17
+  - first:
+      213: -7651216414609050180
+    second: hero_door_outer_lights_18
+  - first:
+      213: -6952778339407238190
+    second: hero_door_outer_lights_19
+  - first:
+      213: -8328771408059538980
+    second: hero_door_outer_lights_20
+  - first:
+      213: -5355570822492790858
+    second: hero_door_outer_lights_21
+  - first:
+      213: -7292894855054090559
+    second: hero_door_outer_lights_22
+  - first:
+      213: 8425472792989427161
+    second: hero_door_outer_lights_23
+  - first:
+      213: -3139463209145578913
+    second: hero_door_outer_lights_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: hero_door_outer_lights_0
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 57
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f85e8f5696ea66cb0800000000000000
+      internalID: -4871014179249003121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_1
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 57
+        width: 30
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca17bf7e0dcd11c60800000000000000
+      internalID: 7787248020503622060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_2
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 57
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdb93d407741a56f0800000000000000
+      internalID: -695220691060679717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_3
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 57
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5958fe0a011c13a0800000000000000
+      internalID: -6693456211280897701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_4
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 11
+        width: 34
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71bb0124ad8eafc60800000000000000
+      internalID: 7852844924382788375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_5
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 43
+        width: 9
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36419b57102a09990800000000000000
+      internalID: -7381221662106512285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_6
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 59
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae55bc246226dfb0800000000000000
+      internalID: -4623470153807077717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_7
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 45
+        width: 6
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c241460aa08fdcbb0800000000000000
+      internalID: -4913998893867068372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_8
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 45
+        width: 8
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 421e83ca33378b390800000000000000
+      internalID: -7802359688649449180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_9
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 47
+        width: 19
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 195bacb86c97202a0800000000000000
+      internalID: -6772716995956001391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_10
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 44
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e61b6df357b6490800000000000000
+      internalID: -7751973416542835046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_11
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 46
+        width: 6
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de4474fa090cdc20800000000000000
+      internalID: 3232468575200759513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_12
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 49
+        width: 7
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d792bc789fa7e50800000000000000
+      internalID: 6808028148348321133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_13
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 47
+        width: 15
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6900218579e16eb10800000000000000
+      internalID: 2010327919033974934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_14
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 44
+        width: 6
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86d3bb1d894e63e90800000000000000
+      internalID: -7046193221969691288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_15
+      rect:
+        serializedVersion: 2
+        x: 221
+        y: 45
+        width: 63
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0f95f9c42a7ef50800000000000000
+      internalID: 6910670603198001325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_16
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 43
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f7d055842865280800000000000000
+      internalID: -9054906753605599483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_17
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 43
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb1e1e69d50b9d40800000000000000
+      internalID: 5592069793724111821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_18
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 43
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5f693753b61d590800000000000000
+      internalID: -7651216414609050180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_19
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 43
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dbe99d00f4c28f90800000000000000
+      internalID: -6952778339407238190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_20
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 9
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd16e2738824a6c80800000000000000
+      internalID: -8328771408059538980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_21
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 9
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bfded346b03da5b0800000000000000
+      internalID: -5355570822492790858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_22
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 9
+        width: 24
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce1a3cc4ce6aca90800000000000000
+      internalID: -7292894855054090559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_23
+      rect:
+        serializedVersion: 2
+        x: 338
+        y: 9
+        width: 31
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d56ada7dda4de470800000000000000
+      internalID: 8425472792989427161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: hero_door_outer_lights_24
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 9
+        width: 34
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a487948d26e64d0800000000000000
+      internalID: -3139463209145578913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      hero_door_outer_lights_0: -4871014179249003121
+      hero_door_outer_lights_1: 7787248020503622060
+      hero_door_outer_lights_10: -7751973416542835046
+      hero_door_outer_lights_11: 3232468575200759513
+      hero_door_outer_lights_12: 6808028148348321133
+      hero_door_outer_lights_13: 2010327919033974934
+      hero_door_outer_lights_14: -7046193221969691288
+      hero_door_outer_lights_15: 6910670603198001325
+      hero_door_outer_lights_16: -9054906753605599483
+      hero_door_outer_lights_17: 5592069793724111821
+      hero_door_outer_lights_18: -7651216414609050180
+      hero_door_outer_lights_19: -6952778339407238190
+      hero_door_outer_lights_2: -695220691060679717
+      hero_door_outer_lights_20: -8328771408059538980
+      hero_door_outer_lights_21: -5355570822492790858
+      hero_door_outer_lights_22: -7292894855054090559
+      hero_door_outer_lights_23: 8425472792989427161
+      hero_door_outer_lights_24: -3139463209145578913
+      hero_door_outer_lights_3: -6693456211280897701
+      hero_door_outer_lights_4: 7852844924382788375
+      hero_door_outer_lights_5: -7381221662106512285
+      hero_door_outer_lights_6: -4623470153807077717
+      hero_door_outer_lights_7: -4913998893867068372
+      hero_door_outer_lights_8: -7802359688649449180
+      hero_door_outer_lights_9: -6772716995956001391
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

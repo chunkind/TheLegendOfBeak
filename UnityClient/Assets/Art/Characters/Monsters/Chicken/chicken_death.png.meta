@@ -1,0 +1,2015 @@
+fileFormatVersion: 2
+guid: 4c2ceaacabe75154ab3634e72c109746
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 106375670073199714
+    second: chicken_death_0
+  - first:
+      213: -4005401938348504671
+    second: chicken_death_1
+  - first:
+      213: 6235956668164181024
+    second: chicken_death_2
+  - first:
+      213: 7523437765610346479
+    second: chicken_death_3
+  - first:
+      213: 7922360103274301448
+    second: chicken_death_4
+  - first:
+      213: 7280494251217438241
+    second: chicken_death_5
+  - first:
+      213: -8637250403435675460
+    second: chicken_death_6
+  - first:
+      213: 7738179233493305615
+    second: chicken_death_7
+  - first:
+      213: 2791433378031869359
+    second: chicken_death_8
+  - first:
+      213: 4474222351937620063
+    second: chicken_death_9
+  - first:
+      213: -3454370702884441536
+    second: chicken_death_10
+  - first:
+      213: -3767297013190447884
+    second: chicken_death_11
+  - first:
+      213: 1613010304099089321
+    second: chicken_death_12
+  - first:
+      213: 5500259427566748850
+    second: chicken_death_13
+  - first:
+      213: 2810674415636183590
+    second: chicken_death_14
+  - first:
+      213: -8377774941033735109
+    second: chicken_death_15
+  - first:
+      213: 6103409223104682079
+    second: chicken_death_16
+  - first:
+      213: -5612902434100425016
+    second: chicken_death_17
+  - first:
+      213: -573261110576678366
+    second: chicken_death_18
+  - first:
+      213: -5447305353012348128
+    second: chicken_death_19
+  - first:
+      213: 5587132039226137139
+    second: chicken_death_20
+  - first:
+      213: 6465862630411234079
+    second: chicken_death_21
+  - first:
+      213: -8820955535122641714
+    second: chicken_death_22
+  - first:
+      213: 763203307890548620
+    second: chicken_death_23
+  - first:
+      213: 2691243594856521857
+    second: chicken_death_24
+  - first:
+      213: 3522899696247989617
+    second: chicken_death_25
+  - first:
+      213: -4079462787250433126
+    second: chicken_death_26
+  - first:
+      213: 3654736656872667474
+    second: chicken_death_27
+  - first:
+      213: 1242116197607371561
+    second: chicken_death_28
+  - first:
+      213: 6080365593491110997
+    second: chicken_death_29
+  - first:
+      213: -5390922253873804785
+    second: chicken_death_30
+  - first:
+      213: -4920643440509263942
+    second: chicken_death_31
+  - first:
+      213: 5079372540962308814
+    second: chicken_death_32
+  - first:
+      213: -7894254053970594576
+    second: chicken_death_33
+  - first:
+      213: -4511032192372993374
+    second: chicken_death_34
+  - first:
+      213: -304958280637876269
+    second: chicken_death_35
+  - first:
+      213: -5864699094872198487
+    second: chicken_death_36
+  - first:
+      213: -3368955023358630045
+    second: chicken_death_37
+  - first:
+      213: 7055862155453118551
+    second: chicken_death_38
+  - first:
+      213: -2577577985097581162
+    second: chicken_death_39
+  - first:
+      213: 2588899945641196499
+    second: chicken_death_40
+  - first:
+      213: -7799621034955764066
+    second: chicken_death_41
+  - first:
+      213: -27347235812885946
+    second: chicken_death_42
+  - first:
+      213: 7802922302821872463
+    second: chicken_death_43
+  - first:
+      213: -2346437954669575035
+    second: chicken_death_44
+  - first:
+      213: 8262175499358839171
+    second: chicken_death_45
+  - first:
+      213: -4825335447633992709
+    second: chicken_death_46
+  - first:
+      213: 4620957638438709902
+    second: chicken_death_47
+  - first:
+      213: 2056293633241623103
+    second: chicken_death_48
+  - first:
+      213: 6008240291585651130
+    second: chicken_death_49
+  - first:
+      213: 3954661683907756851
+    second: chicken_death_50
+  - first:
+      213: 3890403333262995255
+    second: chicken_death_51
+  - first:
+      213: 4792274249375174721
+    second: chicken_death_52
+  - first:
+      213: 1847527803363610064
+    second: chicken_death_53
+  - first:
+      213: 4630099065668915329
+    second: chicken_death_54
+  - first:
+      213: -3875950256050823229
+    second: chicken_death_55
+  - first:
+      213: 772408321843964625
+    second: chicken_death_56
+  - first:
+      213: -4935581368899152673
+    second: chicken_death_57
+  - first:
+      213: 3119769620415662553
+    second: chicken_death_58
+  - first:
+      213: -832152760719456731
+    second: chicken_death_59
+  - first:
+      213: 6798178224976943420
+    second: chicken_death_60
+  - first:
+      213: 5111959254112058903
+    second: chicken_death_61
+  - first:
+      213: 6282034909681134560
+    second: chicken_death_62
+  - first:
+      213: 5674683901285844374
+    second: chicken_death_63
+  - first:
+      213: 7220763849409661626
+    second: chicken_death_64
+  - first:
+      213: -8393791012450262735
+    second: chicken_death_65
+  - first:
+      213: -9171196012943267788
+    second: chicken_death_66
+  - first:
+      213: -265054072919254221
+    second: chicken_death_67
+  - first:
+      213: 6697807150842943751
+    second: chicken_death_68
+  - first:
+      213: 8471816203074394900
+    second: chicken_death_69
+  - first:
+      213: 2291175203026381139
+    second: chicken_death_70
+  - first:
+      213: 391144430967102367
+    second: chicken_death_71
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chicken_death_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 240
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c057bbb1ce97100800000000000000
+      internalID: 106375670073199714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_1
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 195
+        width: 52
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9831a9824f968c0800000000000000
+      internalID: -4005401938348504671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_2
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 195
+        width: 60
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02c87a8dc819a8650800000000000000
+      internalID: 6235956668164181024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_3
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 244
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe796f479ce986860800000000000000
+      internalID: 7523437765610346479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_4
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 241
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 808446a1a80e1fd60800000000000000
+      internalID: 7922360103274301448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_5
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 181
+        width: 58
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 126c611a2f2890560800000000000000
+      internalID: 7280494251217438241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_6
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 237
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb00e1b2582522880800000000000000
+      internalID: -8637250403435675460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_7
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 233
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f094ca4a309836b60800000000000000
+      internalID: 7738179233493305615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_8
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 235
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fad12cf1ed92db620800000000000000
+      internalID: 2791433378031869359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_9
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 238
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f58ca5d0681a71e30800000000000000
+      internalID: 4474222351937620063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_10
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 193
+        width: 64
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0427e04d52c9f00d0800000000000000
+      internalID: -3454370702884441536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_11
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 229
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fca465935fd7bbc0800000000000000
+      internalID: -3767297013190447884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_12
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 224
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9abfed25350926610800000000000000
+      internalID: 1613010304099089321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_13
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 195
+        width: 64
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b40c98cec8d45c40800000000000000
+      internalID: 5500259427566748850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_14
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 195
+        width: 62
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62af54b4d75810720800000000000000
+      internalID: 2810674415636183590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_15
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 229
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3cd387141a2cbb80800000000000000
+      internalID: -8377774941033735109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_16
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 195
+        width: 60
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f585ff5e95aa3b450800000000000000
+      internalID: 6103409223104682079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_17
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 195
+        width: 60
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cec48089f6fa12b0800000000000000
+      internalID: -5612902434100425016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_18
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 176
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22af784ae0e5b08f0800000000000000
+      internalID: -573261110576678366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_19
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 131
+        width: 52
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02b7d9a74a84764b0800000000000000
+      internalID: -5447305353012348128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_20
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 131
+        width: 60
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a174fdcfa798d40800000000000000
+      internalID: 5587132039226137139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_21
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 180
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1b62240ecb5bb950800000000000000
+      internalID: 6465862630411234079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_22
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 177
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecccf7d1daba59580800000000000000
+      internalID: -8820955535122641714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_23
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 173
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8f183a6d51779a00800000000000000
+      internalID: 763203307890548620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_24
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 169
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180e77b6ac7395520800000000000000
+      internalID: 2691243594856521857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_25
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 171
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 175613ecb9ad3e030800000000000000
+      internalID: 3522899696247989617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_26
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 174
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93538b7536d267c0800000000000000
+      internalID: -4079462787250433126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_27
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 132
+        width: 58
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2597e7430ab38b230800000000000000
+      internalID: 3654736656872667474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_28
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 165
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9237528c912ec3110800000000000000
+      internalID: 1242116197607371561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_29
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 160
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55c7b88ca4cc16450800000000000000
+      internalID: 6080365593491110997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_30
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 131
+        width: 64
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a8a1eb5c89f25b0800000000000000
+      internalID: -5390922253873804785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_31
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 131
+        width: 62
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfd61e8cdc56bbb0800000000000000
+      internalID: -4920643440509263942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_32
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 165
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec28ee11a6e8d7640800000000000000
+      internalID: 5079372540962308814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_33
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 132
+        width: 60
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f4356273c9f17290800000000000000
+      internalID: -7894254053970594576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_34
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 132
+        width: 60
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2914b1f189561c0800000000000000
+      internalID: -4511032192372993374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_35
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 112
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7f34b3f0294cbf0800000000000000
+      internalID: -304958280637876269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_36
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 67
+        width: 52
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a27697ee376c9ea0800000000000000
+      internalID: -5864699094872198487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_37
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 116
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 367e07871411f31d0800000000000000
+      internalID: -3368955023358630045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_38
+      rect:
+        serializedVersion: 2
+        x: 116
+        y: 113
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 758b7ef2f357be160800000000000000
+      internalID: 7055862155453118551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_39
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 53
+        width: 61
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69d3469aa7a9a3cd0800000000000000
+      internalID: -2577577985097581162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_40
+      rect:
+        serializedVersion: 2
+        x: 183
+        y: 121
+        width: 73
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dbb8f2b8ce9de320800000000000000
+      internalID: 2588899945641196499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_41
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 68
+        width: 58
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9e0ccc2efd22c390800000000000000
+      internalID: -7799621034955764066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_42
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 101
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64ab8cb75d7de9ff0800000000000000
+      internalID: -27347235812885946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_43
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 109
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f43bba52e7c894c60800000000000000
+      internalID: 7802922302821872463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_44
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 105
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5840d68bc17cf6fd0800000000000000
+      internalID: -2346437954669575035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_45
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 107
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381283f77d429a270800000000000000
+      internalID: 8262175499358839171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_46
+      rect:
+        serializedVersion: 2
+        x: 370
+        y: 110
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3eca1e9f6f80db0800000000000000
+      internalID: -4825335447633992709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_47
+      rect:
+        serializedVersion: 2
+        x: 242
+        y: 96
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8a64414d70f02040800000000000000
+      internalID: 4620957638438709902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_48
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 67
+        width: 64
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3aa34b2a2c698c10800000000000000
+      internalID: 2056293633241623103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_49
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 67
+        width: 63
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab1f62156be816350800000000000000
+      internalID: 6008240291585651130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_50
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 68
+        width: 62
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3338b2c49d7c1e630800000000000000
+      internalID: 3954661683907756851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_51
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 101
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fe228283d7df530800000000000000
+      internalID: 3890403333262995255
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_52
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 68
+        width: 61
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 140524c0a04918240800000000000000
+      internalID: 4792274249375174721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_53
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 65
+        width: 64
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd4520afbcb3a910800000000000000
+      internalID: 1847527803363610064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_54
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 3
+        width: 52
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1805014a19a614040800000000000000
+      internalID: 4630099065668915329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_55
+      rect:
+        serializedVersion: 2
+        x: 50
+        y: 48
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf910d17cbd53ac0800000000000000
+      internalID: -3875950256050823229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_56
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 49
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1daa01db64528ba00800000000000000
+      internalID: 772408321843964625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_57
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 4
+        width: 58
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd4dab215ea418bb0800000000000000
+      internalID: -4935581368899152673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_58
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 52
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d94ee5c0f5ab4b20800000000000000
+      internalID: 3119769620415662553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_59
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 41
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 526c47a19799374f0800000000000000
+      internalID: -832152760719456731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_60
+      rect:
+        serializedVersion: 2
+        x: 306
+        y: 45
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39db8bc31bf75e50800000000000000
+      internalID: 6798178224976943420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_61
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 46
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71ebe977bd351f640800000000000000
+      internalID: 5111959254112058903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_62
+      rect:
+        serializedVersion: 2
+        x: 371
+        y: 43
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eba52a77754e2750800000000000000
+      internalID: 6282034909681134560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_63
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 5
+        width: 61
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69545c441f680ce40800000000000000
+      internalID: 5674683901285844374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_64
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 32
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aba8b0bb67e453460800000000000000
+      internalID: 7220763849409661626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_65
+      rect:
+        serializedVersion: 2
+        x: 235
+        y: 37
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1312900eb83438b80800000000000000
+      internalID: -8393791012450262735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_66
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 3
+        width: 64
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438a90b31dd59b080800000000000000
+      internalID: -9171196012943267788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_67
+      rect:
+        serializedVersion: 2
+        x: 321
+        y: 3
+        width: 63
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b906999b6525cf0800000000000000
+      internalID: -265054072919254221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_68
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 4
+        width: 62
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70990100e1463fc50800000000000000
+      internalID: 6697807150842943751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_69
+      rect:
+        serializedVersion: 2
+        x: 439
+        y: 37
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41bd5aa73ffe19570800000000000000
+      internalID: 8471816203074394900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_70
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 4
+        width: 61
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 359229e35b3ebcf10800000000000000
+      internalID: 2291175203026381139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chicken_death_71
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1
+        width: 64
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b9aaf99cf9d6500800000000000000
+      internalID: 391144430967102367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chicken_death_0: 106375670073199714
+      chicken_death_1: -4005401938348504671
+      chicken_death_10: -3454370702884441536
+      chicken_death_11: -3767297013190447884
+      chicken_death_12: 1613010304099089321
+      chicken_death_13: 5500259427566748850
+      chicken_death_14: 2810674415636183590
+      chicken_death_15: -8377774941033735109
+      chicken_death_16: 6103409223104682079
+      chicken_death_17: -5612902434100425016
+      chicken_death_18: -573261110576678366
+      chicken_death_19: -5447305353012348128
+      chicken_death_2: 6235956668164181024
+      chicken_death_20: 5587132039226137139
+      chicken_death_21: 6465862630411234079
+      chicken_death_22: -8820955535122641714
+      chicken_death_23: 763203307890548620
+      chicken_death_24: 2691243594856521857
+      chicken_death_25: 3522899696247989617
+      chicken_death_26: -4079462787250433126
+      chicken_death_27: 3654736656872667474
+      chicken_death_28: 1242116197607371561
+      chicken_death_29: 6080365593491110997
+      chicken_death_3: 7523437765610346479
+      chicken_death_30: -5390922253873804785
+      chicken_death_31: -4920643440509263942
+      chicken_death_32: 5079372540962308814
+      chicken_death_33: -7894254053970594576
+      chicken_death_34: -4511032192372993374
+      chicken_death_35: -304958280637876269
+      chicken_death_36: -5864699094872198487
+      chicken_death_37: -3368955023358630045
+      chicken_death_38: 7055862155453118551
+      chicken_death_39: -2577577985097581162
+      chicken_death_4: 7922360103274301448
+      chicken_death_40: 2588899945641196499
+      chicken_death_41: -7799621034955764066
+      chicken_death_42: -27347235812885946
+      chicken_death_43: 7802922302821872463
+      chicken_death_44: -2346437954669575035
+      chicken_death_45: 8262175499358839171
+      chicken_death_46: -4825335447633992709
+      chicken_death_47: 4620957638438709902
+      chicken_death_48: 2056293633241623103
+      chicken_death_49: 6008240291585651130
+      chicken_death_5: 7280494251217438241
+      chicken_death_50: 3954661683907756851
+      chicken_death_51: 3890403333262995255
+      chicken_death_52: 4792274249375174721
+      chicken_death_53: 1847527803363610064
+      chicken_death_54: 4630099065668915329
+      chicken_death_55: -3875950256050823229
+      chicken_death_56: 772408321843964625
+      chicken_death_57: -4935581368899152673
+      chicken_death_58: 3119769620415662553
+      chicken_death_59: -832152760719456731
+      chicken_death_6: -8637250403435675460
+      chicken_death_60: 6798178224976943420
+      chicken_death_61: 5111959254112058903
+      chicken_death_62: 6282034909681134560
+      chicken_death_63: 5674683901285844374
+      chicken_death_64: 7220763849409661626
+      chicken_death_65: -8393791012450262735
+      chicken_death_66: -9171196012943267788
+      chicken_death_67: -265054072919254221
+      chicken_death_68: 6697807150842943751
+      chicken_death_69: 8471816203074394900
+      chicken_death_7: 7738179233493305615
+      chicken_death_70: 2291175203026381139
+      chicken_death_71: 391144430967102367
+      chicken_death_8: 2791433378031869359
+      chicken_death_9: 4474222351937620063
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

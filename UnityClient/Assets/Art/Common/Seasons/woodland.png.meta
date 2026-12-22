@@ -1,0 +1,1105 @@
+fileFormatVersion: 2
+guid: f0c1a763dfa5b664ea54f4d5a4f0b8bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5522563912755841637
+    second: woodland_0
+  - first:
+      213: -1767785105978470871
+    second: woodland_1
+  - first:
+      213: -7713156647338012462
+    second: woodland_2
+  - first:
+      213: 8073856449732581672
+    second: woodland_3
+  - first:
+      213: 1133279858306887405
+    second: woodland_4
+  - first:
+      213: 6469420584829476949
+    second: woodland_5
+  - first:
+      213: 8943656563559265326
+    second: woodland_6
+  - first:
+      213: 2474688055316045614
+    second: woodland_7
+  - first:
+      213: -6771034982987564092
+    second: woodland_8
+  - first:
+      213: -7447492747631663119
+    second: woodland_9
+  - first:
+      213: 2969217652003459469
+    second: woodland_10
+  - first:
+      213: 643592844226681250
+    second: woodland_11
+  - first:
+      213: 3774392182468034248
+    second: woodland_12
+  - first:
+      213: 3548812399904181320
+    second: woodland_13
+  - first:
+      213: -6472472861683638809
+    second: woodland_14
+  - first:
+      213: 3320326916903519458
+    second: woodland_15
+  - first:
+      213: -2073469200589492945
+    second: woodland_16
+  - first:
+      213: 1244518496901639598
+    second: woodland_17
+  - first:
+      213: 3571523827990393905
+    second: woodland_18
+  - first:
+      213: -2203353880468110628
+    second: woodland_19
+  - first:
+      213: 3592666630128599950
+    second: woodland_20
+  - first:
+      213: 4666761354155730187
+    second: woodland_21
+  - first:
+      213: 3293140190261500821
+    second: woodland_22
+  - first:
+      213: -3471658876042818346
+    second: woodland_23
+  - first:
+      213: 574066104174054549
+    second: woodland_24
+  - first:
+      213: 7447386078502490936
+    second: woodland_25
+  - first:
+      213: 4025519009276872713
+    second: woodland_26
+  - first:
+      213: 2802435745516878600
+    second: woodland_27
+  - first:
+      213: 3805316537723688343
+    second: woodland_28
+  - first:
+      213: -3530235157697998228
+    second: woodland_29
+  - first:
+      213: -5058937969815232810
+    second: woodland_30
+  - first:
+      213: 2836702063217017842
+    second: woodland_31
+  - first:
+      213: 1334192275313491232
+    second: woodland_32
+  - first:
+      213: -8240757932826434168
+    second: woodland_33
+  - first:
+      213: 439010853891633384
+    second: woodland_34
+  - first:
+      213: -5095178942605696709
+    second: woodland_35
+  - first:
+      213: 6870813835639288966
+    second: woodland_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: woodland_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1249
+        width: 192
+        height: 383
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b95fbc29169eb53b0800000000000000
+      internalID: -5522563912755841637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_1
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 1313
+        width: 413
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92e4deeefc09777e0800000000000000
+      internalID: -1767785105978470871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_2
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 1472
+        width: 154
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d0997235ec55f490800000000000000
+      internalID: -7713156647338012462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_3
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 1089
+        width: 124
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8299ec5f9a91c0070800000000000000
+      internalID: 8073856449732581672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 1088
+        width: 95
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: deeac79d6083abf00800000000000000
+      internalID: 1133279858306887405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_5
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 1188
+        width: 60
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5506c55debff7c950800000000000000
+      internalID: 6469420584829476949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_6
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 1188
+        width: 61
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e247a0052404e1c70800000000000000
+      internalID: 8943656563559265326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_7
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 1217
+        width: 63
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2fd303ccabd75220800000000000000
+      internalID: 2474688055316045614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_8
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 1216
+        width: 62
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb7845be837802a0800000000000000
+      internalID: -6771034982987564092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_9
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 1088
+        width: 154
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f7ed16fdc035a890800000000000000
+      internalID: -7447492747631663119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_10
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 1089
+        width: 124
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d815c7019b7c43920800000000000000
+      internalID: 2969217652003459469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_11
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 1185
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a95d1c28408ee800800000000000000
+      internalID: 643592844226681250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 705
+        width: 192
+        height: 383
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ceb40f31b5516430800000000000000
+      internalID: 3774392182468034248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_13
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 769
+        width: 413
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84c4ac6431aef3130800000000000000
+      internalID: 3548812399904181320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_14
+      rect:
+        serializedVersion: 2
+        x: 611
+        y: 928
+        width: 154
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed9df499382d26a0800000000000000
+      internalID: -6472472861683638809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_15
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 545
+        width: 124
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e4c3343dbb241e20800000000000000
+      internalID: 3320326916903519458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_16
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 544
+        width: 95
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d662e6fbe8933e0800000000000000
+      internalID: -2073469200589492945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_17
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 644
+        width: 60
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eada93caafa654110800000000000000
+      internalID: 1244518496901639598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_18
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 644
+        width: 61
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 134f532bff9909130800000000000000
+      internalID: 3571523827990393905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_19
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 673
+        width: 63
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd24830d15d1c61e0800000000000000
+      internalID: -2203353880468110628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_20
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 672
+        width: 62
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83073de347bbd130800000000000000
+      internalID: 3592666630128599950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_21
+      rect:
+        serializedVersion: 2
+        x: 483
+        y: 544
+        width: 154
+        height: 159
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0529fdd9baa3c040800000000000000
+      internalID: 4666761354155730187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_22
+      rect:
+        serializedVersion: 2
+        x: 644
+        y: 545
+        width: 124
+        height: 154
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b59142e8593bd20800000000000000
+      internalID: 3293140190261500821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_23
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 641
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcc22855a032dfc0800000000000000
+      internalID: -3471658876042818346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 161
+        width: 192
+        height: 383
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c03e8841e77f700800000000000000
+      internalID: 574066104174054549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_25
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 226
+        width: 385
+        height: 305
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83394523e2e6a5760800000000000000
+      internalID: 7447386078502490936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_26
+      rect:
+        serializedVersion: 2
+        x: 622
+        y: 384
+        width: 136
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 908c788f5348dd730800000000000000
+      internalID: 4025519009276872713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_27
+      rect:
+        serializedVersion: 2
+        x: 607
+        y: 192
+        width: 65
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80bf36d667044e620800000000000000
+      internalID: 2802435745516878600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_28
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 0
+        width: 108
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79590f8ca333fc430800000000000000
+      internalID: 3805316537723688343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_29
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 95
+        height: 158
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62d0dbf3d5120fc0800000000000000
+      internalID: -3530235157697998228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_30
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 100
+        width: 60
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de5d6848ba0bc9b0800000000000000
+      internalID: -5058937969815232810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_31
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 100
+        width: 61
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f30bab3f7dfd5720800000000000000
+      internalID: 2836702063217017842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_32
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 131
+        width: 65
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02d71283ec0048210800000000000000
+      internalID: 1334192275313491232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_33
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 131
+        width: 65
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885e5ed4252f2ad80800000000000000
+      internalID: -8240757932826434168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_34
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 0
+        width: 136
+        height: 150
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e070ceab0ea71600800000000000000
+      internalID: 439010853891633384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_35
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 0
+        width: 108
+        height: 146
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b31efe24fb94a49b0800000000000000
+      internalID: -5095178942605696709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: woodland_36
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 97
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6847e17c7c80a5f50800000000000000
+      internalID: 6870813835639288966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      woodland_0: -5522563912755841637
+      woodland_1: -1767785105978470871
+      woodland_10: 2969217652003459469
+      woodland_11: 643592844226681250
+      woodland_12: 3774392182468034248
+      woodland_13: 3548812399904181320
+      woodland_14: -6472472861683638809
+      woodland_15: 3320326916903519458
+      woodland_16: -2073469200589492945
+      woodland_17: 1244518496901639598
+      woodland_18: 3571523827990393905
+      woodland_19: -2203353880468110628
+      woodland_2: -7713156647338012462
+      woodland_20: 3592666630128599950
+      woodland_21: 4666761354155730187
+      woodland_22: 3293140190261500821
+      woodland_23: -3471658876042818346
+      woodland_24: 574066104174054549
+      woodland_25: 7447386078502490936
+      woodland_26: 4025519009276872713
+      woodland_27: 2802435745516878600
+      woodland_28: 3805316537723688343
+      woodland_29: -3530235157697998228
+      woodland_3: 8073856449732581672
+      woodland_30: -5058937969815232810
+      woodland_31: 2836702063217017842
+      woodland_32: 1334192275313491232
+      woodland_33: -8240757932826434168
+      woodland_34: 439010853891633384
+      woodland_35: -5095178942605696709
+      woodland_36: 6870813835639288966
+      woodland_4: 1133279858306887405
+      woodland_5: 6469420584829476949
+      woodland_6: 8943656563559265326
+      woodland_7: 2474688055316045614
+      woodland_8: -6771034982987564092
+      woodland_9: -7447492747631663119
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

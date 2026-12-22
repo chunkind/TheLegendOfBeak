@@ -1,0 +1,6071 @@
+fileFormatVersion: 2
+guid: d0d0384b951017740b5b8b50459b6401
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3594364255762774325
+    second: neuti95_cast_0
+  - first:
+      213: 1590854237295130332
+    second: neuti95_cast_1
+  - first:
+      213: 3985119550376891997
+    second: neuti95_cast_2
+  - first:
+      213: 6971709118442654446
+    second: neuti95_cast_3
+  - first:
+      213: -356744856212458073
+    second: neuti95_cast_4
+  - first:
+      213: 6056950180369944181
+    second: neuti95_cast_5
+  - first:
+      213: 7140969546882662991
+    second: neuti95_cast_6
+  - first:
+      213: 4640662149339927086
+    second: neuti95_cast_7
+  - first:
+      213: -7834802771651107821
+    second: neuti95_cast_8
+  - first:
+      213: -2774705920920553966
+    second: neuti95_cast_9
+  - first:
+      213: -1405237988805994603
+    second: neuti95_cast_10
+  - first:
+      213: 7487126499289445780
+    second: neuti95_cast_11
+  - first:
+      213: -8469769621144388931
+    second: neuti95_cast_12
+  - first:
+      213: -3720861271431772521
+    second: neuti95_cast_13
+  - first:
+      213: 8093801439737152263
+    second: neuti95_cast_14
+  - first:
+      213: -2103979389892470555
+    second: neuti95_cast_15
+  - first:
+      213: 8340828026947206755
+    second: neuti95_cast_16
+  - first:
+      213: -9210531177075404168
+    second: neuti95_cast_17
+  - first:
+      213: -1327568807572354932
+    second: neuti95_cast_18
+  - first:
+      213: 6619667451507086397
+    second: neuti95_cast_19
+  - first:
+      213: -3326886285654434430
+    second: neuti95_cast_20
+  - first:
+      213: 3950805576546801134
+    second: neuti95_cast_21
+  - first:
+      213: 8434019812026243599
+    second: neuti95_cast_22
+  - first:
+      213: 1846215952316644753
+    second: neuti95_cast_23
+  - first:
+      213: -3118895416868645914
+    second: neuti95_cast_24
+  - first:
+      213: 8134269451122610494
+    second: neuti95_cast_25
+  - first:
+      213: -6251131844457419271
+    second: neuti95_cast_26
+  - first:
+      213: -5421621353894394156
+    second: neuti95_cast_27
+  - first:
+      213: -5196703809794740383
+    second: neuti95_cast_28
+  - first:
+      213: -1423820032747954689
+    second: neuti95_cast_29
+  - first:
+      213: 6980471084234984165
+    second: neuti95_cast_30
+  - first:
+      213: 8312189317030155785
+    second: neuti95_cast_31
+  - first:
+      213: 2126391789298391561
+    second: neuti95_cast_32
+  - first:
+      213: -5901706847195190315
+    second: neuti95_cast_33
+  - first:
+      213: 4632997363855885482
+    second: neuti95_cast_34
+  - first:
+      213: -6595879558980708374
+    second: neuti95_cast_35
+  - first:
+      213: -1663975816913411194
+    second: neuti95_cast_36
+  - first:
+      213: 4362313400950483849
+    second: neuti95_cast_37
+  - first:
+      213: -986383380124817384
+    second: neuti95_cast_38
+  - first:
+      213: 1233618382449381099
+    second: neuti95_cast_39
+  - first:
+      213: 4341995721195270296
+    second: neuti95_cast_40
+  - first:
+      213: -7816905350205204353
+    second: neuti95_cast_41
+  - first:
+      213: 4959286570334252402
+    second: neuti95_cast_42
+  - first:
+      213: 9200168574771541405
+    second: neuti95_cast_43
+  - first:
+      213: 6449032376449267181
+    second: neuti95_cast_44
+  - first:
+      213: 5918160257677450359
+    second: neuti95_cast_45
+  - first:
+      213: -1799551935485229712
+    second: neuti95_cast_46
+  - first:
+      213: 8773592733553053329
+    second: neuti95_cast_47
+  - first:
+      213: 612539169032773735
+    second: neuti95_cast_48
+  - first:
+      213: -1292071529657890541
+    second: neuti95_cast_49
+  - first:
+      213: -3028407813332310270
+    second: neuti95_cast_50
+  - first:
+      213: -4388554248046056849
+    second: neuti95_cast_51
+  - first:
+      213: 8622104372623258277
+    second: neuti95_cast_52
+  - first:
+      213: 3597852560660124240
+    second: neuti95_cast_53
+  - first:
+      213: -6659622755160783966
+    second: neuti95_cast_54
+  - first:
+      213: -5942755537026304082
+    second: neuti95_cast_55
+  - first:
+      213: 9024932064898155907
+    second: neuti95_cast_56
+  - first:
+      213: 4212457191621991822
+    second: neuti95_cast_57
+  - first:
+      213: -5429719560692022119
+    second: neuti95_cast_58
+  - first:
+      213: -3114222440816321085
+    second: neuti95_cast_59
+  - first:
+      213: 4643715311074267706
+    second: neuti95_cast_60
+  - first:
+      213: 8756561944477367999
+    second: neuti95_cast_61
+  - first:
+      213: 7941528272026147928
+    second: neuti95_cast_62
+  - first:
+      213: -605073829986511039
+    second: neuti95_cast_63
+  - first:
+      213: 8021888136386796159
+    second: neuti95_cast_64
+  - first:
+      213: 2764519103253661823
+    second: neuti95_cast_65
+  - first:
+      213: 6683517901631764318
+    second: neuti95_cast_66
+  - first:
+      213: 670606862417450937
+    second: neuti95_cast_67
+  - first:
+      213: -7551204172977074555
+    second: neuti95_cast_68
+  - first:
+      213: -1460333260890506969
+    second: neuti95_cast_69
+  - first:
+      213: -5791812571812208639
+    second: neuti95_cast_70
+  - first:
+      213: -6156108835511215869
+    second: neuti95_cast_71
+  - first:
+      213: 6413711579656600398
+    second: neuti95_cast_72
+  - first:
+      213: -1242002066522908850
+    second: neuti95_cast_73
+  - first:
+      213: -2555606946142772573
+    second: neuti95_cast_74
+  - first:
+      213: 8295273478502889687
+    second: neuti95_cast_75
+  - first:
+      213: 3555024027516333752
+    second: neuti95_cast_76
+  - first:
+      213: 5484678068667671512
+    second: neuti95_cast_77
+  - first:
+      213: 4998458391497736883
+    second: neuti95_cast_78
+  - first:
+      213: 224632456029854738
+    second: neuti95_cast_79
+  - first:
+      213: -3984015217732163449
+    second: neuti95_cast_80
+  - first:
+      213: -8820681107980892001
+    second: neuti95_cast_81
+  - first:
+      213: -2032374457345893473
+    second: neuti95_cast_82
+  - first:
+      213: -767266682123752364
+    second: neuti95_cast_83
+  - first:
+      213: 8419965016707076319
+    second: neuti95_cast_84
+  - first:
+      213: -3698936822832321956
+    second: neuti95_cast_85
+  - first:
+      213: 1875992132174598138
+    second: neuti95_cast_86
+  - first:
+      213: -8336985590181390451
+    second: neuti95_cast_87
+  - first:
+      213: -8723947894485294898
+    second: neuti95_cast_88
+  - first:
+      213: -1922582467248663765
+    second: neuti95_cast_89
+  - first:
+      213: 7168212864156219942
+    second: neuti95_cast_90
+  - first:
+      213: 2688892919700514802
+    second: neuti95_cast_91
+  - first:
+      213: 1435481017186459116
+    second: neuti95_cast_92
+  - first:
+      213: 8213618825496827376
+    second: neuti95_cast_93
+  - first:
+      213: -5753298175523460768
+    second: neuti95_cast_94
+  - first:
+      213: 502296651799383254
+    second: neuti95_cast_95
+  - first:
+      213: -5674475903996193934
+    second: neuti95_cast_96
+  - first:
+      213: -5091548163300108598
+    second: neuti95_cast_97
+  - first:
+      213: -4238431801122225655
+    second: neuti95_cast_98
+  - first:
+      213: -254535428906134044
+    second: neuti95_cast_99
+  - first:
+      213: -2184760445403388158
+    second: neuti95_cast_100
+  - first:
+      213: -2172202230678907928
+    second: neuti95_cast_101
+  - first:
+      213: -4406025044517816336
+    second: neuti95_cast_102
+  - first:
+      213: 5543777450034998249
+    second: neuti95_cast_103
+  - first:
+      213: -6158351164449481974
+    second: neuti95_cast_104
+  - first:
+      213: -1376735029261012800
+    second: neuti95_cast_105
+  - first:
+      213: 6567607200512591478
+    second: neuti95_cast_106
+  - first:
+      213: 7342412618633798561
+    second: neuti95_cast_107
+  - first:
+      213: 3256535494817051358
+    second: neuti95_cast_108
+  - first:
+      213: -5194712062228527782
+    second: neuti95_cast_109
+  - first:
+      213: 6598160194731097300
+    second: neuti95_cast_110
+  - first:
+      213: -5977561175341677138
+    second: neuti95_cast_111
+  - first:
+      213: -4115945908849848632
+    second: neuti95_cast_112
+  - first:
+      213: 1830373451838073905
+    second: neuti95_cast_113
+  - first:
+      213: 7339479765903375567
+    second: neuti95_cast_114
+  - first:
+      213: -6875620192526708996
+    second: neuti95_cast_115
+  - first:
+      213: -1142883702293333914
+    second: neuti95_cast_116
+  - first:
+      213: 8531482079014149205
+    second: neuti95_cast_117
+  - first:
+      213: -7924333095621069648
+    second: neuti95_cast_118
+  - first:
+      213: -6558278710105909120
+    second: neuti95_cast_119
+  - first:
+      213: 8635822068419180035
+    second: neuti95_cast_120
+  - first:
+      213: -8153293324992556495
+    second: neuti95_cast_121
+  - first:
+      213: 7884721306965264930
+    second: neuti95_cast_122
+  - first:
+      213: -310845010863353869
+    second: neuti95_cast_123
+  - first:
+      213: -2785629834112627834
+    second: neuti95_cast_124
+  - first:
+      213: -7643139750095013848
+    second: neuti95_cast_125
+  - first:
+      213: 1638960497321280371
+    second: neuti95_cast_126
+  - first:
+      213: -5762018198831393077
+    second: neuti95_cast_127
+  - first:
+      213: -5810051260203171511
+    second: neuti95_cast_128
+  - first:
+      213: 2278744568224170011
+    second: neuti95_cast_129
+  - first:
+      213: 1197876772807522766
+    second: neuti95_cast_130
+  - first:
+      213: 278443217344017886
+    second: neuti95_cast_131
+  - first:
+      213: 9160258240011200117
+    second: neuti95_cast_132
+  - first:
+      213: 441286442251783349
+    second: neuti95_cast_133
+  - first:
+      213: 1233595895263547855
+    second: neuti95_cast_134
+  - first:
+      213: -2442062274558371838
+    second: neuti95_cast_135
+  - first:
+      213: -2170177261465086953
+    second: neuti95_cast_136
+  - first:
+      213: -4149850313458336624
+    second: neuti95_cast_137
+  - first:
+      213: 15353439653241850
+    second: neuti95_cast_138
+  - first:
+      213: 3861181660847294614
+    second: neuti95_cast_139
+  - first:
+      213: -6078748729103693504
+    second: neuti95_cast_140
+  - first:
+      213: 5668099769196935484
+    second: neuti95_cast_141
+  - first:
+      213: 3975490457065033627
+    second: neuti95_cast_142
+  - first:
+      213: 2194331581561224571
+    second: neuti95_cast_143
+  - first:
+      213: -7716687305574226815
+    second: neuti95_cast_144
+  - first:
+      213: -9059607711338720287
+    second: neuti95_cast_145
+  - first:
+      213: -5887232675427567768
+    second: neuti95_cast_146
+  - first:
+      213: 7050293885205875815
+    second: neuti95_cast_147
+  - first:
+      213: 7926289191113459301
+    second: neuti95_cast_148
+  - first:
+      213: -3383934426015982277
+    second: neuti95_cast_149
+  - first:
+      213: 2547060980643852554
+    second: neuti95_cast_150
+  - first:
+      213: -3957265174641398817
+    second: neuti95_cast_151
+  - first:
+      213: 7419592786935672064
+    second: neuti95_cast_152
+  - first:
+      213: -1130185630273395604
+    second: neuti95_cast_153
+  - first:
+      213: 5741031186269787917
+    second: neuti95_cast_154
+  - first:
+      213: 3915321716516229549
+    second: neuti95_cast_155
+  - first:
+      213: -399819190282331009
+    second: neuti95_cast_156
+  - first:
+      213: -3162040629449369494
+    second: neuti95_cast_157
+  - first:
+      213: -3962561190306597023
+    second: neuti95_cast_158
+  - first:
+      213: 5353327106041090946
+    second: neuti95_cast_159
+  - first:
+      213: 3048273559143630080
+    second: neuti95_cast_160
+  - first:
+      213: 379461159796511692
+    second: neuti95_cast_161
+  - first:
+      213: 5970828505176535702
+    second: neuti95_cast_162
+  - first:
+      213: 8751586585237701894
+    second: neuti95_cast_163
+  - first:
+      213: -8565559942923576638
+    second: neuti95_cast_164
+  - first:
+      213: -6703839287314053989
+    second: neuti95_cast_165
+  - first:
+      213: -6229101774759015509
+    second: neuti95_cast_166
+  - first:
+      213: 7362969613803794488
+    second: neuti95_cast_167
+  - first:
+      213: -8265195190841245876
+    second: neuti95_cast_168
+  - first:
+      213: -474277955416092735
+    second: neuti95_cast_169
+  - first:
+      213: -2098213636757750350
+    second: neuti95_cast_170
+  - first:
+      213: 5048188696735638116
+    second: neuti95_cast_171
+  - first:
+      213: -8648388568076136989
+    second: neuti95_cast_172
+  - first:
+      213: 8218827466237017652
+    second: neuti95_cast_173
+  - first:
+      213: -4552339502297838846
+    second: neuti95_cast_174
+  - first:
+      213: 7696624975786801916
+    second: neuti95_cast_175
+  - first:
+      213: -5583486302742578643
+    second: neuti95_cast_176
+  - first:
+      213: 8374905478378341249
+    second: neuti95_cast_177
+  - first:
+      213: 4993500139402525645
+    second: neuti95_cast_178
+  - first:
+      213: -1502256493583999646
+    second: neuti95_cast_179
+  - first:
+      213: 5380733542403850491
+    second: neuti95_cast_180
+  - first:
+      213: -566803552589743610
+    second: neuti95_cast_181
+  - first:
+      213: -5437938089416190842
+    second: neuti95_cast_182
+  - first:
+      213: 614159513065124322
+    second: neuti95_cast_183
+  - first:
+      213: -7921578313759145179
+    second: neuti95_cast_184
+  - first:
+      213: -41841593308829073
+    second: neuti95_cast_185
+  - first:
+      213: 9159259003879055642
+    second: neuti95_cast_186
+  - first:
+      213: 3537685187868709721
+    second: neuti95_cast_187
+  - first:
+      213: 1773815492983628906
+    second: neuti95_cast_188
+  - first:
+      213: 6837147446704519118
+    second: neuti95_cast_189
+  - first:
+      213: 7190904886113857577
+    second: neuti95_cast_190
+  - first:
+      213: -7732929910208243292
+    second: neuti95_cast_191
+  - first:
+      213: 602506686328790318
+    second: neuti95_cast_192
+  - first:
+      213: 4769556782402313073
+    second: neuti95_cast_193
+  - first:
+      213: 8276296183135659280
+    second: neuti95_cast_194
+  - first:
+      213: -6092918915229504514
+    second: neuti95_cast_195
+  - first:
+      213: -7950251369831427972
+    second: neuti95_cast_196
+  - first:
+      213: -7233960676510077420
+    second: neuti95_cast_197
+  - first:
+      213: 3599072644496196503
+    second: neuti95_cast_198
+  - first:
+      213: -270209104231838020
+    second: neuti95_cast_199
+  - first:
+      213: 2034360269988126603
+    second: neuti95_cast_200
+  - first:
+      213: 2904936009533697369
+    second: neuti95_cast_201
+  - first:
+      213: -8927899865573343509
+    second: neuti95_cast_202
+  - first:
+      213: -2626828303436369530
+    second: neuti95_cast_203
+  - first:
+      213: 218017781061680848
+    second: neuti95_cast_204
+  - first:
+      213: -4093165696955025155
+    second: neuti95_cast_205
+  - first:
+      213: 8784754944862578071
+    second: neuti95_cast_206
+  - first:
+      213: -9031536647062701473
+    second: neuti95_cast_207
+  - first:
+      213: -5955732328226020516
+    second: neuti95_cast_208
+  - first:
+      213: 1587629725688818504
+    second: neuti95_cast_209
+  - first:
+      213: 8004051882994422905
+    second: neuti95_cast_210
+  - first:
+      213: 2848643281435118099
+    second: neuti95_cast_211
+  - first:
+      213: 2721899745832478423
+    second: neuti95_cast_212
+  - first:
+      213: -4139458599078073942
+    second: neuti95_cast_213
+  - first:
+      213: -7766183716353335537
+    second: neuti95_cast_214
+  - first:
+      213: -2057208578582168739
+    second: neuti95_cast_215
+  - first:
+      213: -3662229929871163423
+    second: neuti95_cast_216
+  - first:
+      213: -3466938763302771205
+    second: neuti95_cast_217
+  - first:
+      213: 2398659311377926871
+    second: neuti95_cast_218
+  - first:
+      213: -5597699190162437887
+    second: neuti95_cast_219
+  - first:
+      213: 8577324077090025554
+    second: neuti95_cast_220
+  - first:
+      213: 6509860592533865477
+    second: neuti95_cast_221
+  - first:
+      213: -3220305481575042014
+    second: neuti95_cast_222
+  - first:
+      213: 2848990525832032165
+    second: neuti95_cast_223
+  - first:
+      213: 7038847788637666643
+    second: neuti95_cast_224
+  - first:
+      213: -7167673629385191830
+    second: neuti95_cast_225
+  - first:
+      213: 6175605631452734833
+    second: neuti95_cast_226
+  - first:
+      213: 7222943090285368521
+    second: neuti95_cast_227
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neuti95_cast_0
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 704
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc606edc0c04e1ec0800000000000000
+      internalID: -3594364255762774325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_1
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 704
+        width: 30
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6b6670089d31610800000000000000
+      internalID: 1590854237295130332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_2
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 704
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d56dda3fd1dfd4730800000000000000
+      internalID: 3985119550376891997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_3
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 704
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea402a618c70c060800000000000000
+      internalID: 6971709118442654446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_4
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 710
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a5320281769c0bf0800000000000000
+      internalID: -356744856212458073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_5
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 704
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57e4033191c9e0450800000000000000
+      internalID: 6056950180369944181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_6
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 704
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f42c2d9e7f1d91360800000000000000
+      internalID: 7140969546882662991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_7
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 704
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22d10633a1f66040800000000000000
+      internalID: 4640662149339927086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_8
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 704
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3146d76c360354390800000000000000
+      internalID: -7834802771651107821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_9
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 704
+        width: 28
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2167b5b7aa34e79d0800000000000000
+      internalID: -2774705920920553966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_10
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 704
+        width: 27
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59795549e779f7ce0800000000000000
+      internalID: -1405237988805994603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_11
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 704
+        width: 28
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 495bf82f1ed97e760800000000000000
+      internalID: 7487126499289445780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_12
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 704
+        width: 28
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dba3b428765557a80800000000000000
+      internalID: -8469769621144388931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_13
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 704
+        width: 26
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7960dc93368dc5cc0800000000000000
+      internalID: -3720861271431772521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_14
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 704
+        width: 31
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7030412d685f25070800000000000000
+      internalID: 8093801439737152263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_15
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 704
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e857ba64e92dc2e0800000000000000
+      internalID: -2103979389892470555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_16
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 704
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36e7fce16e290c370800000000000000
+      internalID: 8340828026947206755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_17
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 704
+        width: 26
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87292c5a1be9d2080800000000000000
+      internalID: -9210531177075404168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_18
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 704
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c88c2c90437839de0800000000000000
+      internalID: -1327568807572354932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_19
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 640
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d349b428978cddb50800000000000000
+      internalID: 6619667451507086397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_20
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 640
+        width: 30
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28dd27fbc8684d1d0800000000000000
+      internalID: -3326886285654434430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_21
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 640
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee554b65db414d630800000000000000
+      internalID: 3950805576546801134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_22
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 640
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0a5e6c6558ab0570800000000000000
+      internalID: 8434019812026243599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_23
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 646
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19d3e7080a31f9910800000000000000
+      internalID: 1846215952316644753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_24
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 640
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e353f9942577b4d0800000000000000
+      internalID: -3118895416868645914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_25
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 640
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e319975f7fab2e070800000000000000
+      internalID: 8134269451122610494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_26
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 640
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fdabf615b48f39a0800000000000000
+      internalID: -6251131844457419271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_27
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 640
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d6c3768a1882c4b0800000000000000
+      internalID: -5421621353894394156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_28
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 640
+        width: 28
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16fe3461b6991e7b0800000000000000
+      internalID: -5196703809794740383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_29
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 640
+        width: 27
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffd19f359339d3ce0800000000000000
+      internalID: -1423820032747954689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_30
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 640
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ea46bc877d9fd060800000000000000
+      internalID: 6980471084234984165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_31
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 640
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 906116bd424da5370800000000000000
+      internalID: 8312189317030155785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_32
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 640
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90a1076f016728d10800000000000000
+      internalID: 2126391789298391561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_33
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 640
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dba07c14ece81ea0800000000000000
+      internalID: -5901706847195190315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_34
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 640
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa483f54e86bb4040800000000000000
+      internalID: 4632997363855885482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_35
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 640
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7d1b1dc7ab674a0800000000000000
+      internalID: -6595879558980708374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_36
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 640
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68329068fce58e8e0800000000000000
+      internalID: -1663975816913411194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_37
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 640
+        width: 30
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98b6496fcec0a8c30800000000000000
+      internalID: 4362313400950483849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_38
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 576
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818af47ba89af42f0800000000000000
+      internalID: -986383380124817384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_39
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 576
+        width: 30
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee89420261be1110800000000000000
+      internalID: 1233618382449381099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_40
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 576
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8903c128a1ed14c30800000000000000
+      internalID: 4341995721195270296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_41
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 576
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f781b2eeff5c48390800000000000000
+      internalID: -7816905350205204353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_42
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 582
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27d632c3cdce2d440800000000000000
+      internalID: 4959286570334252402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_43
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 576
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9538fcf2909daf70800000000000000
+      internalID: 9200168574771541405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_44
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 576
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5704727c09f7950800000000000000
+      internalID: 6449032376449267181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_45
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 576
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77cd2ba0667812250800000000000000
+      internalID: 5918160257677450359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_46
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 576
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07549829c05b607e0800000000000000
+      internalID: -1799551935485229712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_47
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 576
+        width: 28
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ec06f4b1012c970800000000000000
+      internalID: 8773592733553053329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_48
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 576
+        width: 27
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 760263df02d208800800000000000000
+      internalID: 612539169032773735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_49
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 576
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 319885a1ac3a11ee0800000000000000
+      internalID: -1292071529657890541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_50
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 576
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2076f43932fe8f5d0800000000000000
+      internalID: -3028407813332310270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_51
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 576
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6aeea7b929b813c0800000000000000
+      internalID: -4388554248046056849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_52
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 576
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a23d8abe3ed7a770800000000000000
+      internalID: 8622104372623258277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_53
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 576
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 052506877d32ee130800000000000000
+      internalID: 3597852560660124240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_54
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 576
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a3888c63644493a0800000000000000
+      internalID: -6659622755160783966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_55
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 576
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7bf8c3357178da0800000000000000
+      internalID: -5942755537026304082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_56
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 576
+        width: 30
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385894a95effe3d70800000000000000
+      internalID: 9024932064898155907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_57
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 512
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8d1b2a4f77a57a30800000000000000
+      internalID: 4212457191621991822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_58
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 512
+        width: 30
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99446f2d3d2c5a4b0800000000000000
+      internalID: -5429719560692022119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_59
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 512
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cdd79f903f08c4d0800000000000000
+      internalID: -3114222440816321085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_60
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 512
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a32df92d87ac17040800000000000000
+      internalID: 4643715311074267706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_61
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 518
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbef64ab1be858970800000000000000
+      internalID: 8756561944477367999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_62
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 512
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c17db23e9f53e60800000000000000
+      internalID: 7941528272026147928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_63
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 512
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147d4c4be885a97f0800000000000000
+      internalID: -605073829986511039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_64
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 512
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7a514d12c8735f60800000000000000
+      internalID: 8021888136386796159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_65
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 512
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7847343a7b8d5620800000000000000
+      internalID: 2764519103253661823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_66
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 512
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e57b9b8ee10a0cc50800000000000000
+      internalID: 6683517901631764318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_67
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 512
+        width: 29
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b7d45a63697e4900800000000000000
+      internalID: 670606862417450937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_68
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 512
+        width: 31
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e014b00dbb43790800000000000000
+      internalID: -7551204172977074555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_69
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 512
+        width: 28
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 729feeae2aadbbbe0800000000000000
+      internalID: -1460333260890506969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_70
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 512
+        width: 26
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100ed7bf6295f9fa0800000000000000
+      internalID: -5791812571812208639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_71
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 512
+        width: 28
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309d5bc61ab119aa0800000000000000
+      internalID: -6156108835511215869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_72
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 512
+        width: 30
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4bbd3d43b4120950800000000000000
+      internalID: 6413711579656600398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_73
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 512
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e47d99e63b583cee0800000000000000
+      internalID: -1242002066522908850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_74
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 512
+        width: 26
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a2a3adc509a88cd0800000000000000
+      internalID: -2555606946142772573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_75
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 512
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d832e8474bbe1370800000000000000
+      internalID: 8295273478502889687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_76
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 448
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bee618848bf55130800000000000000
+      internalID: 3555024027516333752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_77
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 448
+        width: 30
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3ef46f4ad7d1c40800000000000000
+      internalID: 5484678068667671512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_78
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 448
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b20bc19c671e5540800000000000000
+      internalID: 4998458391497736883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_79
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 448
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21cdea2570e0e1300800000000000000
+      internalID: 224632456029854738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_80
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 454
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 788e257844fe5b8c0800000000000000
+      internalID: -3984015217732163449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_81
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 448
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98ccc92445a69580800000000000000
+      internalID: -8820681107980892001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_82
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 448
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9b1253f23e8bc3e0800000000000000
+      internalID: -2032374457345893473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_83
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 448
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c650c840f1a55f0800000000000000
+      internalID: -767266682123752364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_84
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 448
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd09a026299b9d470800000000000000
+      internalID: 8419965016707076319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_85
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 448
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5aa774be8cbaacc0800000000000000
+      internalID: -3698936822832321956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_86
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 448
+        width: 29
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: affc1bf97ecd80a10800000000000000
+      internalID: 1875992132174598138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_87
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 448
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8710b7e6c31d4c80800000000000000
+      internalID: -8336985590181390451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_88
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 448
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0ef268c9f4ee680800000000000000
+      internalID: -8723947894485294898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_89
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 448
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b23df3cae6d9155e0800000000000000
+      internalID: -1922582467248663765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_90
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 448
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62aba620f9b9a7360800000000000000
+      internalID: 7168212864156219942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_91
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 448
+        width: 30
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f7efc53dddd05520800000000000000
+      internalID: 2688892919700514802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_92
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 448
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ced173f216adbe310800000000000000
+      internalID: 1435481017186459116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_93
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 448
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f5133eddc2acf170800000000000000
+      internalID: 8213618825496827376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_94
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 448
+        width: 30
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0696509aacd2820b0800000000000000
+      internalID: -5753298175523460768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_95
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 384
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dcce5eb42488f600800000000000000
+      internalID: 502296651799383254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_96
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 384
+        width: 30
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2731bcfda363041b0800000000000000
+      internalID: -5674475903996193934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_97
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 384
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac654b1fbef2759b0800000000000000
+      internalID: -5091548163300108598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_98
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 384
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9020469abb01e25c0800000000000000
+      internalID: -4238431801122225655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_99
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 390
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e55c414065b77cf0800000000000000
+      internalID: -254535428906134044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_100
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 384
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 207286443fb2ea1e0800000000000000
+      internalID: -2184760445403388158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_101
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 384
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e3921c7499cad1e0800000000000000
+      internalID: -2172202230678907928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_102
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 384
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f77a0ee097aad2c0800000000000000
+      internalID: -4406025044517816336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_103
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 384
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb2827f7347fec40800000000000000
+      internalID: 5543777450034998249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_104
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 384
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0b10e88e34298aa0800000000000000
+      internalID: -6158351164449481974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_105
+      rect:
+        serializedVersion: 2
+        x: 319
+        y: 384
+        width: 29
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c07f0ff8cad4ece0800000000000000
+      internalID: -1376735029261012800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_106
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 384
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 676c9d2c3f3d42b50800000000000000
+      internalID: 6567607200512591478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_107
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 384
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a36308ff5d75e560800000000000000
+      internalID: 7342412618633798561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_108
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 384
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed2750757c9813d20800000000000000
+      internalID: 3256535494817051358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_109
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 384
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a558e64f6eca8e7b0800000000000000
+      internalID: -5194712062228527782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_110
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 384
+        width: 30
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcb1121dbf519b50800000000000000
+      internalID: 6598160194731097300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_111
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 384
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea5c79018cf6b0da0800000000000000
+      internalID: -5977561175341677138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_112
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 384
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ce484cc00931e6c0800000000000000
+      internalID: -4115945908849848632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_113
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 30
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13c2d1be4fac66910800000000000000
+      internalID: 1830373451838073905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_114
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 320
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc76daf5f11bd560800000000000000
+      internalID: 7339479765903375567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_115
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 320
+        width: 30
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfe41fd0dd3e490a0800000000000000
+      internalID: -6875620192526708996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_116
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 320
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 668f839f359a320f0800000000000000
+      internalID: -1142883702293333914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_117
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 320
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55cdf37cfb9e56670800000000000000
+      internalID: 8531482079014149205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_118
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 326
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b472a1d80d170290800000000000000
+      internalID: -7924333095621069648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_119
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 320
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 088512aa2405cf4a0800000000000000
+      internalID: -6558278710105909120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_120
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 320
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306ba9baa6a98d770800000000000000
+      internalID: 8635822068419180035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_121
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 320
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 132514e3beea9de80800000000000000
+      internalID: -8153293324992556495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_122
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 320
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22a4e9ee0482c6d60800000000000000
+      internalID: 7884721306965264930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_123
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 320
+        width: 30
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ff894b0c18afabf0800000000000000
+      internalID: -310845010863353869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_124
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 320
+        width: 29
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68b8cfdbc647759d0800000000000000
+      internalID: -2785629834112627834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_125
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 320
+        width: 31
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8283be274ec1ee590800000000000000
+      internalID: -7643139750095013848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_126
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 320
+        width: 28
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3738bb383e1ceb610800000000000000
+      internalID: 1638960497321280371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_127
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 320
+        width: 26
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc691550af23900b0800000000000000
+      internalID: -5762018198831393077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_128
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 320
+        width: 28
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94187cc692d8e5fa0800000000000000
+      internalID: -5810051260203171511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_129
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 320
+        width: 30
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b104ada8c1abf9f10800000000000000
+      internalID: 2278744568224170011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_130
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 320
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec932e70496bf9010800000000000000
+      internalID: 1197876772807522766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_131
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 320
+        width: 26
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed538e381aa3dd300800000000000000
+      internalID: 278443217344017886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_132
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 320
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57666be0656cf1f70800000000000000
+      internalID: 9160258240011200117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_133
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 256
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc0d926ea3cf1600800000000000000
+      internalID: 441286442251783349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_134
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 256
+        width: 30
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc1509d4eec9e1110800000000000000
+      internalID: 1233595895263547855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_135
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 256
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 208d095cc4d0c1ed0800000000000000
+      internalID: -2442062274558371838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_136
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 256
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7145ebe574bf1e1e0800000000000000
+      internalID: -2170177261465086953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_137
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 262
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09cb5437025c866c0800000000000000
+      internalID: -4149850313458336624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_138
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 256
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af3ac9c3fdb863000800000000000000
+      internalID: 15353439653241850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_139
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 256
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6984e0c534ca59530800000000000000
+      internalID: 3861181660847294614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_140
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 256
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 049caeacc32f3aba0800000000000000
+      internalID: -6078748729103693504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_141
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 256
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c39f47e85b229ae40800000000000000
+      internalID: 5668099769196935484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_142
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 256
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f0155f187cb2730800000000000000
+      internalID: 3975490457065033627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_143
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 256
+        width: 29
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7db06682f4d37e10800000000000000
+      internalID: 2194331581561224571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_144
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 256
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1846b74c7c1d8e490800000000000000
+      internalID: -7716687305574226815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_145
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 256
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3144159cec54280800000000000000
+      internalID: -9059607711338720287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_146
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 256
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8673117d2195c4ea0800000000000000
+      internalID: -5887232675427567768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_147
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 256
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76c0ecd3feca7d160800000000000000
+      internalID: 7050293885205875815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_148
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 256
+        width: 30
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56606572606dffd60800000000000000
+      internalID: 7926289191113459301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_149
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 256
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3d1a128199d901d0800000000000000
+      internalID: -3383934426015982277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_150
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 256
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a01f88c877af85320800000000000000
+      internalID: 2547060980643852554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_151
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 256
+        width: 30
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdba9774a48f419c0800000000000000
+      internalID: -3957265174641398817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_152
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 192
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00de95b3450b7f660800000000000000
+      internalID: 7419592786935672064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_153
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 192
+        width: 30
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c64ad414826c050f0800000000000000
+      internalID: -1130185630273395604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_154
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 192
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d07dc06527d3caf40800000000000000
+      internalID: 5741031186269787917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_155
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 192
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da1925e5b54065630800000000000000
+      internalID: 3915321716516229549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_156
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 198
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c56d4909e837af0800000000000000
+      internalID: -399819190282331009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_157
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 192
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a68515cfccc2e14d0800000000000000
+      internalID: -3162040629449369494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_158
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 192
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 167b60b87972209c0800000000000000
+      internalID: -3962561190306597023
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_159
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 192
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2839c0ac3a6da4a40800000000000000
+      internalID: 5353327106041090946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_160
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 192
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 005c8fec6a4ad4a20800000000000000
+      internalID: 3048273559143630080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_161
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 192
+        width: 30
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc39ab31aed144500800000000000000
+      internalID: 379461159796511692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_162
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 192
+        width: 29
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 692f2d104e4acd250800000000000000
+      internalID: 5970828505176535702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_163
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 192
+        width: 31
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605ca22a1a1e37970800000000000000
+      internalID: 8751586585237701894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_164
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 192
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca99bb3d94012980800000000000000
+      internalID: -8565559942923576638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_165
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 192
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b948658cfad27f2a0800000000000000
+      internalID: -6703839287314053989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_166
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 192
+        width: 28
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: babcbb560f8cd89a0800000000000000
+      internalID: -6229101774759015509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_167
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 192
+        width: 30
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83035c26ad58e2660800000000000000
+      internalID: 7362969613803794488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_168
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 192
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ff3aac3c02c4d80800000000000000
+      internalID: -8265195190841245876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_169
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 192
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cf00ae56b60b69f0800000000000000
+      internalID: -474277955416092735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_170
+      rect:
+        serializedVersion: 2
+        x: 578
+        y: 192
+        width: 30
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bd7c2e60d5a1e2e0800000000000000
+      internalID: -2098213636757750350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_171
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 128
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 462e11c8fd4ce0640800000000000000
+      internalID: 5048188696735638116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_172
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 128
+        width: 30
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3edc5402b60caf780800000000000000
+      internalID: -8648388568076136989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_173
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 128
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43ef74b09042f0270800000000000000
+      internalID: 8218827466237017652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_174
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 128
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20b0f8c8757d2d0c0800000000000000
+      internalID: -4552339502297838846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_175
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 134
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfafb2313a7efca60800000000000000
+      internalID: 7696624975786801916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_176
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 128
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2af4cc4ac87382b0800000000000000
+      internalID: -5583486302742578643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_177
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 128
+        width: 26
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183c6321924a93470800000000000000
+      internalID: 8374905478378341249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_178
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 128
+        width: 30
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb73fa8be97c4540800000000000000
+      internalID: 4993500139402525645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_179
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 128
+        width: 34
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26dd66aada9e62be0800000000000000
+      internalID: -1502256493583999646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_180
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 128
+        width: 28
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf0c20206a43caa40800000000000000
+      internalID: 5380733542403850491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_181
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 128
+        width: 27
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a75760c2f4228f0800000000000000
+      internalID: -566803552589743610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_182
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 128
+        width: 28
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68418cd7e109884b0800000000000000
+      internalID: -5437938089416190842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_183
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 128
+        width: 28
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e17cabb2dee58800800000000000000
+      internalID: 614159513065124322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_184
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 128
+        width: 26
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 523c2f37e76e01290800000000000000
+      internalID: -7921578313759145179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_185
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 128
+        width: 31
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6aadf5ea495b6ff0800000000000000
+      internalID: -41841593308829073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_186
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 128
+        width: 31
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a11620449893c1f70800000000000000
+      internalID: 9159259003879055642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_187
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 128
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95353165fe1681130800000000000000
+      internalID: 3537685187868709721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_188
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 128
+        width: 26
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a64af54facbdd9810800000000000000
+      internalID: 1773815492983628906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_189
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 128
+        width: 30
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7bac5c06d62ee50800000000000000
+      internalID: 6837147446704519118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_190
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 64
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920ff6615e93bc360800000000000000
+      internalID: 7190904886113857577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_191
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 64
+        width: 30
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a95b0da73d1fa490800000000000000
+      internalID: -7732929910208243292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_192
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 64
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ddc6593a88c5800800000000000000
+      internalID: 602506686328790318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_193
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 64
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b15279f9ed03240800000000000000
+      internalID: 4769556782402313073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_194
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 70
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 015e8b3678f4bd270800000000000000
+      internalID: 8276296183135659280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_195
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 64
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efbac7c378a917ba0800000000000000
+      internalID: -6092918915229504514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_196
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 64
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70922a50880ba190800000000000000
+      internalID: -7950251369831427972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_197
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 64
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41ee875871fcb9b90800000000000000
+      internalID: -7233960676510077420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_198
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 64
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7938500608972f130800000000000000
+      internalID: 3599072644496196503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_199
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 64
+        width: 28
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbe4f275046004cf0800000000000000
+      internalID: -270209104231838020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_200
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 64
+        width: 27
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8f5fc513ef7b3c10800000000000000
+      internalID: 2034360269988126603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_201
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 64
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d2f7fd8e7605820800000000000000
+      internalID: 2904936009533697369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_202
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 64
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee3e32df5ab91480800000000000000
+      internalID: -8927899865573343509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_203
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 64
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 681bbb75391ab8bd0800000000000000
+      internalID: -2626828303436369530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_204
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 64
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0de76ea440e860300800000000000000
+      internalID: 218017781061680848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_205
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 64
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df87e223c772237c0800000000000000
+      internalID: -4093165696955025155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_206
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 64
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 795e3672418b9e970800000000000000
+      internalID: 8784754944862578071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_207
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 64
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ab7e7454989a280800000000000000
+      internalID: -9031536647062701473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_208
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 64
+        width: 30
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5327c6900df85da0800000000000000
+      internalID: -5955732328226020516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_209
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 0
+        width: 28
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b688ae2d4680610800000000000000
+      internalID: 1587629725688818504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_210
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 0
+        width: 30
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974dda1c7ca141f60800000000000000
+      internalID: 8004051882994422905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_211
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 0
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31a4eb1c8f9688720800000000000000
+      internalID: 2848643281435118099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_212
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 28
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d62298c56126c520800000000000000
+      internalID: 2721899745832478423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_213
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 6
+        width: 19
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa9e38ff550bd86c0800000000000000
+      internalID: -4139458599078073942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_214
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 0
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0f16569e09f83490800000000000000
+      internalID: -7766183716353335537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_215
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 0
+        width: 26
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5b39b482b35373e0800000000000000
+      internalID: -2057208578582168739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_216
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 0
+        width: 30
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1efb93838452d2dc0800000000000000
+      internalID: -3662229929871163423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_217
+      rect:
+        serializedVersion: 2
+        x: 255
+        y: 0
+        width: 34
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf56e4b3095f2efc0800000000000000
+      internalID: -3466938763302771205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_218
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 0
+        width: 28
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7da4ddf5fefb94120800000000000000
+      internalID: 2398659311377926871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_219
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 0
+        width: 27
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10940e29e3af052b0800000000000000
+      internalID: -5597699190162437887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_220
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 0
+        width: 28
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2503b52bdc6c80770800000000000000
+      internalID: 8577324077090025554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_221
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 0
+        width: 28
+        height: 64
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5048b4bd7bba75a50800000000000000
+      internalID: 6509860592533865477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_222
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 0
+        width: 26
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 224f976f93d2f43d0800000000000000
+      internalID: -3220305481575042014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_223
+      rect:
+        serializedVersion: 2
+        x: 449
+        y: 0
+        width: 31
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5afeba4e9c5a98720800000000000000
+      internalID: 2848990525832032165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_224
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 31
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35dbac535c20fa160800000000000000
+      internalID: 7038847788637666643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_225
+      rect:
+        serializedVersion: 2
+        x: 514
+        y: 0
+        width: 28
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6e8f8e5fce478c90800000000000000
+      internalID: -7167673629385191830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_226
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 0
+        width: 26
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17564af1a9824b550800000000000000
+      internalID: 6175605631452734833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neuti95_cast_227
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 0
+        width: 30
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c45259c87c0d3460800000000000000
+      internalID: 7222943090285368521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neuti95_cast_0: -3594364255762774325
+      neuti95_cast_1: 1590854237295130332
+      neuti95_cast_10: -1405237988805994603
+      neuti95_cast_100: -2184760445403388158
+      neuti95_cast_101: -2172202230678907928
+      neuti95_cast_102: -4406025044517816336
+      neuti95_cast_103: 5543777450034998249
+      neuti95_cast_104: -6158351164449481974
+      neuti95_cast_105: -1376735029261012800
+      neuti95_cast_106: 6567607200512591478
+      neuti95_cast_107: 7342412618633798561
+      neuti95_cast_108: 3256535494817051358
+      neuti95_cast_109: -5194712062228527782
+      neuti95_cast_11: 7487126499289445780
+      neuti95_cast_110: 6598160194731097300
+      neuti95_cast_111: -5977561175341677138
+      neuti95_cast_112: -4115945908849848632
+      neuti95_cast_113: 1830373451838073905
+      neuti95_cast_114: 7339479765903375567
+      neuti95_cast_115: -6875620192526708996
+      neuti95_cast_116: -1142883702293333914
+      neuti95_cast_117: 8531482079014149205
+      neuti95_cast_118: -7924333095621069648
+      neuti95_cast_119: -6558278710105909120
+      neuti95_cast_12: -8469769621144388931
+      neuti95_cast_120: 8635822068419180035
+      neuti95_cast_121: -8153293324992556495
+      neuti95_cast_122: 7884721306965264930
+      neuti95_cast_123: -310845010863353869
+      neuti95_cast_124: -2785629834112627834
+      neuti95_cast_125: -7643139750095013848
+      neuti95_cast_126: 1638960497321280371
+      neuti95_cast_127: -5762018198831393077
+      neuti95_cast_128: -5810051260203171511
+      neuti95_cast_129: 2278744568224170011
+      neuti95_cast_13: -3720861271431772521
+      neuti95_cast_130: 1197876772807522766
+      neuti95_cast_131: 278443217344017886
+      neuti95_cast_132: 9160258240011200117
+      neuti95_cast_133: 441286442251783349
+      neuti95_cast_134: 1233595895263547855
+      neuti95_cast_135: -2442062274558371838
+      neuti95_cast_136: -2170177261465086953
+      neuti95_cast_137: -4149850313458336624
+      neuti95_cast_138: 15353439653241850
+      neuti95_cast_139: 3861181660847294614
+      neuti95_cast_14: 8093801439737152263
+      neuti95_cast_140: -6078748729103693504
+      neuti95_cast_141: 5668099769196935484
+      neuti95_cast_142: 3975490457065033627
+      neuti95_cast_143: 2194331581561224571
+      neuti95_cast_144: -7716687305574226815
+      neuti95_cast_145: -9059607711338720287
+      neuti95_cast_146: -5887232675427567768
+      neuti95_cast_147: 7050293885205875815
+      neuti95_cast_148: 7926289191113459301
+      neuti95_cast_149: -3383934426015982277
+      neuti95_cast_15: -2103979389892470555
+      neuti95_cast_150: 2547060980643852554
+      neuti95_cast_151: -3957265174641398817
+      neuti95_cast_152: 7419592786935672064
+      neuti95_cast_153: -1130185630273395604
+      neuti95_cast_154: 5741031186269787917
+      neuti95_cast_155: 3915321716516229549
+      neuti95_cast_156: -399819190282331009
+      neuti95_cast_157: -3162040629449369494
+      neuti95_cast_158: -3962561190306597023
+      neuti95_cast_159: 5353327106041090946
+      neuti95_cast_16: 8340828026947206755
+      neuti95_cast_160: 3048273559143630080
+      neuti95_cast_161: 379461159796511692
+      neuti95_cast_162: 5970828505176535702
+      neuti95_cast_163: 8751586585237701894
+      neuti95_cast_164: -8565559942923576638
+      neuti95_cast_165: -6703839287314053989
+      neuti95_cast_166: -6229101774759015509
+      neuti95_cast_167: 7362969613803794488
+      neuti95_cast_168: -8265195190841245876
+      neuti95_cast_169: -474277955416092735
+      neuti95_cast_17: -9210531177075404168
+      neuti95_cast_170: -2098213636757750350
+      neuti95_cast_171: 5048188696735638116
+      neuti95_cast_172: -8648388568076136989
+      neuti95_cast_173: 8218827466237017652
+      neuti95_cast_174: -4552339502297838846
+      neuti95_cast_175: 7696624975786801916
+      neuti95_cast_176: -5583486302742578643
+      neuti95_cast_177: 8374905478378341249
+      neuti95_cast_178: 4993500139402525645
+      neuti95_cast_179: -1502256493583999646
+      neuti95_cast_18: -1327568807572354932
+      neuti95_cast_180: 5380733542403850491
+      neuti95_cast_181: -566803552589743610
+      neuti95_cast_182: -5437938089416190842
+      neuti95_cast_183: 614159513065124322
+      neuti95_cast_184: -7921578313759145179
+      neuti95_cast_185: -41841593308829073
+      neuti95_cast_186: 9159259003879055642
+      neuti95_cast_187: 3537685187868709721
+      neuti95_cast_188: 1773815492983628906
+      neuti95_cast_189: 6837147446704519118
+      neuti95_cast_19: 6619667451507086397
+      neuti95_cast_190: 7190904886113857577
+      neuti95_cast_191: -7732929910208243292
+      neuti95_cast_192: 602506686328790318
+      neuti95_cast_193: 4769556782402313073
+      neuti95_cast_194: 8276296183135659280
+      neuti95_cast_195: -6092918915229504514
+      neuti95_cast_196: -7950251369831427972
+      neuti95_cast_197: -7233960676510077420
+      neuti95_cast_198: 3599072644496196503
+      neuti95_cast_199: -270209104231838020
+      neuti95_cast_2: 3985119550376891997
+      neuti95_cast_20: -3326886285654434430
+      neuti95_cast_200: 2034360269988126603
+      neuti95_cast_201: 2904936009533697369
+      neuti95_cast_202: -8927899865573343509
+      neuti95_cast_203: -2626828303436369530
+      neuti95_cast_204: 218017781061680848
+      neuti95_cast_205: -4093165696955025155
+      neuti95_cast_206: 8784754944862578071
+      neuti95_cast_207: -9031536647062701473
+      neuti95_cast_208: -5955732328226020516
+      neuti95_cast_209: 1587629725688818504
+      neuti95_cast_21: 3950805576546801134
+      neuti95_cast_210: 8004051882994422905
+      neuti95_cast_211: 2848643281435118099
+      neuti95_cast_212: 2721899745832478423
+      neuti95_cast_213: -4139458599078073942
+      neuti95_cast_214: -7766183716353335537
+      neuti95_cast_215: -2057208578582168739
+      neuti95_cast_216: -3662229929871163423
+      neuti95_cast_217: -3466938763302771205
+      neuti95_cast_218: 2398659311377926871
+      neuti95_cast_219: -5597699190162437887
+      neuti95_cast_22: 8434019812026243599
+      neuti95_cast_220: 8577324077090025554
+      neuti95_cast_221: 6509860592533865477
+      neuti95_cast_222: -3220305481575042014
+      neuti95_cast_223: 2848990525832032165
+      neuti95_cast_224: 7038847788637666643
+      neuti95_cast_225: -7167673629385191830
+      neuti95_cast_226: 6175605631452734833
+      neuti95_cast_227: 7222943090285368521
+      neuti95_cast_23: 1846215952316644753
+      neuti95_cast_24: -3118895416868645914
+      neuti95_cast_25: 8134269451122610494
+      neuti95_cast_26: -6251131844457419271
+      neuti95_cast_27: -5421621353894394156
+      neuti95_cast_28: -5196703809794740383
+      neuti95_cast_29: -1423820032747954689
+      neuti95_cast_3: 6971709118442654446
+      neuti95_cast_30: 6980471084234984165
+      neuti95_cast_31: 8312189317030155785
+      neuti95_cast_32: 2126391789298391561
+      neuti95_cast_33: -5901706847195190315
+      neuti95_cast_34: 4632997363855885482
+      neuti95_cast_35: -6595879558980708374
+      neuti95_cast_36: -1663975816913411194
+      neuti95_cast_37: 4362313400950483849
+      neuti95_cast_38: -986383380124817384
+      neuti95_cast_39: 1233618382449381099
+      neuti95_cast_4: -356744856212458073
+      neuti95_cast_40: 4341995721195270296
+      neuti95_cast_41: -7816905350205204353
+      neuti95_cast_42: 4959286570334252402
+      neuti95_cast_43: 9200168574771541405
+      neuti95_cast_44: 6449032376449267181
+      neuti95_cast_45: 5918160257677450359
+      neuti95_cast_46: -1799551935485229712
+      neuti95_cast_47: 8773592733553053329
+      neuti95_cast_48: 612539169032773735
+      neuti95_cast_49: -1292071529657890541
+      neuti95_cast_5: 6056950180369944181
+      neuti95_cast_50: -3028407813332310270
+      neuti95_cast_51: -4388554248046056849
+      neuti95_cast_52: 8622104372623258277
+      neuti95_cast_53: 3597852560660124240
+      neuti95_cast_54: -6659622755160783966
+      neuti95_cast_55: -5942755537026304082
+      neuti95_cast_56: 9024932064898155907
+      neuti95_cast_57: 4212457191621991822
+      neuti95_cast_58: -5429719560692022119
+      neuti95_cast_59: -3114222440816321085
+      neuti95_cast_6: 7140969546882662991
+      neuti95_cast_60: 4643715311074267706
+      neuti95_cast_61: 8756561944477367999
+      neuti95_cast_62: 7941528272026147928
+      neuti95_cast_63: -605073829986511039
+      neuti95_cast_64: 8021888136386796159
+      neuti95_cast_65: 2764519103253661823
+      neuti95_cast_66: 6683517901631764318
+      neuti95_cast_67: 670606862417450937
+      neuti95_cast_68: -7551204172977074555
+      neuti95_cast_69: -1460333260890506969
+      neuti95_cast_7: 4640662149339927086
+      neuti95_cast_70: -5791812571812208639
+      neuti95_cast_71: -6156108835511215869
+      neuti95_cast_72: 6413711579656600398
+      neuti95_cast_73: -1242002066522908850
+      neuti95_cast_74: -2555606946142772573
+      neuti95_cast_75: 8295273478502889687
+      neuti95_cast_76: 3555024027516333752
+      neuti95_cast_77: 5484678068667671512
+      neuti95_cast_78: 4998458391497736883
+      neuti95_cast_79: 224632456029854738
+      neuti95_cast_8: -7834802771651107821
+      neuti95_cast_80: -3984015217732163449
+      neuti95_cast_81: -8820681107980892001
+      neuti95_cast_82: -2032374457345893473
+      neuti95_cast_83: -767266682123752364
+      neuti95_cast_84: 8419965016707076319
+      neuti95_cast_85: -3698936822832321956
+      neuti95_cast_86: 1875992132174598138
+      neuti95_cast_87: -8336985590181390451
+      neuti95_cast_88: -8723947894485294898
+      neuti95_cast_89: -1922582467248663765
+      neuti95_cast_9: -2774705920920553966
+      neuti95_cast_90: 7168212864156219942
+      neuti95_cast_91: 2688892919700514802
+      neuti95_cast_92: 1435481017186459116
+      neuti95_cast_93: 8213618825496827376
+      neuti95_cast_94: -5753298175523460768
+      neuti95_cast_95: 502296651799383254
+      neuti95_cast_96: -5674475903996193934
+      neuti95_cast_97: -5091548163300108598
+      neuti95_cast_98: -4238431801122225655
+      neuti95_cast_99: -254535428906134044
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

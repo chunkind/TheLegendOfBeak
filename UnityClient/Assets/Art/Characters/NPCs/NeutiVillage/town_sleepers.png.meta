@@ -1,0 +1,2717 @@
+fileFormatVersion: 2
+guid: 92e07e780fd55fe4da4dfda0046d8d48
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 8655294570921478019
+    second: town_sleepers_0
+  - first:
+      213: -5224458291639384042
+    second: town_sleepers_1
+  - first:
+      213: 1728170547885932540
+    second: town_sleepers_2
+  - first:
+      213: 767994989742322377
+    second: town_sleepers_3
+  - first:
+      213: -1245841151914437374
+    second: town_sleepers_4
+  - first:
+      213: 215789401731162214
+    second: town_sleepers_5
+  - first:
+      213: -7511043437855035857
+    second: town_sleepers_6
+  - first:
+      213: 6152104639575026185
+    second: town_sleepers_7
+  - first:
+      213: 2940602606441851730
+    second: town_sleepers_8
+  - first:
+      213: 6683158610000715216
+    second: town_sleepers_9
+  - first:
+      213: -6351858479345615049
+    second: town_sleepers_10
+  - first:
+      213: 2556750025195802518
+    second: town_sleepers_11
+  - first:
+      213: 465767381853335159
+    second: town_sleepers_12
+  - first:
+      213: 1462237353567302291
+    second: town_sleepers_13
+  - first:
+      213: 5647144739891317664
+    second: town_sleepers_14
+  - first:
+      213: 7319377046532587798
+    second: town_sleepers_15
+  - first:
+      213: 952404156191213697
+    second: town_sleepers_16
+  - first:
+      213: 3335825175459351763
+    second: town_sleepers_17
+  - first:
+      213: 4759866986894696334
+    second: town_sleepers_18
+  - first:
+      213: 1509141529778614465
+    second: town_sleepers_19
+  - first:
+      213: -9196015839256841182
+    second: town_sleepers_20
+  - first:
+      213: -215371226930824584
+    second: town_sleepers_21
+  - first:
+      213: 4092246848721632020
+    second: town_sleepers_22
+  - first:
+      213: 1752523378973542572
+    second: town_sleepers_23
+  - first:
+      213: 5055701124888171829
+    second: town_sleepers_24
+  - first:
+      213: 4471763361880240508
+    second: town_sleepers_25
+  - first:
+      213: -5434112766306723472
+    second: town_sleepers_26
+  - first:
+      213: -3128056968994607943
+    second: town_sleepers_27
+  - first:
+      213: -4573006673459785782
+    second: town_sleepers_28
+  - first:
+      213: 627891448267173062
+    second: town_sleepers_29
+  - first:
+      213: 393887170071719598
+    second: town_sleepers_30
+  - first:
+      213: 6138801151752691332
+    second: town_sleepers_31
+  - first:
+      213: -8867253056811556991
+    second: town_sleepers_32
+  - first:
+      213: -1977283592842200367
+    second: town_sleepers_33
+  - first:
+      213: 1429054739642236868
+    second: town_sleepers_34
+  - first:
+      213: 401733329231109857
+    second: town_sleepers_35
+  - first:
+      213: -1924136039109305865
+    second: town_sleepers_36
+  - first:
+      213: 8591400310048548989
+    second: town_sleepers_37
+  - first:
+      213: -8127076328314292850
+    second: town_sleepers_38
+  - first:
+      213: 6628513729285784679
+    second: town_sleepers_39
+  - first:
+      213: -8458326987396106415
+    second: town_sleepers_40
+  - first:
+      213: -8384731846134040332
+    second: town_sleepers_41
+  - first:
+      213: 5299384885443963181
+    second: town_sleepers_42
+  - first:
+      213: 2559987686965480982
+    second: town_sleepers_43
+  - first:
+      213: -1158347848185299971
+    second: town_sleepers_44
+  - first:
+      213: 6588579122584963841
+    second: town_sleepers_45
+  - first:
+      213: -4186562649009050719
+    second: town_sleepers_46
+  - first:
+      213: -4189866518105861052
+    second: town_sleepers_47
+  - first:
+      213: -5515967028971696241
+    second: town_sleepers_48
+  - first:
+      213: -6721932524361497074
+    second: town_sleepers_49
+  - first:
+      213: 6809321029488967669
+    second: town_sleepers_50
+  - first:
+      213: 4660592510357438575
+    second: town_sleepers_51
+  - first:
+      213: 1534316397993790856
+    second: town_sleepers_52
+  - first:
+      213: -8683912568351444909
+    second: town_sleepers_53
+  - first:
+      213: 8274998235125868454
+    second: town_sleepers_54
+  - first:
+      213: -6998000021966498862
+    second: town_sleepers_55
+  - first:
+      213: -1729531556595841507
+    second: town_sleepers_56
+  - first:
+      213: -2565822797216070152
+    second: town_sleepers_57
+  - first:
+      213: 8610050491866016396
+    second: town_sleepers_58
+  - first:
+      213: 7662382584470450410
+    second: town_sleepers_59
+  - first:
+      213: 8983396495382618700
+    second: town_sleepers_60
+  - first:
+      213: -5845049132696652510
+    second: town_sleepers_61
+  - first:
+      213: -6992152146535424886
+    second: town_sleepers_62
+  - first:
+      213: -2311055554050676042
+    second: town_sleepers_63
+  - first:
+      213: 4265583132522917859
+    second: town_sleepers_64
+  - first:
+      213: 1722580904298553167
+    second: town_sleepers_65
+  - first:
+      213: -1683399091761912838
+    second: town_sleepers_66
+  - first:
+      213: 262629135832767208
+    second: town_sleepers_67
+  - first:
+      213: -2525062120009299888
+    second: town_sleepers_68
+  - first:
+      213: -3698154387087821855
+    second: town_sleepers_69
+  - first:
+      213: -6164540513534046608
+    second: town_sleepers_70
+  - first:
+      213: -1548784584377082169
+    second: town_sleepers_71
+  - first:
+      213: -7359511712045281329
+    second: town_sleepers_72
+  - first:
+      213: -2319451084127705842
+    second: town_sleepers_73
+  - first:
+      213: 6893860320123733522
+    second: town_sleepers_74
+  - first:
+      213: -1936883106467795381
+    second: town_sleepers_75
+  - first:
+      213: 5128924562285293838
+    second: town_sleepers_76
+  - first:
+      213: -7363833009565927947
+    second: town_sleepers_77
+  - first:
+      213: -5420209189615448623
+    second: town_sleepers_78
+  - first:
+      213: 8328113012602797342
+    second: town_sleepers_79
+  - first:
+      213: 8487440502436891557
+    second: town_sleepers_80
+  - first:
+      213: -3828724394421762175
+    second: town_sleepers_81
+  - first:
+      213: -3707570955471330515
+    second: town_sleepers_82
+  - first:
+      213: 6783259180357624605
+    second: town_sleepers_83
+  - first:
+      213: 7016348468750153591
+    second: town_sleepers_84
+  - first:
+      213: -4273091885012007230
+    second: town_sleepers_85
+  - first:
+      213: 1172751900444683767
+    second: town_sleepers_86
+  - first:
+      213: -1651417168029744520
+    second: town_sleepers_87
+  - first:
+      213: -8844653114662065978
+    second: town_sleepers_88
+  - first:
+      213: -8674366749794641270
+    second: town_sleepers_89
+  - first:
+      213: -9005615964146808572
+    second: town_sleepers_90
+  - first:
+      213: 1240534931121749219
+    second: town_sleepers_91
+  - first:
+      213: 3458506168563976279
+    second: town_sleepers_92
+  - first:
+      213: -3222910288701057341
+    second: town_sleepers_93
+  - first:
+      213: 8755806439631469010
+    second: town_sleepers_94
+  - first:
+      213: 4695591654782855698
+    second: town_sleepers_95
+  - first:
+      213: -2122441615282428421
+    second: town_sleepers_96
+  - first:
+      213: 2996969003647865538
+    second: town_sleepers_97
+  - first:
+      213: 9128671158801510675
+    second: town_sleepers_98
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: town_sleepers_0
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3874426fd88cd1870800000000000000
+      internalID: 8655294570921478019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_1
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6188df63ddefe77b0800000000000000
+      internalID: -5224458291639384042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_2
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cff780205f1bbf710800000000000000
+      internalID: 1728170547885932540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_3
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2fed8cf5778aa00800000000000000
+      internalID: 767994989742322377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_4
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2059395b212e5bee0800000000000000
+      internalID: -1245841151914437374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_5
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 660ea7c4153aef200800000000000000
+      internalID: 215789401731162214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_6
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2e2f1ad9c963c790800000000000000
+      internalID: -7511043437855035857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_7
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ae6ee039aa06550800000000000000
+      internalID: 6152104639575026185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_8
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25bed869d7e1fc820800000000000000
+      internalID: 2940602606441851730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_9
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dd9faec8595fbc50800000000000000
+      internalID: 6683158610000715216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_10
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f3d0bdd5aa9d7a0800000000000000
+      internalID: -6351858479345615049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_11
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f44470a966b7320800000000000000
+      internalID: 2556750025195802518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_12
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77ee45f47fcb67600800000000000000
+      internalID: 465767381853335159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_13
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 392bfa43029ea4410800000000000000
+      internalID: 1462237353567302291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_14
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ab00789830be5e40800000000000000
+      internalID: 5647144739891317664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_15
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61109b3e4a6a39560800000000000000
+      internalID: 7319377046532587798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_16
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1880264b88e973d00800000000000000
+      internalID: 952404156191213697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_17
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc4f08b25b3b4e20800000000000000
+      internalID: 3335825175459351763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_18
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f97f34ec17e0240800000000000000
+      internalID: 4759866986894696334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_19
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c07e3eb93c81f410800000000000000
+      internalID: 1509141529778614465
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_20
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 224fa381150316080800000000000000
+      internalID: -9196015839256841182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_21
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87ab2fb9209d20df0800000000000000
+      internalID: -215371226930824584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_22
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41bb347c3d49ac830800000000000000
+      internalID: 4092246848721632020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_23
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca809485ab6325810800000000000000
+      internalID: 1752523378973542572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_24
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53590870365792640800000000000000
+      internalID: 5055701124888171829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_25
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c717a70d515ee0e30800000000000000
+      internalID: 4471763361880240508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_26
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0795fdeea372694b0800000000000000
+      internalID: -5434112766306723472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_27
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bc24e582c8e694d0800000000000000
+      internalID: -3128056968994607943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_28
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf40f8c8aa6980c0800000000000000
+      internalID: -4573006673459785782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_29
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc687b02f7b6b800800000000000000
+      internalID: 627891448267173062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_30
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae65b55b4e577500800000000000000
+      internalID: 393887170071719598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_31
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e5afc6f17613550800000000000000
+      internalID: 6138801151752691332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_32
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 85
+        width: 41
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f1047535031f480800000000000000
+      internalID: -8867253056811556991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_33
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dabe646c074f84e0800000000000000
+      internalID: -1977283592842200367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_34
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cfb6f8d6b505d310800000000000000
+      internalID: 1429054739642236868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_35
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 5
+        width: 41
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ee514f955e339500800000000000000
+      internalID: 401733329231109857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_36
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9dc5987781c45e0800000000000000
+      internalID: -1924136039109305865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_37
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78ef931019ca3770800000000000000
+      internalID: 8591400310048548989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_38
+      rect:
+        serializedVersion: 2
+        x: 133
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8537547323d63f80800000000000000
+      internalID: -8127076328314292850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_39
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76401ee0e163dfb50800000000000000
+      internalID: 6628513729285784679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_40
+      rect:
+        serializedVersion: 2
+        x: 181
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157b72a4b6cfd9a80800000000000000
+      internalID: -8458326987396106415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_41
+      rect:
+        serializedVersion: 2
+        x: 196
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f876466fc273ab80800000000000000
+      internalID: -8384731846134040332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_42
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2926f8d9723b8940800000000000000
+      internalID: 5299384885443963181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_43
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e83f6ec37e68320800000000000000
+      internalID: 2559987686965480982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_44
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfbb39ee4c8bcefe0800000000000000
+      internalID: -1158347848185299971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_45
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b4b30edc55f6b50800000000000000
+      internalID: 6588579122584963841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_46
+      rect:
+        serializedVersion: 2
+        x: 325
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aba5ebb37756e5c0800000000000000
+      internalID: -4186562649009050719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_47
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4445ff3c99a9ad5c0800000000000000
+      internalID: -4189866518105861052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_48
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8f006546395373b0800000000000000
+      internalID: -5515967028971696241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_49
+      rect:
+        serializedVersion: 2
+        x: 388
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e06c941cbf5e6b2a0800000000000000
+      internalID: -6721932524361497074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_50
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff794426619f7e50800000000000000
+      internalID: 6809321029488967669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_51
+      rect:
+        serializedVersion: 2
+        x: 436
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6083bef130cda040800000000000000
+      internalID: 4660592510357438575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_52
+      rect:
+        serializedVersion: 2
+        x: 469
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d0a7382acfa4510800000000000000
+      internalID: 1534316397993790856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_53
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 350bcd6478b8c7780800000000000000
+      internalID: -8683912568351444909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_54
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a769a15d03b6d270800000000000000
+      internalID: 8274998235125868454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_55
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3d2889e0c12ee90800000000000000
+      internalID: -6998000021966498862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_56
+      rect:
+        serializedVersion: 2
+        x: 565
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16c64576387ff7e0800000000000000
+      internalID: -1729531556595841507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_57
+      rect:
+        serializedVersion: 2
+        x: 580
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5465f92cd546cd0800000000000000
+      internalID: -2565822797216070152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_58
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8ae9d9ed4b0d7770800000000000000
+      internalID: 8610050491866016396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_59
+      rect:
+        serializedVersion: 2
+        x: 628
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae030801d50465a60800000000000000
+      internalID: 7662382584470450410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_60
+      rect:
+        serializedVersion: 2
+        x: 661
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4225c7348f6bac70800000000000000
+      internalID: 8983396495382618700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_61
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22539ee38c632eea0800000000000000
+      internalID: -5845049132696652510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_62
+      rect:
+        serializedVersion: 2
+        x: 709
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8c55423ba2e6fe90800000000000000
+      internalID: -6992152146535424886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_63
+      rect:
+        serializedVersion: 2
+        x: 724
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6baad94d73b7defd0800000000000000
+      internalID: -2311055554050676042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_64
+      rect:
+        serializedVersion: 2
+        x: 757
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ef2ded4245623b30800000000000000
+      internalID: 4265583132522917859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_65
+      rect:
+        serializedVersion: 2
+        x: 772
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f1691b436d7e710800000000000000
+      internalID: 1722580904298553167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_66
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af3e050f17d53a8e0800000000000000
+      internalID: -1683399091761912838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_67
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eadafcbecb05a300800000000000000
+      internalID: 262629135832767208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_68
+      rect:
+        serializedVersion: 2
+        x: 853
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0580d05516d25fcd0800000000000000
+      internalID: -2525062120009299888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_69
+      rect:
+        serializedVersion: 2
+        x: 868
+        y: 5
+        width: 41
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e3f319bd248dacc0800000000000000
+      internalID: -3698154387087821855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_70
+      rect:
+        serializedVersion: 2
+        x: 901
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e8c476017237aa0800000000000000
+      internalID: -6164540513534046608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_71
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ce5a9650ac918ae0800000000000000
+      internalID: -1548784584377082169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_72
+      rect:
+        serializedVersion: 2
+        x: 949
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcfc63b1713cdd990800000000000000
+      internalID: -7359511712045281329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_73
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e056ca82787afcfd0800000000000000
+      internalID: -2319451084127705842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_74
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 216c2289f69ebaf50800000000000000
+      internalID: 6893860320123733522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_75
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4e2883a31fce15e0800000000000000
+      internalID: -1936883106467795381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_76
+      rect:
+        serializedVersion: 2
+        x: 1045
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e017ac617b99d2740800000000000000
+      internalID: 5128924562285293838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_77
+      rect:
+        serializedVersion: 2
+        x: 1060
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f5f68f94e86ec990800000000000000
+      internalID: -7363833009565927947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_78
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ddc9a4a57c87c4b0800000000000000
+      internalID: -5420209189615448623
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_79
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d7f7529a6639370800000000000000
+      internalID: 8328113012602797342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_80
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab83082b2279c570800000000000000
+      internalID: 8487440502436891557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_81
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1874e9fd273addac0800000000000000
+      internalID: -3828724394421762175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_82
+      rect:
+        serializedVersion: 2
+        x: 1189
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d23639b0cdf0c8cc0800000000000000
+      internalID: -3707570955471330515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_83
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13af98094af22e50800000000000000
+      internalID: 6783259180357624605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_84
+      rect:
+        serializedVersion: 2
+        x: 1237
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777753412c31f5160800000000000000
+      internalID: 7016348468750153591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_85
+      rect:
+        serializedVersion: 2
+        x: 1252
+        y: 5
+        width: 41
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c64145029de2b4c0800000000000000
+      internalID: -4273091885012007230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_86
+      rect:
+        serializedVersion: 2
+        x: 1285
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd6ba3d3a3764010800000000000000
+      internalID: 1172751900444683767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_87
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8720b93d5dcf419e0800000000000000
+      internalID: -1651417168029744520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_88
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c8e30b6ada714580800000000000000
+      internalID: -8844653114662065978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_89
+      rect:
+        serializedVersion: 2
+        x: 1348
+        y: 5
+        width: 41
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8ad70b56657e9780800000000000000
+      internalID: -8674366749794641270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_90
+      rect:
+        serializedVersion: 2
+        x: 1381
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40941719eff950380800000000000000
+      internalID: -9005615964146808572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_91
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ecb9fc72f3473110800000000000000
+      internalID: 1240534931121749219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_92
+      rect:
+        serializedVersion: 2
+        x: 1429
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 758c0ce49051fff20800000000000000
+      internalID: 3458506168563976279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_93
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 5
+        width: 41
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c6950b0b2ce543d0800000000000000
+      internalID: -3222910288701057341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_94
+      rect:
+        serializedVersion: 2
+        x: 1477
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d9bf4c019fd28970800000000000000
+      internalID: 8755806439631469010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_95
+      rect:
+        serializedVersion: 2
+        x: 1492
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21aee915bb71a2140800000000000000
+      internalID: 4695591654782855698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_96
+      rect:
+        serializedVersion: 2
+        x: 1525
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5a59898929b82e0800000000000000
+      internalID: -2122441615282428421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_97
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 5
+        width: 41
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c299412e6f579920800000000000000
+      internalID: 2996969003647865538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: town_sleepers_98
+      rect:
+        serializedVersion: 2
+        x: 1573
+        y: 71
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311b7bb9d0e8fae70800000000000000
+      internalID: 9128671158801510675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      town_sleepers_0: 8655294570921478019
+      town_sleepers_1: -5224458291639384042
+      town_sleepers_10: -6351858479345615049
+      town_sleepers_11: 2556750025195802518
+      town_sleepers_12: 465767381853335159
+      town_sleepers_13: 1462237353567302291
+      town_sleepers_14: 5647144739891317664
+      town_sleepers_15: 7319377046532587798
+      town_sleepers_16: 952404156191213697
+      town_sleepers_17: 3335825175459351763
+      town_sleepers_18: 4759866986894696334
+      town_sleepers_19: 1509141529778614465
+      town_sleepers_2: 1728170547885932540
+      town_sleepers_20: -9196015839256841182
+      town_sleepers_21: -215371226930824584
+      town_sleepers_22: 4092246848721632020
+      town_sleepers_23: 1752523378973542572
+      town_sleepers_24: 5055701124888171829
+      town_sleepers_25: 4471763361880240508
+      town_sleepers_26: -5434112766306723472
+      town_sleepers_27: -3128056968994607943
+      town_sleepers_28: -4573006673459785782
+      town_sleepers_29: 627891448267173062
+      town_sleepers_3: 767994989742322377
+      town_sleepers_30: 393887170071719598
+      town_sleepers_31: 6138801151752691332
+      town_sleepers_32: -8867253056811556991
+      town_sleepers_33: -1977283592842200367
+      town_sleepers_34: 1429054739642236868
+      town_sleepers_35: 401733329231109857
+      town_sleepers_36: -1924136039109305865
+      town_sleepers_37: 8591400310048548989
+      town_sleepers_38: -8127076328314292850
+      town_sleepers_39: 6628513729285784679
+      town_sleepers_4: -1245841151914437374
+      town_sleepers_40: -8458326987396106415
+      town_sleepers_41: -8384731846134040332
+      town_sleepers_42: 5299384885443963181
+      town_sleepers_43: 2559987686965480982
+      town_sleepers_44: -1158347848185299971
+      town_sleepers_45: 6588579122584963841
+      town_sleepers_46: -4186562649009050719
+      town_sleepers_47: -4189866518105861052
+      town_sleepers_48: -5515967028971696241
+      town_sleepers_49: -6721932524361497074
+      town_sleepers_5: 215789401731162214
+      town_sleepers_50: 6809321029488967669
+      town_sleepers_51: 4660592510357438575
+      town_sleepers_52: 1534316397993790856
+      town_sleepers_53: -8683912568351444909
+      town_sleepers_54: 8274998235125868454
+      town_sleepers_55: -6998000021966498862
+      town_sleepers_56: -1729531556595841507
+      town_sleepers_57: -2565822797216070152
+      town_sleepers_58: 8610050491866016396
+      town_sleepers_59: 7662382584470450410
+      town_sleepers_6: -7511043437855035857
+      town_sleepers_60: 8983396495382618700
+      town_sleepers_61: -5845049132696652510
+      town_sleepers_62: -6992152146535424886
+      town_sleepers_63: -2311055554050676042
+      town_sleepers_64: 4265583132522917859
+      town_sleepers_65: 1722580904298553167
+      town_sleepers_66: -1683399091761912838
+      town_sleepers_67: 262629135832767208
+      town_sleepers_68: -2525062120009299888
+      town_sleepers_69: -3698154387087821855
+      town_sleepers_7: 6152104639575026185
+      town_sleepers_70: -6164540513534046608
+      town_sleepers_71: -1548784584377082169
+      town_sleepers_72: -7359511712045281329
+      town_sleepers_73: -2319451084127705842
+      town_sleepers_74: 6893860320123733522
+      town_sleepers_75: -1936883106467795381
+      town_sleepers_76: 5128924562285293838
+      town_sleepers_77: -7363833009565927947
+      town_sleepers_78: -5420209189615448623
+      town_sleepers_79: 8328113012602797342
+      town_sleepers_8: 2940602606441851730
+      town_sleepers_80: 8487440502436891557
+      town_sleepers_81: -3828724394421762175
+      town_sleepers_82: -3707570955471330515
+      town_sleepers_83: 6783259180357624605
+      town_sleepers_84: 7016348468750153591
+      town_sleepers_85: -4273091885012007230
+      town_sleepers_86: 1172751900444683767
+      town_sleepers_87: -1651417168029744520
+      town_sleepers_88: -8844653114662065978
+      town_sleepers_89: -8674366749794641270
+      town_sleepers_9: 6683158610000715216
+      town_sleepers_90: -9005615964146808572
+      town_sleepers_91: 1240534931121749219
+      town_sleepers_92: 3458506168563976279
+      town_sleepers_93: -3222910288701057341
+      town_sleepers_94: 8755806439631469010
+      town_sleepers_95: 4695591654782855698
+      town_sleepers_96: -2122441615282428421
+      town_sleepers_97: 2996969003647865538
+      town_sleepers_98: 9128671158801510675
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
