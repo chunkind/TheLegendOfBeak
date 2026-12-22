@@ -28,6 +28,7 @@ namespace Beak.World
             return 0;
         }
 
+        internal bool Sheltering => guest && map.Storming;
         internal bool Present => isActiveAndEnabled && body && body.enabled;
         bool scheduled, guest, initialized, inside, travelling, goingHome;
         VillageResident streetResident, indoorResident;

@@ -16,6 +16,7 @@ namespace Beak.World
             public int map;
             public string name;
             public string[] pages;
+            public string[] stormPages;
             public bool shop;
         }
 
@@ -53,6 +54,7 @@ namespace Beak.World
         VillageResident target;
         VillageShop shop;
         Conversation current;
+        string[] activePages;
         int page;
         Rect visible, content;
         float scale;
@@ -331,6 +333,9 @@ namespace Beak.World
             if (slots) slots.CancelInput();
 
             current = entries[(player.map.mapId, target.residentId)];
+            // 대화를 시작할 때 한 번만 선택해 폭우가 그쳐도 다음 쪽에서 이야기가 바뀌지 않게 한다.
+            activePages = target.Sheltering && current.stormPages is { Length: > 0 }
+                ? current.stormPages : current.pages;
             speakerName.text = current.name;
             portrait.sprite = target.Portrait;
             prompt.gameObject.SetActive(false);
@@ -447,7 +452,7 @@ namespace Beak.World
             bool cancel = keyboard?.escapeKey.wasPressedThisFrame == true || (pressed && Hit(dismiss, point));
             bool next = keyboard?.spaceKey.wasPressedThisFrame == true || (pressed && Hit(panel, point));
             if (!cancel && !next) return;
-            if (!cancel && page + 1 < current.pages.Length) ShowPage(page + 1);
+            if (!cancel && page + 1 < activePages.Length) ShowPage(page + 1);
             else if (current.shop && shop)
             {
                 // 상인의 일상 대화를 마치면 고른 상품과 수량이 그대로 남아 있는 장부로 돌아간다.
@@ -460,10 +465,10 @@ namespace Beak.World
         void ShowPage(int index)
         {
             page = index;
-            line.text = current.pages[page];
-            pageLabel.text = $"{page + 1} / {current.pages.Length}";
+            line.text = activePages[page].Replace("{player}", view.map.LocalPlayer.characterName);
+            pageLabel.text = $"{page + 1} / {activePages.Length}";
             string last = current.shop && shop ? "상점" : "마치기";
-            string caption = page + 1 < current.pages.Length ? "다음" : last;
+            string caption = page + 1 < activePages.Length ? "다음" : last;
             nextLabel.text = Application.isMobilePlatform ? caption : "Space  " + caption;
         }
 
@@ -482,6 +487,7 @@ namespace Beak.World
             if (joystick) joystick.BlockInput(false);
             target = null;
             current = null;
+            activePages = null;
             panel.gameObject.SetActive(false);
             prompt.gameObject.SetActive(false);
             bubble.gameObject.SetActive(false);
