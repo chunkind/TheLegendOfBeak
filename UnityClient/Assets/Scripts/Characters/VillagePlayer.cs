@@ -1,0 +1,222 @@
+﻿using UnityEngine;
+using UnityEngine.InputSystem;
+
+namespace Beak.World
+{
+    // 플레이어는 칸 사이를 부드럽게 이동하고, 발이 닿는 타일을 기준으로 통행 여부를 판단한다.
+    [RequireComponent(typeof(SpriteRenderer))]
+    public sealed class VillagePlayer : MonoBehaviour
+    {
+        public VillageMap map;
+        public VirtualJoystick joystick;
+        public SpriteRenderer shadow;
+        public Sprite[] idle;
+        public Sprite[] walk;
+        [Min(0)] public float speed = 200f;
+        public bool Controlling { get; private set; }
+        public bool InTransit => crossing != null;
+        public Vector2Int CurrentCell => VillageMap.Cell(position);
+
+        const float Ppu = VillageMap.PixelsPerCell;
+        const float Stride = 3f;
+        enum Facing { Up, Down, Left, Right }
+        Facing facing = Facing.Down;
+        SpriteRenderer body;
+        VillageResident[] residents;
+        Vector2 position;
+        float walked, idleTime;
+        VillageCamera view;
+        VillagePortal crossing;
+        Vector2 approach;
+        float elapsed;
+
+        void Awake()
+        {
+            if (!map) { enabled = false; return; }
+            body = GetComponent<SpriteRenderer>();
+            residents = map.GetComponentsInChildren<VillageResident>(true);
+            // 맵마다 월드 좌표상의 위치가 달라 이동과 충돌은 현재 맵의 원점을 기준으로 계산한다.
+            position = transform.position - map.transform.position;
+            view = joystick ? joystick.GetComponentInParent<VillageCamera>() : Camera.main?.GetComponent<VillageCamera>();
+        }
+
+        void OnEnable()
+        {
+            if (map) map.LocalPlayer = this;
+        }
+
+        void OnDisable()
+        {
+            if (map && map.LocalPlayer == this) map.LocalPlayer = null;
+            Controlling = false;
+        }
+
+        Vector2 InputDirection()
+        {
+            // 조이스틱은 기울인 만큼 속도를 조절한다. 키보드는 대각선 이동이 더 빨라지지 않도록 방향을 정규화한다.
+            if (joystick && joystick.Held) return joystick.Value;
+            var keys = Keyboard.current;
+            if (keys == null) return Vector2.zero;
+            Vector2 direction = Vector2.zero;
+            if (keys.wKey.isPressed || keys.upArrowKey.isPressed) direction.y++;
+            if (keys.sKey.isPressed || keys.downArrowKey.isPressed) direction.y--;
+            if (keys.aKey.isPressed || keys.leftArrowKey.isPressed) direction.x--;
+            if (keys.dKey.isPressed || keys.rightArrowKey.isPressed) direction.x++;
+            return direction.normalized;
+        }
+
+        void Update()
+        {
+            Vector2 input = InputDirection();
+            Vector2 start = position;
+            if (crossing) UpdateCrossing();
+            else if (input.sqrMagnitude > 0)
+            {
+                Face(input);
+                Move(input * (speed / Ppu * Mathf.Min(.1f, Time.deltaTime)));
+                // 진입을 시작한 위치를 저장해 현재 위치에서 문턱까지 부드럽게 이동한다.
+                foreach (var portal in map.passages)
+                {
+                    if (!portal.Accepts(position, input)) continue;
+                    crossing = portal;
+                    approach = position;
+                    elapsed = 0;
+                    Face(portal.direction);
+                    break;
+                }
+            }
+            Controlling = crossing || (joystick && joystick.Held) || input.sqrMagnitude > 0;
+            float distance = crossing ? 0 : Vector2.Distance(start, position);
+            if (distance > 0)
+            {
+                // 세 칸을 걸을 때마다 8프레임을 한 번 재생해 이동 속도가 달라져도 보폭을 일정하게 유지한다.
+                walked = (walked + distance) % Stride;
+                idleTime = 0;
+                body.sprite = walk[(int)facing * 8 + Mathf.Min(7, (int)(walked * 8 / Stride))];
+            }
+            else
+            {
+                walked = 0;
+                idleTime = (idleTime + Time.deltaTime) % .8f;
+                body.sprite = idle[(int)facing * 5 + Mathf.Min(4, (int)(idleTime / .16f))];
+            }
+            // 화면에 그릴 위치만 픽셀 단위로 반올림해 한 픽셀보다 작은 이동량도 누적한다.
+            Vector2 pixel = (Vector2)Vector2Int.RoundToInt(position * Ppu) / Ppu;
+            transform.position = map.transform.position + (Vector3)pixel;
+            int order = VillageMap.ActorOrder(pixel.y);
+            shadow.sortingOrder = order;
+            body.sortingOrder = order + 2;
+        }
+
+        void UpdateCrossing()
+        {
+            // 옥탑방 문은 0.33초에 다 열리고 0.42초에 맵이 바뀐다.
+            // 도착한 쪽 문은 0.6초부터 0.9초까지 닫힌다. 계단에서는 화면만 잠시 어두워진다.
+            float swap = crossing.door ? .42f : .16f;
+            float end = crossing.door ? .9f : .34f;
+            elapsed += Mathf.Min(.05f, Time.deltaTime);
+            if (map == crossing.area)
+            {
+                position = Vector2.Lerp(approach, crossing.transform.localPosition, elapsed / .12f);
+                crossing.ShowDoor(elapsed / .33f);
+                if (elapsed >= swap)
+                {
+                    crossing.ShowDoor(0);
+                    Arrive(crossing.arrival);
+                    elapsed = swap;
+                }
+            }
+            if (map != crossing.area)
+                crossing.arrival.ShowDoor((end - elapsed) / .30f);
+
+            // 맵이 바뀌는 순간 화면을 가장 어둡게 해 위치와 카메라가 바뀌는 장면을 가린다.
+            float strength = 1 - Mathf.Clamp01(Mathf.Abs(elapsed - swap) / .14f);
+            var tint = map.fade.color;
+            tint.a = strength;
+            map.fade.color = tint;
+            map.fade.enabled = strength > 0;
+            if (elapsed >= end) crossing = null;
+        }
+
+        void Arrive(VillagePortal other)
+        {
+            var previous = map;
+            previous.LocalPlayer = null;
+            map = other.area;
+            map.SetCurrent(true);
+            // 옥상과 옥탑방은 거리 위에 그리는 별도 그룹이므로 플레이어도 도착한 층의 그룹에 넣는다.
+            transform.SetParent(map.mapId == VillageMap.Street ? null : map.transform, false);
+            previous.SetCurrent(false);
+            position = VillageMap.Center(crossing.destinationCell);
+            Face(-other.direction);
+            walked = idleTime = 0;
+            map.LocalPlayer = this;
+            residents = map.GetComponentsInChildren<VillageResident>();
+            if (view) view.Follow(map);
+        }
+
+        void Face(Vector2 direction)
+        {
+            // 대각선 근처에서는 기존 방향을 우선해 작은 손 떨림에도 캐릭터가 좌우와 상하를 번갈아 보지 않게 한다.
+            float threshold = facing == Facing.Up || facing == Facing.Down ? 1.12f : .89f;
+            if (Mathf.Abs(direction.x) > Mathf.Abs(direction.y) * threshold)
+                facing = direction.x < 0 ? Facing.Left : Facing.Right;
+            else facing = direction.y > 0 ? Facing.Up : Facing.Down;
+        }
+
+        void Move(Vector2 delta)
+        {
+            // 한 프레임에 멀리 움직여도 모서리를 뚫지 않도록 각 축에서 최대 한 픽셀씩 나눠 검사한다.
+            int count = Mathf.Max(1, Mathf.CeilToInt(Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y)) * Ppu));
+            Vector2 step = delta / count;
+            for (int i = 0; i < count; ++i)
+            {
+                Vector2 origin = position;
+                Vector2 next = position;
+                // 가로와 세로를 따로 검사해 한쪽이 막혀도 벽을 따라 움직일 수 있게 한다.
+                next.x += step.x;
+                if (step.x != 0 && CanStand(next)) position.x = next.x;
+                next = position;
+                next.y += step.y;
+                if (step.y != 0 && CanStand(next)) position.y = next.y;
+                if (position == origin && (step.x == 0 || step.y == 0)) GuideIntoGap(step);
+            }
+        }
+
+        void GuideIntoGap(Vector2 step)
+        {
+            // 한 칸짜리 통로를 향해 직진하다 한쪽 발이 모서리에 걸리면 통로 중앙 쪽으로 비켜선다.
+            // 이때도 한 번에 움직일 수 있는 거리 안에서만 위치를 보정한다.
+            bool vertical = step.x == 0;
+            var side = vertical ? Vector2Int.right : Vector2Int.up;
+            var front = position + step + step.normalized * ((vertical ? 8 : 10) / Ppu);
+            var cell = VillageMap.Cell(front);
+            if (map.IsBlocked(cell) || !map.IsBlocked(cell + side) || !map.IsBlocked(cell - side)) return;
+            Vector2 gap = VillageMap.Center(cell) - position;
+            float offset = vertical ? gap.x : gap.y;
+            Vector2 next = position + (Vector2)side * Mathf.Clamp(offset, -step.magnitude, step.magnitude);
+            if (CanStand(next)) position = next;
+        }
+
+        bool CanStand(Vector2 point)
+        {
+            // 발 주변 20×16픽셀만 검사해 상체는 나무나 담장 뒤로 지나갈 수 있게 한다.
+            // 경계에 닿기만 한 이웃 타일은 제외하도록 네 모서리를 조금씩 안쪽으로 잡는다.
+            const float x = 10 / Ppu - .0001f, y = 8 / Ppu - .0001f;
+            if (map.IsBlocked(VillageMap.Cell(point + new Vector2(-x, -y))) ||
+                map.IsBlocked(VillageMap.Cell(point + new Vector2( x, -y))) ||
+                map.IsBlocked(VillageMap.Cell(point + new Vector2(-x,  y))) ||
+                map.IsBlocked(VillageMap.Cell(point + new Vector2( x,  y)))) return false;
+
+            foreach (var npc in residents)
+                if (npc && npc.isActiveAndEnabled && Overlap(point, npc.transform.position)) return false;
+            return true;
+        }
+
+        // 주민과 플레이어가 서로 같은 거리에서 멈추도록 양쪽에서 이 판정을 공유한다.
+        static bool Overlap(Vector2 a, Vector2 b) =>
+            Mathf.Abs(a.x - b.x) < 30 / Ppu && Mathf.Abs(a.y - b.y) < 1f;
+
+        public bool Occupies(Vector2 point) => Overlap(position, point);
+    }
+}
