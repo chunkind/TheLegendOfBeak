@@ -34,6 +34,7 @@ namespace Beak.World
             }
         }
         internal float Hour => Clock ? clock.Hour : VillageClock.Hour;
+        internal bool Storming => Clock && clock.Climate.weather == Weather.Storm;
         internal Texture2D RainUmbrellas => Clock ? clock.RainUmbrellas : null;
         public Vector2Int size;
         public GameObject barriers => collision.gameObject;

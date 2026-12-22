@@ -123,12 +123,14 @@ namespace Beak.World
             float hour = map.Hour;
             if (!scheduled && !guest) return UpdateSleep(hour >= 23 || hour < 6);
             float offset = residentId * 7 % 10 / 60f;
-            bool night = hour >= 19 + offset || hour < 6 + offset;
+            // 폭우는 귀가 목적지만 바꾼다. 낮에 대피한 주민은 집에서도 깨어 있다.
+            bool storm = map.Storming;
+            bool stayHome = storm || hour >= 19 + offset || hour < 6 + offset;
             if (guest)
             {
                 // 절벽마을은 실내에서도 거리 순찰이 계속되므로 실제 도착한 뒤에만 모습을 보인다.
-                if (streetResident) night = streetResident.inside;
-                if (!night)
+                bool present = streetResident ? streetResident.inside : stayHome;
+                if (!present)
                 {
                     if (Sleeping) UpdateSleep(false);
                     if (body.enabled) Show(false);
@@ -142,23 +144,23 @@ namespace Beak.World
                 UpdateSleep(hour >= 23 || hour < 6 + offset);
                 return true;
             }
-            if (ball) ball.enabled = hour >= 6 && hour < 20;
+            if (ball) ball.enabled = !storm && hour >= 6 && hour < 20;
             if (!initialized)
             {
-                // 늦은 밤에 처음 열거나 다른 맵에서 돌아왔다면 이미 귀가한 상태로 시작한다.
+                // 비활성 지도에서는 경로를 진행하지 않으므로 다시 열 때 현재 날씨와 일과에 맞춘다.
                 initialized = true;
-                if (!night && !inside && !travelling) return false;
+                if (!stayHome && !inside && !travelling) return false;
                 travelling = false;
-                inside = night;
+                inside = stayHome;
                 Show(!inside);
                 if (!inside) ResumePatrol();
             }
-            if (!travelling && night == inside) return inside;
-            if (!travelling || night != goingHome)
+            if (!travelling && stayHome == inside) return inside;
+            if (!travelling || stayHome != goingHome)
             {
                 if (inside)
                 {
-                    // 아침이 되어도 실내 대화를 끝내기 전에는 거리로 나가지 않는다.
+                    // 폭우가 그치거나 아침이 되어도 실내 대화를 마친 뒤에 출발한다.
                     if (indoorResident && indoorResident.talking) return true;
                     var door = VillageMap.Center(doorway + Vector2Int.up);
                     if (map.LocalPlayer && map.LocalPlayer.Occupies(door)) return true;
@@ -175,13 +177,13 @@ namespace Beak.World
                     if (!Pose(approach, 0)) return true;
                 }
                 travelling = true;
-                goingHome = night;
+                goingHome = stayHome;
                 seated = false;
                 walking = transform.localPosition;
                 retry = stride = 0;
                 path.Clear();
             }
-            Travel();
+            Travel(storm);
             return true;
         }
 
@@ -197,7 +199,7 @@ namespace Beak.World
             if (shadow) shadow.sortingOrder = body.sortingOrder - 1;
         }
 
-        void Travel()
+        void Travel(bool storm)
         {
             if (Time.time < retry) return;
             if (path.Count == 0)
@@ -234,7 +236,9 @@ namespace Beak.World
             var target = VillageMap.Center(path.Peek());
             var delta = target - walking;
             facing = delta.x < 0 ? 1 : delta.x > 0 ? 2 : delta.y > 0 ? 3 : 0;
-            float step = Mathf.Min(.1f, Time.deltaTime) * 1000 / stepMs;
+            // PC판처럼 폭우 대피 중에는 한 칸을 걷는 시간을 평소의 80%로 줄인다.
+            float pace = storm ? Mathf.Min(stepMs, 375) * .8f : stepMs;
+            float step = Mathf.Min(.1f, Time.deltaTime) * 1000 / pace;
             var next = Vector2.MoveTowards(walking, target, step);
             stride = (stride + step) % 1;
             int phase = (int)(stride * 4);
