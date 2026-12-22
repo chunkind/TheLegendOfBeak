@@ -62,8 +62,8 @@ namespace Beak.World.Editor
                 tiles[Index(id)] = tile;
             }
 
-            var root = new GameObject(context.assetPath.EndsWith("/Forest/Ground.beaktiles", StringComparison.Ordinal)
-                ? "Forest Ground" : "Cliff Ground", typeof(Grid));
+            string area = Path.GetFileName(Path.GetDirectoryName(context.assetPath));
+            var root = new GameObject((area == "CliffVillage" ? "Cliff" : area) + " Ground", typeof(Grid));
             var layer = new GameObject("Terrain", typeof(Tilemap), typeof(TilemapRenderer));
             layer.transform.SetParent(root.transform, false);
             var terrain = layer.GetComponent<Tilemap>();
