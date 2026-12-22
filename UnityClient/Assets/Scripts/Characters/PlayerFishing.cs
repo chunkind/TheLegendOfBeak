@@ -5,6 +5,7 @@ namespace Beak.World
     internal static class Fishing
     {
         public const int RodPrice = 300, Bundle = 5;
+        public const int StormEel = 5, StormEelPercent = 3;
         public const float BiteSeconds = 2;
         // 저장 순서는 고정한다. 그림 번호는 겨울 빙어가 들어 있는 원본 도감의 행 번호다.
         public static readonly (string name, int price, string hint, int rare)[] Baits =
@@ -17,13 +18,15 @@ namespace Beak.World
         {
             ("붕어", 40, 10, 40, 0), ("잉어", 80, 25, 90, 1),
             ("메기", 90, 20, 80, 2), ("쏘가리", 180, 18, 55, 4),
-            ("빙어", 70, 6, 16, 3)
+            ("빙어", 70, 6, 16, 3), ("번개장어", 500, 45, 85, 5)
         };
 
-        public static int Roll(int bait, bool ice)
+        public static int Roll(int bait, bool ice, bool storm)
         {
-            // PC판처럼 쏘가리를 먼저 추첨한 후 일반 어종을 뽑는다.
-            if (Random.Range(0, 100) < Baits[bait].rare) return 3;
+            // 같은 난수의 양끝을 사용해 폭우에도 미끼별 쏘가리 확률을 유지한다.
+            int rare = Random.Range(0, 100);
+            if (storm && rare >= 100 - StormEelPercent) return StormEel;
+            if (rare < Baits[bait].rare) return 3;
             int roll = Random.Range(0, 100);
             return bait switch
             {

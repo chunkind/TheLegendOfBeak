@@ -11,7 +11,7 @@ namespace Beak.World
         public const int ExperiencePerLevel = 100, PotionAmount = 30, SlotCount = 4;
         public const int KillExperience = 10, KillMoney = 50;
         public const float PotionCooldown = 1f;
-        const int CurrentVersion = 9;
+        const int CurrentVersion = 10;
         const int OriginalFishCount = 4;
 
         [Serializable]
@@ -172,12 +172,13 @@ namespace Beak.World
                     saved.fedDay = -1;
                     saved.version = 8;
                 }
-                if (saved.version == 8)
+                if (saved.version == 8 || saved.version == 9)
                 {
-                    // 빙어는 마지막에 추가해 기존 어항의 어종 번호와 성장 단계별 수량을 보존한다.
-                    if (saved.fish?.Length != OriginalFishCount || saved.longest?.Length != OriginalFishCount ||
-                        saved.catches?.Length != OriginalFishCount || saved.imported?.Length != OriginalFishCount ||
-                        saved.raised?.Length != OriginalFishCount * FullGrowth) return;
+                    // 8판은 네 어종, 9판은 빙어까지 저장했다. 기존 어종 번호와 어항 성장 기록을 유지한다.
+                    int previous = saved.version == 8 ? OriginalFishCount : 5;
+                    if (saved.fish?.Length != previous || saved.longest?.Length != previous ||
+                        saved.catches?.Length != previous || saved.imported?.Length != previous ||
+                        saved.raised?.Length != previous * FullGrowth) return;
                     int count = Fishing.Species.Length;
                     Array.Resize(ref saved.fish, count);
                     Array.Resize(ref saved.longest, count);

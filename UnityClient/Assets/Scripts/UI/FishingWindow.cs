@@ -25,8 +25,10 @@ namespace Beak.World
         Page page;
         Vector2 delta;
         Rect content;
+        static readonly string StormTitle = $"폭우 · 번개장어 {Fishing.StormEelPercent}%";
+        string BaitTitle => ice ? "얼음낚시 준비" : player.Storming ? StormTitle : "미끼 고르기";
         bool shop, ice;
-        int species, length;
+        int species, length, baitIndex;
         const int CardHeight = 414;
         float start, wait, rise;
         public bool Active => root.gameObject.activeSelf;
@@ -201,7 +203,7 @@ namespace Beak.World
                 }
                 return;
             }
-            heading.text = page == Page.Shop ? "낚시용품" : page == Page.Result ? "낚시 결과" : ice ? "얼음낚시 준비" : "미끼 고르기";
+            heading.text = page == Page.Shop ? "낚시용품" : page == Page.Result ? "낚시 결과" : BaitTitle;
             if (page == Page.Result && length > 0)
                 Row(0, $"{Fishing.Species[species].name}  {length} cm", $"최대 {bag.Longest(species)} cm",
                     $"{bag.Fish(species)}마리", species);
@@ -246,7 +248,8 @@ namespace Beak.World
             }
             if (!bag.ChangeBait(used, false)) { message.text = "미끼 사용을 저장하지 못했어요."; return; }
             player.Face(delta);
-            species = Fishing.Roll(used, ice);
+            baitIndex = used;
+            species = Fishing.Roll(used, ice, player.Storming);
             var fish = Fishing.Species[species];
             length = Random.Range(fish.min, fish.max + 1);
             wait = Random.Range(2000, 5001) * .001f;
@@ -276,6 +279,12 @@ namespace Beak.World
                 Refresh(left <= 0 ? "물고기가 달아났어요." : "너무 빨리 당겼어요. 찌가 다 올라와야 해요.");
                 return;
             }
+            // 폭우가 그친 뒤에는 그림자 크기를 유지한 채 해당 미끼로 잡히는 일반 어종으로 바꾼다.
+            if (species == Fishing.StormEel && !player.Storming)
+            {
+                species = baitIndex == 1 ? 2 : 1;
+                length = Mathf.Min(length, Fishing.Species[species].max);
+            }
             bool record = length > bag.Longest(species);
             if (!bag.LandFish(species, length))
             {
@@ -283,7 +292,8 @@ namespace Beak.World
                 Refresh("물고기를 저장하지 못했어요.");
                 return;
             }
-            Refresh(bag.Catches(species) == 1 ? "도감 첫 등록! 물고기를 눌러 확인하세요." :
+            Refresh(species == Fishing.StormEel ? "희귀종 번개장어를 낚았어요! 눌러서 도감 보기" :
+                bag.Catches(species) == 1 ? "도감 첫 등록! 물고기를 눌러 확인하세요." :
                 record ? "최고 기록! 물고기를 누르면 도감이 열려요." : "잡았다! 물고기를 누르면 도감이 열려요.");
         }
 
@@ -294,6 +304,7 @@ namespace Beak.World
         {
             entry = -1;
             if (!shop && player.Frozen != ice) return true;
+            if (page == Page.Bait) heading.text = BaitTitle;
             var keys = Keyboard.current;
             bool Down(Key k) => keys != null && keys[k].wasPressedThisFrame;
             bool pressed = VillageDialogue.Pressed(out var point);

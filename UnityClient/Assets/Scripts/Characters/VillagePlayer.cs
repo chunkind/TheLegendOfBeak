@@ -132,6 +132,7 @@ namespace Beak.World
             return direction.normalized;
         }
 
+        internal bool Storming => view && view.Climate.weather == Weather.Storm;
         internal bool Frozen { get; private set; }
 
         // 해빙과 디버그 이동 모두 주민과 몬스터가 없는 가까운 땅을 찾는다.

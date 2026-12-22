@@ -16,7 +16,8 @@ namespace Beak.World
             "떡밥이나 민물새우를 좋아해요.",
             "지렁이를 달아 보세요. 민물새우에도 물어요.",
             "세 가지 미끼 중 민물새우를 가장 좋아해요.",
-            "겨울에 얼음 위에서 지렁이나 민물새우로 낚아요."
+            "겨울에 얼음 위에서 지렁이나 민물새우로 낚아요.",
+            "폭우가 쏟아질 때만 나타나요. 비가 잦아들기 전에 낚아 보세요."
         };
         readonly RectTransform root, close;
         readonly Font font;
@@ -185,7 +186,8 @@ namespace Beak.World
             values[1].text = $"{fish.min}~{fish.max} cm";
             values[2].text = $"{bag.Fish(index):N0}마리";
             values[3].text = $"{fish.price}원";
-            hint.text = index == 3 ? $"낚시 메모  ·  민물새우 {Fishing.Baits[2].rare}%" : "낚시 메모";
+            hint.text = index == Fishing.StormEel ? $"희귀종  ·  폭우 중 모든 미끼 {Fishing.StormEelPercent}%" :
+                index == 3 ? $"낚시 메모  ·  민물새우 {Fishing.Baits[2].rare}%" : "낚시 메모";
             note.text = Notes[index] + (bag.Imported(index) ? "\n이전 판매량은 기록에 포함되지 않아요." : "");
         }
 
