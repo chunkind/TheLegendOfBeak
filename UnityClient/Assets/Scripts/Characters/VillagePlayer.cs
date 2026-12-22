@@ -10,6 +10,7 @@ namespace Beak.World
         public VillageMap map;
         public VirtualJoystick joystick;
         public VillageDialogue dialoguePrefab;
+        public VillageQuickSlots quickSlotsPrefab;
         public PlayerWeapon weapon;
         public PlayerAttack attack = new();
         public bool Attacking => attack.Playing;
@@ -32,6 +33,7 @@ namespace Beak.World
         float walked, idleTime;
         VillageCamera view;
         VillageDialogue dialogue;
+        VillageQuickSlots quickSlots;
         VillagePortal crossing;
         Vector2 approach;
         float elapsed;
@@ -50,6 +52,11 @@ namespace Beak.World
                 // 층을 바꿀 때 하리의 부모가 바뀌어도 대화창은 화면 좌표를 유지한다.
                 dialogue = Instantiate(dialoguePrefab);
                 dialogue.Initialize(view, joystick);
+                if (quickSlotsPrefab)
+                {
+                    quickSlots = Instantiate(quickSlotsPrefab, dialogue.safeArea, false);
+                    quickSlots.Initialize(this, view);
+                }
             }
         }
 
@@ -64,6 +71,7 @@ namespace Beak.World
             attack.Stop();
             if (body) body.color = Color.white;
             if (dialogue) dialogue.Clear();
+            if (quickSlots) quickSlots.gameObject.SetActive(false);
         }
 
         void OnDestroy()
@@ -88,8 +96,22 @@ namespace Beak.World
         void Update()
         {
             // 대화를 끝낸 입력이 같은 프레임에 이동이나 출입까지 일으키지 않게 한다.
-            if (dialogue) dialogue.Layout();
-            bool interacting = !crossing && dialogue && dialogue.Interact(this, residents);
+            if (dialogue) dialogue.Layout(quickSlots);
+            bool editing = quickSlots && quickSlots.Editing;
+            bool interacting = !crossing && !editing && dialogue && dialogue.Interact(this, residents, quickSlots);
+            if (quickSlots)
+            {
+                // 대화·거래 중에는 표시와 입력을 분리한다. 대화를 닫은 입력도 슬롯에 전달하지 않는다.
+                bool show = !crossing;
+                if (quickSlots.gameObject.activeSelf != show) quickSlots.gameObject.SetActive(show);
+                if (show && !interacting)
+                {
+                    quickSlots.Poll();
+                    if (!editing && quickSlots.Editing) dialogue.Clear();
+                    interacting = editing || quickSlots.Editing;
+                }
+            }
+            // 포션은 이동 중에도 쓸 수 있다. 공격은 마지막 프레임까지 선택한 방향을 유지한다.
             if (interacting) attack.Stop();
             Vector2 input = interacting || Attacking ? Vector2.zero : InputDirection();
             Vector2 start = position;
@@ -103,6 +125,7 @@ namespace Beak.World
                 {
                     if (!portal.Accepts(position, input)) continue;
                     if (dialogue) dialogue.Clear();
+                    if (quickSlots) quickSlots.gameObject.SetActive(false);
                     attack.Stop();
                     crossing = portal;
                     approach = position;
@@ -146,6 +169,15 @@ namespace Beak.World
             if (direction != Vector2.zero) Face(direction);
             attack.Start(this, skill, (int)facing);
         }
+
+#if UNITY_EDITOR
+        // 마을에는 적이 없으므로 에디터의 재생 모드에서만 포션과 회피 판정을 시험할 수 있다.
+        [ContextMenu("플레이 중 테스트/체력 35 피해")]
+        void TestHit()
+        {
+            if (Application.isPlaying && Inventory != null) Inventory.TryTakeDamage(35);
+        }
+#endif
 
         void UpdateCrossing()
         {

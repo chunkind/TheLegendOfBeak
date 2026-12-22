@@ -69,7 +69,7 @@ namespace Beak.World
         }
 
         // 카메라가 남긴 여백과 휴대폰의 안전 영역을 모두 제외한 자리에 UI를 배치한다.
-        internal void Layout()
+        internal void Layout(VillageQuickSlots slots)
         {
             Rect screen = Screen.safeArea;
             var min = Vector2.Max(screen.min, view.Viewport.min);
@@ -83,16 +83,18 @@ namespace Beak.World
             safeArea.offsetMin = min / scale;
             safeArea.offsetMax = (max - new Vector2(Screen.width, Screen.height)) / scale;
 
+            // 안전 영역의 왼쪽 아래를 원점으로 삼아 상태창과 실제 버튼 사이의 공간만 쓴다.
             Vector2 size = rect.size / scale;
             float bottom = joystick ? VirtualJoystick.ControlTop : 0;
-            float top = size.y;
+            if (slots) bottom = Mathf.Max(bottom, slots.ControlTop);
+            float top = size.y - (slots ? slots.StatusHeight : 0);
             content = Rect.MinMaxRect(6, Mathf.Ceil(bottom) + 10, size.x - 6, top - 8);
             float fit = Mathf.Min(1f, Mathf.Min(content.width / panel.sizeDelta.x, content.height / panel.sizeDelta.y));
             panel.localScale = Vector3.one * fit;
             if (shop) shop.Fit(safeArea, content);
         }
 
-        public bool Interact(VillagePlayer player, VillageResident[] residents)
+        public bool Interact(VillagePlayer player, VillageResident[] residents, VillageQuickSlots slots)
         {
             if (current != null)
             {
@@ -122,7 +124,8 @@ namespace Beak.World
             if (!target) return false;
 
             bool start = Keyboard.current?.spaceKey.wasPressedThisFrame == true;
-            if (!start && Pressed(out var point))
+            // 화면 가장자리의 주민과 버튼이 겹칠 때는 플레이어가 누른 버튼을 우선한다.
+            if (!start && Pressed(out var point) && (!slots || !slots.Contains(point)))
             {
                 Vector2 feet = ToScreen(target.transform.position);
                 Vector2 offset = (point - feet) / scale;
@@ -134,7 +137,9 @@ namespace Beak.World
             Vector2 toward = target.transform.position - player.transform.position;
             player.Face(toward);
             target.BeginTalk(-toward);
+            // 조작부는 제자리에 두고 대화 전에 누르던 이동·조준·포션 입력만 끊는다.
             if (joystick) joystick.BlockInput(true);
+            if (slots) slots.CancelInput();
 
             current = entries[target.residentId];
             speakerName.text = current.name;

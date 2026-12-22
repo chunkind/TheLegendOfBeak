@@ -108,6 +108,7 @@ MonoBehaviour:
   map: {fileID: 0}
   joystick: {fileID: 0}
   dialoguePrefab: {fileID: 1047672134618559866, guid: 150e8b67e5123d24e8b8dbfd9aca18c8, type: 3}
+  quickSlotsPrefab: {fileID: 3345086396648025588, guid: 26133d3334bdb9c4ab3bd28699152461, type: 3}
   inventoryId: Hari
   weapon: 0
   attack:
