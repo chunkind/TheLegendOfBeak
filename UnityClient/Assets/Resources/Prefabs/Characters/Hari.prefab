@@ -107,6 +107,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Beak.World.VillagePlayer
   map: {fileID: 0}
   joystick: {fileID: 0}
+  dialoguePrefab: {fileID: 1047672134618559866, guid: 150e8b67e5123d24e8b8dbfd9aca18c8, type: 3}
   shadow: {fileID: 7241251387769923359}
   idle:
   - {fileID: -7027371023238059521, guid: 4471f143784f3734394815f2b6b08c97, type: 3}

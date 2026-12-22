@@ -23,6 +23,26 @@ namespace Beak.World
         VillageMap map;
         int stop, facing;
         double elapsedMs;
+        bool talking;
+
+        // 상인은 12장이 모두 정면 대기 동작이고, 순찰 주민은 방향마다 세 장씩 쓴다.
+        public Sprite Portrait => frames != null && frames.Length > 0 ? frames[0] : null;
+        public bool CanTalkOn(VillageMap area) =>
+            isActiveAndEnabled && map == area && stops != null && stops.Length > 0 && frames != null && frames.Length >= 12 && Portrait;
+
+        public void BeginTalk(Vector2 towardPlayer)
+        {
+            talking = true;
+            int direction = Mathf.Abs(towardPlayer.x) > Mathf.Abs(towardPlayer.y)
+                ? (towardPlayer.x < 0 ? 1 : 2)
+                : (towardPlayer.y > 0 ? 3 : 0);
+            body.sprite = stops.Length == 1 ? Portrait : frames[direction * 3];
+        }
+
+        public void EndTalk()
+        {
+            talking = false;
+        }
 
         void Awake()
         {
@@ -37,6 +57,8 @@ namespace Beak.World
                 enabled = false;
                 return;
             }
+            // 대화 중에는 경유지와 경과 시간을 보존해 끝난 자리에서 순찰을 이어 간다.
+            if (talking) return;
             double dt = Mathf.Min(.1f, Time.deltaTime) * 1000;
             double before = elapsedMs;
             int origin = stop;

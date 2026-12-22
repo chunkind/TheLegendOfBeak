@@ -9,6 +9,7 @@ namespace Beak.World
     {
         public VillageMap map;
         public VirtualJoystick joystick;
+        public VillageDialogue dialoguePrefab;
         public SpriteRenderer shadow;
         public Sprite[] idle;
         public Sprite[] walk;
@@ -25,6 +26,7 @@ namespace Beak.World
         Vector2 position;
         float walked, idleTime;
         VillageCamera view;
+        VillageDialogue dialogue;
         VillagePortal crossing;
         Vector2 approach;
         float elapsed;
@@ -37,6 +39,12 @@ namespace Beak.World
             // 맵마다 월드 좌표상의 위치가 달라 이동과 충돌은 현재 맵의 원점을 기준으로 계산한다.
             position = transform.position - map.transform.position;
             view = joystick ? joystick.GetComponentInParent<VillageCamera>() : Camera.main?.GetComponent<VillageCamera>();
+            if (view && dialoguePrefab)
+            {
+                // 층을 바꿀 때 하리의 부모가 바뀌어도 대화창은 화면 좌표를 유지한다.
+                dialogue = Instantiate(dialoguePrefab);
+                dialogue.Initialize(view, joystick);
+            }
         }
 
         void OnEnable()
@@ -47,6 +55,12 @@ namespace Beak.World
         void OnDisable()
         {
             if (map && map.LocalPlayer == this) map.LocalPlayer = null;
+            if (dialogue) dialogue.Clear();
+        }
+
+        void OnDestroy()
+        {
+            if (dialogue) Destroy(dialogue.gameObject);
         }
 
         Vector2 InputDirection()
@@ -65,7 +79,10 @@ namespace Beak.World
 
         void Update()
         {
-            Vector2 input = InputDirection();
+            // 대화를 끝낸 입력이 같은 프레임에 이동이나 출입까지 일으키지 않게 한다.
+            if (dialogue) dialogue.Layout();
+            bool interacting = !crossing && dialogue && dialogue.Interact(this, residents);
+            Vector2 input = interacting ? Vector2.zero : InputDirection();
             Vector2 start = position;
             if (crossing) UpdateCrossing();
             else if (input.sqrMagnitude > 0)
@@ -76,6 +93,7 @@ namespace Beak.World
                 foreach (var portal in map.passages)
                 {
                     if (!portal.Accepts(position, input)) continue;
+                    if (dialogue) dialogue.Clear();
                     crossing = portal;
                     approach = position;
                     elapsed = 0;
@@ -152,7 +170,7 @@ namespace Beak.World
             if (view) view.Follow(map);
         }
 
-        void Face(Vector2 direction)
+        internal void Face(Vector2 direction)
         {
             // 대각선 근처에서는 기존 방향을 우선해 작은 손 떨림에도 캐릭터가 좌우와 상하를 번갈아 보지 않게 한다.
             float threshold = facing == Facing.Up || facing == Facing.Down ? 1.12f : .89f;

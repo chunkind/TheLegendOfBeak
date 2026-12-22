@@ -12,6 +12,10 @@ namespace Beak.World
     {
         public SpriteRenderer knob;
         const float HitRadius = 64f, Travel = 31f, DeadZone = 5f;
+        const float CenterY = 100f;
+        internal const float ControlTop = CenterY + HitRadius;
+        bool inputBlocked;
+
         public bool Held => touch != null || mouse != null;
         public Vector2 Value { get; private set; }
 
@@ -37,11 +41,18 @@ namespace Beak.World
             lastSafe = Screen.safeArea;
             // 기기 안전 영역의 여백 중 게임 화면과 겹치는 부분만 더해 검은 띠의 폭이 두 번 반영되지 않게 한다.
             Vector2 inset = Vector2.Max(Vector2.zero, lastSafe.min - lastViewport.min) / view.DisplayScale;
-            Vector2 local = Vector2Int.RoundToInt(inset + new Vector2(84, 100));
+            Vector2 local = Vector2Int.RoundToInt(inset + new Vector2(84, CenterY));
             // 터치 판정에는 화면 좌표를, 조이스틱 배치에는 카메라 기준 좌표를 쓴다.
             origin = lastViewport.min + local * view.DisplayScale;
             var offset = (local - view.ViewSize * .5f) / VillageMap.PixelsPerCell;
             transform.localPosition = new Vector3(offset.x, offset.y, 1f);
+        }
+
+        // 대화를 시작할 때 잡고 있던 손가락은 대화가 끝나도 새 터치로 간주하지 않는다.
+        internal void BlockInput(bool blocked)
+        {
+            inputBlocked = blocked;
+            if (blocked) Release();
         }
 
         bool Hits(Vector2 point)
@@ -53,6 +64,7 @@ namespace Beak.World
         void Update()
         {
             if (lastViewport != view.Viewport || lastSafe != Screen.safeArea) Layout();
+            if (inputBlocked) return;
             if (touch != null)
             {
                 if (!touch.device.added || !touch.press.isPressed || touch.touchId.ReadValue() != finger)
@@ -61,7 +73,7 @@ namespace Beak.World
             if (mouse != null && (!mouse.added || !mouse.leftButton.isPressed)) Release();
 
             // 조이스틱을 처음 누른 손가락의 터치 ID를 유지한다.
-            // 다른 손가락을 움직이거나 떼도 조이스틱 조작과 카메라 시점이 바뀌지 않게 한다.
+            // 다른 손가락으로 퀵슬롯을 눌러도 조이스틱 조작이 끊기지 않게 한다.
             if (!Held && Touchscreen.current != null)
             {
                 foreach (var slot in Touchscreen.current.touches)

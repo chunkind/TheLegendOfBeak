@@ -1,0 +1,265 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace Beak.World
+{
+    // 하리의 이동 처리보다 먼저 입력을 받아 대화와 이동이 동시에 시작되는 것을 막는다.
+    [RequireComponent(typeof(Canvas))]
+    public sealed class VillageDialogue : MonoBehaviour
+    {
+        [System.Serializable]
+        class Conversation
+        {
+            public int id;
+            public string name;
+            public string[] pages;
+        }
+
+        [System.Serializable]
+        class Catalogue
+        {
+            public Conversation[] residents;
+        }
+
+        public TextAsset dialogueData;
+        [Tooltip("하리와 주민의 발 위치를 기준으로 측정한 최대 거리(칸)")]
+        [Min(.5f)] public float reach = 2f;
+        public RectTransform safeArea, prompt, bubble, panel, dismiss;
+        public Text nearbyName, action, speakerName, line, closeLabel, pageLabel, nextLabel;
+        public Image portrait;
+
+        readonly Dictionary<int, Conversation> entries = new();
+        VillageCamera view;
+        Canvas canvas;
+        VirtualJoystick joystick;
+        VillageResident target;
+        Conversation current;
+        int page;
+        Rect visible, content;
+        float scale;
+
+        public void Initialize(VillageCamera cameraView, VirtualJoystick stick)
+        {
+            view = cameraView;
+            canvas = GetComponent<Canvas>();
+            joystick = stick;
+            UsePixelFont(line.font);
+            foreach (var entry in JsonUtility.FromJson<Catalogue>(dialogueData.text).residents)
+            {
+                if (entry.pages == null || entry.pages.Length == 0 || !entries.TryAdd(entry.id, entry))
+                    Debug.LogError($"대화 데이터의 주민 번호와 대사를 확인하세요. ({entry.id})", dialogueData);
+            }
+            closeLabel.text = Application.isMobilePlatform ? "닫기" : "Esc  닫기";
+            Clear();
+        }
+
+        void OnEnable() => Font.textureRebuilt += UsePixelFont;
+        void OnDisable() => Font.textureRebuilt -= UsePixelFont;
+
+        // 한글 글리프를 추가하며 글꼴 텍스처가 다시 만들어져도 글자 경계가 흐려지지 않게 한다.
+        void UsePixelFont(Font font)
+        {
+            if (font == line.font && font.material.mainTexture)
+                font.material.mainTexture.filterMode = FilterMode.Point;
+        }
+
+        // 카메라가 남긴 여백과 휴대폰의 안전 영역을 모두 제외한 자리에 UI를 배치한다.
+        internal void Layout()
+        {
+            Rect screen = Screen.safeArea;
+            var min = Vector2.Max(screen.min, view.Viewport.min);
+            var max = Vector2.Min(screen.max, view.Viewport.max);
+            var rect = Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+            if (rect == visible && scale == view.DisplayScale) return;
+
+            visible = rect;
+            scale = view.DisplayScale;
+            canvas.scaleFactor = scale;
+            safeArea.offsetMin = min / scale;
+            safeArea.offsetMax = (max - new Vector2(Screen.width, Screen.height)) / scale;
+
+            Vector2 size = rect.size / scale;
+            float bottom = joystick ? VirtualJoystick.ControlTop : 0;
+            float top = size.y;
+            content = Rect.MinMaxRect(6, Mathf.Ceil(bottom) + 10, size.x - 6, top - 8);
+            float fit = Mathf.Min(1f, Mathf.Min(content.width / panel.sizeDelta.x, content.height / panel.sizeDelta.y));
+            panel.localScale = Vector3.one * fit;
+        }
+
+        public bool Interact(VillagePlayer player, VillageResident[] residents)
+        {
+            if (current != null)
+            {
+                if (!target || !target.CanTalkOn(player.map) ||
+                    (target.transform.position - player.transform.position).sqrMagnitude > reach * reach)
+                    Clear();
+                else UpdatePage();
+                return true;
+            }
+
+            var nearest = FindTarget(player, residents);
+            if (nearest && !view.Viewport.Contains(ToScreen(nearest.transform.position))) nearest = null;
+            if (!ReferenceEquals(nearest, target))
+            {
+                target = nearest;
+                prompt.gameObject.SetActive(target);
+                bubble.gameObject.SetActive(target);
+                if (target)
+                {
+                    var entry = entries[target.residentId];
+                    nearbyName.text = entry.name;
+                    action.text = Application.isMobilePlatform ? "대화하기" : "Space  대화";
+                }
+            }
+            if (!target) return false;
+
+            bool start = Keyboard.current?.spaceKey.wasPressedThisFrame == true;
+            if (!start && Pressed(out var point))
+            {
+                Vector2 feet = ToScreen(target.transform.position);
+                Vector2 offset = (point - feet) / scale;
+                start = Hit(prompt, point) || Hit(bubble, point) ||
+                    (Mathf.Abs(offset.x) <= 18 && offset.y >= -16 && offset.y <= 48);
+            }
+            if (!start) return false;
+
+            Vector2 toward = target.transform.position - player.transform.position;
+            player.Face(toward);
+            target.BeginTalk(-toward);
+            if (joystick) joystick.BlockInput(true);
+
+            current = entries[target.residentId];
+            speakerName.text = current.name;
+            portrait.sprite = target.Portrait;
+            prompt.gameObject.SetActive(false);
+            bubble.gameObject.SetActive(false);
+            panel.gameObject.SetActive(true);
+            ShowPage(0);
+            return true;
+        }
+
+        VillageResident FindTarget(VillagePlayer player, VillageResident[] residents)
+        {
+            VillageResident nearest = null;
+            float best = reach * reach;
+            Vector2 origin = player.transform.position - player.map.transform.position;
+            foreach (var npc in residents)
+            {
+                // 옥상이나 창밖에 보이는 거리의 주민은 현재 층의 대화 상대가 아니다.
+                if (!npc || !npc.CanTalkOn(player.map)) continue;
+                Vector2 delta = npc.transform.position - player.transform.position;
+                float distance = delta.sqrMagnitude;
+                if (distance > best || !entries.ContainsKey(npc.residentId)) continue;
+                if (!VisibleAcrossTiles(player.map, origin, delta)) continue;
+                best = distance;
+                nearest = npc;
+            }
+            return nearest;
+        }
+
+        // 두 사람의 발을 잇는 선이 담장이나 막힌 대각선 모서리를 통과하면 말을 걸 수 없다.
+        static bool VisibleAcrossTiles(VillageMap map, Vector2 start, Vector2 delta)
+        {
+            var last = VillageMap.Cell(start);
+            int steps = Mathf.CeilToInt(Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y)) * 4);
+            for (int i = 1; i <= steps; i++)
+            {
+                var cell = VillageMap.Cell(start + delta * ((float)i / steps));
+                if (cell == last) continue;
+                if (map.IsBlocked(cell)) return false;
+                if (last.x != cell.x && last.y != cell.y &&
+                    map.IsBlocked(new Vector2Int(last.x, cell.y)) &&
+                    map.IsBlocked(new Vector2Int(cell.x, last.y))) return false;
+                last = cell;
+            }
+            return true;
+        }
+
+        // 픽셀 카메라가 렌더링 직전에 투영 행렬을 바꾸므로 터치와 말풍선에는
+        // 조이스틱과 같은 게임 화면 영역과 배율을 사용한다.
+        Vector2 ToScreen(Vector3 point) =>
+            view.Viewport.center + (Vector2)(point - view.transform.position) * (view.DisplayScale * VillageMap.PixelsPerCell);
+
+        void LateUpdate()
+        {
+            if (!target || !view || !view.map.LocalPlayer) return;
+            Vector2 feet = ToScreen(target.transform.position);
+            if (current == null)
+            {
+                // 상대가 하리 바로 아래에 있으면 말풍선을 옆으로 옮겨 하리의 얼굴을 가리지 않는다.
+                Vector2 delta = target.transform.position - view.map.LocalPlayer.transform.position;
+                bool beside = delta.y < 0 && Mathf.Abs(delta.x) < 1;
+                Vector2 offset = beside ? new Vector2(delta.x < 0 ? -30 : 30, 33) : new Vector2(0, 62);
+                bubble.position = (Vector2)Vector2Int.RoundToInt(feet + offset * scale);
+                return;
+            }
+
+            // 기본 위치는 키패드 바로 위다. 맵 경계에서 대화창에 얼굴이 가릴 때만 두 사람 위로 올린다.
+            float playerY = ToScreen(view.map.LocalPlayer.transform.position).y;
+            float lower = (Mathf.Min(feet.y, playerY) - visible.yMin) / scale;
+            float height = panel.rect.height * panel.localScale.y;
+            float y = content.yMin;
+            if (lower + 20 < y + height)
+            {
+                float upper = (Mathf.Max(feet.y, playerY) - visible.yMin) / scale;
+                y = Mathf.Clamp(upper + 56, content.yMin, content.yMax - height);
+            }
+            panel.anchoredPosition = Vector2.up * Mathf.Round(y);
+        }
+
+        void UpdatePage()
+        {
+            var keyboard = Keyboard.current;
+            bool pressed = Pressed(out var point);
+
+            bool cancel = keyboard?.escapeKey.wasPressedThisFrame == true || (pressed && Hit(dismiss, point));
+            bool next = keyboard?.spaceKey.wasPressedThisFrame == true || (pressed && Hit(panel, point));
+            if (!cancel && !next) return;
+            if (!cancel && page + 1 < current.pages.Length) ShowPage(page + 1);
+            else Clear();
+        }
+
+        void ShowPage(int index)
+        {
+            page = index;
+            line.text = current.pages[page];
+            pageLabel.text = $"{page + 1} / {current.pages.Length}";
+            string caption = page + 1 < current.pages.Length ? "다음" : "마치기";
+            nextLabel.text = Application.isMobilePlatform ? caption : "Space  " + caption;
+        }
+
+        public void Clear()
+        {
+            if (current != null && target) target.EndTalk();
+            if (joystick) joystick.BlockInput(false);
+            target = null;
+            current = null;
+            panel.gameObject.SetActive(false);
+            prompt.gameObject.SetActive(false);
+            bubble.gameObject.SetActive(false);
+        }
+
+        static bool Hit(RectTransform area, Vector2 point) =>
+            RectTransformUtility.RectangleContainsScreenPoint(area, point);
+
+        // 조이스틱을 누른 손가락과 별개로 새로 닿은 손가락만 한 번 처리한다.
+        internal static bool Pressed(out Vector2 point)
+        {
+            var screen = Touchscreen.current;
+            if (screen != null)
+            {
+                foreach (var touch in screen.touches)
+                {
+                    if (!touch.press.wasPressedThisFrame) continue;
+                    point = touch.position.ReadValue();
+                    return true;
+                }
+            }
+            var mouse = Mouse.current;
+            point = mouse != null ? mouse.position.ReadValue() : Vector2.zero;
+            return mouse != null && mouse.leftButton.wasPressedThisFrame;
+        }
+    }
+}
