@@ -86,10 +86,25 @@ namespace Beak.World
             return mask;
         }
 
-        internal bool FishingSpot(Vector2Int cell, Vector2Int look, out Vector2Int spot)
+        internal bool FishingSpot(Vector2Int cell, Vector2Int look, bool ice, out Vector2Int spot)
         {
             spot = cell;
             if (!LoadWater()) return false;
+            // 얼음 위에서는 바로 옆 수면에만 구멍을 낸다. 위쪽 한 칸은 캐릭터에 가려져 마지막에 검사한다.
+            if (ice)
+            {
+                if (!water[cell.y * size.x + cell.x]) return false;
+                for (int d = -1; d < CastDirections.Length; d++)
+                {
+                    var dir = d < 0 ? look : CastDirections[d];
+                    if (d < 0 && dir == Vector2Int.down) continue;
+                    var p = cell + dir;
+                    if ((uint)p.x >= size.x || (uint)p.y >= size.y || !water[p.y * size.x + p.x]) continue;
+                    spot = p;
+                    return true;
+                }
+                return false;
+            }
             // 석축이나 난간 너머 세 칸까지 허용하되 물 사이에 땅이 나오면 그 앞에서 멈춘다.
             for (int d = -1; d < CastDirections.Length; d++)
             {

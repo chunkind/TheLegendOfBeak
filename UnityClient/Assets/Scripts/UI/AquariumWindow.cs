@@ -56,12 +56,12 @@ namespace Beak.World
             Label(17, 243, 414, 32, 16, Jade, TextAnchor.MiddleLeft).text = "살림망    ·    눌러서 어항에 넣기";
             for (int i = 0; i < choices.Length; i++)
             {
-                int x = 14 + i * 106;
-                choices[i] = Box("Creel", x, 277, 102, 86);
+                int x = 16 + i * 84;
+                choices[i] = Box("Creel", x, 277, 80, 86);
                 Frame(choices[i], Tan);
-                var icon = Box("Species", x + 17, 283, 68, 42).gameObject.AddComponent<RawImage>();
+                var icon = Box("Species", x + 6, 283, 68, 42).gameObject.AddComponent<RawImage>();
                 icon.texture = fishSheet;
-                counts[i] = Label(x + 1, 325, 100, 30, 15, Ink);
+                counts[i] = Label(x + 1, 325, 78, 30, 13, Ink);
                 icons[i] = icon;
             }
             message = Label(10, 365, 428, 37, 16, Ink);

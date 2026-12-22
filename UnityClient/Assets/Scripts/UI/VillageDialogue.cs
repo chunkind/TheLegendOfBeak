@@ -267,13 +267,13 @@ namespace Beak.World
             var cell = player.CurrentCell;
             bool tackle = player.map.mapId == VillageMap.NeutiVillage && cell.y == 62 && Mathf.Abs(cell.x - 38) <= 2;
             Vector2Int spot = cell;
-            if (tackle || (!nearest && player.map.FishingSpot(cell, player.LookCell, out spot)))
+            if (tackle || (!nearest && player.map.FishingSpot(cell, player.LookCell, player.Frozen, out spot)))
             {
                 target = null;
                 atWater = true;
                 prompt.gameObject.SetActive(true);
                 bubble.gameObject.SetActive(false);
-                nearbyName.text = tackle ? "낚시용품" : "낚시하기";
+                nearbyName.text = tackle ? "낚시용품" : player.Frozen ? "얼음낚시" : "낚시하기";
                 // 숲의 전투 지역에서는 기본 공격 키를 그대로 둔다.
                 bool combat = player.map.mapId == VillageMap.Forest && !player.InSafeZone;
                 action.text = Application.isMobilePlatform ? (tackle ? "상점 열기" : "미끼 고르기") :

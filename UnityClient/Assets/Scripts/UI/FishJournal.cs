@@ -15,7 +15,8 @@ namespace Beak.World
             "떡밥을 달아 보세요. 지렁이에도 곧잘 입질해요.",
             "떡밥이나 민물새우를 좋아해요.",
             "지렁이를 달아 보세요. 민물새우에도 물어요.",
-            "세 가지 미끼 중 민물새우를 가장 좋아해요."
+            "세 가지 미끼 중 민물새우를 가장 좋아해요.",
+            "겨울에 얼음 위에서 지렁이나 민물새우로 낚아요."
         };
         readonly RectTransform root, close;
         readonly Font font;
@@ -51,11 +52,11 @@ namespace Beak.World
             progress = Label(227, 53, 150, 26, 16, Jade, TextAnchor.MiddleRight);
             for (int i = 0; i < tabs.Length; i++)
             {
-                int x = 16 + i * 93;
-                marks[i] = Fill(x + 2, 84, 86, 6, Rule);
-                tabs[i] = Frame(Box("Species " + i, x, 101, 89, 82), Tan);
-                icons[i] = Fish(x + 10, 108, 69, 42);
-                captions[i] = Label(x, 151, 89, 24, 15, Ink);
+                int x = 17 + i * 74;
+                marks[i] = Fill(x + 2, 84, 66, 6, Rule);
+                tabs[i] = Frame(Box("Species " + i, x, 101, 70, 82), Tan);
+                icons[i] = Fish(x + 4, 110, 62, 38);
+                captions[i] = Label(x, 151, 70, 24, 15, Ink);
             }
 
             Fill(18, 198, 364, 1, Rule);

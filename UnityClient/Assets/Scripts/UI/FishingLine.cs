@@ -6,7 +6,7 @@ namespace Beak.World
     // 카메라의 픽셀 보정이 끝난 뒤 하리의 손을 기준으로 낚싯대와 수면을 같은 배율로 그린다.
     internal sealed class FishingLine
     {
-        readonly RectTransform origin, rod, thread, bobber, shadow, ring, alert;
+        readonly RectTransform origin, hole, rod, thread, bobber, shadow, ring, alert;
         readonly RawImage silhouette;
         static readonly Color Ink = new Color32(58, 41, 40, 255);
         static readonly Color Cream = new Color32(255, 245, 192, 255);
@@ -15,6 +15,20 @@ namespace Beak.World
         public FishingLine(RectTransform parent, Texture2D fish)
         {
             origin = Part(parent, "Fishing line", 0, 0);
+            hole = Part(origin, "Ice hole", 0, 0);
+            // 계단식 타원 가장자리에 눈과 잘린 얼음의 단면을 한 픽셀씩 남긴다.
+            void Oval(int w, int h, int y, Color32 color)
+            {
+                Part(hole, "Rim", w, h - 6, color, 0, y);
+                Part(hole, "Rim", w - 4, h - 2, color, 0, y);
+                Part(hole, "Rim", w - 10, h, color, 0, y);
+            }
+            Oval(28, 16, 0, new Color32(89, 126, 151, 255));
+            Oval(26, 14, 0, new Color32(235, 248, 250, 255));
+            Oval(24, 12, 0, new Color32(41, 76, 96, 255));
+            Oval(22, 10, -1, new Color32(54, 142, 150, 255));
+            Part(hole, "Glint", 5, 1, Cream, -5, 1);
+            Part(hole, "Glint", 3, 1, Cream, 6, -3);
             shadow = Part(origin, "Shadow", 32, 19);
             silhouette = shadow.gameObject.AddComponent<RawImage>();
             silhouette.texture = fish;
@@ -66,16 +80,20 @@ namespace Beak.World
             part.sizeDelta = new Vector2(d.magnitude, part.sizeDelta.y);
         }
 
-        public void Draw(Vector2 feet, Vector2 target, float age, float wait, float rise, int cm)
+        public void Draw(Vector2 feet, Vector2 target, float age, float wait, float rise, int cm, bool ice)
         {
             origin.position = feet;
-            int side = target.x < -16 ? -1 : 1;
+            hole.gameObject.SetActive(ice);
+            hole.anchoredPosition = target;
+            int side = target.x < (ice ? -12 : -16) ? -1 : 1;
             var hand = new Vector2(10 * side, 18);
             // 앞을 볼 때 낚싯대가 얼굴을 가리지 않게 바깥쪽으로 기울인다.
             var tip = hand + new Vector2(side * 32, target.y > 16 ? 34 : 23);
+            if (ice) tip = new Vector2(side * Mathf.Max(22, Mathf.Abs(target.x)), Mathf.Max(25, target.y + 24));
             Segment(rod, hand, tip);
             float t = Mathf.Clamp01(age / .32f);
             var surface = Vector2.Lerp(hand, target, t) + Vector2.up * (156 * t * (1 - t));
+            if (ice) surface = target + Vector2.up * (4 + 16 * (1 - t));
             bool bite = age >= wait + rise;
             float bob = Mathf.Sin(age * 3.49f);
             float lift = bite ? 12 + bob : age < wait ? bob : 9 * Mathf.Clamp01((age - wait) / Mathf.Max(.001f, rise));
@@ -84,11 +102,19 @@ namespace Beak.World
             alert.gameObject.SetActive(bite);
             ring.gameObject.SetActive(t >= 1);
             ring.anchoredPosition = target;
-            ring.localScale = Vector3.one * (.7f + Mathf.Repeat(age * (bite ? 3 : 1.5f), .65f));
+            ring.localScale = Vector3.one * (ice ? .65f : 1f) * (.7f + Mathf.Repeat(age * (bite ? 3 : 1.5f), .65f));
             // 입질 전에는 어종을 숨기고 길이 구간에 맞는 그림자만 접근시킨다.
             float progress = Mathf.Clamp01(1 - (wait - age) / 1.6f);
             shadow.gameObject.SetActive(progress > 0);
             float width = cm <= 16 ? 14 : cm <= 27 ? 21 : cm <= 41 ? 28 : cm <= 60 ? 35 : 42;
+            if (ice)
+            {
+                shadow.sizeDelta = new Vector2(14, 8);
+                shadow.anchoredPosition = target + new Vector2(21 * (1 - progress), -1);
+                silhouette.color = new Color(.13f, .29f, .38f, .58f * progress);
+                return;
+            }
+            silhouette.color = new Color(.38f, .58f, .62f, .78f);
             shadow.sizeDelta = new Vector2(width, width * .58f);
             shadow.anchoredPosition = target + new Vector2(42 * (1 - progress) + width * .32f, -4 + Mathf.Sin(age * 4) * 2);
         }

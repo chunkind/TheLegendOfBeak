@@ -16,17 +16,20 @@ namespace Beak.World
         public static readonly (string name, int price, int min, int max, int row)[] Species =
         {
             ("붕어", 40, 10, 40, 0), ("잉어", 80, 25, 90, 1),
-            ("메기", 90, 20, 80, 2), ("쏘가리", 180, 18, 55, 4)
+            ("메기", 90, 20, 80, 2), ("쏘가리", 180, 18, 55, 4),
+            ("빙어", 70, 6, 16, 3)
         };
 
-        public static int Roll(int bait)
+        public static int Roll(int bait, bool ice)
         {
-            // 원본 여름 맑음 기준으로 쏘가리를 먼저 추첨한 후 일반 어종을 뽑는다.
+            // PC판처럼 쏘가리를 먼저 추첨한 후 일반 어종을 뽑는다.
             if (Random.Range(0, 100) < Baits[bait].rare) return 3;
             int roll = Random.Range(0, 100);
             return bait switch
             {
                 0 => roll < 65 ? 0 : 1,
+                1 when ice => roll < 70 ? 4 : 0,
+                2 when ice => roll < 30 ? 4 : 1,
                 1 => roll < 45 ? 2 : 0,
                 _ => roll < 30 ? 2 : 1
             };

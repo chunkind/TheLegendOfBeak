@@ -11,7 +11,8 @@ namespace Beak.World
         public const int ExperiencePerLevel = 100, PotionAmount = 30, SlotCount = 4;
         public const int KillExperience = 10, KillMoney = 50;
         public const float PotionCooldown = 1f;
-        const int CurrentVersion = 8;
+        const int CurrentVersion = 9;
+        const int OriginalFishCount = 4;
 
         [Serializable]
         struct Record
@@ -146,12 +147,12 @@ namespace Beak.World
                     saved.version = 6;
                     saved.rod = false;
                     saved.bait = new int[Fishing.Baits.Length];
-                    saved.fish = new int[Fishing.Species.Length];
-                    saved.longest = new int[Fishing.Species.Length];
+                    saved.fish = new int[OriginalFishCount];
+                    saved.longest = new int[OriginalFishCount];
                 }
                 if (saved.version == 6)
                 {
-                    int count = Fishing.Species.Length;
+                    int count = OriginalFishCount;
                     if (saved.fish?.Length != count || saved.longest?.Length != count) return;
                     saved.catches = new long[count];
                     saved.imported = new bool[count];
@@ -167,8 +168,22 @@ namespace Beak.World
                 if (saved.version == 7)
                 {
                     saved.tank = new TankFish[TankSize];
-                    saved.raised = new int[Fishing.Species.Length * FullGrowth];
+                    saved.raised = new int[OriginalFishCount * FullGrowth];
                     saved.fedDay = -1;
+                    saved.version = 8;
+                }
+                if (saved.version == 8)
+                {
+                    // 빙어는 마지막에 추가해 기존 어항의 어종 번호와 성장 단계별 수량을 보존한다.
+                    if (saved.fish?.Length != OriginalFishCount || saved.longest?.Length != OriginalFishCount ||
+                        saved.catches?.Length != OriginalFishCount || saved.imported?.Length != OriginalFishCount ||
+                        saved.raised?.Length != OriginalFishCount * FullGrowth) return;
+                    int count = Fishing.Species.Length;
+                    Array.Resize(ref saved.fish, count);
+                    Array.Resize(ref saved.longest, count);
+                    Array.Resize(ref saved.catches, count);
+                    Array.Resize(ref saved.imported, count);
+                    Array.Resize(ref saved.raised, count * FullGrowth);
                     saved.version = CurrentVersion;
                 }
                 if (saved.version != CurrentVersion || !ValidFishing(saved) || !ValidTank(saved) ||

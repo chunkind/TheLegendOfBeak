@@ -13,9 +13,9 @@ namespace Beak.World
         readonly RectTransform root, card, live, exit, tab, cancel, reel, timeBar;
         readonly RectTransform food;
         readonly Text foodLabel;
-        readonly RectTransform[] rows = new RectTransform[4];
-        readonly Text[] names = new Text[4], details = new Text[4], prices = new Text[4];
-        readonly RawImage[] icons = new RawImage[4];
+        readonly RectTransform[] rows = new RectTransform[Fishing.Species.Length];
+        readonly Text[] names = new Text[Fishing.Species.Length], details = new Text[Fishing.Species.Length], prices = new Text[Fishing.Species.Length];
+        readonly RawImage[] icons = new RawImage[Fishing.Species.Length];
         readonly Text heading, cash, message, tabTitle, signal, reelText, exitText;
         readonly Font font;
         readonly Texture2D sheet;
@@ -24,7 +24,7 @@ namespace Beak.World
         PlayerInventory bag;
         Page page;
         Vector2 delta;
-        bool shop;
+        bool shop, ice;
         int species, length;
         float start, wait, rise;
         public bool Active => root.gameObject.activeSelf;
@@ -122,6 +122,7 @@ namespace Beak.World
             player = owner;
             bag = owner.Inventory;
             shop = atShop;
+            ice = !shop && owner.Frozen;
             delta = ((Vector2)owner.map.transform.position + VillageMap.Center(spot) -
                 (Vector2)owner.transform.position) * VillageMap.PixelsPerCell;
             root.gameObject.SetActive(true);
@@ -136,6 +137,7 @@ namespace Beak.World
         {
             page = shop ? Page.Shop : Page.Bait;
             Refresh(shop ? "미끼는 한 묶음에 5개예요." : !bag.HasRod ? "느티나무 마을 (38, 62)에서 구입하세요." :
+                ice ? "미끼 1개를 써서 얼음 구멍에 찌를 내려요." :
                 "미끼를 고르면 1개를 쓰고 낚싯줄을 던져요.");
         }
 
@@ -166,10 +168,12 @@ namespace Beak.World
             bool buying = page == Page.Shop;
             food.gameObject.SetActive(buying);
             if (buying) foodLabel.text = $"물고기 밥   {bag.Food}개 보유     +1개   {PlayerInventory.FoodCost}원";
+            bool compact = buying || page == Page.Creel;
             for (int i = 0; i < rows.Length; i++)
             {
-                rows[i].anchoredPosition = new Vector2(12, -62 - i * (buying ? 52 : 65));
-                rows[i].localScale = new Vector3(1, buying ? .8f : 1, 1);
+                rows[i].gameObject.SetActive(page == Page.Creel || i <= Fishing.Baits.Length);
+                rows[i].anchoredPosition = new Vector2(12, -62 - i * (compact ? 52 : 65));
+                rows[i].localScale = new Vector3(1, compact ? .8f : 1, 1);
             }
             exitText.text = Application.isMobilePlatform ? "닫기" : "Esc  닫기";
             tabTitle.text = page == Page.Creel ? (shop ? "용품 구입" : "미끼 고르기") :
@@ -186,17 +190,18 @@ namespace Beak.World
                 }
                 return;
             }
-            heading.text = page == Page.Shop ? "낚시용품" : page == Page.Result ? "낚시 결과" : "미끼 고르기";
+            heading.text = page == Page.Shop ? "낚시용품" : page == Page.Result ? "낚시 결과" : ice ? "얼음낚시 준비" : "미끼 고르기";
             if (page == Page.Result && length > 0)
                 Row(0, $"{Fishing.Species[species].name}  {length} cm", $"최대 {bag.Longest(species)} cm",
                     $"{bag.Fish(species)}마리", species);
-            else Row(0, "대나무 낚싯대", bag.HasRod ? "물가에서 자동 장착" : "한 번 사면 계속 사용",
+            else Row(0, "대나무 낚싯대", bag.HasRod ? (ice ? "얼음 위에서 자동 장착" : "물가에서 자동 장착") : "한 번 사면 계속 사용",
                 bag.HasRod ? "보유 중" : $"{Fishing.RodPrice}원");
             for (int i = 0; i < Fishing.Baits.Length; i++)
             {
                 var bait = Fishing.Baits[i];
-                Row(i + 1, $"{bait.name}   {bag.Bait(i)}개", $"{bait.hint}   쏘가리 {bait.rare}%",
-                    shop ? $"5개  {bait.price}원" : bag.Bait(i) > 0 && bag.HasRod ? "던지기" : "준비 필요");
+                string hint = ice ? bait.hint.Replace("메기", "빙어") : bait.hint;
+                Row(i + 1, $"{bait.name}   {bag.Bait(i)}개", $"{hint}   쏘가리 {bait.rare}%",
+                    shop ? $"5개  {bait.price}원" : bag.Bait(i) > 0 && bag.HasRod ? (ice ? "내리기" : "던지기") : "준비 필요");
             }
         }
 
@@ -230,7 +235,7 @@ namespace Beak.World
             }
             if (!bag.ChangeBait(used, false)) { message.text = "미끼 사용을 저장하지 못했어요."; return; }
             player.Face(delta);
-            species = Fishing.Roll(used);
+            species = Fishing.Roll(used, ice);
             var fish = Fishing.Species[species];
             length = Random.Range(fish.min, fish.max + 1);
             wait = Random.Range(2000, 5001) * .001f;
@@ -272,11 +277,12 @@ namespace Beak.World
         }
 
         public void DrawLine(Vector2 feet) =>
-            line.Draw(feet, delta, Time.time - start, wait, rise, length);
+            line.Draw(feet, delta, Time.time - start, wait, rise, length, ice);
 
         public bool Poll(out int entry)
         {
             entry = -1;
+            if (!shop && player.Frozen != ice) return true;
             var keys = Keyboard.current;
             bool Down(Key k) => keys != null && keys[k].wasPressedThisFrame;
             bool pressed = VillageDialogue.Pressed(out var point);
@@ -309,7 +315,7 @@ namespace Beak.World
                 return false;
             }
             for (int i = 0; i < rows.Length; i++)
-                if (Hit(rows[i]) || Down((Key)((int)Key.Digit1 + i)))
+                if (rows[i].gameObject.activeSelf && (Hit(rows[i]) || Down((Key)((int)Key.Digit1 + i))))
                 {
                     if (page == Page.Creel && !shop) entry = i;
                     else if (page == Page.Result && i == 0 && length > 0) entry = species;
