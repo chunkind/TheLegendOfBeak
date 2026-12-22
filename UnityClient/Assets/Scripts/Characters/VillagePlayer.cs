@@ -10,6 +10,8 @@ namespace Beak.World
         public VillageMap map;
         public VirtualJoystick joystick;
         public VillageDialogue dialoguePrefab;
+        [SerializeField] string inventoryId = "Hari";
+        public PlayerInventory Inventory { get; private set; }
         public SpriteRenderer shadow;
         public Sprite[] idle;
         public Sprite[] walk;
@@ -34,6 +36,7 @@ namespace Beak.World
         void Awake()
         {
             if (!map) { enabled = false; return; }
+            Inventory = new PlayerInventory(inventoryId);
             body = GetComponent<SpriteRenderer>();
             residents = map.GetComponentsInChildren<VillageResident>(true);
             // 맵마다 월드 좌표상의 위치가 달라 이동과 충돌은 현재 맵의 원점을 기준으로 계산한다.
