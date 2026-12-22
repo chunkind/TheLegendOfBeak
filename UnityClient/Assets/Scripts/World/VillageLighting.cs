@@ -61,6 +61,8 @@ namespace Beak.World
             }
         }
 
+        readonly List<Texture2D> iceMasks = new();
+
         void Bind(VillageMap map)
         {
             current = map;
@@ -77,7 +79,20 @@ namespace Beak.World
                     r.GetComponentInParent<VillageMap>(true) != map || r.gameObject == map.collision.gameObject) continue;
                 r.sharedMaterial = surface;
                 if (outside && map.mapId != VillageMap.Rooftop && r.gameObject == map.ground.gameObject)
+                {
                     r.sharedMaterial = ground;
+                    var mask = map.CreateIceMask();
+                    if (mask)
+                    {
+                        iceMasks.Add(mask);
+                        var origin = map.transform.position;
+                        var block = new MaterialPropertyBlock();
+                        r.GetPropertyBlock(block);
+                        block.SetTexture("_IceMask", mask);
+                        block.SetVector("_IceGrid", new Vector4(origin.x, origin.y, 1f / map.size.x, -1f / map.size.y));
+                        r.SetPropertyBlock(block);
+                    }
+                }
                 if (!outside) continue;
                 var sprite = (r as SpriteRenderer)?.sprite;
                 string key = sprite ? sprite.texture.name : "";
@@ -212,6 +227,7 @@ namespace Beak.World
         {
             Object.Destroy(outdoor);
             Object.Destroy(ground);
+            foreach (var mask in iceMasks) Object.Destroy(mask);
             foreach (var sprite in variants.Values) Object.Destroy(sprite);
             Object.Destroy(indoor);
             foreach (var mat in windows.Values) Object.Destroy(mat);

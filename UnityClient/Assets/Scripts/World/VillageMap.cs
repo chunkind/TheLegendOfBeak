@@ -41,9 +41,8 @@ namespace Beak.World
         static readonly Vector2Int[] CastDirections =
             { Vector2Int.up, Vector2Int.right, Vector2Int.left, Vector2Int.down };
 
-        internal bool FishingSpot(Vector2Int cell, Vector2Int look, out Vector2Int spot)
+        bool LoadWater()
         {
-            spot = cell;
             if (mapId != Street && mapId != Forest && mapId != NeutiVillage) return false;
             if (water == null)
             {
@@ -59,6 +58,38 @@ namespace Beak.World
                     for (int x = 0; x < size.x; x++) water[y * size.x + x] = row[1][x] == '+';
                 }
             }
+            return true;
+        }
+
+        // 주민 경로와 원본 충돌 타일은 유지하고 플레이어의 발 판정에만 얼음을 허용한다.
+        internal bool BlocksFoot(Vector2Int cell, bool winter) =>
+            IsBlocked(cell) && !(winter && (uint)cell.x < size.x && (uint)cell.y < size.y &&
+                LoadWater() && water[cell.y * size.x + cell.x]);
+
+        // 돌과 둑이 섞인 가장자리도 물색만 얼린다. 보행 허용 범위는 확장하지 않는다.
+        internal Texture2D CreateIceMask()
+        {
+            if (!LoadWater()) return null;
+            var data = new byte[water.Length];
+            for (int i = 0; i < water.Length; i++)
+            {
+                if (!water[i]) continue;
+                int x = i % size.x, y = i / size.x;
+                for (int v = Mathf.Max(y - 1, 0); v <= Mathf.Min(y + 1, size.y - 1); v++)
+                for (int u = Mathf.Max(x - 1, 0); u <= Mathf.Min(x + 1, size.x - 1); u++)
+                    data[v * size.x + u] = 255;
+            }
+            var mask = new Texture2D(size.x, size.y, TextureFormat.R8, false, true)
+                { filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+            mask.LoadRawTextureData(data);
+            mask.Apply(false, true);
+            return mask;
+        }
+
+        internal bool FishingSpot(Vector2Int cell, Vector2Int look, out Vector2Int spot)
+        {
+            spot = cell;
+            if (!LoadWater()) return false;
             // 석축이나 난간 너머 세 칸까지 허용하되 물 사이에 땅이 나오면 그 앞에서 멈춘다.
             for (int d = -1; d < CastDirections.Length; d++)
             {

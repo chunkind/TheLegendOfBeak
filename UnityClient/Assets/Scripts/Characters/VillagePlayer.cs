@@ -132,8 +132,36 @@ namespace Beak.World
             return direction.normalized;
         }
 
+        internal bool Frozen { get; private set; }
+
+        // 해빙과 디버그 이동 모두 주민과 몬스터가 없는 가까운 땅을 찾는다.
+        void FindLanding(Vector2Int requested)
+        {
+            int best = int.MaxValue;
+            for (int y = 0; y < map.size.y; y++)
+            for (int x = 0; x < map.size.x; x++)
+            {
+                var cell = new Vector2Int(x, y);
+                int distance = (cell - requested).sqrMagnitude;
+                if (distance < best && CanStand(VillageMap.Center(cell)))
+                {
+                    position = VillageMap.Center(cell);
+                    best = distance;
+                }
+            }
+        }
+
         void Update()
         {
+            bool wasFrozen = Frozen;
+            Frozen = view && view.Climate.season == Season.Winter;
+            if (wasFrozen && !Frozen && !InTransit && !ClearFootprint(position))
+            {
+                if (dialogue) dialogue.Clear();
+                FindLanding(CurrentCell);
+                if (quickSlots) quickSlots.Notice("얼음이 녹아 물가로 이동했어요.");
+            }
+
             if (sleeping)
             {
                 UpdateSleep();
@@ -533,11 +561,23 @@ namespace Beak.World
             var side = vertical ? Vector2Int.right : Vector2Int.up;
             var front = position + step + step.normalized * ((vertical ? 8 : 10) / Ppu);
             var cell = VillageMap.Cell(front);
-            if (map.IsBlocked(cell) || !map.IsBlocked(cell + side) || !map.IsBlocked(cell - side)) return;
+            if (map.BlocksFoot(cell, Frozen) || !map.BlocksFoot(cell + side, Frozen) || !map.BlocksFoot(cell - side, Frozen)) return;
             Vector2 gap = VillageMap.Center(cell) - position;
             float offset = vertical ? gap.x : gap.y;
             Vector2 next = position + (Vector2)side * Mathf.Clamp(offset, -step.magnitude, step.magnitude);
             if (CanStand(next)) position = next;
+        }
+
+        bool ClearFootprint(Vector2 point)
+        {
+            // 발 주변 20×16픽셀만 검사해 상체는 나무나 담장 뒤로 지나갈 수 있게 한다.
+            // 경계에 닿기만 한 이웃 타일은 제외하도록 네 모서리를 조금씩 안쪽으로 잡는다.
+            const float x = 10 / Ppu - .0001f, y = 8 / Ppu - .0001f;
+            if (map.BlocksFoot(VillageMap.Cell(point + new Vector2(-x, -y)), Frozen) ||
+                map.BlocksFoot(VillageMap.Cell(point + new Vector2( x, -y)), Frozen) ||
+                map.BlocksFoot(VillageMap.Cell(point + new Vector2(-x,  y)), Frozen) ||
+                map.BlocksFoot(VillageMap.Cell(point + new Vector2( x,  y)), Frozen)) return false;
+            return true;
         }
 
         bool CanStand(Vector2 point)
@@ -546,14 +586,7 @@ namespace Beak.World
             if (DebugNoClip) return point.x >= .3125f && point.x <= map.size.x - .3125f &&
                 point.y <= -.25f && point.y >= -map.size.y + .25f;
 #endif
-            // 발 주변 20×16픽셀만 검사해 상체는 나무나 담장 뒤로 지나갈 수 있게 한다.
-            // 경계에 닿기만 한 이웃 타일은 제외하도록 네 모서리를 조금씩 안쪽으로 잡는다.
-            const float x = 10 / Ppu - .0001f, y = 8 / Ppu - .0001f;
-            if (map.IsBlocked(VillageMap.Cell(point + new Vector2(-x, -y))) ||
-                map.IsBlocked(VillageMap.Cell(point + new Vector2( x, -y))) ||
-                map.IsBlocked(VillageMap.Cell(point + new Vector2(-x,  y))) ||
-                map.IsBlocked(VillageMap.Cell(point + new Vector2( x,  y)))) return false;
-
+            if (!ClearFootprint(point)) return false;
             foreach (var npc in residents)
                 if (npc && npc.Present && (Overlap(point, npc.transform.localPosition) ||
                     npc.Sleeping && Overlap(point, (Vector2)npc.transform.localPosition + Vector2.up))) return false;
@@ -624,21 +657,7 @@ namespace Beak.World
             holdingStairs = false;
             Enter(destination, requested, Vector2.down);
             // 벽, 가구, 잠자는 주민이나 몬스터와 겹치면 가까운 빈 칸으로 보정한다.
-            if (!CanStand(position))
-            {
-                int best = int.MaxValue;
-                for (int y = 0; y < map.size.y; y++)
-                for (int x = 0; x < map.size.x; x++)
-                {
-                    var cell = new Vector2Int(x, y);
-                    int distance = (cell - requested).sqrMagnitude;
-                    if (distance < best && CanStand(VillageMap.Center(cell)))
-                    {
-                        position = VillageMap.Center(cell);
-                        best = distance;
-                    }
-                }
-            }
+            if (!CanStand(position)) FindLanding(requested);
             if (quickSlots) quickSlots.gameObject.SetActive(true);
             Draw(0);
             return true;

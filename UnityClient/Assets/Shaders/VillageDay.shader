@@ -9,6 +9,8 @@ Shader "Beak/VillageDay"
         _Lamps ("Lamps", Float) = 0
         _Seed ("Delay", Float) = 0
         _Bank ("Season", Float) = -1
+        _IceMask ("Water", 2D) = "black" {}
+        _IceGrid ("Map grid", Vector) = (0,0,0,0)
         _Roof ("Seasonal roof", 2D) = "white" {}
     }
     SubShader
@@ -34,15 +36,20 @@ Shader "Beak/VillageDay"
             struct Varyings
             {
                 COMMON_2D_OUTPUTS
+                #if defined(_SEASON_FLOOR)
+                    float2 cell : TEXCOORD4;
+                #endif
                 half4 color : COLOR;
             };
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/2DCommon.hlsl"
             TEXTURE2D(_LightMask);
             SAMPLER(sampler_LightMask);
+            TEXTURE2D(_IceMask);
+            SAMPLER(sampler_IceMask);
             TEXTURE2D(_Roof);
             SAMPLER(sampler_Roof);
             CBUFFER_START(UnityPerMaterial)
-                float4 _Multiply, _Lift;
+                float4 _Multiply, _Lift, _IceGrid;
                 float _Lamps, _Seed, _Bank;
             CBUFFER_END
             Varyings Vert(Attributes input)
@@ -51,6 +58,9 @@ Shader "Beak/VillageDay"
                 input.positionOS = UnityFlipSprite(input.positionOS, unity_SpriteProps.xy);
                 Varyings o = CommonUnlitVertex(input);
                 o.color = input.color * unity_SpriteColor;
+                #if defined(_SEASON_FLOOR)
+                    o.cell = (TransformObjectToWorld(input.positionOS.xyz).xy - _IceGrid.xy) * float2(1,-1);
+                #endif
                 return o;
             }
             // PC판 바닥 팔레트는 색상당 5비트로 구간을 나눈다. 건물과 인물은 이 변환을 거치지 않는다.
@@ -87,6 +97,30 @@ Shader "Beak/VillageDay"
                         l<182 ? float3(197,217,108) : float3(218,230,128);
                 return result / 255;
             }
+            // PC판 수면 팔레트를 사용하고 얼음의 가는 금과 기포는 맵 픽셀에 고정한다.
+            float3 Ice(float3 rgb, float2 cell)
+            {
+                float3 v = round(rgb * 255);
+                bool foam = all(v == float3(123,202,189)) || all(v == float3(173,221,197)) ||
+                            all(v == float3(226,244,203)) || all(v == float3(255,251,214));
+                if (!foam && !(v.g > v.r + 24 && v.b > v.r + 25 && abs(v.g-v.b) < 32))
+                    return Ground(rgb);
+                float3 ice = v.g < 105 ? float3(145,184,209) : v.g < 150 ? float3(168,207,225) :
+                             v.g < 190 ? float3(181,217,232) : float3(204,231,239);
+                float2 pixel = floor(cell * 32);
+                float2 group = floor(pixel / 64);
+                float seed = frac(dot(group, float2(.38197,.72361)));
+                float2 p = pixel - group * 64 - floor(float2(12 + seed*24, 16 + frac(seed*9)*24));
+                if (seed < .42 && p.x >= 0 && p.x < 23)
+                {
+                    float y = floor(-p.x*.5 + clamp(p.x-8,0,5));
+                    if (p.y == y || (p.x > 8 && p.x < 15 && p.y == p.x-12))
+                        ice = float3(222,241,246);
+                }
+                if (seed > .68 && (all(p == 0) || all(p == float2(3,-2)))) ice = float3(238,249,252);
+                return ice / 255;
+            }
+
             half4 Frag(Varyings input) : SV_Target
             {
                 half4 c = CommonUnlitFragment(input, input.color);
@@ -99,7 +133,11 @@ Shader "Beak/VillageDay"
                     c.rgb = LinearToSRGB(c.rgb);
                 #endif
                 #if defined(_SEASON_FLOOR)
-                    c.rgb = Ground(c.rgb);
+                    float2 maskUV = input.cell * abs(_IceGrid.zw);
+                    if (_Bank == 2 && SAMPLE_TEXTURE2D(_IceMask, sampler_IceMask, maskUV).r > .5)
+                        c.rgb = Ice(c.rgb, input.cell);
+                    else
+                        c.rgb = Ground(c.rgb);
                 #endif
                 c.rgb = saturate(c.rgb * _Multiply.rgb + _Lift.rgb);
                 #if !defined(UNITY_COLORSPACE_GAMMA)
