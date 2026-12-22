@@ -92,7 +92,9 @@ Actor → FlipbookActor → GameObject → Creature → Player → MyPlayer
 
 ## Rules
 
+- 사용자가 `/all-test`를 실행 명령으로 보내면 `$all-test` 스킬을 호출한다. 목록에 없으면 `$CODEX_HOME/skills/all-test/SKILL.md`를 확인한다. 일반 개발이나 사용법 질문에는 전체 테스트와 APK 빌드를 자동으로 실행하지 않는다.
 - 질문에는 답변만 한다. 절대로 코드를 작성하지 않는다. 사용자가 명시적으로 "코딩해줘", "구현해줘", "작성해줘" 등 요청하기 전까지는 코드 수정/생성 금지.
+- 코드 주석은 한국어로 작성한다. 식별자와 API 이름은 원문을 유지하고, 동작만으로 알기 어려운 이유나 기준을 설명한다. UnityClient의 C# 파일은 UTF-8 BOM으로 저장한다.
 - 프로젝트 파일은 CP949(EUC-KR) 인코딩이므로 한글 주석/문자열 작성 시 주의. 폰트 이름 등은 영문 사용 (예: L"Malgun Gothic")
 
 ## Conventions
