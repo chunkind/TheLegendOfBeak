@@ -15,6 +15,7 @@ namespace Beak.World
             public int id;
             public string name;
             public string[] pages;
+            public bool shop;
         }
 
         [System.Serializable]
@@ -24,6 +25,7 @@ namespace Beak.World
         }
 
         public TextAsset dialogueData;
+        public VillageShop shopPrefab;
         [Tooltip("하리와 주민의 발 위치를 기준으로 측정한 최대 거리(칸)")]
         [Min(.5f)] public float reach = 2f;
         public RectTransform safeArea, prompt, bubble, panel, dismiss;
@@ -35,6 +37,7 @@ namespace Beak.World
         Canvas canvas;
         VirtualJoystick joystick;
         VillageResident target;
+        VillageShop shop;
         Conversation current;
         int page;
         Rect visible, content;
@@ -86,6 +89,7 @@ namespace Beak.World
             content = Rect.MinMaxRect(6, Mathf.Ceil(bottom) + 10, size.x - 6, top - 8);
             float fit = Mathf.Min(1f, Mathf.Min(content.width / panel.sizeDelta.x, content.height / panel.sizeDelta.y));
             panel.localScale = Vector3.one * fit;
+            if (shop) shop.Fit(safeArea, content);
         }
 
         public bool Interact(VillagePlayer player, VillageResident[] residents)
@@ -110,7 +114,9 @@ namespace Beak.World
                 {
                     var entry = entries[target.residentId];
                     nearbyName.text = entry.name;
-                    action.text = Application.isMobilePlatform ? "대화하기" : "Space  대화";
+                    action.text = entry.shop && shopPrefab
+                        ? (Application.isMobilePlatform ? "상점 열기" : "Space  상점")
+                        : (Application.isMobilePlatform ? "대화하기" : "Space  대화");
                 }
             }
             if (!target) return false;
@@ -135,8 +141,17 @@ namespace Beak.World
             portrait.sprite = target.Portrait;
             prompt.gameObject.SetActive(false);
             bubble.gameObject.SetActive(false);
-            panel.gameObject.SetActive(true);
-            ShowPage(0);
+            if (current.shop && shopPrefab)
+            {
+                // 상점도 대화와 같은 입력 잠금을 사용한다. 처음 방문할 때만 장부를 만든다.
+                if (!shop) shop = Instantiate(shopPrefab, transform, false);
+                shop.Open(player.Inventory, safeArea, content);
+            }
+            else
+            {
+                panel.gameObject.SetActive(true);
+                ShowPage(0);
+            }
             return true;
         }
 
@@ -185,6 +200,7 @@ namespace Beak.World
         void LateUpdate()
         {
             if (!target || !view || !view.map.LocalPlayer) return;
+            if (shop && shop.gameObject.activeSelf) return;
             Vector2 feet = ToScreen(target.transform.position);
             if (current == null)
             {
@@ -213,11 +229,32 @@ namespace Beak.World
         {
             var keyboard = Keyboard.current;
             bool pressed = Pressed(out var point);
+            if (shop && shop.gameObject.activeSelf)
+            {
+                switch (shop.HandleInput(keyboard, pressed, point))
+                {
+                    case VillageShop.Action.Talk:
+                        shop.gameObject.SetActive(false);
+                        panel.gameObject.SetActive(true);
+                        ShowPage(0);
+                        break;
+                    case VillageShop.Action.Close:
+                        Clear();
+                        break;
+                }
+                return;
+            }
 
             bool cancel = keyboard?.escapeKey.wasPressedThisFrame == true || (pressed && Hit(dismiss, point));
             bool next = keyboard?.spaceKey.wasPressedThisFrame == true || (pressed && Hit(panel, point));
             if (!cancel && !next) return;
             if (!cancel && page + 1 < current.pages.Length) ShowPage(page + 1);
+            else if (current.shop && shop)
+            {
+                // 상인의 일상 대화를 마치면 고른 상품과 수량이 그대로 남아 있는 장부로 돌아간다.
+                panel.gameObject.SetActive(false);
+                shop.gameObject.SetActive(true);
+            }
             else Clear();
         }
 
@@ -226,12 +263,14 @@ namespace Beak.World
             page = index;
             line.text = current.pages[page];
             pageLabel.text = $"{page + 1} / {current.pages.Length}";
-            string caption = page + 1 < current.pages.Length ? "다음" : "마치기";
+            string last = current.shop && shop ? "상점" : "마치기";
+            string caption = page + 1 < current.pages.Length ? "다음" : last;
             nextLabel.text = Application.isMobilePlatform ? caption : "Space  " + caption;
         }
 
         public void Clear()
         {
+            if (shop) shop.gameObject.SetActive(false);
             if (current != null && target) target.EndTalk();
             if (joystick) joystick.BlockInput(false);
             target = null;

@@ -20,6 +20,17 @@ Unity 6.3에서 `Assets/Scenes/CliffVillage.unity`를 열고 **Play**를 누르�
 
 대화 중에는 하리와 상대만 멈춥니다. 창을 닫으면 주민은 멈췄던 지점부터 다시 걷습니다. 시작 지점 근처의 외부 계단 아래쪽 골목에서는 옥자 이모를, 상점가 (17, 47)에서는 상점 주인을 만날 수 있습니다.
 
+## 포션 상점에서 사고팔기
+
+절벽마을 상점가의 은하슈퍼 앞 **(17, 47)** 에 있는 상점 주인에게 다가가 **상점 열기**를 누릅니다. 말풍선이나 주인을 직접 누르거나 Space 키로도 열 수 있습니다.
+
+- **구매**와 **판매** 중 하나를 선택하고 HP 포션 또는 MP 포션을 고릅니다. 두 종류 모두 개당 50원에 사고 25원에 팝니다.
+- **− / +** 또는 **최대**로 개수를 조절합니다. 구매할 때는 남은 돈으로 살 수 있는 만큼, 판매할 때는 가진 수량까지만 선택됩니다.
+- 오른쪽 아래 버튼의 총액을 확인하고 한 번 눌러 거래합니다. 거래 후 소지금, 보유 수량, 거래 결과가 표시됩니다. **이야기**를 누르면 주인과 대화한 뒤 같은 상품으로 돌아옵니다.
+- 키보드에서는 Tab으로 구매·판매를 전환하고 ↑↓ 또는 W/S로 상품을, ←→ 또는 A/D로 수량을 고릅니다. Space 또는 Enter로 거래하고 T로 대화합니다. 닫기는 오른쪽 위 × 또는 Esc입니다.
+
+하리는 처음에 500원과 빈 가방으로 시작합니다. 소지금, 포션 보유량, 현재 HP·MP, 아이템과 스킬의 퀵슬롯 배치를 현재 기기의 Unity `PlayerPrefs`에 함께 저장합니다. 예전 상점 기록이 있으면 소지금과 보유량을 유지하고 HP·MP와 기본 배치를 추가합니다. 하리 프리팹의 `Inventory Id`로 저장 기록을 구분하며 PC판의 서버 기록과는 독립적입니다.
+
 ## 하리의 집에 들어가기
 
 | 출발 위치 | 조이스틱 방향 | 도착 위치 |
@@ -43,10 +54,11 @@ Unity 6.3에서 `Assets/Scenes/CliffVillage.unity`를 열고 **Play**를 누르�
 - 기본 최고 속도는 초당 200픽셀입니다. 걷기는 세 칸마다 8장을 재생하고 대기 동작은 0.8초에 5장을 재생합니다. 건물과 담장은 발밑 20×16px를 기준으로 충돌을 검사합니다.
 - `Assets/Resources/Prefabs/UI/MoveJoystick.prefab`은 카메라 아래에 둡니다. 입력 위치는 세로 화면 안의 실제 표시 영역과 안전 영역을 따릅니다. 버튼 원본과 PNG는 `Assets/Art/UI/Controls`에 있습니다.
 
-### 대화 설정
+### 대화와 상점 설정
 
 - `Assets/Resources/Data/Dialogue/CliffVillage.json`에서 `id`는 주민의 `residentId`와 같습니다. 상점 주인은 0, 순찰 주민은 47~62번입니다. `name`은 표시 이름이고 `pages`에는 순서대로 대사를 적습니다. 한 쪽은 두 줄 안에 들어오도록 하고 `\n`으로 줄을 나눕니다.
 - 하리 프리팹의 `Dialogue Prefab`이 `Assets/Resources/Prefabs/UI/VillageDialogue.prefab`을 가리킵니다. 이 프리팹의 `Reach`는 칸 단위 대화 거리입니다. 대화창은 기존 `ui_massage_box.png`와 주민의 정면 스프라이트를 사용합니다.
+- 상점 주인의 대화 데이터에는 `"shop": true`가 있습니다. 상점 화면은 `Assets/Resources/Prefabs/UI/VillageShop.prefab`에서 편집하며, 거래 한도와 가격은 `Assets/Scripts/Characters/PlayerInventory.cs`에서 관리합니다.
 - 대화용 글꼴은 [갈무리11 Bold](https://github.com/quiple/galmuri) 2.40.3입니다. [글꼴 라이선스](Assets/Resources/Licenses/Galmuri.txt)를 함께 포함합니다.
 
 ## 타일맵 편집
