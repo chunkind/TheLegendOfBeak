@@ -19,17 +19,64 @@ namespace Beak.World
         public Vector2 ViewSize { get; private set; }
         public Rect Viewport { get; private set; }
         public float DisplayScale { get; private set; }
+        VillageLighting lighting;
+        VillagePrecipitation particles;
+        long summerStart;
+        uint weatherSeed;
+        internal VillageClimate Climate { get; private set; }
+
+        internal void SetCalendar(long day, string character)
+        {
+            summerStart = day;
+            weatherSeed = 5297;
+            foreach (char c in character) weatherSeed = unchecked(weatherSeed * 31 + c);
+        }
+#if UNITY_EDITOR
+        public bool previewSeason;
+        public Season season = Season.Spring;
+        public Weather previewWeather = Weather.Auto;
+        [Tooltip("조명과 표시 시각만 미리 봅니다. 어항 등 저장 기록에는 영향을 주지 않습니다.")]
+        public bool previewTime;
+        [Range(0f, 23.99f)] public float previewHour = 12;
+#endif
+        public float Hour { get; private set; }
 
         void Awake()
         {
             pixels = GetComponent<PixelPerfectCamera>();
             home = transform.position;
+            lighting = new VillageLighting();
+            particles = new VillagePrecipitation(transform);
             UpdateViewport();
             if (Application.isMobilePlatform) Application.targetFrameRate = 60;
         }
 
         void Update()
         {
+            // 주민과 조명이 같은 프레임의 시각을 읽도록 주민 이동보다 먼저 갱신한다.
+            Hour = VillageClock.Hour;
+            long now = VillageClock.Now;
+            int selected = -1;
+            Weather mode = Weather.Auto;
+#if UNITY_EDITOR
+            if (previewTime)
+            {
+                Hour = previewHour;
+                now = VillageClock.Day * VillageClock.DaySeconds * 1000 + (long)(Hour * 120000);
+            }
+            if (previewSeason) selected = (int)season;
+            mode = previewWeather;
+#endif
+            Climate = VillageClimate.Evaluate(now, summerStart, weatherSeed, selected, mode);
+#if UNITY_EDITOR
+            if (mode == Weather.Storm)
+            {
+                var preview = Climate;
+                preview.time = (long)(Time.timeAsDouble * 1000);
+                preview.strike = preview.time / 20000 * 20000 + 3000;
+                Climate = preview;
+            }
+#endif
             if (screenWidth != Screen.width || screenHeight != Screen.height) UpdateViewport();
         }
 
@@ -59,9 +106,17 @@ namespace Beak.World
 
         void LateUpdate()
         {
+            lighting.Apply(map, Hour, Climate);
             // 이동과 맵 전환이 끝난 뒤 하리의 발에서 반 칸 위를 바라본다. 터치는 조작 UI에서만 처리한다.
             var player = map.LocalPlayer;
             Focus(player ? (Vector2)(player.transform.position - map.transform.position) + Vector2.up * .5f : home);
+            particles.Draw(this, Climate);
+        }
+
+        void OnDestroy()
+        {
+            particles?.Dispose();
+            lighting?.Dispose();
         }
 
         public void Focus(Vector2 point)

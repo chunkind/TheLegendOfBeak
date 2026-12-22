@@ -38,6 +38,9 @@ namespace Beak.World
 
         VillagePlayer player;
         VillageCamera view;
+        Text clock;
+        int lastMinute = -1;
+        int lastForecast = -1;
         PlayerInventory bag;
         TouchControl touch;
         Mouse mouse;
@@ -50,7 +53,7 @@ namespace Beak.World
 
         // 두 묶음은 안전 영역 아래쪽, 상태창은 위쪽을 기준으로 배치한다.
         internal float ControlTop => Mathf.Max(Top(itemTray), Top(skillTray));
-        internal float StatusHeight => -status.anchoredPosition.y - status.rect.yMin * status.localScale.y;
+        internal float StatusHeight => -status.anchoredPosition.y + (50 - status.rect.yMin) * status.localScale.y;
         static float Top(RectTransform tray) => tray.anchoredPosition.y + tray.rect.yMax * tray.localScale.y;
 
         public void Initialize(VillagePlayer owner, VillageCamera cameraView)
@@ -58,6 +61,21 @@ namespace Beak.World
             player = owner;
             view = cameraView;
             bag = owner.Inventory;
+            var stamp = new GameObject("Time", typeof(RectTransform)).AddComponent<Image>();
+            var rect = stamp.rectTransform;
+            rect.SetParent(status, false);
+            rect.anchorMin = rect.anchorMax = rect.pivot = Vector2.zero;
+            rect.sizeDelta = new Vector2(140, 44);
+            rect.anchoredPosition = new Vector2(0, -47);
+            stamp.color = new Color32(38, 31, 41, 222);
+            stamp.raycastTarget = false;
+            clock = new GameObject("Clock", typeof(RectTransform)).AddComponent<Text>();
+            clock.rectTransform.SetParent(rect, false);
+            clock.rectTransform.sizeDelta = rect.sizeDelta;
+            clock.font = hpText.font;
+            clock.fontSize = 16;
+            clock.alignment = TextAnchor.MiddleCenter;
+            clock.raycastTarget = false;
             foreach (var button in buttons)
                 if (button.shortcut) button.shortcut.SetActive(!Application.isMobilePlatform);
             picker.gameObject.SetActive(false);
@@ -408,6 +426,17 @@ namespace Beak.World
         void LateUpdate()
         {
             if (!player || Editing) return;
+            int minute = Mathf.FloorToInt(view.Hour * 60);
+            var climate = view.Climate;
+            int forecast = ((int)climate.season * 10 + climate.day) * 16 + (int)climate.weather * 2 + (climate.clouds > .1f ? 1 : 0);
+            if (lastMinute != minute || lastForecast != forecast)
+            {
+                lastForecast = forecast;
+                lastMinute = minute;
+                int hour = minute / 60;
+                clock.text = $"{VillageClock.Period(hour)}  {hour:D2}:{minute % 60:D2}\n{climate.SeasonName} {climate.day}일  ·  {climate.WeatherName}";
+                clock.color = hour >= 20 || hour < 5 ? new Color32(177, 217, 242, 255) : Gold;
+            }
             incomingHit?.Follow(view);
             outgoingHit?.Follow(view);
             if (revision != bag.Revision) Refresh();

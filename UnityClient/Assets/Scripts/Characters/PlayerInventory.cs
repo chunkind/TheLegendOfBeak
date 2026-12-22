@@ -26,6 +26,8 @@ namespace Beak.World
             public int[] raised;
             public int food;
             public long fedDay;
+            public long sleepOffsetMs;
+            public long summerStart;
             public int hpPotions;
             public int mpPotions;
             public int hp, mp;
@@ -94,6 +96,8 @@ namespace Beak.World
         public bool Available => record.version == CurrentVersion;
         public bool Dodging => Time.timeAsDouble < dodgeUntil;
         public int Revision { get; private set; }
+        internal long SleepOffset => record.sleepOffsetMs;
+        internal long SummerStart => record.summerStart;
 
         public PlayerInventory(string characterId, PlayerWeapon startingWeapon = PlayerWeapon.Unarmed)
         {
@@ -104,7 +108,8 @@ namespace Beak.World
                     ? JsonUtility.FromJson<Record>(PlayerPrefs.GetString(key))
                     : new Record { version = 1, money = 500 };
 
-                if (saved.money < 0 || saved.hpPotions < 0 || saved.mpPotions < 0) return;
+                if (saved.money < 0 || saved.hpPotions < 0 || saved.mpPotions < 0 ||
+                    saved.sleepOffsetMs < 0 || saved.sleepOffsetMs > long.MaxValue / 2) return;
                 // 기존 상점 기록은 돈과 수량을 그대로 두고, 다음 저장 때 새 필드만 추가한다.
                 if (saved.version == 1)
                 {
@@ -186,6 +191,13 @@ namespace Beak.World
                         Array.IndexOf(saved.skills, skill) != i)) return;
                 }
                 record = saved;
+                // 기존 캐릭터도 처음 계절을 적용한 날짜를 보관한다. 수면으로 넘긴 시간도 포함한다.
+                if (record.summerStart <= 0)
+                {
+                    record.summerStart = (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + record.sleepOffsetMs)
+                        / (VillageClock.DaySeconds * 1000);
+                    Save(record);
+                }
             }
             catch (ArgumentException)
             {

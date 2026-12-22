@@ -59,6 +59,7 @@ namespace Beak.World
         {
             if (!map) { enabled = false; return; }
             Inventory = new PlayerInventory(inventoryId, startingWeapon);
+            VillageClock.Offset = Inventory.SleepOffset;
             bed = map.GetComponentInChildren<VillageBed>(true);
             forest = map.GetComponent<ForestCombat>();
             body = GetComponent<SpriteRenderer>();
@@ -67,6 +68,7 @@ namespace Beak.World
             // 맵마다 월드 좌표상의 위치가 달라 이동과 충돌은 현재 맵의 원점을 기준으로 계산한다.
             position = transform.position - map.transform.position;
             view = joystick ? joystick.GetComponentInParent<VillageCamera>() : Camera.main?.GetComponent<VillageCamera>();
+            if (view) view.SetCalendar(Inventory.SummerStart, inventoryId);
             if (view && dialoguePrefab)
             {
                 // 층을 바꿀 때 하리의 부모가 바뀌어도 대화창은 화면 좌표를 유지한다.

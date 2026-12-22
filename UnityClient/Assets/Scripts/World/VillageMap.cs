@@ -20,6 +20,15 @@ namespace Beak.World
         [HideInInspector] public VillagePortal[] passages;
         [HideInInspector] public SpriteRenderer fade;
         public VillagePlayer LocalPlayer { get; internal set; }
+        VillageCamera clock;
+        internal float Hour
+        {
+            get
+            {
+                if (!clock) clock = FindFirstObjectByType<VillageCamera>();
+                return clock ? clock.Hour : VillageClock.Hour;
+            }
+        }
         public Vector2Int size;
         public GameObject barriers => collision.gameObject;
 
