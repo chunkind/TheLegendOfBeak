@@ -10,6 +10,9 @@ namespace Beak.World
         public VillageMap map;
         public VirtualJoystick joystick;
         public VillageDialogue dialoguePrefab;
+        public PlayerWeapon weapon;
+        public PlayerAttack attack = new();
+        public bool Attacking => attack.Playing;
         [SerializeField] string inventoryId = "Hari";
         public PlayerInventory Inventory { get; private set; }
         public SpriteRenderer shadow;
@@ -58,6 +61,8 @@ namespace Beak.World
         void OnDisable()
         {
             if (map && map.LocalPlayer == this) map.LocalPlayer = null;
+            attack.Stop();
+            if (body) body.color = Color.white;
             if (dialogue) dialogue.Clear();
         }
 
@@ -85,7 +90,8 @@ namespace Beak.World
             // 대화를 끝낸 입력이 같은 프레임에 이동이나 출입까지 일으키지 않게 한다.
             if (dialogue) dialogue.Layout();
             bool interacting = !crossing && dialogue && dialogue.Interact(this, residents);
-            Vector2 input = interacting ? Vector2.zero : InputDirection();
+            if (interacting) attack.Stop();
+            Vector2 input = interacting || Attacking ? Vector2.zero : InputDirection();
             Vector2 start = position;
             if (crossing) UpdateCrossing();
             else if (input.sqrMagnitude > 0)
@@ -97,6 +103,7 @@ namespace Beak.World
                 {
                     if (!portal.Accepts(position, input)) continue;
                     if (dialogue) dialogue.Clear();
+                    attack.Stop();
                     crossing = portal;
                     approach = position;
                     elapsed = 0;
@@ -105,7 +112,12 @@ namespace Beak.World
                 }
             }
             float distance = crossing ? 0 : Vector2.Distance(start, position);
-            if (distance > 0)
+            if (Attacking)
+            {
+                walked = idleTime = 0;
+                body.sprite = attack.Pose();
+            }
+            else if (distance > 0)
             {
                 // 세 칸을 걸을 때마다 8프레임을 한 번 재생해 이동 속도가 달라져도 보폭을 일정하게 유지한다.
                 walked = (walked + distance) % Stride;
@@ -124,6 +136,15 @@ namespace Beak.World
             int order = VillageMap.ActorOrder(pixel.y);
             shadow.sortingOrder = order;
             body.sortingOrder = order + 2;
+            attack.UpdateArrow(map);
+            body.color = Inventory.Dodging ? new Color(.72f, 1, 1, .65f) : Color.white;
+        }
+
+        internal void StartAttack(Skill skill, Vector2 direction)
+        {
+            if (direction == Vector2.zero) direction = InputDirection();
+            if (direction != Vector2.zero) Face(direction);
+            attack.Start(this, skill, (int)facing);
         }
 
         void UpdateCrossing()
