@@ -26,6 +26,10 @@ namespace Beak.World
         }
 
         public TextAsset dialogueData, neutiData;
+        public Texture2D arcadeSheet;
+        public AudioClip[] arcadeSounds;
+        ArcadeRps arcade;
+        bool atMachine;
         public VillageShop shopPrefab;
         [Tooltip("하리와 주민의 발 위치를 기준으로 측정한 최대 거리(칸)")]
         [Min(.5f)] public float reach = 2f;
@@ -45,7 +49,7 @@ namespace Beak.World
         Rect visible, content;
         float scale;
 
-        internal bool Busy => current != null;
+        internal bool Busy => current != null || arcade?.Active == true;
         internal Rect Content => content;
 
         public void Initialize(VillageCamera cameraView, VirtualJoystick stick)
@@ -105,10 +109,16 @@ namespace Beak.World
             float fit = Mathf.Min(1f, Mathf.Min(content.width / panel.sizeDelta.x, content.height / panel.sizeDelta.y));
             panel.localScale = Vector3.one * fit;
             if (shop) shop.Fit(safeArea, content);
+            arcade?.Fit(content);
         }
 
         public bool Interact(VillagePlayer player, VillageResident[] residents, VillageQuickSlots slots)
         {
+            if (arcade?.Active == true)
+            {
+                if (!ArcadeRps.CanPlay(player.map, player.CurrentCell) || arcade.Poll()) Clear();
+                return true;
+            }
             if (current != null)
             {
                 if (!target || !target.CanTalkOn(player.map) ||
@@ -118,6 +128,38 @@ namespace Beak.World
                 return true;
             }
 
+            // 옆자리 기철이의 대화 범위와 겹쳐도 빈 의자에서는 오락기를 먼저 선택한다.
+            if (ArcadeRps.CanPlay(player.map, player.CurrentCell))
+            {
+                if (!atMachine)
+                {
+                    target = null;
+                    atMachine = true;
+                    bubble.gameObject.SetActive(false);
+                    prompt.gameObject.SetActive(true);
+                    nearbyName.text = "가위바위보";
+                    action.text = (Application.isMobilePlatform ? "시작  " : "Space  ") + PlayerInventory.ArcadeCost + "원";
+                }
+                bool play = Keyboard.current?.spaceKey.wasPressedThisFrame == true;
+                if (!play && Pressed(out var tap) && (!slots || !slots.Contains(tap)))
+                {
+                    Vector2 offset = (tap - ToScreen(player.transform.position)) / scale;
+                    play = Hit(prompt, tap) || (Mathf.Abs(offset.x) <= 28 && offset.y >= 16 && offset.y <= 106);
+                }
+                if (!play) return false;
+                player.Face(Vector2.up);
+                if (joystick) joystick.BlockInput(true);
+                if (slots) slots.CancelInput();
+                prompt.gameObject.SetActive(false);
+                arcade ??= new ArcadeRps(safeArea, line.font, arcadeSheet, arcadeSounds);
+                arcade.Open(player.Inventory, content);
+                return true;
+            }
+            if (atMachine)
+            {
+                atMachine = false;
+                prompt.gameObject.SetActive(false);
+            }
             var nearest = FindTarget(player, residents);
             if (nearest && !view.Viewport.Contains(ToScreen(nearest.transform.position))) nearest = null;
             if (!ReferenceEquals(nearest, target))
@@ -289,6 +331,8 @@ namespace Beak.World
 
         public void Clear()
         {
+            arcade?.Close();
+            atMachine = false;
             if (shop) shop.gameObject.SetActive(false);
             if (current != null && target) target.EndTalk();
             if (joystick) joystick.BlockInput(false);

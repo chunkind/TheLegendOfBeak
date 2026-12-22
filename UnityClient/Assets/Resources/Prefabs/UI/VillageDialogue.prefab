@@ -1762,6 +1762,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Beak.World.VillageDialogue
   dialogueData: {fileID: 4900000, guid: 529cb12c9bc74b2183f350aa990ba0d5, type: 3}
   neutiData: {fileID: 4900000, guid: 88997f24a9c14358ac067b53ba19cbb6, type: 3}
+  arcadeSheet: {fileID: 2800000, guid: 50456aa645bda7b438a798582141012e, type: 3}
+  arcadeSounds:
+  - {fileID: 8300000, guid: a353656d3bd46da4dac474b0c3475721, type: 3}
+  - {fileID: 8300000, guid: 500e015a87e75ff46b85beb983c7edec, type: 3}
+  - {fileID: 8300000, guid: ef5acad9df08e474faf47c935d5ae7e9, type: 3}
+  - {fileID: 8300000, guid: 490feeabba1168544a4ba39bbcbeec84, type: 3}
+  - {fileID: 8300000, guid: d866e079ac1bb6c4fb6cca1e0a600c7a, type: 3}
   shopPrefab: {fileID: 3907276735459292309, guid: 6814bbae9212f084db39bd588defa737, type: 3}
   reach: 2
   safeArea: {fileID: 1417401967880130814}

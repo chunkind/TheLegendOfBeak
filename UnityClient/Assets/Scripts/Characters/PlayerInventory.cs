@@ -53,6 +53,26 @@ namespace Beak.World
         double dodgeUntil;
 
         public int Money => record.money;
+        public const int ArcadeCost = 100, ArcadePrize = 200;
+
+        internal bool TryStartArcade()
+        {
+            // 입장료를 낸 뒤 상금까지 받을 수 있는 잔액 범위인지 먼저 확인한다.
+            if (!Available || HP == 0 || Money < ArcadeCost || Money - ArcadeCost > int.MaxValue - ArcadePrize)
+                return false;
+            var next = record;
+            next.money -= ArcadeCost;
+            return Save(next);
+        }
+
+        internal bool TryCollectArcadePrize()
+        {
+            if (!Available || Money > int.MaxValue - ArcadePrize) return false;
+            var next = record;
+            next.money += ArcadePrize;
+            return Save(next);
+        }
+
         public PlayerEquipment Equipment => record.equipment;
         public int Level => record.Level;
         public int SkillPoints => Available ? record.SkillPoints : 0;
