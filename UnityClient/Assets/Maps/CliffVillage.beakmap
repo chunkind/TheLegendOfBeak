@@ -1,0 +1,26 @@
+# 각 줄에 Maps.txt의 시트 이름과 Assets/Art 기준의 이미지 경로를 순서대로 적는다.
+cliff_shadows Maps/CliffVillage/Ground/terrain_shadows.png
+neuti_shadows Maps/NeutiVillage/Ground/terrain_shadows.png
+main01_oldhouse Maps/CliffVillage/Buildings/old_house.png
+main01_stairs Maps/CliffVillage/Buildings/old_stairs.png
+main01_garden Maps/CliffVillage/Props/main01_garden.png
+neuti95_buildings Common/Atlas/neuti95_buildings.png
+neuti95_nature Common/Atlas/neuti95_nature.png
+neuti95_props Common/Atlas/neuti95_props.png
+door Common/Doors/hero_door_outer.png
+gate Common/Doors/hero_gate.png
+people Characters/NPCs/CliffVillage/main01_cast.png
+shadow Characters/NPCs/NeutiVillage/neuti95_shadows.png
+shop Characters/NPCs/NeutiVillage/neuti95_shop.png
+
+# 라디오집 옥상과 하리의 옥탑방
+roof Maps/CliffVillage/Interiors/Ground/Hill_Rooftop_base.png
+roof_depth Maps/CliffVillage/Interiors/Ground/Hill_Rooftop_depth.png
+room Maps/CliffVillage/Interiors/Ground/Hill_RoofRoom_base.png
+room_depth Maps/CliffVillage/Interiors/Ground/Hill_RoofRoom_depth.png
+hill_rooftop Maps/CliffVillage/Interiors/Atlas/hill_rooftop.png
+hill_roofroom Maps/CliffVillage/Interiors/Atlas/hill_roofroom.png
+hill_aquarium Maps/CliffVillage/Interiors/Atlas/hill_aquarium.png
+hero_home_bed Maps/CliffVillage/Interiors/Atlas/hero_home_bed.png
+roof_door Maps/CliffVillage/Buildings/roof_door_outer.png
+inner_door Common/Doors/hero_door_inner.png

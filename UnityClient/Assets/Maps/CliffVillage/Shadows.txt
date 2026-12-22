@@ -1,0 +1,21 @@
+# 원본 PNG에서 다른 그림자와 겹치지 않는 영역을 시트 이름, 왼쪽 좌표, 위쪽 좌표, 너비, 높이 순서로 적는다.
+cliff_shadows 2790 1022 28 6
+cliff_shadows 1734 632 28 12
+cliff_shadows 1446 1013 28 15
+cliff_shadows 2216 374 56 6
+cliff_shadows 1384 440 56 12
+cliff_shadows 2420 332 80 28
+cliff_shadows 1417 420 85 6
+cliff_shadows 905 1080 85 12
+cliff_shadows 2377 1973 85 15
+cliff_shadows 1238 460 107 28
+cliff_shadows 2123 1048 113 12
+cliff_shadows 25 2214 134 28
+cliff_shadows 2704 836 6 32
+cliff_shadows 2981 822 30 14
+cliff_shadows 2693 822 94 14
+cliff_shadows 261 1406 190 70
+cliff_shadows 453 1406 222 70
+cliff_shadows 2757 880 222 84
+cliff_shadows 1157 948 222 112
+neuti_shadows 1287 1750 415 127
