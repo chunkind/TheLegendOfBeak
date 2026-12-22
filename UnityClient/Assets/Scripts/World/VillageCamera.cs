@@ -1,5 +1,4 @@
 ﻿using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
 namespace Beak.World
@@ -14,9 +13,7 @@ namespace Beak.World
         public const int ReferenceHeight = 768;
 
         PixelPerfectCamera pixels;
-        Vector2 home, center, previous;
-        Pointer drag;
-        bool lookingAround;
+        Vector2 home;
         int screenWidth, screenHeight;
 
         public Vector2 ViewSize { get; private set; }
@@ -26,7 +23,7 @@ namespace Beak.World
         void Awake()
         {
             pixels = GetComponent<PixelPerfectCamera>();
-            center = home = transform.position;
+            home = transform.position;
             UpdateViewport();
             if (Application.isMobilePlatform) Application.targetFrameRate = 60;
         }
@@ -54,53 +51,17 @@ namespace Beak.World
             ViewSize = new Vector2(width, height);
             DisplayScale = Mathf.Min((float)screenWidth / width, (float)screenHeight / height);
             var size = ViewSize * DisplayScale;
-            // 화면 중앙에서 여백을 제외한 실제 게임 영역을 구해 드래그와 조이스틱에 함께 쓴다.
+            // 화면 여백을 제외한 실제 게임 영역을 조이스틱과 대화·퀵슬롯의 공통 기준으로 쓴다.
             Viewport = new Rect((new Vector2(screenWidth, screenHeight) - size) * .5f, size);
-            drag = null;
         }
 
-        public void Follow(VillageMap next)
-        {
-            map = next;
-            drag = null;
-            lookingAround = false;
-        }
+        public void Follow(VillageMap next) => map = next;
 
         void LateUpdate()
         {
+            // 이동과 맵 전환이 끝난 뒤 하리의 발에서 반 칸 위를 바라본다. 터치는 조작 UI에서만 처리한다.
             var player = map.LocalPlayer;
-            var keys = Keyboard.current;
-            // 주변을 둘러보다가 캐릭터를 조작하거나 Home 키를 누르면 다시 캐릭터를 따라간다.
-            if ((player && player.Controlling) || (keys != null && keys.homeKey.wasPressedThisFrame))
-            {
-                drag = null;
-                lookingAround = false;
-            }
-            else
-            {
-                var pointer = Pointer.current;
-                if (pointer != null && pointer.press.wasPressedThisFrame && Viewport.Contains(pointer.position.ReadValue()))
-                {
-                    drag = pointer;
-                    previous = pointer.position.ReadValue();
-                }
-                if (drag != null)
-                {
-                    if (!drag.added || !drag.press.isPressed) drag = null;
-                    else
-                    {
-                        Vector2 now = drag.position.ReadValue();
-                        if (now != previous) lookingAround = true;
-                        // 드래그한 만큼 배경이 따라오도록 화면 픽셀을 칸 단위로 바꿔 카메라를 반대로 움직인다.
-                        center -= (now - previous) / (DisplayScale * VillageMap.PixelsPerCell);
-                        previous = now;
-                    }
-                }
-            }
-
-            if (!lookingAround)
-                center = player ? (Vector2)(player.transform.position - map.transform.position) + Vector2.up * .5f : home;
-            Focus(center);
+            Focus(player ? (Vector2)(player.transform.position - map.transform.position) + Vector2.up * .5f : home);
         }
 
         public void Focus(Vector2 point)
@@ -111,6 +72,7 @@ namespace Beak.World
             // 조이스틱을 잡은 엄지가 장독을 가리지 않도록 왼쪽으로 한 칸 더 보여 준다.
             bool roof = map.mapId == VillageMap.Rooftop;
             float left = roof ? -1 : 0;
+            Vector2 center;
             center.x = 2 * half.x >= map.size.x ? map.size.x * .5f :
                 Mathf.Clamp(point.x, half.x + left, map.size.x - half.x);
             center.y = 2 * half.y >= map.size.y ?
@@ -121,7 +83,5 @@ namespace Beak.World
             transform.position = new Vector3(Mathf.Round(world.x * ppu) / ppu,
                 Mathf.Round(world.y * ppu) / ppu, transform.position.z);
         }
-
-        void OnApplicationFocus(bool focused) { if (!focused) drag = null; }
     }
 }

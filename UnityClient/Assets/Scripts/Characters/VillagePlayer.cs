@@ -13,7 +13,6 @@ namespace Beak.World
         public Sprite[] idle;
         public Sprite[] walk;
         [Min(0)] public float speed = 200f;
-        public bool Controlling { get; private set; }
         public bool InTransit => crossing != null;
         public Vector2Int CurrentCell => VillageMap.Cell(position);
 
@@ -48,7 +47,6 @@ namespace Beak.World
         void OnDisable()
         {
             if (map && map.LocalPlayer == this) map.LocalPlayer = null;
-            Controlling = false;
         }
 
         Vector2 InputDirection()
@@ -85,7 +83,6 @@ namespace Beak.World
                     break;
                 }
             }
-            Controlling = crossing || (joystick && joystick.Held) || input.sqrMagnitude > 0;
             float distance = crossing ? 0 : Vector2.Distance(start, position);
             if (distance > 0)
             {
