@@ -1761,6 +1761,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Beak.World.VillageDialogue
   dialogueData: {fileID: 4900000, guid: 529cb12c9bc74b2183f350aa990ba0d5, type: 3}
+  neutiData: {fileID: 4900000, guid: 88997f24a9c14358ac067b53ba19cbb6, type: 3}
   shopPrefab: {fileID: 3907276735459292309, guid: 6814bbae9212f084db39bd588defa737, type: 3}
   reach: 2
   safeArea: {fileID: 1417401967880130814}

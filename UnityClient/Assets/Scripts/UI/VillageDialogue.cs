@@ -13,6 +13,7 @@ namespace Beak.World
         class Conversation
         {
             public int id;
+            public int map;
             public string name;
             public string[] pages;
             public bool shop;
@@ -24,7 +25,7 @@ namespace Beak.World
             public Conversation[] residents;
         }
 
-        public TextAsset dialogueData;
+        public TextAsset dialogueData, neutiData;
         public VillageShop shopPrefab;
         [Tooltip("하리와 주민의 발 위치를 기준으로 측정한 최대 거리(칸)")]
         [Min(.5f)] public float reach = 2f;
@@ -32,7 +33,8 @@ namespace Beak.World
         public Text nearbyName, action, speakerName, line, closeLabel, pageLabel, nextLabel;
         public Image portrait;
 
-        readonly Dictionary<int, Conversation> entries = new();
+        // 준호와 절벽마을 상인의 주민 번호가 같으므로 마을도 함께 구분한다.
+        readonly Dictionary<(int map, int id), Conversation> entries = new();
         VillageCamera view;
         Canvas canvas;
         VirtualJoystick joystick;
@@ -52,13 +54,21 @@ namespace Beak.World
             canvas = GetComponent<Canvas>();
             joystick = stick;
             UsePixelFont(line.font);
-            foreach (var entry in JsonUtility.FromJson<Catalogue>(dialogueData.text).residents)
-            {
-                if (entry.pages == null || entry.pages.Length == 0 || !entries.TryAdd(entry.id, entry))
-                    Debug.LogError($"대화 데이터의 주민 번호와 대사를 확인하세요. ({entry.id})", dialogueData);
-            }
+            Load(VillageMap.Street, dialogueData);
+            Load(VillageMap.NeutiVillage, neutiData);
             closeLabel.text = Application.isMobilePlatform ? "닫기" : "Esc  닫기";
             Clear();
+        }
+
+        void Load(int map, TextAsset data)
+        {
+            foreach (var entry in JsonUtility.FromJson<Catalogue>(data.text).residents)
+            {
+                int area = entry.map == 0 ? map : entry.map;
+                if (entry.pages == null || entry.pages.Length == 0 || !entries.TryAdd((area, entry.id), entry))
+                    Debug.LogError($"대화 데이터의 주민 번호와 대사를 확인하세요. ({entry.id})", data);
+                if (entry.shop && area == VillageMap.Street) entries.Add((7, entry.id), entry);
+            }
         }
 
         void OnEnable() => Font.textureRebuilt += UsePixelFont;
@@ -102,7 +112,7 @@ namespace Beak.World
             if (current != null)
             {
                 if (!target || !target.CanTalkOn(player.map) ||
-                    (target.transform.position - player.transform.position).sqrMagnitude > reach * reach)
+                    (target.TalkPoint - player.transform.position).sqrMagnitude > reach * reach)
                     Clear();
                 else UpdatePage();
                 return true;
@@ -117,7 +127,7 @@ namespace Beak.World
                 bubble.gameObject.SetActive(target);
                 if (target)
                 {
-                    var entry = entries[target.residentId];
+                    var entry = entries[(player.map.mapId, target.residentId)];
                     nearbyName.text = entry.name;
                     action.text = entry.shop && shopPrefab
                         ? (Application.isMobilePlatform ? "상점 열기" : "Space  상점")
@@ -130,7 +140,7 @@ namespace Beak.World
             // 화면 가장자리의 주민과 버튼이 겹칠 때는 플레이어가 누른 버튼을 우선한다.
             if (!start && Pressed(out var point) && (!slots || !slots.Contains(point)))
             {
-                Vector2 feet = ToScreen(target.transform.position);
+                Vector2 feet = ToScreen(target.VisualFeet);
                 Vector2 offset = (point - feet) / scale;
                 start = Hit(prompt, point) || Hit(bubble, point) ||
                     (Mathf.Abs(offset.x) <= 18 && offset.y >= -16 && offset.y <= 48);
@@ -144,7 +154,7 @@ namespace Beak.World
             if (joystick) joystick.BlockInput(true);
             if (slots) slots.CancelInput();
 
-            current = entries[target.residentId];
+            current = entries[(player.map.mapId, target.residentId)];
             speakerName.text = current.name;
             portrait.sprite = target.Portrait;
             prompt.gameObject.SetActive(false);
@@ -172,10 +182,10 @@ namespace Beak.World
             {
                 // 옥상이나 창밖에 보이는 거리의 주민은 현재 층의 대화 상대가 아니다.
                 if (!npc || !npc.CanTalkOn(player.map)) continue;
-                Vector2 delta = npc.transform.position - player.transform.position;
+                Vector2 delta = npc.TalkPoint - player.transform.position;
                 float distance = delta.sqrMagnitude;
-                if (distance > best || !entries.ContainsKey(npc.residentId)) continue;
-                if (!VisibleAcrossTiles(player.map, origin, delta)) continue;
+                if (distance > best || !entries.ContainsKey((player.map.mapId, npc.residentId))) continue;
+                if (!VisibleAcrossTiles(player.map, origin, delta, npc.seated || npc.counterDepth > 0)) continue;
                 best = distance;
                 nearest = npc;
             }
@@ -183,7 +193,7 @@ namespace Beak.World
         }
 
         // 두 사람의 발을 잇는 선이 담장이나 막힌 대각선 모서리를 통과하면 말을 걸 수 없다.
-        static bool VisibleAcrossTiles(VillageMap map, Vector2 start, Vector2 delta)
+        static bool VisibleAcrossTiles(VillageMap map, Vector2 start, Vector2 delta, bool seated)
         {
             var last = VillageMap.Cell(start);
             int steps = Mathf.CeilToInt(Mathf.Max(Mathf.Abs(delta.x), Mathf.Abs(delta.y)) * 4);
@@ -191,7 +201,8 @@ namespace Beak.World
             {
                 var cell = VillageMap.Cell(start + delta * ((float)i / steps));
                 if (cell == last) continue;
-                if (map.IsBlocked(cell)) return false;
+                // 평상 자체는 막힌 칸이다. 앉은 사람의 마지막 칸만 예외로 허용한다.
+                if (map.IsBlocked(cell) && !(seated && cell == VillageMap.Cell(start + delta))) return false;
                 if (last.x != cell.x && last.y != cell.y &&
                     map.IsBlocked(new Vector2Int(last.x, cell.y)) &&
                     map.IsBlocked(new Vector2Int(cell.x, last.y))) return false;
@@ -209,7 +220,7 @@ namespace Beak.World
         {
             if (!target || !view || !view.map.LocalPlayer) return;
             if (shop && shop.gameObject.activeSelf) return;
-            Vector2 feet = ToScreen(target.transform.position);
+            Vector2 feet = ToScreen(target.VisualFeet);
             if (current == null)
             {
                 // 상대가 하리 바로 아래에 있으면 말풍선을 옆으로 옮겨 하리의 얼굴을 가리지 않는다.
