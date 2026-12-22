@@ -25,6 +25,8 @@ namespace Beak.World
         uint weatherSeed;
         internal VillageClimate Climate { get; private set; }
 
+        internal Texture2D RainUmbrellas => Climate.weather is Weather.Rain or Weather.Storm ? lighting.Umbrellas : null;
+
         internal void SetCalendar(long day, string character)
         {
             summerStart = day;

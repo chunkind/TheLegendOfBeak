@@ -25,14 +25,16 @@ namespace Beak.World
         ResidentRoutes routes;
         internal ResidentRoutes Routes => routes ??= new ResidentRoutes(this);
         VillageCamera clock;
-        internal float Hour
+        VillageCamera Clock
         {
             get
             {
                 if (!clock) clock = FindFirstObjectByType<VillageCamera>();
-                return clock ? clock.Hour : VillageClock.Hour;
+                return clock;
             }
         }
+        internal float Hour => Clock ? clock.Hour : VillageClock.Hour;
+        internal Texture2D RainUmbrellas => Clock ? clock.RainUmbrellas : null;
         public Vector2Int size;
         public GameObject barriers => collision.gameObject;
 

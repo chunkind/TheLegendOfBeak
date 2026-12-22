@@ -19,6 +19,7 @@ namespace Beak.World
         };
 
         readonly VillageLightAssets assets = Resources.Load<VillageLightAssets>("Data/VillageLighting");
+        internal Texture2D Umbrellas => assets.umbrellas;
         readonly Dictionary<string, Material> windows = new();
         readonly HashSet<VillageMap> bound = new();
         readonly Material outdoor, indoor;
