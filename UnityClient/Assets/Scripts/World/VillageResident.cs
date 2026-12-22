@@ -29,11 +29,18 @@ namespace Beak.World
         double elapsedMs;
         bool talking;
 
+        // 거리 주민 시트는 축구공(4)과 실내 아이(9)를 건너뛰고 느티나무 마을 17명 뒤에 절벽마을 16명이 이어진다.
+        int StreetColumn => residentId >= 47 ? 17 + residentId - 47 :
+            residentId - (residentId > 4 ? 1 : 0) - (residentId > 9 ? 1 : 0);
+        SpriteRenderer umbrella;
+        Sprite[] umbrellaFrames;
+        internal bool HasUmbrella => umbrella && umbrella.enabled;
+
         // 상인은 12장이 모두 정면 대기 동작이고, 순찰 주민은 방향마다 세 장씩 쓴다.
         public Sprite Portrait => portraitOverride ? portraitOverride : frames != null && frames.Length > 0 ? frames[0] : null;
         // 평상에 앉으면 충돌 기준점보다 그림이 높아져 터치와 말풍선만 그림을 따라간다.
         public Vector3 VisualFeet => seated
-            ? transform.position + Vector3.up * (16f - frames[0].pivot.y) / VillageMap.PixelsPerCell
+            ? transform.position + Vector3.up * (16f - body.sprite.pivot.y) / VillageMap.PixelsPerCell
             : transform.position;
         public bool CanTalkOn(VillageMap area) =>
             Present && !Sleeping && map == area && stops != null && stops.Length > 0 && Portrait && (seated || frames.Length >= 12);
@@ -44,7 +51,7 @@ namespace Beak.World
             int direction = Mathf.Abs(towardPlayer.x) > Mathf.Abs(towardPlayer.y)
                 ? (towardPlayer.x < 0 ? 1 : 2)
                 : (towardPlayer.y > 0 ? 3 : 0);
-            body.sprite = stops.Length == 1 && !travelling ? frames[0] : frames[direction * 3];
+            if (!seated) body.sprite = stops.Length == 1 && !travelling ? frames[0] : frames[direction * 3];
         }
 
         public void EndTalk()
@@ -88,6 +95,40 @@ namespace Beak.World
                 elapsedMs = before;
                 body.sprite = frames[3 * facing];
             }
+        }
+
+        void LateUpdate()
+        {
+            // 거리의 원본만 우산을 쓴다. 집 안에 생성한 같은 번호의 주민과 잠든 주민은 제외한다.
+            if (!scheduled) return;
+            var sheet = body.enabled && !Sleeping ? map.RainUmbrellas : null;
+            if (!sheet)
+            {
+                if (HasUmbrella) umbrella.enabled = false;
+                return;
+            }
+
+            if (!umbrella)
+            {
+                umbrella = new GameObject("Umbrella").AddComponent<SpriteRenderer>();
+                umbrella.transform.SetParent(transform, false);
+                umbrella.sortingLayerID = body.sortingLayerID;
+                umbrella.sharedMaterial = body.sharedMaterial;
+                umbrellaFrames = new Sprite[12];
+            }
+            // 대화와 귀가까지 모두 끝난 뒤 실제 몸의 방향과 걸음에 맞춰 필요한 그림만 한 번씩 자른다.
+            int row = seated ? 0 : System.Array.IndexOf(frames, body.sprite);
+            if (row < 0) { umbrella.enabled = false; return; }
+            if (!umbrellaFrames[row])
+            {
+                var rect = new Rect(StreetColumn * 48, sheet.height - (row + 1) * 72, 48, 72);
+                umbrellaFrames[row] = Sprite.Create(sheet, rect, new Vector2(.5f, 4f / 72),
+                    VillageMap.PixelsPerCell, 0, SpriteMeshType.FullRect);
+            }
+            umbrella.sprite = umbrellaFrames[row];
+            umbrella.transform.localPosition = seated ? VisualFeet - transform.position : Vector3.zero;
+            umbrella.sortingOrder = body.sortingOrder + 1;
+            umbrella.enabled = true;
         }
 
         bool Advance()

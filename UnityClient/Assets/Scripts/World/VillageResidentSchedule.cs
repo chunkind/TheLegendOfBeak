@@ -96,6 +96,8 @@ namespace Beak.World
 
         void OnDestroy()
         {
+            if (umbrellaFrames != null)
+                foreach (var frame in umbrellaFrames) if (frame) Destroy(frame);
             if (sleepFrames != null)
                 foreach (var frame in sleepFrames) Destroy(frame);
             if (bench)
@@ -103,6 +105,11 @@ namespace Beak.World
         }
 
         void OnEnable() => initialized = false;
+
+        void OnDisable()
+        {
+            if (umbrella) umbrella.enabled = false;
+        }
 
         void Show(bool visible)
         {

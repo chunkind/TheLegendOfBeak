@@ -62,12 +62,10 @@ namespace Beak.World
         Sprite[] CreateSleepFrames(Vector2Int foot)
         {
             var sheet = guest ? map.sleepers : map.hosts;
-            // 거리 시트는 축구공(4)과 오락실 아이(9)를 건너뛰고, 상주 시트는 상점 직원을 제외한다.
-            int column = residentId switch
+            // 방문 주민의 이불은 우산과 같은 순서이며, 상주 주민 시트는 상점 직원을 제외한다.
+            int column = guest ? StreetColumn : residentId switch
             {
-                < 19 => residentId - (residentId > 4 ? 1 : 0) - (residentId > 9 ? 1 : 0),
                 < 47 => residentId - 38,
-                < 63 => 17 + residentId - 47,
                 77 => 19,
                 _ => 9 + residentId - 63
             };
