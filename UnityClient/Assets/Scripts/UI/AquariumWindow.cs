@@ -56,12 +56,12 @@ namespace Beak.World
             Label(17, 243, 414, 32, 16, Jade, TextAnchor.MiddleLeft).text = "살림망    ·    눌러서 어항에 넣기";
             for (int i = 0; i < choices.Length; i++)
             {
-                int x = 16 + i * 84;
-                choices[i] = Box("Creel", x, 277, 80, 86);
+                int x = 16 + i * 70;
+                choices[i] = Box("Creel", x, 277, 66, 86);
                 Frame(choices[i], Tan);
-                var icon = Box("Species", x + 6, 283, 68, 42).gameObject.AddComponent<RawImage>();
+                var icon = Box("Species", x + 4, 281, 58, 35).gameObject.AddComponent<RawImage>();
                 icon.texture = fishSheet;
-                counts[i] = Label(x + 1, 325, 78, 30, 13, Ink);
+                counts[i] = Label(x + 1, 317, 64, 44, 13, Ink);
                 icons[i] = icon;
             }
             message = Label(10, 365, 428, 37, 16, Ink);
@@ -141,7 +141,7 @@ namespace Beak.World
             {
                 icons[i].uvRect = FishJournal.Region(i, bag.Catches(i) > 0);
                 icons[i].color = bag.Fish(i) > 0 ? Color.white : new Color(1, 1, 1, .46f);
-                counts[i].text = $"{Fishing.Species[i].name} {bag.Fish(i)}마리";
+                counts[i].text = $"{Fishing.Species[i].name}\n{bag.Fish(i)}마리";
             }
             food.text = $"밥 주기   ·   {bag.Food}개 보유";
             message.text = text;

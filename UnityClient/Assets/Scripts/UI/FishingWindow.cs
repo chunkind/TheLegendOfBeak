@@ -24,8 +24,10 @@ namespace Beak.World
         PlayerInventory bag;
         Page page;
         Vector2 delta;
+        Rect content;
         bool shop, ice;
         int species, length;
+        const int CardHeight = 414;
         float start, wait, rise;
         public bool Active => root.gameObject.activeSelf;
         public bool Casting => Active && page == Page.Cast;
@@ -37,7 +39,7 @@ namespace Beak.World
             root = Box(parent, "Fishing", 0, 0, 0, 0);
             root.anchorMin = root.anchorMax = Vector2.zero;
             line = new FishingLine(root, sheet);
-            card = Panel("Tackle", 414);
+            card = Panel("Tackle", CardHeight);
             heading = Label(card, 16, 9, 210, 40, 20, Paper, TextAnchor.MiddleLeft);
             cash = Label(card, 220, 9, 142, 40, 16, Gold, TextAnchor.MiddleRight);
             for (int i = 0; i < rows.Length; i++)
@@ -81,8 +83,10 @@ namespace Beak.World
         {
             var rect = Box(root, name, 0, 0, 380, height, Ink);
             rect.pivot = Vector2.one * .5f;
-            Box(rect, "Edge", 2, 2, 376, height - 4, Gold);
-            Box(rect, "Paper", 5, 5, 370, height - 10, Paper);
+            // 살림망에 어종이 늘면 바탕과 테두리도 같은 높이만큼 늘린다.
+            var edge = Box(rect, "Edge", 2, 2, 376, -4, Gold);
+            var paper = Box(rect, "Paper", 5, 5, 370, -10, Paper);
+            edge.anchorMin = paper.anchorMin = Vector2.zero;
             Box(rect, "Header", 5, 5, 370, 49, Jade);
             return rect;
         }
@@ -108,8 +112,9 @@ namespace Beak.World
 
         public void Fit(Rect area)
         {
+            content = area;
             card.anchoredPosition = area.center;
-            card.localScale = Vector3.one * Mathf.Min(1, Mathf.Min(area.width / 380, area.height / 414));
+            card.localScale = Vector3.one * Mathf.Min(1, Mathf.Min(area.width / 380, area.height / card.sizeDelta.y));
             float scale = Mathf.Min(1, area.width / 380);
             live.localScale = Vector3.one * scale;
             // 찌를 가리지 않도록 낚싯줄이 뻗는 방향의 반대쪽에 조작부를 둔다.
@@ -169,6 +174,12 @@ namespace Beak.World
             food.gameObject.SetActive(buying);
             if (buying) foodLabel.text = $"물고기 밥   {bag.Food}개 보유     +1개   {PlayerInventory.FoodCost}원";
             bool compact = buying || page == Page.Creel;
+            int extra = page == Page.Creel ? Mathf.Max(0, rows.Length - 5) * 52 : 0;
+            card.sizeDelta = new Vector2(380, CardHeight + extra);
+            message.rectTransform.anchoredPosition = new Vector2(6, -320 - extra);
+            exit.anchoredPosition = new Vector2(12, -355 - extra);
+            tab.anchoredPosition = new Vector2(158, -355 - extra);
+            Fit(content);
             for (int i = 0; i < rows.Length; i++)
             {
                 rows[i].gameObject.SetActive(page == Page.Creel || i <= Fishing.Baits.Length);
