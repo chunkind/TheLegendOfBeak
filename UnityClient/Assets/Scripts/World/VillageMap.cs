@@ -66,8 +66,8 @@ namespace Beak.World
             IsBlocked(cell) && !(winter && (uint)cell.x < size.x && (uint)cell.y < size.y &&
                 LoadWater() && water[cell.y * size.x + cell.x]);
 
-        // 돌과 둑이 섞인 가장자리도 물색만 얼린다. 보행 허용 범위는 확장하지 않는다.
-        internal Texture2D CreateIceMask()
+        // 돌과 둑이 섞인 가장자리까지 수면 효과를 그리되 물색은 셰이더에서 판별한다. 보행 허용 범위는 확장하지 않는다.
+        internal Texture2D CreateWaterMask()
         {
             if (!LoadWater()) return null;
             var data = new byte[water.Length];

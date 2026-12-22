@@ -9,8 +9,8 @@ Shader "Beak/VillageDay"
         _Lamps ("Lamps", Float) = 0
         _Seed ("Delay", Float) = 0
         _Bank ("Season", Float) = -1
-        _IceMask ("Water", 2D) = "black" {}
-        _IceGrid ("Map grid", Vector) = (0,0,0,0)
+        _WaterMask ("Water", 2D) = "black" {}
+        _WaterGrid ("Map grid", Vector) = (0,0,0,0)
         _Roof ("Seasonal roof", 2D) = "white" {}
     }
     SubShader
@@ -44,12 +44,12 @@ Shader "Beak/VillageDay"
             #include "Packages/com.unity.render-pipelines.universal/Shaders/2D/Include/2DCommon.hlsl"
             TEXTURE2D(_LightMask);
             SAMPLER(sampler_LightMask);
-            TEXTURE2D(_IceMask);
-            SAMPLER(sampler_IceMask);
+            TEXTURE2D(_WaterMask);
+            SAMPLER(sampler_WaterMask);
             TEXTURE2D(_Roof);
             SAMPLER(sampler_Roof);
             CBUFFER_START(UnityPerMaterial)
-                float4 _Multiply, _Lift, _IceGrid;
+                float4 _Multiply, _Lift, _WaterGrid;
                 float _Lamps, _Seed, _Bank;
             CBUFFER_END
             Varyings Vert(Attributes input)
@@ -59,7 +59,7 @@ Shader "Beak/VillageDay"
                 Varyings o = CommonUnlitVertex(input);
                 o.color = input.color * unity_SpriteColor;
                 #if defined(_SEASON_FLOOR)
-                    o.cell = (TransformObjectToWorld(input.positionOS.xyz).xy - _IceGrid.xy) * float2(1,-1);
+                    o.cell = (TransformObjectToWorld(input.positionOS.xyz).xy - _WaterGrid.xy) * float2(1,-1);
                 #endif
                 return o;
             }
@@ -133,8 +133,8 @@ Shader "Beak/VillageDay"
                     c.rgb = LinearToSRGB(c.rgb);
                 #endif
                 #if defined(_SEASON_FLOOR)
-                    float2 maskUV = input.cell * abs(_IceGrid.zw);
-                    if (_Bank == 2 && SAMPLE_TEXTURE2D(_IceMask, sampler_IceMask, maskUV).r > .5)
+                    float2 maskUV = input.cell * abs(_WaterGrid.zw);
+                    if (_Bank == 2 && SAMPLE_TEXTURE2D(_WaterMask, sampler_WaterMask, maskUV).r > .5)
                         c.rgb = Ice(c.rgb, input.cell);
                     else
                         c.rgb = Ground(c.rgb);
