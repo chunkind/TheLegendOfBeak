@@ -27,7 +27,8 @@ namespace Beak.World
         VillageMap map;
         int stop, facing;
         double elapsedMs;
-        bool talking;
+        bool talking, followingServer;
+        Vector3 localBallPosition;
         int pose;
         Season outfitSeason = Season.Summer;
         Sprite outfitPortrait;
@@ -92,6 +93,7 @@ namespace Beak.World
         void Update()
         {
             if (scheduled || guest) UpdateOutfit();
+            if (FollowServer()) return;
             // 대화가 끝날 때까지 출발과 이동을 보류한다.
             if (talking || UpdateSchedule()) return;
             if (seated) return;
@@ -119,6 +121,52 @@ namespace Beak.World
                 elapsedMs = before;
                 ShowPose(3 * facing);
             }
+        }
+
+        bool FollowServer()
+        {
+            var session = map.Clock ? map.Clock.SharedWorld : null;
+            if (session == null || !session.TryResident(map.mapId, residentId, out var step))
+            {
+                if (followingServer)
+                {
+                    // 개인 월드에서 마지막 서버 경로의 중간 칸을 출발점으로 쓰지 않는다.
+                    followingServer = initialized = travelling = inside = Sleeping = false;
+                    path?.Clear();
+                    Show(!guest);
+                    ResumePatrol();
+                    if (ball) ball.transform.localPosition = localBallPosition;
+                }
+                return false;
+            }
+            if (ball && session.TryResident(map.mapId, 4, out var pass))
+            {
+                if (!followingServer) localBallPosition = ball.transform.localPosition;
+                ball.enabled = !pass.hidden;
+                ball.transform.localPosition = pass.Point;
+                ball.sortingOrder = VillageMap.ActorOrder(pass.Point.y) + 1;
+            }
+            followingServer = true;
+            inside = scheduled && step.hidden;
+            seated = step.seated || frames.Length == 1;
+            if (body.enabled == step.hidden) Show(!step.hidden);
+            if (step.hidden) return true;
+
+            Sleeping = step.sleeping;
+            if (shadow) shadow.enabled = !Sleeping;
+            if (Sleeping)
+            {
+                transform.localPosition = VillageMap.Center(step.from);
+                body.sortingOrder = VillageMap.ActorOrder(transform.localPosition.y) + 1;
+                sleepFrames ??= CreateSleepFrames(step.from);
+                UpdateSleep(true);
+                return true;
+            }
+            // PC 방향과 Unity 시트의 방향 순서가 다르다. 본인과 충돌해도 서버 경로를 되돌리지 않는다.
+            facing = step.direction switch { 0 => 3, 2 => 1, 3 => 2, _ => 0 };
+            int phase = (int)(step.Progress * 4);
+            Pose(step.Point, phase == 1 ? 1 : phase == 3 ? 2 : 0);
+            return true;
         }
 
         void LateUpdate()
@@ -188,12 +236,12 @@ namespace Beak.World
         {
             const float ppu = VillageMap.PixelsPerCell;
             pos = new Vector2(Mathf.Round(pos.x * ppu), Mathf.Round(pos.y * ppu)) / ppu;
-            if (map.LocalPlayer && map.LocalPlayer.Occupies(pos)) return false;
+            if (!followingServer && map.LocalPlayer && map.LocalPlayer.Occupies(pos)) return false;
             transform.localPosition = pos;
             int order = VillageMap.ActorOrder(pos.y);
             if (shadow) shadow.sortingOrder = order;
             body.sortingOrder = order + 1;
-            ShowPose(3 * facing + stride);
+            ShowPose(seated ? 0 : 3 * facing + stride);
             return true;
         }
     }

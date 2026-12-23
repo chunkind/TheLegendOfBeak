@@ -59,7 +59,9 @@ namespace Beak.World
         Rect visible, content;
         float scale;
 
-        internal bool Busy => current != null || arcade?.Active == true || fishing?.Active == true ||
+        FriendSession talkSession;
+        float requestedAt;
+        internal bool Busy => talkSession != null || current != null || arcade?.Active == true || fishing?.Active == true ||
             journal?.Active == true || tank?.Active == true;
         internal Rect Content => content;
 
@@ -141,6 +143,19 @@ namespace Beak.World
 
         public bool Interact(VillagePlayer player, VillageResident[] residents, VillageQuickSlots slots)
         {
+            if (talkSession != null)
+            {
+                if (!talkSession.Online || !target || !target.CanTalkOn(player.map) ||
+                    talkSession.TalkStatus == 0 || talkSession.TalkStatus == 2 ||
+                    (talkSession.TalkStatus < 0 && Time.unscaledTime - requestedAt > 4))
+                {
+                    if (slots) slots.Notice(talkSession.TalkStatus == 2 ? "친구와 대화 중이에요." : "대화를 마쳤어요.");
+                    Clear();
+                    return true;
+                }
+                if (talkSession.TalkStatus < 0) return true;
+                if (current == null) return OpenConversation(player, slots);
+            }
             if (tank?.Active == true)
             {
                 if (!player.map.aquarium || tank.Poll()) Clear();
@@ -326,6 +341,21 @@ namespace Beak.World
             }
             if (!start) return false;
 
+            // 서버에 등록된 주민은 응답을 받은 한 사람만 대화창을 연다.
+            if (player.Friends.Online && player.Friends.TryResident(player.map.mapId, target.residentId, out _))
+            {
+                talkSession = player.Friends;
+                requestedAt = Time.unscaledTime;
+                if (joystick) joystick.BlockInput(true);
+                if (slots) slots.CancelInput();
+                talkSession.Talk(player.CurrentPose(), target.residentId, false);
+                return true;
+            }
+            return OpenConversation(player, slots);
+        }
+
+        bool OpenConversation(VillagePlayer player, VillageQuickSlots slots)
+        {
             Vector2 toward = target.transform.position - player.transform.position;
             player.Face(toward);
             target.BeginTalk(-toward);
@@ -398,8 +428,71 @@ namespace Beak.World
         Vector2 ToScreen(Vector3 point) =>
             view.Viewport.center + (Vector2)(point - view.transform.position) * (view.DisplayScale * VillageMap.PixelsPerCell);
 
+        readonly FishingLine[] guestLines = new FishingLine[FriendSession.Capacity];
+        readonly Text[] catches = new Text[FriendSession.Capacity];
+        readonly int[] displayedCatch = new int[FriendSession.Capacity];
+
+        void ShowAnglers(VillagePlayer owner)
+        {
+            var session = owner ? owner.Friends : null;
+            for (int i = 0; i < guestLines.Length; ++i)
+            {
+                var state = session?.Lines[i] ?? default;
+                bool sameMap = session != null && session.Online && i != session.Slot &&
+                    session.Poses[i].map == owner.map.mapId;
+                bool casting = sameMap && state.Active;
+                bool landed = sameMap && state.phase == FriendSession.FishPhase.Caught;
+                if (!casting) guestLines[i]?.Show(false);
+                if (!landed && catches[i]) catches[i].gameObject.SetActive(false);
+                if (!casting && !landed) continue;
+                var point = session.Poses[i].point;
+                var feet = ToScreen(owner.map.transform.position + (Vector3)point);
+                if (casting)
+                {
+                    guestLines[i] ??= new FishingLine(safeArea, fishSheet, true);
+                    guestLines[i].Show(true);
+                    // 같은 수면을 노릴 때 내 찌와 터치 위치는 고정하고 친구의 찌만 옆으로 펼친다.
+                    var delta = (VillageMap.Center(state.cell) - point) * VillageMap.PixelsPerCell;
+                    int overlap = 0;
+                    for (int j = 0; j < session.Lines.Length; ++j)
+                    {
+                        if (j >= i && j != session.Slot) continue;
+                        var other = session.Lines[j];
+                        if (session.Poses[j].map == owner.map.mapId && other.Active && other.cell == state.cell) overlap++;
+                    }
+                    if (overlap > 0) delta.x += (overlap % 2 == 1 ? 1 : -1) * ((overlap + 1) / 2) * 12;
+                    guestLines[i].Draw(feet, delta, state.Age, state.wait, state.rise, state.cm, state.ice);
+                    continue;
+                }
+                if (!catches[i])
+                {
+                    var label = new GameObject("Friend catch", typeof(RectTransform), typeof(Text), typeof(Outline)).GetComponent<Text>();
+                    label.rectTransform.SetParent(safeArea, false);
+                    label.rectTransform.SetAsFirstSibling();
+                    label.rectTransform.sizeDelta = new Vector2(150, 25);
+                    label.alignment = TextAnchor.MiddleCenter;
+                    label.font = line.font;
+                    label.fontSize = 15;
+                    label.color = VillageInventory.Gold;
+                    label.raycastTarget = false;
+                    label.GetComponent<Outline>().effectColor = VillageInventory.Ink;
+                    catches[i] = label;
+                }
+                var result = catches[i];
+                int key = (state.species + 1) * 256 + state.cm;
+                if (displayedCatch[i] != key)
+                {
+                    result.text = $"{Fishing.Species[state.species].name}  {state.cm} cm";
+                    displayedCatch[i] = key;
+                }
+                result.gameObject.SetActive(true);
+                result.rectTransform.position = feet + Vector2.up * (62 * scale);
+            }
+        }
+
         void LateUpdate()
         {
+            ShowAnglers(view && view.map ? view.map.LocalPlayer : null);
             if (FishingNow && view && view.map.LocalPlayer)
                 fishing.DrawLine(ToScreen(view.map.LocalPlayer.transform.position));
             if (!target || !view || !view.map.LocalPlayer) return;
@@ -476,6 +569,8 @@ namespace Beak.World
 
         public void Clear()
         {
+            talkSession?.Talk(default, 0, true);
+            talkSession = null;
             tank?.Close();
             atBed = false;
             atTank = false;

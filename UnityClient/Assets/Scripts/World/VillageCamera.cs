@@ -25,6 +25,15 @@ namespace Beak.World
         uint weatherSeed;
         internal VillageClimate Climate { get; private set; }
 
+        internal FriendSession SharedWorld
+        {
+            get
+            {
+                var session = map && map.LocalPlayer ? map.LocalPlayer.Friends : null;
+                return session != null && session.Online && session.HasEnvironment ? session : null;
+            }
+        }
+
         internal Texture2D RainUmbrellas => Climate.weather is Weather.Rain or Weather.Storm ? lighting.Umbrellas : null;
 
         internal Sprite ResidentOutfit(Sprite original, int column, int pose) =>
@@ -63,6 +72,13 @@ namespace Beak.World
             // 주민과 조명이 같은 프레임의 시각을 읽도록 주민 이동보다 먼저 갱신한다.
             Hour = VillageClock.Hour;
             long now = VillageClock.Now;
+            var shared = SharedWorld;
+            if (shared != null)
+            {
+                Climate = shared.ServerClimate(now);
+                if (screenWidth != Screen.width || screenHeight != Screen.height) UpdateViewport();
+                return;
+            }
             int selected = -1;
             Weather mode = Weather.Auto;
 #if UNITY_EDITOR
