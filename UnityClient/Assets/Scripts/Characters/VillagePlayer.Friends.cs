@@ -13,7 +13,9 @@ namespace Beak.World
         internal FriendPose CurrentPose() => new()
         {
             woodi = outfit.woodiIcons, map = map.mapId, point = position,
-            column = friendPose, facing = (int)facing, gear = Inventory.Equipment
+            column = friendPose, facing = (int)facing, gear = Inventory.Equipment,
+            hp = Inventory.HP, maxHp = Inventory.MaxHP,
+            effects = (byte)((Inventory.Dodging ? 2 : 0) | (Inventory.Healing ? 4 : 0))
         };
 
         void OnServerCombat(int kind, int amount, Vector2 point)
@@ -45,7 +47,6 @@ namespace Beak.World
             var local = CurrentPose();
             if (!session.UseServer) local.gear = friendGear;
             session.Experience = (Inventory.Level - 1) * PlayerInventory.ExperiencePerLevel + Inventory.LevelExperience;
-            session.Dodging = Inventory.Dodging;
             if (InTransit || Inventory.HP <= 0) session.Fighting = false;
             int count = session.Count;
             session.Tick(Time.realtimeSinceStartupAsDouble, local, VillageClock.Now, Inventory.SummerStart);
@@ -98,13 +99,13 @@ namespace Beak.World
             {
                 var pose = session.Poses[i];
                 bool active = i != session.Slot && pose.map != 0;
-                if (guests[i] != null && (!active || guests[i].Woodi != pose.woodi))
+                if (guests[i] != null && (!active || guests[i].Woodi != pose.woodi || guests[i].Actor != pose.actor))
                 {
                     guests[i].Dispose();
                     guests[i] = null;
                 }
                 if (!active) continue;
-                guests[i] ??= new FriendAvatar(pose.woodi);
+                guests[i] ??= new FriendAvatar(pose.woodi, pose.actor);
                 if (session.Online && session.Lines[i].Active) pose.gear.weapon = Gear.None;
                 guests[i].Draw(map, pose);
             }
@@ -166,6 +167,8 @@ namespace Beak.World
             }
             return false;
         }
+
+        internal FriendAvatar Guest(int slot) => guests[slot];
 
         void ClearGuests()
         {

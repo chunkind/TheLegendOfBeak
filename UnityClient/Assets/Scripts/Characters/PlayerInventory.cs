@@ -62,7 +62,7 @@ namespace Beak.World
         // 대기 시간은 슬롯이 아니라 종류에 귀속시켜 재배치로 우회할 수 없게 한다.
         readonly double[] potionReady = new double[(int)Potion.MP + 1];
         readonly double[] skillReady = new double[SkillInfo.Count];
-        double dodgeUntil;
+        double dodgeUntil, healUntil;
 
         // 이전 저장본에는 위치가 없으므로 맵 번호 0을 옥탑방에서 시작하는 값으로 사용한다.
         [Serializable]
@@ -115,6 +115,7 @@ namespace Beak.World
         public int HP => record.hp;
         public int MP => record.mp;
         public bool Available => record.version == CurrentVersion;
+        internal bool Healing => Time.timeAsDouble < healUntil;
         public bool Dodging => Time.timeAsDouble < dodgeUntil;
         public int Revision { get; private set; }
         internal long SleepOffset => record.sleepOffsetMs;
@@ -422,6 +423,7 @@ namespace Beak.World
             message = skill == Skill.Heal ? $"응급처치   체력 +{next.hp - HP}" : info.Name;
             if (info.Mana > 0 && !Save(next)) { message = "저장하지 못해 사용을 취소했어요."; return false; }
             skillReady[(int)skill] = Time.timeAsDouble + info.Cooldown;
+            if (skill == Skill.Heal) healUntil = Time.timeAsDouble + .75;
             if (skill == Skill.Dodge) dodgeUntil = Time.timeAsDouble + info.Power(SkillRank(skill)) / 1000.0;
             return true;
         }

@@ -10,6 +10,11 @@ namespace Beak.World
         public bool woodi;
         public Vector2 point;
         public PlayerEquipment gear;
+        public ulong actor;
+        public int hp, maxHp;
+        public byte effects, attack;
+        public uint sequence;
+        public bool ValidStatus => maxHp >= 0 && maxHp <= 1000050 && (uint)hp <= maxHp && attack < 16;
 
         public bool Valid => map > 0 && map <= 38 && (uint)facing < 4 && (uint)column < 27 &&
             point.x >= 0 && point.x < 100 && point.y <= 0 && point.y > -100 && gear.Valid;
@@ -25,10 +30,23 @@ namespace Beak.World
         VillageMap current;
         public bool Woodi { get; }
 
-        public FriendAvatar(bool woodi)
+        internal ulong Actor { get; }
+        internal bool Visible => body && body.gameObject.activeSelf;
+        internal Vector3 Feet => body.transform.position;
+        internal float PunchUntil { get; private set; }
+        internal Vector2 PunchDirection { get; private set; }
+        readonly Sprite[] arrows;
+        SpriteRenderer arrow;
+        uint played;
+        Vector2 origin, direction;
+        float range, released;
+
+        public FriendAvatar(bool woodi, ulong actor)
         {
+            Actor = actor;
             Woodi = woodi;
             var hari = Resources.Load<VillagePlayer>("Prefabs/Characters/Hari");
+            arrows = hari.attack.arrows;
             var boy = hari.friendWoodi;
             sheets = woodi ? new[] { boy.idle, boy.walk, boy.punch, boy.bow } :
                 new[] { hari.idle[0].texture, hari.walk[0].texture, hari.attack.punch[0].texture, hari.attack.bow[0].texture };
@@ -59,7 +77,14 @@ namespace Beak.World
             bool visible = pose.map == map.mapId && pose.point.x < map.size.x && -pose.point.y < map.size.y;
             var root = body.transform;
             if (body.gameObject.activeSelf != visible) body.gameObject.SetActive(visible);
-            if (!visible) { current = null; return; }
+            if (!visible)
+            {
+                current = null;
+                played = pose.sequence;
+                PunchUntil = range = 0;
+                if (arrow) arrow.enabled = false;
+                return;
+            }
             Vector2 pos = root.localPosition;
             if (current != map || (pos - pose.point).sqrMagnitude > 9)
             {
@@ -70,11 +95,53 @@ namespace Beak.World
             else pos = Vector2.MoveTowards(pos, pose.point, 9 * Time.unscaledDeltaTime);
             root.localPosition = (Vector2)Vector2Int.RoundToInt(pos * 32) / 32;
             body.sprite = Frame(pose.facing, pose.column);
-            outfit.Draw(pose.gear, pose.facing, pose.column, VillageMap.ActorOrder(pos.y) - 1, Color.white);
+            body.color = (pose.effects & 2) != 0 ? new Color(.72f, 1, 1, .65f) : Color.white;
+            outfit.Draw(pose.gear, pose.facing, pose.column, VillageMap.ActorOrder(pos.y) - 1, body.color);
+            PlayAttack(map, pose);
+        }
+
+        // 공격 번호가 같은 연속 스냅샷은 한 번만 재생한다. 친구의 투사체에는 충돌 피해를 부여하지 않는다.
+        void PlayAttack(VillageMap map, FriendPose pose)
+        {
+            float now = Time.unscaledTime;
+            if (played != pose.sequence)
+            {
+                played = pose.sequence;
+                int kind = pose.attack & 3, facing = pose.attack >> 2;
+                if (kind == 3)
+                {
+                    PunchUntil = now + .22f;
+                    PunchDirection = PlayerAttack.Direction(facing);
+                }
+                if (kind == 1 || kind == 2)
+                {
+                    if (!arrow)
+                    {
+                        arrow = new GameObject("Friend Arrow").AddComponent<SpriteRenderer>();
+                        arrow.sharedMaterial = body.sharedMaterial;
+                        arrow.sortingLayerID = body.sortingLayerID;
+                    }
+                    arrow.transform.SetParent(map.transform, false);
+                    arrow.sprite = arrows[facing];
+                    arrow.color = kind == 2 ? new Color(1, .84f, .42f) : Color.white;
+                    origin = pose.point;
+                    released = now;
+                    direction = PlayerAttack.Direction(facing);
+                    range = PlayerAttack.TravelLimit(map, origin, facing, kind == 2 ? SkillInfo.ShotRange : 5);
+                }
+            }
+            if (!arrow) return;
+            float distance = (now - released) * 24;
+            arrow.enabled = distance < range;
+            if (!arrow.enabled) return;
+            Vector2 feet = origin + direction * distance;
+            arrow.transform.localPosition = (Vector2)Vector2Int.RoundToInt((feet + Vector2.up * .55f) * 32) / 32;
+            arrow.sortingOrder = VillageMap.ActorOrder(feet.y) + 3;
         }
 
         public void Dispose()
         {
+            if (arrow) Object.Destroy(arrow.gameObject);
             outfit.Dispose();
             foreach (var sprite in frames.Values) Object.Destroy(sprite);
             if (body) Object.Destroy(body.gameObject);

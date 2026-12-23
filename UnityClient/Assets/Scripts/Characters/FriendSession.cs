@@ -21,6 +21,7 @@ namespace Beak.World
             public long token;
             public int sequence;
             public double seen;
+            public bool extended;
         }
 
         readonly Peer[] peers = new Peer[Capacity];
@@ -142,6 +143,41 @@ namespace Beak.World
             catch (SocketException) { /* 다음 전송 주기에 다시 시도하고 응답이 계속 없으면 연결을 해제한다. */ }
         }
 
+        // 서버와 근거리 연결이 같은 순서로 표시 정보를 읽는다. 피해 판정이나 보상에는 사용하지 않는다.
+        const int StatusBytes = 22;
+        bool extendedHost;
+        byte lanEffect;
+        uint lanSequence;
+        double lanUntil;
+
+        internal void LocalStrike(Skill skill, int direction, bool bow)
+        {
+            if (socket == null) return;
+            lanSequence++;
+            lanEffect = (byte)((direction << 2) | (skill == Skill.Shot ? 2 : skill == Skill.Punch ? 3 : bow ? 1 : 0));
+            lanUntil = Time.unscaledTimeAsDouble + .32;
+        }
+
+        void WriteStatus(FriendPose pose)
+        {
+            writer.Write(pose.actor);
+            writer.Write(pose.hp);
+            writer.Write(pose.maxHp);
+            writer.Write(pose.effects);
+            writer.Write(pose.sequence);
+            writer.Write(pose.attack);
+        }
+
+        void ReadStatus(ref FriendPose pose)
+        {
+            pose.actor = reader.ReadUInt64();
+            pose.hp = reader.ReadInt32();
+            pose.maxHp = reader.ReadInt32();
+            pose.effects = reader.ReadByte();
+            pose.sequence = reader.ReadUInt32();
+            pose.attack = reader.ReadByte();
+        }
+
         void WritePose(FriendPose pose)
         {
             writer.Write((byte)pose.map);
@@ -167,6 +203,9 @@ namespace Beak.World
         {
             if (tcp != null) { TickServer(now, local); return; }
             if (socket == null) return;
+            local.actor = (ulong)(Slot + 1);
+            local.sequence = lanSequence;
+            local.attack = Time.unscaledTimeAsDouble < lanUntil ? lanEffect : (byte)0;
             if (Searching) Poses[0] = local;
             if (Hosting)
             {
@@ -213,7 +252,14 @@ namespace Beak.World
                 Begin(Kind.Update, nonce);
                 writer.Write(sequence);
                 WritePose(local);
+                // 구형 방장이 확장 패킷을 무시하면 기존 크기의 이동 패킷도 보낸다.
+                WriteStatus(local);
                 Send(server);
+                if (!extendedHost)
+                {
+                    stream.Position -= StatusBytes;
+                    Send(server);
+                }
             }
             else
             {
@@ -227,6 +273,7 @@ namespace Beak.World
                     writer.Write(clock);
                     writer.Write(summer);
                     foreach (var pose in Poses) WritePose(pose);
+                    if (peer.extended) foreach (var pose in Poses) WriteStatus(pose);
                     Send(peer.address);
                 }
             }
@@ -242,10 +289,18 @@ namespace Beak.World
                 if (!peer.address.Equals(source)) continue;
                 if (peer.token != token) return;
                 if (kind == Kind.Leave) Remove(i);
-                if (kind != Kind.Update || size != HeaderBytes + 4 + PoseBytes) return;
+                bool extended = size == HeaderBytes + 4 + PoseBytes + StatusBytes;
+                if (kind != Kind.Update || (!extended && size != HeaderBytes + 4 + PoseBytes)) return;
                 int number = reader.ReadInt32();
                 var pose = ReadPose();
                 if (number <= peer.sequence || !pose.Valid || pose.woodi != Poses[i].woodi) return;
+                if (extended)
+                {
+                    ReadStatus(ref pose);
+                    if (!pose.ValidStatus) return;
+                    peer.extended = true;
+                }
+                pose.actor = (ulong)(i + 1);
                 peer.sequence = number;
                 peer.seen = now;
                 Poses[i] = pose;
@@ -269,6 +324,7 @@ namespace Beak.World
             peers[free] = new Peer { token = token, address = source, seen = now };
             initial.map = Poses[0].map;
             initial.point = Poses[0].point;
+            initial.actor = (ulong)(free + 1);
             Poses[free] = initial;
         }
 
@@ -290,7 +346,9 @@ namespace Beak.World
             }
             if (Searching && kind == Kind.Full) { Stop("친구 월드가 가득 찼어요."); return; }
             if (Visiting && kind == Kind.End) { Stop("방장이 월드를 닫았어요."); return; }
-            if (kind != Kind.World || size != HeaderBytes + 21 + Capacity * PoseBytes) return;
+            const int worldBytes = HeaderBytes + 21 + Capacity * PoseBytes;
+            bool extended = size == worldBytes + Capacity * StatusBytes;
+            if (kind != Kind.World || (!extended && size != worldBytes)) return;
             int number = reader.ReadInt32(), slot = reader.ReadByte();
             long clock = reader.ReadInt64(), start = reader.ReadInt64();
             if (number <= lastWorld || slot < 1 || slot >= Capacity || Visiting && slot != Slot ||
@@ -300,6 +358,15 @@ namespace Beak.World
                 incoming[i] = ReadPose();
                 if ((incoming[i].map != 0 || i == 0 || i == slot) && !incoming[i].Valid) return;
             }
+            if (extended)
+            {
+                for (int i = 0; i < Capacity; ++i)
+                {
+                    ReadStatus(ref incoming[i]);
+                    if (!incoming[i].ValidStatus) return;
+                }
+            }
+            extendedHost = extended;
             Array.Copy(incoming, Poses, Capacity);
             if (Searching) nextSend = 0;
             server = source;
@@ -334,6 +401,8 @@ namespace Beak.World
             Hosting = false;
             secret = null;
             Slot = sequence = lastWorld = 0;
+            extendedHost = false;
+            lanUntil = 0;
             nextSend = 0;
             Poses[0] = default;
             Status = message;

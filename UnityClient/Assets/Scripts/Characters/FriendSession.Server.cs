@@ -88,7 +88,7 @@ namespace Beak.World
         internal readonly Monster[] Monsters = new Monster[100];
         internal int MonsterCount, MonsterMap;
         internal int Experience;
-        internal bool Fighting, Dodging;
+        internal bool Fighting;
         internal Action<int, int, Vector2> CombatEvent;
         TcpClient tcp;
         Task connecting;
@@ -181,7 +181,9 @@ namespace Beak.World
         {
             Packet(61);
             WritePose(pose);
-            writer.Write((byte)((Fighting ? 1 : 0) | (Dodging ? 2 : 0)));
+            writer.Write((byte)((Fighting ? 1 : 0) | pose.effects));
+            writer.Write(pose.hp);
+            writer.Write(pose.maxHp);
             FlushPacket();
         }
 
@@ -213,7 +215,7 @@ namespace Beak.World
                     connecting = null;
                     wire = tcp.GetStream();
                     Packet(60);
-                    writer.Write(3);
+                    writer.Write(4);
                     WritePose(pose);
                     writer.Write(Experience);
                     FlushPacket();
@@ -314,17 +316,19 @@ namespace Beak.World
             WorldTime = reader.ReadInt64();
             Summer = reader.ReadInt64();
             int slot = reader.ReadByte(), countPlayers = reader.ReadByte();
-            if (countPlayers > Capacity || slot >= countPlayers || size < 19 + countPlayers * (PoseBytes + 17) ||
+            if (countPlayers > Capacity || slot >= countPlayers || size < 19 + countPlayers * (PoseBytes + 17 + StatusBytes) ||
                 WorldTime <= 0 || WorldTime > 10000000000000L || Summer <= 0 || Summer > 4000000) throw new InvalidDataException();
             Array.Clear(incoming, 0, incoming.Length);
             for (int i = 0; i < countPlayers; i++)
             {
                 incoming[i] = ReadPose();
                 Lines[i] = ReadLine();
+                ReadStatus(ref incoming[i]);
+                if (!incoming[i].ValidStatus) throw new InvalidDataException();
                 if (!incoming[i].Valid) throw new InvalidDataException();
             }
             int countBirds = reader.ReadByte();
-            if (countBirds > Monsters.Length || size != 19 + countPlayers * (PoseBytes + 17) + countBirds * 13)
+            if (countBirds > Monsters.Length || size != 19 + countPlayers * (PoseBytes + 17 + StatusBytes) + countBirds * 13)
                 throw new InvalidDataException();
             for (int i = 0; i < countBirds; i++)
             {
