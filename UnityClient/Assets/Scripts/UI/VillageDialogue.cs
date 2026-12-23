@@ -403,6 +403,7 @@ namespace Beak.World
                 fishing.DrawLine(ToScreen(view.map.LocalPlayer.transform.position));
             if (!target || !view || !view.map.LocalPlayer) return;
             if (shop && shop.gameObject.activeSelf) return;
+            if (current != null && portrait.sprite != target.Portrait) portrait.sprite = target.Portrait;
             Vector2 feet = ToScreen(target.VisualFeet);
             if (current == null)
             {

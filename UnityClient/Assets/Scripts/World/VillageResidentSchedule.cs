@@ -195,7 +195,7 @@ namespace Beak.World
             elapsedMs = 0;
             seated = bench != null;
             transform.localPosition = VillageMap.Center(stops[stop].cell);
-            body.sprite = bench ? bench : frames[0];
+            ShowPose(0);
             body.sortingOrder = VillageMap.ActorOrder(transform.localPosition.y) + 1;
             if (shadow) shadow.sortingOrder = body.sortingOrder - 1;
         }

@@ -28,6 +28,28 @@ namespace Beak.World
         int stop, facing;
         double elapsedMs;
         bool talking;
+        int pose;
+        Season outfitSeason = Season.Summer;
+        Sprite outfitPortrait;
+
+        void ShowPose(int row)
+        {
+            pose = row;
+            // 평상에 앉은 자세는 발 기준점이 다르므로 서 있는 그림과 따로 보관한다.
+            var original = seated && bench ? bench : frames[row];
+            body.sprite = outfitSeason == Season.Summer ? original :
+                map.Clock.ResidentOutfit(original, StreetColumn, row);
+        }
+
+        void UpdateOutfit()
+        {
+            var clock = map.Clock;
+            if (!clock || clock.Climate.season == outfitSeason) return;
+            outfitSeason = clock.Climate.season;
+            outfitPortrait = clock.ResidentOutfit(frames[0], StreetColumn, 0);
+            // 수면 중에는 이불을 유지한다. 기상 시 원래 자세를 복원할 때 새 계절 옷이 적용된다.
+            if (!Sleeping) ShowPose(pose);
+        }
 
         // 거리 주민 시트는 축구공(4)과 실내 아이(9)를 건너뛰고 느티나무 마을 17명 뒤에 절벽마을 16명이 이어진다.
         int StreetColumn => residentId >= 47 ? 17 + residentId - 47 :
@@ -37,7 +59,8 @@ namespace Beak.World
         internal bool HasUmbrella => umbrella && umbrella.enabled;
 
         // 상인은 12장이 모두 정면 대기 동작이고, 순찰 주민은 방향마다 세 장씩 쓴다.
-        public Sprite Portrait => portraitOverride ? portraitOverride : frames != null && frames.Length > 0 ? frames[0] : null;
+        public Sprite Portrait => portraitOverride ? portraitOverride : outfitPortrait ? outfitPortrait :
+            frames != null && frames.Length > 0 ? frames[0] : null;
         // 평상에 앉으면 충돌 기준점보다 그림이 높아져 터치와 말풍선만 그림을 따라간다.
         public Vector3 VisualFeet => seated
             ? transform.position + Vector3.up * (16f - body.sprite.pivot.y) / VillageMap.PixelsPerCell
@@ -51,13 +74,13 @@ namespace Beak.World
             int direction = Mathf.Abs(towardPlayer.x) > Mathf.Abs(towardPlayer.y)
                 ? (towardPlayer.x < 0 ? 1 : 2)
                 : (towardPlayer.y > 0 ? 3 : 0);
-            if (!seated) body.sprite = stops.Length == 1 && !travelling ? frames[0] : frames[direction * 3];
+            if (!seated) ShowPose(stops.Length == 1 && !travelling ? 0 : direction * 3);
         }
 
         public void EndTalk()
         {
             talking = false;
-            if (guest) body.sprite = frames[0];
+            if (guest) ShowPose(0);
         }
 
         void Awake()
@@ -68,6 +91,7 @@ namespace Beak.World
 
         void Update()
         {
+            if (scheduled || guest) UpdateOutfit();
             // 대화가 끝날 때까지 출발과 이동을 보류한다.
             if (talking || UpdateSchedule()) return;
             if (seated) return;
@@ -93,7 +117,7 @@ namespace Beak.World
                 // 플레이어에게 막히면 경유지와 경과 시간을 이전 값으로 돌려놓아 길이 열릴 때 그 자리에서 출발한다.
                 stop = origin;
                 elapsedMs = before;
-                body.sprite = frames[3 * facing];
+                ShowPose(3 * facing);
             }
         }
 
@@ -117,8 +141,7 @@ namespace Beak.World
                 umbrellaFrames = new Sprite[12];
             }
             // 대화와 귀가까지 모두 끝난 뒤 실제 몸의 방향과 걸음에 맞춰 필요한 그림만 한 번씩 자른다.
-            int row = seated ? 0 : System.Array.IndexOf(frames, body.sprite);
-            if (row < 0) { umbrella.enabled = false; return; }
+            int row = seated ? 0 : pose;
             if (!umbrellaFrames[row])
             {
                 var rect = new Rect(StreetColumn * 48, sheet.height - (row + 1) * 72, 48, 72);
@@ -170,7 +193,7 @@ namespace Beak.World
             int order = VillageMap.ActorOrder(pos.y);
             if (shadow) shadow.sortingOrder = order;
             body.sortingOrder = order + 1;
-            body.sprite = frames[3 * facing + stride];
+            ShowPose(3 * facing + stride);
             return true;
         }
     }
