@@ -5,6 +5,7 @@
 #include "Player.h"
 #include "Monster.h"
 #include "../Common/Equipment.h"
+#include "../Common/Fishing.h"
 #include <cmath>
 
 namespace
@@ -46,11 +47,13 @@ void UnityBridge::Enter(GameSessionRef session, BYTE* packet, int32 len)
 	memcpy(&version, packet + 4, 4);
 	memcpy(&pose, packet + 8, 15);
 	memcpy(&xp, packet + 23, 4);
-	if (version != 1 || !Valid(pose) || xp > 10000000)
+	if ((version < 1 || version > 3) || !Valid(pose) || xp > 10000000)
 	{
 		session->Disconnect(L"Invalid Unity character");
 		return;
 	}
+	angling = version >= 2;
+	sharedWorld = version >= 3;
 	active = true;
 	lastSeen = GetTickCount64();
 	Protocol::C_EnterGame request;
@@ -100,6 +103,8 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 			room->LeaveRoom(session);
 			destination->AttachPlayer(session, player, cell);
 		}
+		if (room == destination && !(player->GetCellPos() == cell))
+			room->FinishFishing(player->info.objectid());
 		pose = next;
 		player->SetCellPos(cell);
 		player->SetDir(Dir(next.facing));
@@ -113,6 +118,40 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 		dodging = (packet[19] & 2) != 0;
 		return;
 	}
+	const auto playerId = player->info.objectid();
+	if (id == Talk && sharedWorld && len == 7 && packet[4] == room->_map.id)
+	{
+		Protocol::C_ResidentTalk request;
+		request.set_resident_id(packet[5]);
+		request.set_close(packet[6] != 0);
+		room->Handle_C_ResidentTalk(session, request);
+		return;
+	}
+	if (id == Fish && angling && len == (sharedWorld ? 10 : 11))
+	{
+		uint32 number;
+		memcpy(&number, packet + 4, 4);
+		const auto action = packet[8];
+		auto it = room->_lines.find(playerId);
+		if (action == Protocol::FISH_CAST)
+		{
+			if (it != room->_lines.end() || number <= cast || packet[9] >= 3) return;
+			cast = number;
+			phase = Protocol::FISH_NO_WATER;
+			species = cm = 0;
+			resultUntil = now + 2500;
+			room->StartFishing(*player, Dir(pose.facing), Fishing::Baits[packet[9]]);
+		}
+		else if (number == cast && it != room->_lines.end() && action >= 2 && action <= 4)
+		{
+			Protocol::C_Fish request;
+			request.set_cast_id(it->second.state.cast_id());
+			request.set_action(Protocol::FishAction(action));
+			room->Handle_C_Fish(session, request);
+		}
+		return;
+	}
+	if (room->_lines.count(playerId)) return;
 	if (id != Strike || len != 11 || !fighting || now < nextStrike) return;
 	uint32 number;
 	memcpy(&number, packet + 4, 4);
@@ -151,6 +190,17 @@ void UnityBridge::Event(Player& player, uint8 kind, int amount, Vec2Int cell)
 	out.Send(*player.session, Combat);
 }
 
+void UnityBridge::TalkReply(GameSession& session, uint32 id, bool active, bool busy)
+{
+	Packet out;
+	auto room = session.gameRoom.lock();
+	if (!room) return;
+	out.Put(uint8(room->_map.id));
+	out.Put(uint8(id));
+	out.Put(uint8(active ? 1 : busy ? 2 : 0));
+	out.Send(session, Talk);
+}
+
 void UnityBridge::Publish(GameWorld& world, PlayerRef owner)
 {
 	vector<PlayerRef> party{ owner };
@@ -184,6 +234,39 @@ void UnityBridge::Publish(GameWorld& world, PlayerRef owner)
 				data.y = -cell.y - .5f;
 			}
 			out.Put(data);
+			if (!session->unity.angling) continue;
+			// 같은 스냅샷의 캐릭터와 찌를 묶어 방문자가 나가도 슬롯이 뒤섞이지 않게 한다.
+			const auto& sender = member->session->unity;
+			const auto now = GetTickCount64();
+			const auto it = room->_lines.find(member->info.objectid());
+			const bool visible = data.map == room->_map.id && (member == player || sender.resultUntil > now);
+			uint8 status = visible ? sender.phase : 0;
+			uint8 x = 0, y = 0, flags = 0, shadow = 0;
+			uint16 wait = 0, rise = 0, left = 0;
+			if (it != room->_lines.end())
+			{
+				const auto& line = it->second;
+				const auto& s = line.state;
+				status = uint8(s.phase());
+				x = uint8(s.x());
+				y = uint8(s.y());
+				flags = (s.ice() ? 1 : 0) | (s.together() ? 2 : 0);
+				shadow = uint8(s.shadow_size());
+				wait = uint16(s.wait_ms());
+				rise = uint16(s.rise_ms());
+				left = uint16(line.deadline > now ? line.deadline - now : 0);
+			}
+			out.Put(sender.cast);
+			out.Put(status);
+			out.Put(x);
+			out.Put(y);
+			out.Put(flags);
+			out.Put(shadow);
+			out.Put(wait);
+			out.Put(rise);
+			out.Put(left);
+			out.Put(uint8(status == Protocol::FISH_CAUGHT ? sender.species : 0));
+			out.Put(uint8(status == Protocol::FISH_CAUGHT ? sender.cm : 0));
 		}
 		out.Put(uint8(room->_monsters.size()));
 		for (const auto& item : room->_monsters)
@@ -197,5 +280,38 @@ void UnityBridge::Publish(GameWorld& world, PlayerRef owner)
 			out.Put(uint8(info.hp()));
 		}
 		out.Send(*session, Snapshot);
+		if (!session->unity.sharedWorld || !session->IsConnected()) continue;
+
+		// 같은 월드의 날씨와 현재 보이는 주민을 한 번에 보낸다. 중간 입장도 별도 재생이 필요 없다.
+		Packet scene;
+		const auto& weather = world.weather.Current();
+		scene.Put(uint16(weather.cloud_permille()));
+		scene.Put(uint16(weather.intensity_permille()));
+		scene.Put(uint8(weather.storm() ? 2 : weather.snow() ? 1 : 0));
+		scene.Put(uint64(weather.lightning_ms()));
+		const auto now = GetTickCount64();
+		auto residents = [&](const GameRoom& area)
+		{
+			for (const auto& entry : area._residents)
+			{
+				const auto& r = entry.second;
+				const auto& s = r.step;
+				scene.Put(uint8(area._map.id));
+				scene.Put(uint8(entry.first));
+				scene.Put(uint8(s.x()));
+				scene.Put(uint8(s.y()));
+				scene.Put(uint8(s.to_x()));
+				scene.Put(uint8(s.to_y()));
+				scene.Put(uint8(s.dir()));
+				scene.Put(uint8((s.hidden() ? 1 : 0) | (s.seated() ? 2 : 0) |
+					(s.sleeping() ? 4 : 0) | (r.talker ? 8 : 0)));
+				scene.Put(uint16(s.duration_ms()));
+				scene.Put(uint16((std::min<uint64>)(now - r.started, s.duration_ms())));
+			}
+		};
+		residents(*room);
+		if (VillageMap::HasStreetView(room->_map.id))
+			residents(*world.rooms.at(VillageMap::HillVillageId));
+		scene.Send(*session, Environment);
 	}
 }

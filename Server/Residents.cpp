@@ -76,6 +76,11 @@ namespace
 
 	void SendTalk(GameSessionRef session, uint32 id, bool active, bool busy = false)
 	{
+		if (session->unity.sharedWorld)
+		{
+			UnityBridge::TalkReply(*session, id, active, busy);
+			return;
+		}
 		Protocol::S_ResidentTalk result;
 		result.set_resident_id(id);
 		result.set_active(active);
@@ -685,6 +690,9 @@ void GameRoom::Handle_C_ResidentTalk(GameSessionRef session, const Protocol::C_R
 	// Both ends of a step are reserved. Prefer the closer one, including diagonals.
 	auto distance = [&](int x, int y) {
 		const int dx = abs(pos.x - x), dy = abs(pos.y - y);
+		// 모바일은 칸 사이에서도 말을 걸 수 있다. 고정 상인은 카운터 너머에 있다.
+		if (session->unity.sharedWorld)
+			return dx * dx + dy * dy <= (r.route.size() == 1 ? 20 : 8) ? (std::min)(2, dx + dy) : 3;
 		return (std::max)(dx, dy) == 1 ? dx + dy : 3;
 	};
 	const int origin = distance(s.x(), s.y());

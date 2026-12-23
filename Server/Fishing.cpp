@@ -119,6 +119,21 @@ void GameRoom::StartFishing(Player& player, Dir facing, Protocol::ITEM_TYPE bait
 	if (player.info.hp() <= 0 || player.info.resting() || _crossings.count(id) ||
 		std::any_of(_residents.begin(), _residents.end(), [id](const auto& r) { return r.second.talker == id; }))
 		phase = Protocol::FISH_STOPPED;
+	else if (player.session->unity.active)
+	{
+		// Unity의 낚싯대와 미끼는 개인 저장본에 있다. 수면과 입질은 서버에서 검사한다.
+		phase = Protocol::FISH_NO_WATER;
+		if (Fishing::FindSpot(_map.id, cell.x, cell.y, facing, spot))
+		{
+			if (!_world.clock.IsWinter()) phase = Protocol::FISH_WAIT;
+			else
+			{
+				spot.x = cell.x + (spot.x > cell.x) - (spot.x < cell.x);
+				spot.y = cell.y + (spot.y > cell.y) - (spot.y < cell.y);
+				if (_map.IsIce(cell.x, cell.y) && _map.IsIce(spot.x, spot.y)) phase = Protocol::FISH_WAIT;
+			}
+		}
+	}
 	else if (!player.HasRod())
 		phase = Protocol::FISH_NO_ROD;
 	else if (!Protocol::DIR_TYPE_IsValid(facing) || !Fishing::FindSpot(_map.id, cell.x, cell.y, facing, spot))
@@ -128,6 +143,11 @@ void GameRoom::StartFishing(Player& player, Dir facing, Protocol::ITEM_TYPE bait
 
 	if (phase != Protocol::FISH_WAIT)
 	{
+		if (player.session->unity.active)
+		{
+			player.session->unity.phase = uint8(phase);
+			return;
+		}
 		Protocol::S_Fish reply;
 		reply.set_player_id(id);
 		reply.set_phase(phase);
@@ -175,6 +195,7 @@ void GameRoom::StartFishing(Player& player, Dir facing, Protocol::ITEM_TYPE bait
 	}
 	// Send the private deduction before announcing the cast. Only a valid
 	// cast spends bait, regardless of its eventual catch, miss or cancellation.
+	if (player.session->unity.active) return;
 	player.SendFishInventory();
 	if (wasUnavailable != player.SaveUnavailable()) player.SendSkillState();
 	// Sending can synchronously remove a player and invalidate an iterator.
@@ -203,7 +224,7 @@ void GameRoom::UpdateFishing(uint64 now)
 		{
 			line.state.set_phase(Protocol::FISH_BITE);
 			line.deadline = now + Fishing::BiteMs;
-			BroadcastLine(id, now);
+			if (!_players.at(id)->session->unity.active) BroadcastLine(id, now);
 		}
 	}
 }
@@ -218,6 +239,7 @@ void GameRoom::FinishFishing(uint64 id, Protocol::FishPhase phase)
 	_lines.erase(it);
 
 	const auto player = _players.at(id);
+	auto& unity = player->session->unity;
 	const bool wasUnavailable = player->SaveUnavailable();
 	if (phase == Protocol::FISH_CAUGHT)
 	{
@@ -229,7 +251,7 @@ void GameRoom::FinishFishing(uint64 id, Protocol::FishPhase phase)
 				Protocol::ITEM_TYPE_CATFISH : Protocol::ITEM_TYPE_CARP;
 			length = (std::min)(length, Fishing::MaxCm(species));
 		}
-		phase = player->TryCatch(species, length);
+		if (!unity.active) phase = player->TryCatch(species, length);
 		if (phase == Protocol::FISH_CAUGHT)
 		{
 			result.set_item(species);
@@ -237,6 +259,14 @@ void GameRoom::FinishFishing(uint64 id, Protocol::FishPhase phase)
 		}
 	}
 
+	if (unity.active)
+	{
+		unity.phase = uint8(phase);
+		unity.resultUntil = GetTickCount64() + 2500;
+		unity.species = uint8(result.item());
+		unity.cm = uint8(result.length_cm());
+		return;
+	}
 	result.set_phase(phase);
 	auto packet = ServerPacketHandler::MakeSendBuffer(result, S_Fish);
 	Broadcast(packet);
