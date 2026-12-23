@@ -267,12 +267,26 @@ namespace Beak.World
             return Save(next);
         }
 
+        internal bool RecoverAtBed(int amount)
+        {
+            if (!Available || HP == 0 || amount <= 0) return false;
+            if (HP == MaxHP && MP == MaxMP) return true;
+            var next = record;
+            next.hp += Math.Min(amount, MaxHP - HP);
+            next.mp += Math.Min(amount, MaxMP - MP);
+            return Save(next);
+        }
+
         internal bool TrySleepUntil(long morning)
         {
-            if (!Available || HP == 0) return false;
+            return FinishNight(Math.Max(0, morning - VillageClock.Now));
+        }
+
+        internal bool FinishNight(long skippedMs)
+        {
+            if (!Available || HP == 0 || skippedMs < 0 || skippedMs > VillageClock.DaySeconds * 1000) return false;
             var next = record;
-            // 잠들기 직전 06시를 넘겼더라도 다음 날로 또 건너뛰지 않는다.
-            next.sleepOffsetMs += Math.Max(0, morning - VillageClock.Now);
+            next.sleepOffsetMs += skippedMs;
             next.hp = MaxHP;
             next.mp = MaxMP;
             return Save(next);

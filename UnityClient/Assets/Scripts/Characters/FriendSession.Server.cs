@@ -128,6 +128,8 @@ namespace Beak.World
 
         void DisconnectServer()
         {
+            BedStatus = BedMode.Awake;
+            Recovery = 0;
             residents.Clear();
             HasEnvironment = false;
             TalkStatus = talkMap = talkId = 0;
@@ -177,6 +179,31 @@ namespace Beak.World
             catch (Exception e) when (NetworkError(e)) { Stop("서버 연결이 끊겼어요."); }
         }
 
+        internal enum BedMode : byte { Awake, Rest, Night, Skip, Occupied, Sunrise, Recover, Waiting }
+        internal BedMode BedStatus { get; private set; }
+        internal int Recovery;
+        internal int SkippedMs { get; private set; }
+        internal long BedTime { get; private set; }
+        internal Vector2Int BedExit { get; private set; }
+
+        internal void RequestBed(bool enter, FriendPose pose)
+        {
+            if (!Online) return;
+            try
+            {
+                if (enter)
+                {
+                    Recovery = 0;
+                    BedStatus = BedMode.Waiting;
+                    SendPosition(pose);
+                }
+                Packet(69);
+                writer.Write(enter);
+                FlushPacket();
+            }
+            catch (Exception e) when (NetworkError(e)) { Stop("서버 연결이 끊겼어요."); }
+        }
+
         void SendPosition(FriendPose pose)
         {
             Packet(61);
@@ -215,7 +242,7 @@ namespace Beak.World
                     connecting = null;
                     wire = tcp.GetStream();
                     Packet(60);
-                    writer.Write(4);
+                    writer.Write(5);
                     WritePose(pose);
                     writer.Write(Experience);
                     FlushPacket();
@@ -237,7 +264,7 @@ namespace Beak.World
                     int id = input[offset + 2] | input[offset + 3] << 8;
                     if (size < 4) throw new InvalidDataException();
                     if (buffered - offset < size) break;
-                    if (id is 63 or 64 or 65 or 67 or 68)
+                    if (id is 63 or 64 or 65 or 67 or 68 or 69)
                     {
                         if (size - 4 > buffer.Length) throw new InvalidDataException();
                         Buffer.BlockCopy(input, offset + 4, buffer, 0, size - 4);
@@ -263,6 +290,26 @@ namespace Beak.World
 
         void ReadServer(int id, int size, double now)
         {
+            if (id == 69)
+            {
+                if (size != 15) throw new InvalidDataException();
+                var status = (BedMode)reader.ReadByte();
+                int amount = reader.ReadInt32();
+                long time = reader.ReadInt64();
+                var cell = new Vector2Int(reader.ReadByte(), reader.ReadByte());
+                if (status > BedMode.Recover || amount < 0 || amount > VillageClock.DaySeconds * 1000 ||
+                    time <= 0 || time > 10000000000000L || cell.x >= 100 || cell.y >= 100)
+                    throw new InvalidDataException();
+                if (status == BedMode.Recover) Recovery = Math.Min(1000050, Recovery + amount);
+                else
+                {
+                    BedStatus = status;
+                    SkippedMs = status == BedMode.Sunrise ? amount : 0;
+                    BedTime = time;
+                    BedExit = cell;
+                }
+                return;
+            }
             if (id == 67)
             {
                 if (Online) ReadEnvironment(size);
