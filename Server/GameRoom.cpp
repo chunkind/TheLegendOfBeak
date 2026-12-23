@@ -580,7 +580,7 @@ void GameRoom::UpdateBed(uint64 now)
 
 void GameRoom::HealSleeper(PlayerRef player, int32 amount)
 {
-	// Unity의 실제 HP와 MP는 개인 저장본에 있으므로 승인한 회복량만 전송한다.
+	// 새 Unity 세션의 회복 수치는 BedReply에서 갱신하고 이전 버전에는 회복량을 보낸다.
 	if (player->session->unity.bedSupport)
 	{
 		UnityBridge::BedReply(*player, UnityBridge::Recover, amount);
@@ -795,7 +795,7 @@ bool GameRoom::ResolvePlayerAttack(Player& attacker, const GameObjectRef& target
 		if (!killed) return false;
 		vector<PlayerRef> earned;
 		for (const auto& entry : _players)
-			if (hits.count(entry.first)) earned.push_back(entry.second);
+			if (hits.count(entry.first) && entry.second->info.hp() > 0) earned.push_back(entry.second);
 		_contributors.erase(id);
 		for (const auto& member : earned)
 		{
@@ -844,7 +844,7 @@ bool GameRoom::ResolveAttack(GameObject& attacker, const GameObjectRef& target, 
 	{
 		if (victim->session->unity.active)
 		{
-			// 방어력은 서버에서 적용하고 캐릭터 저장 및 부활은 Unity의 기존 경로로 처리한다.
+			// 서버 방어력 적용 후 Unity 세션에서 회피, 잔여 체력과 사망을 확정한다.
 			if (monsterHit && victim->session->unity.fighting && !victim->session->unity.dodging)
 				UnityBridge::Event(*victim, 3, damage, victim->GetCellPos());
 			return false;

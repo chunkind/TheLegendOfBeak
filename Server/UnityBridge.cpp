@@ -7,6 +7,7 @@
 #include "../Common/Equipment.h"
 #include "../Common/Fishing.h"
 #include <cmath>
+#include <random>
 
 namespace
 {
@@ -40,14 +41,18 @@ namespace
 	Vec2Int Cell(const UnityPose& p) { return { int(p.x), int(-p.y) }; }
 }
 
+#include "UnityProgress.inl"
+
 void UnityBridge::Enter(GameSessionRef session, BYTE* packet, int32 len)
 {
-	if (len != 27) { session->Disconnect(L"Unity version"); return; }
+	if (len != 27 && len != 27 + sizeof(UnityBag)) { session->Disconnect(L"Unity version"); return; }
 	uint32 version;
 	memcpy(&version, packet + 4, 4);
 	memcpy(&pose, packet + 8, 15);
 	memcpy(&xp, packet + 23, 4);
-	if ((version < 1 || version > 5) || !Valid(pose) || xp > 10000000)
+	authority = version == 6;
+	if (authority && len == 27 + sizeof(UnityBag)) memcpy(&bag, packet + 27, sizeof(bag));
+	if (xp > 10000000 || authority != (len != 27) || (authority && !ValidBag()) || (version < 1 || version > 6) || !Valid(pose))
 	{
 		session->Disconnect(L"Invalid Unity character");
 		return;
@@ -71,7 +76,8 @@ void UnityBridge::Prepare(Player& player)
 	player._location = { pose.map, Cell(pose), Dir(pose.facing) };
 	const auto stats = PlayerStats::AtLevel(player.GetLevel());
 	player.info.set_maxhp(stats.maxHp);
-	player.info.set_hp(stats.maxHp);
+	player.info.set_hp(authority ? bag.hp : stats.maxHp);
+	if (authority) { displayHp = bag.hp; displayMaxHp = stats.maxHp; player.info.set_money(bag.money); }
 	player.info.set_attack(stats.attack);
 }
 
@@ -82,6 +88,15 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 	if (!player || !room || !session->IsConnected()) return;
 	const auto now = GetTickCount64();
 	const auto id = reinterpret_cast<PacketHeader*>(packet)->id;
+	if (authority && id == Progress && len == 13)
+	{
+		int a, b;
+		memcpy(&a, packet + 5, 4);
+		memcpy(&b, packet + 9, 4);
+		int result = player->info.resting() || returningHome ? 0 : Execute(*player, *room, packet[4], a, b);
+		Sync(*player, packet[4], result);
+		return;
+	}
 	if (id == Bed && bedSupport && len == 5)
 	{
 		lastSeen = now;
@@ -104,21 +119,22 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 	if (player->info.resting())
 	{
 		// 누운 뒤 도착한 이동 패킷은 침대 점유를 풀지 않는다. 회복된 표시용 HP만 갱신한다.
-		if (id == Move && len == 28)
+		if (id == Move && len == (authority ? 30 : 28))
 		{
 			lastSeen = now;
 			uint32 hp;
 			memcpy(&hp, packet + 20, 4);
-			if (hp <= displayMaxHp) displayHp = hp;
+			if (!authority && hp <= displayMaxHp) displayHp = hp;
 		}
 		return;
 	}
-	if (id == Move && len == (playerEffects ? 28 : 20))
+	if (id == Move && len == (authority ? 30 : playerEffects ? 28 : 20))
 	{
 		UnityPose next;
 		memcpy(&next, packet + 4, sizeof(next));
 		if (!Valid(next) || next.woodi != pose.woodi) return;
 		lastSeen = now;
+		if (authority && (!bag.hp || (returningHome && next.map != VillageMap::HeroHomeId))) return;
 		const auto cell = Cell(next);
 		const auto& rooms = room->World().rooms;
 		auto found = rooms.find(next.map);
@@ -132,13 +148,20 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 				if (portal.from == room->_map.id && portal.to == next.map &&
 					abs(cell.x - portal.destX) <= 2 && abs(cell.y - portal.destY) <= 2)
 					{ linked = true; break; }
-			if (!linked && !(next.map == VillageMap::HeroHomeId && !fighting)) return;
+			if (!linked && !(next.map == VillageMap::HeroHomeId && (authority ? returningHome : !fighting))) return;
+			returningHome = false;
 			effectUntil = 0;
 			room->LeaveRoom(session);
 			destination->AttachPlayer(session, player, cell);
 		}
 		if (room == destination && !(player->GetCellPos() == cell))
 			room->FinishFishing(player->info.objectid());
+		if (authority)
+		{
+			door = packet[28];
+			opening = packet[29];
+			if (next.map != pose.map) paid = false;
+		}
 		pose = next;
 		player->SetCellPos(cell);
 		player->SetDir(Dir(next.facing));
@@ -146,9 +169,10 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 		player->info.set_top(Protocol::GearItem(next.top));
 		player->info.set_bottom(Protocol::GearItem(next.bottom));
 		player->RefreshEquipmentStats();
-		fighting = (packet[19] & 1) && destination->_map.monsters && destination->IsWalkable(cell, destination->World().clock.IsWinter());
+		fighting = (authority ? bag.hp > 0 : (packet[19] & 1)) && destination->_map.monsters && destination->IsWalkable(cell, destination->World().clock.IsWinter());
 		for (const auto& zone : destination->_map.safeZones)
 			if (zone.Contains(cell.x, cell.y)) fighting = false;
+		if (authority) return;
 		dodging = (packet[19] & 2) != 0;
 		if (playerEffects)
 		{
@@ -165,6 +189,7 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 		return;
 	}
 	const auto playerId = player->info.objectid();
+	if (authority && (!bag.hp || returningHome)) return;
 	if (id == Talk && sharedWorld && len == 7 && packet[4] == room->_map.id)
 	{
 		Protocol::C_ResidentTalk request;
@@ -207,6 +232,12 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 		(skill != Skills::Basic && skill != Skills::Punch && skill != Skills::Shot) ||
 		!Skills::Compatible(skill, player->info.weapon())) return;
 	if ((skill == Skills::Punch && now < punch) || (skill == Skills::Shot && now < shot)) return;
+	if (authority)
+	{
+		if (rank != bag.ranks[skill]) return;
+		if (skill != Skills::Basic && (skill != armed || now > launch)) return;
+		armed = 0;
+	}
 	lastAttack = number;
 	nextStrike = now + 360;
 	if (skill == Skills::Punch) punch = now + 1900;
@@ -232,6 +263,26 @@ void UnityBridge::State(GameSession& session, const Protocol::S_World& state)
 
 void UnityBridge::Event(Player& player, uint8 kind, int amount, Vec2Int cell)
 {
+	auto& u = player.session->unity;
+	if (u.authority && kind == 3)
+	{
+		if (!u.bag.hp || GetTickCount64() < u.evade) return;
+		u.bag.hp = (std::max)(0, u.bag.hp - amount);
+		if (!u.bag.hp)
+		{
+			u.fighting = false;
+			u.armed = 0;
+			if (auto room = player.room.lock()) room->FinishFishing(player.info.objectid());
+		}
+		u.Sync(player);
+	}
+	if (u.authority && kind == 2)
+	{
+		u.bag.hp = player.info.hp();
+		u.bag.money = player.info.money();
+		u.bag.mp += player.info.maxhp() - int(u.displayMaxHp);
+		u.Sync(player);
+	}
 	Packet out;
 	out.Put(kind);
 	out.Put(amount);
@@ -244,6 +295,15 @@ void UnityBridge::BedReply(Player& player, BedState state, uint32 amount)
 {
 	auto room = player.room.lock();
 	if (!room || !player.session->IsConnected()) return;
+	auto& u = player.session->unity;
+	if (u.authority && (state == Sunrise || state == Recover))
+	{
+		int cap = player.info.maxhp();
+		int gain = state == Sunrise ? cap + 50 : int(amount);
+		u.bag.hp = (std::min)(cap, u.bag.hp + gain);
+		u.bag.mp = (std::min)(cap+50, u.bag.mp + gain);
+		u.Sync(player);
+	}
 	Packet out;
 	out.Put(uint8(state));
 	out.Put(amount);
@@ -339,13 +399,17 @@ void UnityBridge::Publish(GameWorld& world, PlayerRef owner)
 			if (session->unity.playerEffects)
 			{
 				out.Put(uint64(member->info.objectid()));
+				if (session->unity.authority) { out.Put(sender.door); out.Put(sender.opening); }
 				out.Put(sender.displayHp);
 				out.Put(sender.displayMaxHp);
-				out.Put(uint8((sender.dodging ? 2 : 0) | (sender.healing ? 4 : 0) | (member->info.resting() ? 8 : 0)));
+				out.Put(uint8(((sender.authority ? now < sender.evade : sender.dodging) ? 2 : 0) | ((sender.authority ? now < sender.heal : sender.healing) ? 4 : 0) | (member->info.resting() ? 8 : 0)));
 				out.Put(sender.lastAttack);
 				out.Put(uint8(now < sender.effectUntil ? sender.effect : 0));
 			}
 		}
+		if (session->unity.authority)
+			for (auto& slotFish : owner->session->unity.bag.tank)
+				for (int value : slotFish) out.Put(uint8(value));
 		out.Put(uint8(room->_monsters.size()));
 		for (const auto& item : room->_monsters)
 		{

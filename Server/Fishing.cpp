@@ -121,7 +121,7 @@ void GameRoom::StartFishing(Player& player, Dir facing, Protocol::ITEM_TYPE bait
 		phase = Protocol::FISH_STOPPED;
 	else if (player.session->unity.active)
 	{
-		// Unity의 낚싯대와 미끼는 개인 저장본에 있다. 수면과 입질은 서버에서 검사한다.
+		// 수면 판정이 끝난 뒤에만 세션의 미끼 수량을 차감한다.
 		phase = Protocol::FISH_NO_WATER;
 		if (Fishing::FindSpot(_map.id, cell.x, cell.y, facing, spot))
 		{
@@ -141,6 +141,13 @@ void GameRoom::StartFishing(Player& player, Dir facing, Protocol::ITEM_TYPE bait
 	else
 		phase = player.TryUseBait(bait);
 
+	auto& bridge = player.session->unity;
+	if (phase == Protocol::FISH_WAIT && bridge.authority)
+	{
+		int index = bait == Fishing::Baits[0] ? 0 : bait == Fishing::Baits[1] ? 1 : 2;
+		if (!bridge.bag.rod || !bridge.bag.bait[index]) phase = Protocol::FISH_NO_ROD;
+		else { --bridge.bag.bait[index]; bridge.Sync(player); }
+	}
 	if (phase != Protocol::FISH_WAIT)
 	{
 		if (player.session->unity.active)
@@ -252,6 +259,20 @@ void GameRoom::FinishFishing(uint64 id, Protocol::FishPhase phase)
 			length = (std::min)(length, Fishing::MaxCm(species));
 		}
 		if (!unity.active) phase = player->TryCatch(species, length);
+        if (unity.authority)
+		{
+			int i = int(species)-4;
+			if (i == 3 || i == 4) i = 7-i;
+			auto& bag = unity.bag;
+			if (unsigned(i) >= 6 || bag.fish[i] == INT_MAX) phase = Protocol::FISH_FULL;
+			else
+			{
+				++bag.fish[i];
+				if (bag.catches[i] < UINT_MAX) ++bag.catches[i];
+				bag.longest[i] = (std::max)(bag.longest[i], int(length));
+				unity.Sync(*player);
+			}
+		}
 		if (phase == Protocol::FISH_CAUGHT)
 		{
 			result.set_item(species);

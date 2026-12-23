@@ -1,11 +1,23 @@
 ﻿#pragma once
 
 class GameWorld;
+class GameRoom;
 class GameSession;
 class Player;
 
 // 기존 IOCP 패킷 헤더를 공유한다. 각 바이트 위치는 Unity FriendSession의 순서와 같다.
 #pragma pack(push, 1)
+// 접속 시 기기 저장에서 한 번 초기화하고 이후에는 서버만 수정한다.
+struct UnityBag
+{
+	int hp, mp, money, red, blue, rod, food;
+	int bait[3], fish[6], raised[18], longest[6];
+	uint32 catches[6];
+	int tank[3][2], ranks[6];
+	int64 fed;
+};
+static_assert(sizeof(UnityBag) == 240);
+
 struct UnityPose
 {
 	uint8 map, woodi;
@@ -17,7 +29,16 @@ static_assert(sizeof(UnityPose) == 15);
 
 struct UnityBridge
 {
-	enum : uint16 { Hello = 60, Move = 61, Strike = 62, Snapshot = 63, Combat = 64, WorldState = 65, Fish = 66, Environment = 67, Talk = 68, Bed = 69 };
+	enum : uint16 { Hello = 60, Move = 61, Strike = 62, Snapshot = 63, Combat = 64, WorldState = 65, Fish = 66, Environment = 67, Talk = 68, Bed = 69, Progress = 70 };
+	bool authority = false;
+	UnityBag bag{};
+	uint64 ready[8]{}, evade = 0, heal = 0, launch = 0;
+	int armed = 0, wins = 0, losses = 0;
+	bool paid = false, returningHome = false;
+	uint8 door = 0, opening = 0;
+	bool ValidBag() const;
+	void Sync(Player& player, uint8 op = 0, int result = 1);
+	int Execute(Player& player, GameRoom& room, int op, int a, int b);
 	bool active = false, fighting = false, dodging = false;
 	UnityPose pose{};
 	bool angling = false, sharedWorld = false;
@@ -25,7 +46,7 @@ struct UnityBridge
 	uint64 resultUntil = 0;
 	uint8 phase = 0, species = 0, cm = 0;
 	uint32 xp = 0, lastAttack = 0;
-	// 표시용 체력은 Unity 개인 저장본에서 받는다. 서버 전투 판정에는 사용하지 않는다.
+	// 6판부터 친구에게 표시할 체력도 서버에서 확정한 수치를 사용한다.
 	enum BedState : uint8 { Awake, Rest, Night, Skip, Occupied, Sunrise, Recover };
 	static void BedReply(Player& player, BedState state, uint32 amount = 0);
 	bool bedSupport = false;
