@@ -17,7 +17,7 @@ static_assert(sizeof(UnityPose) == 15);
 
 struct UnityBridge
 {
-	enum : uint16 { Hello = 60, Move = 61, Strike = 62, Snapshot = 63, Combat = 64, WorldState = 65, Fish = 66, Environment = 67, Talk = 68 };
+	enum : uint16 { Hello = 60, Move = 61, Strike = 62, Snapshot = 63, Combat = 64, WorldState = 65, Fish = 66, Environment = 67, Talk = 68, Bed = 69 };
 	bool active = false, fighting = false, dodging = false;
 	UnityPose pose{};
 	bool angling = false, sharedWorld = false;
@@ -26,6 +26,9 @@ struct UnityBridge
 	uint8 phase = 0, species = 0, cm = 0;
 	uint32 xp = 0, lastAttack = 0;
 	// 표시용 체력은 Unity 개인 저장본에서 받는다. 서버 전투 판정에는 사용하지 않는다.
+	enum BedState : uint8 { Awake, Rest, Night, Skip, Occupied, Sunrise, Recover };
+	static void BedReply(Player& player, BedState state, uint32 amount = 0);
+	bool bedSupport = false;
 	bool playerEffects = false, healing = false;
 	uint32 displayHp = 0, displayMaxHp = 0;
 	uint8 effect = 0;

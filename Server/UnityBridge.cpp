@@ -47,7 +47,7 @@ void UnityBridge::Enter(GameSessionRef session, BYTE* packet, int32 len)
 	memcpy(&version, packet + 4, 4);
 	memcpy(&pose, packet + 8, 15);
 	memcpy(&xp, packet + 23, 4);
-	if ((version < 1 || version > 4) || !Valid(pose) || xp > 10000000)
+	if ((version < 1 || version > 5) || !Valid(pose) || xp > 10000000)
 	{
 		session->Disconnect(L"Invalid Unity character");
 		return;
@@ -55,6 +55,7 @@ void UnityBridge::Enter(GameSessionRef session, BYTE* packet, int32 len)
 	angling = version >= 2;
 	sharedWorld = version >= 3;
 	playerEffects = version >= 4;
+	bedSupport = version >= 5;
 	active = true;
 	lastSeen = GetTickCount64();
 	Protocol::C_EnterGame request;
@@ -81,6 +82,37 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 	if (!player || !room || !session->IsConnected()) return;
 	const auto now = GetTickCount64();
 	const auto id = reinterpret_cast<PacketHeader*>(packet)->id;
+	if (id == Bed && bedSupport && len == 5)
+	{
+		lastSeen = now;
+		const bool lieDown = packet[4] != 0;
+		if (room->_map.id != VillageMap::HeroHomeId || packet[4] > 1 ||
+			(lieDown && (!displayHp || room->_lines.count(player->info.objectid()))))
+		{
+			BedReply(*player, Occupied);
+			return;
+		}
+		if (lieDown != player->info.resting() && !room->ToggleBed(player))
+		{
+			BedReply(*player, lieDown ? Occupied : Rest);
+			return;
+		}
+		BedReply(*player, !player->info.resting() ? Awake :
+			room->_skipAt ? Skip : room->_morningMs ? Night : Rest);
+		return;
+	}
+	if (player->info.resting())
+	{
+		// 누운 뒤 도착한 이동 패킷은 침대 점유를 풀지 않는다. 회복된 표시용 HP만 갱신한다.
+		if (id == Move && len == 28)
+		{
+			lastSeen = now;
+			uint32 hp;
+			memcpy(&hp, packet + 20, 4);
+			if (hp <= displayMaxHp) displayHp = hp;
+		}
+		return;
+	}
 	if (id == Move && len == (playerEffects ? 28 : 20))
 	{
 		UnityPose next;
@@ -208,6 +240,19 @@ void UnityBridge::Event(Player& player, uint8 kind, int amount, Vec2Int cell)
 	out.Send(*player.session, Combat);
 }
 
+void UnityBridge::BedReply(Player& player, BedState state, uint32 amount)
+{
+	auto room = player.room.lock();
+	if (!room || !player.session->IsConnected()) return;
+	Packet out;
+	out.Put(uint8(state));
+	out.Put(amount);
+	out.Put(room->World().clock.Now());
+	out.Put(uint8(player.GetCellPos().x));
+	out.Put(uint8(player.GetCellPos().y));
+	out.Send(*player.session, Bed);
+}
+
 void UnityBridge::TalkReply(GameSession& session, uint32 id, bool active, bool busy)
 {
 	Packet out;
@@ -251,6 +296,12 @@ void UnityBridge::Publish(GameWorld& world, PlayerRef owner)
 				data.x = cell.x + .5f;
 				data.y = -cell.y - .5f;
 			}
+			if (member->info.resting())
+			{
+				data.facing = 1;
+				data.column = 3;
+				data.weapon = 0;
+			}
 			out.Put(data);
 			if (!session->unity.angling) continue;
 			// 같은 스냅샷의 캐릭터와 찌를 묶어 방문자가 나가도 슬롯이 뒤섞이지 않게 한다.
@@ -290,7 +341,7 @@ void UnityBridge::Publish(GameWorld& world, PlayerRef owner)
 				out.Put(uint64(member->info.objectid()));
 				out.Put(sender.displayHp);
 				out.Put(sender.displayMaxHp);
-				out.Put(uint8((sender.dodging ? 2 : 0) | (sender.healing ? 4 : 0)));
+				out.Put(uint8((sender.dodging ? 2 : 0) | (sender.healing ? 4 : 0) | (member->info.resting() ? 8 : 0)));
 				out.Put(sender.lastAttack);
 				out.Put(uint8(now < sender.effectUntil ? sender.effect : 0));
 			}

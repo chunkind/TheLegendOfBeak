@@ -467,7 +467,7 @@ bool GameRoom::ToggleBed(PlayerRef player)
 	player->SetState(IDLE);
 	const bool notify = player->FlushPosition(true);
 	player->BroadcastMove();
-	if (_morningMs) SendSleep(player, false);
+	if (_morningMs && !player->session->unity.bedSupport) SendSleep(player, false);
 	if (notify) player->SendSkillState();
 	return true;
 }
@@ -492,6 +492,11 @@ bool GameRoom::CanSkipNight() const
 
 void GameRoom::SendSleep(PlayerRef player, bool morning)
 {
+	if (player->session->unity.bedSupport)
+	{
+		if (!morning) UnityBridge::BedReply(*player, _skipAt ? UnityBridge::Skip : UnityBridge::Night);
+		return;
+	}
 	Protocol::S_Sleep sleep;
 	sleep.set_duration_ms(!morning && _skipAt ? SleepMs : 0);
 	sleep.set_morning(morning);
@@ -530,9 +535,12 @@ void GameRoom::UpdateBed(uint64 now)
 		// Recheck even during the fade: another player can join or leave
 		// between the bedtime request and the scheduled time change.
 		const bool alone = CanSkipNight();
-		const bool sunrise = _world.clock.Now() >= _morningMs;
+		const auto currentTime = _world.clock.Now();
+		const bool sunrise = currentTime >= _morningMs;
 		if (sunrise || (alone && _skipAt && now >= _skipAt))
 		{
+			// 자연 기상 시 클라이언트의 시계 오차가 개인 저장 시간에 누적되지 않도록 한다.
+			const auto skippedMs = sunrise ? 0u : uint32(_morningMs - currentTime);
 			if (!sunrise)
 			{
 				_world.clock.AdvanceTo(_morningMs);
@@ -547,8 +555,8 @@ void GameRoom::UpdateBed(uint64 now)
 			HealSleeper(player, (std::max)(player->info.maxhp(), player->GetMaxMp()));
 			if (_sleeper.lock() != player) return;
 			SendSleep(player, true);
-			if (_sleeper.lock() == player)
-				ToggleBed(player);
+			if (_sleeper.lock() == player && ToggleBed(player) && player->session->unity.bedSupport)
+				UnityBridge::BedReply(*player, UnityBridge::Sunrise, skippedMs);
 			return;
 		}
 
@@ -572,6 +580,12 @@ void GameRoom::UpdateBed(uint64 now)
 
 void GameRoom::HealSleeper(PlayerRef player, int32 amount)
 {
+	// Unity의 실제 HP와 MP는 개인 저장본에 있으므로 승인한 회복량만 전송한다.
+	if (player->session->unity.bedSupport)
+	{
+		UnityBridge::BedReply(*player, UnityBridge::Recover, amount);
+		return;
+	}
 	const auto hpBefore = player->info.hp();
 	const bool wasUnavailable = player->SaveUnavailable();
 	player->RecoverAtBed(amount);
