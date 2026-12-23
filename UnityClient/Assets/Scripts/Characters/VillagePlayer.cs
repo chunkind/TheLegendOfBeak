@@ -68,6 +68,9 @@ namespace Beak.World
                 inventoryId = "Woodi";
             }
             Inventory = new PlayerInventory(inventoryId, startingWeapon);
+            Friends.Bag = Inventory;
+            Inventory.Session = Friends;
+            Friends.GetPose = CurrentPose;
             Friends.LoadSettings();
             Friends.CombatEvent = OnServerCombat;
             VillageClock.Offset = Inventory.SleepOffset;

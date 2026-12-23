@@ -48,7 +48,7 @@ namespace Beak.World
             var next = record;
             next.money -= FoodCost;
             next.food++;
-            return Save(next);
+            return Commit(next, BagAction.Food);
         }
 
         // 살림망 전체 수량에는 성장 중인 물고기도 포함된다. 단계가 있는 것만 따로 센다.
@@ -91,7 +91,7 @@ namespace Beak.World
             TransferFish(ref next, species, growth, -1);
             next.tank = (TankFish[])record.tank.Clone();
             next.tank[slot] = new TankFish { id = species + 1, growth = growth };
-            return Save(next);
+            return Commit(next, BagAction.Deposit, species, slot);
         }
 
         internal bool TakeFromTank(int slot)
@@ -103,7 +103,7 @@ namespace Beak.World
             TransferFish(ref next, fish.Species, fish.growth, 1);
             next.tank = (TankFish[])record.tank.Clone();
             next.tank[slot] = default;
-            return Save(next);
+            return Commit(next, BagAction.Withdraw, slot);
         }
 
         internal bool FeedTank()
@@ -122,7 +122,7 @@ namespace Beak.World
             if (!grew) return false;
             next.food--;
             next.fedDay = day;
-            return Save(next);
+            return Commit(next, BagAction.Feed);
         }
     }
 }

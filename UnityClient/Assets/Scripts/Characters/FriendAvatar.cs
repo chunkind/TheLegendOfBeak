@@ -6,6 +6,7 @@ namespace Beak.World
     [System.Serializable]
     internal struct FriendPose
     {
+        internal byte door, opening;
         public int map, facing, column;
         public bool woodi;
         public Vector2 point;

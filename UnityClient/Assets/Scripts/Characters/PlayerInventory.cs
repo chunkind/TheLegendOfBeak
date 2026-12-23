@@ -257,6 +257,7 @@ namespace Beak.World
 
         bool TryReward(int experience, int money)
         {
+            if (Online) return false;
             // 한 번의 처치로 받은 경험치와 돈, 레벨업에 따른 회복을 같은 기록에 반영한다.
             var next = record;
             next.experience += Math.Min(experience, int.MaxValue - next.experience);
@@ -270,7 +271,7 @@ namespace Beak.World
         internal bool RecoverAtBed(int amount)
         {
             if (!Available || HP == 0 || amount <= 0) return false;
-            if (HP == MaxHP && MP == MaxMP) return true;
+            if (Online || HP == MaxHP && MP == MaxMP) return true;
             var next = record;
             next.hp += Math.Min(amount, MaxHP - HP);
             next.mp += Math.Min(amount, MaxMP - MP);
@@ -302,7 +303,7 @@ namespace Beak.World
             next.experience -= penalty;
             if (!visiting) next.location = default;
             next.hp = next.MaxHP;
-            if (!Save(next)) return false;
+            if (!Commit(next, BagAction.Revive)) return false;
             dodgeUntil = 0;
             lost = penalty;
             return true;
@@ -320,7 +321,7 @@ namespace Beak.World
             var next = record;
             next.skillRanks = (int[])record.skillRanks.Clone();
             next.skillRanks[(int)skill]++;
-            return Save(next);
+            return Commit(next, BagAction.Upgrade, (int)skill);
         }
 
         public int SkillAttack(Skill skill) => skill == Skill.Punch || skill == Skill.Shot
@@ -391,7 +392,7 @@ namespace Beak.World
             next.money -= change * Price(selling);
             if (item == Potion.HP) next.hpPotions += change;
             else next.mpPotions += change;
-            return Save(next);
+            return Commit(next, BagAction.Trade, (int)item, change);
         }
 
         public float Remaining(Potion item) => (uint)item < potionReady.Length
@@ -412,7 +413,7 @@ namespace Beak.World
             var next = record;
             if (hp) { next.hpPotions--; next.hp += gain; }
             else { next.mpPotions--; next.mp += gain; }
-            if (!Save(next)) { message = "저장하지 못해 사용을 취소했어요."; return false; }
+            if (!Commit(next, BagAction.Drink, (int)item)) { message = "저장하지 못해 사용을 취소했어요."; return false; }
             potionReady[(int)item] = Time.timeAsDouble + PotionCooldown;
             message = hp ? $"체력 +{gain}" : $"마나 +{gain}";
             return true;
@@ -435,7 +436,7 @@ namespace Beak.World
             next.mp -= info.Mana;
             if (skill == Skill.Heal) next.hp = Math.Min(MaxHP, HP + info.Power(SkillRank(skill)));
             message = skill == Skill.Heal ? $"응급처치   체력 +{next.hp - HP}" : info.Name;
-            if (info.Mana > 0 && !Save(next)) { message = "저장하지 못해 사용을 취소했어요."; return false; }
+            if (info.Mana > 0 && !Commit(next, BagAction.Cast, (int)skill)) { message = "저장하지 못해 사용을 취소했어요."; return false; }
             skillReady[(int)skill] = Time.timeAsDouble + info.Cooldown;
             if (skill == Skill.Heal) healUntil = Time.timeAsDouble + .75;
             if (skill == Skill.Dodge) dodgeUntil = Time.timeAsDouble + info.Power(SkillRank(skill)) / 1000.0;
@@ -467,7 +468,7 @@ namespace Beak.World
         }
 
         // 포션 수량과 회복량, 마나와 스킬 효과를 각각 같은 저장 단위로 처리한다.
-        bool Save(Record next, bool notify = true)
+        bool Persist(Record next)
         {
             try
             {
@@ -478,6 +479,12 @@ namespace Beak.World
             {
                 return false;
             }
+            return true;
+        }
+
+        bool Save(Record next, bool notify = true)
+        {
+            if (pending == 0 && !Persist(next)) return false;
             record = next;
             if (notify) Revision++;
             return true;

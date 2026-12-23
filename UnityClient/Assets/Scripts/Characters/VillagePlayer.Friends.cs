@@ -8,10 +8,12 @@ namespace Beak.World
         readonly FriendAvatar[] guests = new FriendAvatar[FriendSession.Capacity];
         bool visitingWorld;
         int syncedWorld;
-        bool serverCalendar;
+        bool serverCalendar, hadDoors;
 
         internal FriendPose CurrentPose() => new()
         {
+            door = crossing ? (byte)(map == crossing.area ? crossing.destinationMap : crossing.area.mapId) : (byte)0,
+            opening = crossing ? (byte)(255 * Mathf.Clamp01(map == crossing.area ? elapsed / .33f : (.9f-elapsed)/.30f)) : (byte)0,
             woodi = outfit.woodiIcons, map = map.mapId,
             point = sleeping && serverBed ? beforeBed : position,
             column = friendPose, facing = (int)facing, gear = Inventory.Equipment,
@@ -21,9 +23,9 @@ namespace Beak.World
 
         void OnServerCombat(int kind, int amount, Vector2 point)
         {
-            if (kind == 2) RewardKill();
+            if (kind == 2 && quickSlots) quickSlots.Notice("경험치 +10   +50원");
             if (kind == 1 && forest) ShowHit(point, amount, false);
-            if (kind == 3 && Inventory.ApplyServerDamage(amount) && forest)
+            if (kind == 3 && forest)
             {
                 forest.FlashDamage();
                 ShowHit(position, amount, true);
@@ -33,6 +35,8 @@ namespace Beak.World
         void TickFriends()
         {
             var session = Friends;
+            if (session.Online || session.Visiting || session.Hosting || hadDoors) UpdateDoors();
+            hadDoors = session.Online || session.Visiting || session.Hosting;
             if (friendInBed && !session.Hosting && !session.Visiting) SetFriendBed(false);
             if (!session.Online && serverCalendar)
             {
@@ -90,12 +94,17 @@ namespace Beak.World
                 RestorePosition();
                 quickSlots.Notice(session.Status);
             }
-            if (session.Visiting && session.WorldSequence != syncedWorld)
+            if ((session.Visiting || session.Online) && session.WorldSequence != syncedWorld)
             {
                 syncedWorld = session.WorldSequence;
                 // 단말 시계의 오차만 보정하고 방문자의 수면 기록은 변경하지 않는다.
                 long diff = session.WorldTime - VillageClock.Now;
                 if (System.Math.Abs(diff) > 1000) VillageClock.Offset += diff;
+            }
+            if (session.Rejected)
+            {
+                session.Rejected = false;
+                if (quickSlots) quickSlots.Notice("서버에서 요청을 거절해 기록을 복원했어요.");
             }
             bool occupied = false;
             for (int i = 0; i < guests.Length; i++)
@@ -175,6 +184,28 @@ namespace Beak.World
 
         internal FriendAvatar Guest(int slot) => guests[slot];
 
+        // 동시에 같은 문을 사용하면 가장 많이 열린 프레임을 유지한다.
+        void UpdateDoors()
+        {
+            if (map.passages == null) return;
+            foreach (var p in map.passages)
+            {
+                if (!p || !p.door || crossing && (p == crossing || p == crossing.arrival)) continue;
+                byte open = 0;
+                for (int i = 0; i < Friends.Poses.Length; i++)
+                {
+                    var other = Friends.Poses[i];
+                    if (i != Friends.Slot && other.map == map.mapId && other.door == p.destinationMap && other.opening > open)
+                        open = other.opening;
+                }
+                p.ShowDoor(open / 255f);
+            }
+        }
+
+#if UNITY_EDITOR
+        public bool DebugOnline => Friends.Online;
+        public bool DebugServer(int minute, Weather weather, bool reset) => Friends.DebugWorld(minute, (int)weather, reset);
+#endif
         void ClearGuests()
         {
             for (int i = 0; i < guests.Length; i++)

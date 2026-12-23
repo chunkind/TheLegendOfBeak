@@ -318,8 +318,8 @@ namespace Beak.World
 
         void SaveCatch()
         {
-            bool record = length > bag.Longest(species);
-            if (!bag.LandFish(species, length))
+            bool record = bag.Online ? bag.NewLengthRecord : length > bag.Longest(species);
+            if (!bag.Online && !bag.LandFish(species, length))
             {
                 length = 0;
                 Refresh("물고기를 저장하지 못했어요.");
@@ -358,7 +358,7 @@ namespace Beak.World
             // 서버가 수면을 확인한 뒤 한 번만 차감한다. 반복 수신한 결과도 한 번만 저장한다.
             if (!spent && (state.Active || state.phase == FishPhase.Missed))
             {
-                if (!bag.ChangeBait(baitIndex, false))
+                if (!bag.Online && !bag.ChangeBait(baitIndex, false))
                 {
                     session.Fish(FishAction.Cancel, default, baitIndex);
                     EndCast("미끼 사용을 저장하지 못했어요.");

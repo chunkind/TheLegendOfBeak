@@ -21,7 +21,7 @@ namespace Beak.World
             public long token;
             public int sequence;
             public double seen;
-            public bool extended;
+            public bool extended, home;
         }
 
         readonly Peer[] peers = new Peer[Capacity];
@@ -146,6 +146,7 @@ namespace Beak.World
         // 서버와 근거리 연결이 같은 순서로 표시 정보를 읽는다. 피해 판정이나 보상에는 사용하지 않는다.
         const int StatusBytes = 22;
         bool extendedHost;
+        internal bool SharedHome { get; private set; }
         byte lanEffect;
         uint lanSequence;
         double lanUntil;
@@ -168,9 +169,10 @@ namespace Beak.World
             writer.Write(pose.attack);
         }
 
-        void ReadStatus(ref FriendPose pose)
+        void ReadStatus(ref FriendPose pose, bool doors = false)
         {
             pose.actor = reader.ReadUInt64();
+            if (doors) { pose.door = reader.ReadByte(); pose.opening = reader.ReadByte(); }
             pose.hp = reader.ReadInt32();
             pose.maxHp = reader.ReadInt32();
             pose.effects = reader.ReadByte();
@@ -254,7 +256,11 @@ namespace Beak.World
                 WritePose(local);
                 // 구형 방장이 확장 패킷을 무시하면 기존 크기의 이동 패킷도 보낸다.
                 WriteStatus(local);
+                writer.Write(local.door);
+                writer.Write(local.opening);
                 Send(server);
+                stream.Position -= 2;
+                if (!SharedHome) Send(server);
                 if (!extendedHost)
                 {
                     stream.Position -= StatusBytes;
@@ -274,6 +280,16 @@ namespace Beak.World
                     writer.Write(summer);
                     foreach (var pose in Poses) WritePose(pose);
                     if (peer.extended) foreach (var pose in Poses) WriteStatus(pose);
+                    if (peer.home)
+                    {
+                        foreach (var pose in Poses) { writer.Write(pose.door); writer.Write(pose.opening); }
+                        for (int j = 0; j < 3; j++)
+                        {
+                            var fish = Bag?.InTank(j) ?? default;
+                            writer.Write((byte)fish.id);
+                            writer.Write((byte)fish.growth);
+                        }
+                    }
                     Send(peer.address);
                 }
             }
@@ -289,7 +305,8 @@ namespace Beak.World
                 if (!peer.address.Equals(source)) continue;
                 if (peer.token != token) return;
                 if (kind == Kind.Leave) Remove(i);
-                bool extended = size == HeaderBytes + 4 + PoseBytes + StatusBytes;
+                bool home = size == HeaderBytes + 4 + PoseBytes + StatusBytes + 2;
+                bool extended = home || size == HeaderBytes + 4 + PoseBytes + StatusBytes;
                 if (kind != Kind.Update || (!extended && size != HeaderBytes + 4 + PoseBytes)) return;
                 int number = reader.ReadInt32();
                 var pose = ReadPose();
@@ -299,6 +316,12 @@ namespace Beak.World
                     ReadStatus(ref pose);
                     if (!pose.ValidStatus) return;
                     peer.extended = true;
+                    if (home)
+                    {
+                        pose.door = reader.ReadByte();
+                        pose.opening = reader.ReadByte();
+                        peer.home = true;
+                    }
                 }
                 pose.actor = (ulong)(i + 1);
                 peer.sequence = number;
@@ -347,7 +370,8 @@ namespace Beak.World
             if (Searching && kind == Kind.Full) { Stop("친구 월드가 가득 찼어요."); return; }
             if (Visiting && kind == Kind.End) { Stop("방장이 월드를 닫았어요."); return; }
             const int worldBytes = HeaderBytes + 21 + Capacity * PoseBytes;
-            bool extended = size == worldBytes + Capacity * StatusBytes;
+            bool home = size == worldBytes + Capacity * (StatusBytes + 2) + 6;
+            bool extended = home || size == worldBytes + Capacity * StatusBytes;
             if (kind != Kind.World || (!extended && size != worldBytes)) return;
             int number = reader.ReadInt32(), slot = reader.ReadByte();
             long clock = reader.ReadInt64(), start = reader.ReadInt64();
@@ -366,6 +390,21 @@ namespace Beak.World
                     if (!incoming[i].ValidStatus) return;
                 }
             }
+            if (home)
+            {
+                for (int i = 0; i < Capacity; i++)
+                {
+                    incoming[i].door = reader.ReadByte();
+                    incoming[i].opening = reader.ReadByte();
+                }
+                for (int i = 0; i < 3; i++)
+                {
+                    int id = reader.ReadByte(), growth = reader.ReadByte();
+                    if (id > Fishing.Species.Length || growth > 3) return;
+                    HostTank[i] = new PlayerInventory.TankFish { id = id, growth = growth };
+                }
+            }
+            SharedHome = home;
             extendedHost = extended;
             Array.Copy(incoming, Poses, Capacity);
             if (Searching) nextSend = 0;
@@ -401,7 +440,7 @@ namespace Beak.World
             Hosting = false;
             secret = null;
             Slot = sequence = lastWorld = 0;
-            extendedHost = false;
+            SharedHome = extendedHost = false;
             lanUntil = 0;
             nextSend = 0;
             Poses[0] = default;

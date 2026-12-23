@@ -73,7 +73,7 @@ namespace Beak.World
             var next = record;
             next.money -= Fishing.RodPrice;
             next.rod = true;
-            return Save(next);
+            return Commit(next, BagAction.Rod);
         }
 
         internal bool ChangeBait(int i, bool buy)
@@ -87,7 +87,7 @@ namespace Beak.World
             next.bait = (int[])record.bait.Clone();
             next.bait[i] += buy ? Fishing.Bundle : -1;
             next.money -= price;
-            return Save(next);
+            return Commit(next, BagAction.Bait, i);
         }
 
         internal bool LandFish(int i, int length)
@@ -112,7 +112,7 @@ namespace Beak.World
             var next = record;
             TransferFish(ref next, i, BagGrowth(i, true), -1);
             next.money += price;
-            return Save(next);
+            return Commit(next, BagAction.SellFish, i);
         }
     }
 }

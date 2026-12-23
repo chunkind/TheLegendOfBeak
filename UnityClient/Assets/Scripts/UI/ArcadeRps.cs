@@ -193,10 +193,19 @@ namespace Beak.World
             balance.text = $"소지금  {bag.Money:N0}원     ·     {wins}승 {losses}패";
         }
 
+        bool serverHand;
+
         void Submit()
         {
+            serverHand = bag.Online;
+            if (serverHand)
+            {
+                if (!paid && bag.Money < PlayerInventory.ArcadeCost) { status.text = "100원이 필요해요"; return; }
+                bag.Session.Hand = -1;
+                if (!bag.Session.Submit(BagAction.Arcade, mine, paid ? 0 : 1)) return;
+            }
             // 첫 선택에서만 결제한다. 무승부와 다음 손은 잔액이 0원이어도 계속 진행한다.
-            if (!paid && !bag.TryStartArcade())
+            if (!serverHand && !paid && !bag.TryStartArcade())
             {
                 status.text = bag.Money < PlayerInventory.ArcadeCost ? $"{PlayerInventory.ArcadeCost}원이 필요해요" : "결제할 수 없어요";
                 return;
@@ -204,7 +213,7 @@ namespace Beak.World
             paid = true;
             phase = Phase.Rolling;
             since = Time.unscaledTime;
-            cpu = Random.Range(0, 3);
+            cpu = serverHand ? -1 : Random.Range(0, 3);
             Score();
             advance.text = "승부 중";
             Play(Cue.Roll);
@@ -231,7 +240,7 @@ namespace Beak.World
         void Collect()
         {
             // 저장 실패 시 승패를 다시 계산하지 않고 상금 저장만 재시도한다.
-            if (!bag.TryCollectArcadePrize())
+            if (!serverHand && !bag.TryCollectArcadePrize())
             {
                 phase = Phase.RetryPrize;
                 status.text = "상금을 저장하지 못했어요";
@@ -251,6 +260,7 @@ namespace Beak.World
             bool Down(Key key) => keys != null && keys[key].wasPressedThisFrame;
             bool pressed = VillageDialogue.Pressed(out var point);
             bool Hit(RectTransform rect) => pressed && RectTransformUtility.RectangleContainsScreenPoint(rect, point);
+            if (paid && serverHand != bag.Online) return true;
             if (phase == Phase.Rolling || phase == Phase.Choose)
             {
                 float period = phase == Phase.Rolling ? .065f : .15f;
@@ -259,6 +269,12 @@ namespace Beak.World
             if (phase == Phase.Rolling)
             {
                 float elapsed = Time.unscaledTime - since;
+                if (serverHand)
+                {
+                    if (!bag.Online || bag.Session.Hand == 0) return true;
+                    if (bag.Session.Hand < 0) return false;
+                    cpu = bag.Session.Hand - 1;
+                }
                 if (elapsed >= .6f) Reveal();
                 else status.text = elapsed < .2f ? "가위!" : elapsed < .4f ? "바위!" : "보!";
                 return false;

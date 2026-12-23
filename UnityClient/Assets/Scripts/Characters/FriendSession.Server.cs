@@ -128,6 +128,9 @@ namespace Beak.World
 
         void DisconnectServer()
         {
+            Bag?.Rollback();
+            Hand = 0;
+            Array.Clear(HostTank, 0, HostTank.Length);
             BedStatus = BedMode.Awake;
             Recovery = 0;
             residents.Clear();
@@ -211,6 +214,7 @@ namespace Beak.World
             writer.Write((byte)((Fighting ? 1 : 0) | pose.effects));
             writer.Write(pose.hp);
             writer.Write(pose.maxHp);
+            if (Bag != null) { writer.Write(pose.door); writer.Write(pose.opening); }
             FlushPacket();
         }
 
@@ -242,9 +246,10 @@ namespace Beak.World
                     connecting = null;
                     wire = tcp.GetStream();
                     Packet(60);
-                    writer.Write(5);
+                    writer.Write(Bag == null ? 5 : 6);
                     WritePose(pose);
                     writer.Write(Experience);
+                    Bag?.WriteBag(writer);
                     FlushPacket();
                     SendWorld(joinCode == null ? (byte)1 : (byte)3);
                     if (tcp == null) return;
@@ -264,7 +269,7 @@ namespace Beak.World
                     int id = input[offset + 2] | input[offset + 3] << 8;
                     if (size < 4) throw new InvalidDataException();
                     if (buffered - offset < size) break;
-                    if (id is 63 or 64 or 65 or 67 or 68 or 69)
+                    if (id is 63 or 64 or 65 or 67 or 68 or 69 or 70)
                     {
                         if (size - 4 > buffer.Length) throw new InvalidDataException();
                         Buffer.BlockCopy(input, offset + 4, buffer, 0, size - 4);
@@ -290,6 +295,12 @@ namespace Beak.World
 
         void ReadServer(int id, int size, double now)
         {
+            if (id == 70)
+            {
+                if (size != 249 || Bag == null) throw new InvalidDataException();
+                Bag.ReadBag(reader);
+                return;
+            }
             if (id == 69)
             {
                 if (size != 15) throw new InvalidDataException();
@@ -363,19 +374,26 @@ namespace Beak.World
             WorldTime = reader.ReadInt64();
             Summer = reader.ReadInt64();
             int slot = reader.ReadByte(), countPlayers = reader.ReadByte();
-            if (countPlayers > Capacity || slot >= countPlayers || size < 19 + countPlayers * (PoseBytes + 17 + StatusBytes) ||
+            if (countPlayers > Capacity || slot >= countPlayers || size < 19 + (Bag == null ? 0 : 6) + countPlayers * (PoseBytes + 17 + StatusBytes + (Bag == null ? 0 : 2)) ||
                 WorldTime <= 0 || WorldTime > 10000000000000L || Summer <= 0 || Summer > 4000000) throw new InvalidDataException();
             Array.Clear(incoming, 0, incoming.Length);
             for (int i = 0; i < countPlayers; i++)
             {
                 incoming[i] = ReadPose();
                 Lines[i] = ReadLine();
-                ReadStatus(ref incoming[i]);
+                ReadStatus(ref incoming[i], Bag != null);
                 if (!incoming[i].ValidStatus) throw new InvalidDataException();
                 if (!incoming[i].Valid) throw new InvalidDataException();
             }
+            if (Bag != null)
+                for (int i = 0; i < 3; i++)
+                {
+                    int fish = reader.ReadByte(), growth = reader.ReadByte();
+                    if (fish > Fishing.Species.Length || growth > 3) throw new InvalidDataException();
+                    HostTank[i] = new PlayerInventory.TankFish { id = fish, growth = growth };
+                }
             int countBirds = reader.ReadByte();
-            if (countBirds > Monsters.Length || size != 19 + countPlayers * (PoseBytes + 17 + StatusBytes) + countBirds * 13)
+            if (countBirds > Monsters.Length || size != 19 + (Bag == null ? 0 : 6) + countPlayers * (PoseBytes + 17 + StatusBytes + (Bag == null ? 0 : 2)) + countBirds * 13)
                 throw new InvalidDataException();
             for (int i = 0; i < countBirds; i++)
             {
