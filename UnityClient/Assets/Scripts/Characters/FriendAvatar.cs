@@ -23,7 +23,7 @@ namespace Beak.World
     // 친구는 렌더러만 생성한다. 두 번째 조이스틱, 카메라, 캐릭터 저장소를 만들지 않는다.
     internal sealed class FriendAvatar
     {
-        readonly SpriteRenderer body;
+        readonly SpriteRenderer body, shadow;
         readonly PlayerOutfit outfit = new();
         readonly Dictionary<int, Sprite> frames = new();
         readonly Texture2D[] sheets;
@@ -54,7 +54,7 @@ namespace Beak.World
             var source = hari.GetComponent<SpriteRenderer>();
             body.sharedMaterial = source.sharedMaterial;
             body.sortingLayerID = source.sortingLayerID;
-            var shadow = Object.Instantiate(hari.shadow, body.transform, false);
+            shadow = Object.Instantiate(hari.shadow, body.transform, false);
             outfit.gearSheet = woodi ? boy.gear : hari.outfit.gearSheet;
             outfit.clothesSheet = woodi ? boy.clothes : hari.outfit.clothesSheet;
             if (woodi) outfit.woodiIcons = boy.icons;
@@ -85,8 +85,18 @@ namespace Beak.World
                 if (arrow) arrow.enabled = false;
                 return;
             }
+            bool resting = (pose.effects & 8) != 0;
+            bool changedBed = shadow.enabled == resting;
+            shadow.enabled = !resting;
+            if (resting)
+            {
+                pose.gear.weapon = Gear.None;
+                pose.point.y += 2f / VillageMap.PixelsPerCell;
+                pose.facing = 1;
+                pose.column = 3;
+            }
             Vector2 pos = root.localPosition;
-            if (current != map || (pos - pose.point).sqrMagnitude > 9)
+            if (current != map || changedBed || (pos - pose.point).sqrMagnitude > 9)
             {
                 current = map;
                 root.SetParent(map.transform, false);

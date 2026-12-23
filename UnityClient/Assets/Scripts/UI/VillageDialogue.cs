@@ -141,6 +141,18 @@ namespace Beak.World
             journal.Open(player, content, species);
         }
 
+        internal bool RestControl(VillageBed bed, bool night)
+        {
+            prompt.gameObject.SetActive(true);
+            nearbyName.text = night ? "06시 자동 기상" : "휴식 중";
+            action.text = Application.isMobilePlatform ? "일어나기" : "Space  일어나기";
+            var keys = Keyboard.current;
+            if (keys != null && (keys.spaceKey.wasPressedThisFrame || keys.escapeKey.wasPressedThisFrame)) return true;
+            if (!Pressed(out var point)) return false;
+            var delta = (point - ToScreen(bed.transform.position)) / scale;
+            return Hit(prompt, point) || (Mathf.Abs(delta.x) <= 32 && Mathf.Abs(delta.y) <= 48);
+        }
+
         public bool Interact(VillagePlayer player, VillageResident[] residents, VillageQuickSlots slots)
         {
             if (talkSession != null)
@@ -199,9 +211,11 @@ namespace Beak.World
                     target = null;
                     bubble.gameObject.SetActive(false);
                     prompt.gameObject.SetActive(true);
-                    nearbyName.text = "아침까지 자기";
-                    action.text = Application.isMobilePlatform ? "잠자기" : "Space  잠자기";
                 }
+                bool night = VillageClock.IsNight(player.map.Hour);
+                nearbyName.text = night ? "아침까지 자기" : "HP·MP 회복";
+                action.text = night ? (Application.isMobilePlatform ? "잠자기" : "Space  잠자기")
+                    : (Application.isMobilePlatform ? "휴식하기" : "Space  휴식하기");
                 bool sleep = Keyboard.current?.spaceKey.wasPressedThisFrame == true;
                 if (!sleep && Pressed(out var tapBed) && (!slots || !slots.Contains(tapBed)))
                 {

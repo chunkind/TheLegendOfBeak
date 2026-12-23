@@ -12,10 +12,11 @@ namespace Beak.World
 
         internal FriendPose CurrentPose() => new()
         {
-            woodi = outfit.woodiIcons, map = map.mapId, point = position,
+            woodi = outfit.woodiIcons, map = map.mapId,
+            point = sleeping && serverBed ? beforeBed : position,
             column = friendPose, facing = (int)facing, gear = Inventory.Equipment,
             hp = Inventory.HP, maxHp = Inventory.MaxHP,
-            effects = (byte)((Inventory.Dodging ? 2 : 0) | (Inventory.Healing ? 4 : 0))
+            effects = (byte)((Inventory.Dodging ? 2 : 0) | (Inventory.Healing ? 4 : 0) | (inBed ? 8 : 0))
         };
 
         void OnServerCombat(int kind, int amount, Vector2 point)
@@ -32,6 +33,7 @@ namespace Beak.World
         void TickFriends()
         {
             var session = Friends;
+            if (friendInBed && !session.Hosting && !session.Visiting) SetFriendBed(false);
             if (!session.Online && serverCalendar)
             {
                 serverCalendar = false;
@@ -95,6 +97,7 @@ namespace Beak.World
                 long diff = session.WorldTime - VillageClock.Now;
                 if (System.Math.Abs(diff) > 1000) VillageClock.Offset += diff;
             }
+            bool occupied = false;
             for (int i = 0; i < guests.Length; i++)
             {
                 var pose = session.Poses[i];
@@ -107,8 +110,10 @@ namespace Beak.World
                 if (!active) continue;
                 guests[i] ??= new FriendAvatar(pose.woodi, pose.actor);
                 if (session.Online && session.Lines[i].Active) pose.gear.weapon = Gear.None;
+                if (pose.map == VillageMap.RoofRoom && (pose.effects & 8) != 0) occupied = true;
                 guests[i].Draw(map, pose);
             }
+            SetFriendBed(occupied);
         }
 
         bool ArriveAtFriend()

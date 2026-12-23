@@ -53,10 +53,6 @@ namespace Beak.World
         int nearbyBuilding;
         ForestCombat forest;
         VillageBed bed;
-        bool sleeping, sleepSaved, previewSleep;
-        long morning;
-        internal VillageBed SleepBed => !Friends.Visiting && Friends.Count == 1 && !Friends.Searching && map.mapId == VillageMap.RoofRoom && bed && !InTransit &&
-            VillageClock.IsNight(map.Hour) && bed.Near(CurrentCell) && Inventory.Available ? bed : null;
         bool reviving, nearExit;
         int lostExperience;
         Vector2 approach;
@@ -158,7 +154,7 @@ namespace Beak.World
             {
                 var cell = new Vector2Int(x, y);
                 int distance = (cell - requested).sqrMagnitude;
-                if (distance < best && CanStand(VillageMap.Center(cell)))
+                if (distance < best && CanStand(VillageMap.Center(cell)) && !OccupiedByFriend(VillageMap.Center(cell)))
                 {
                     position = VillageMap.Center(cell);
                     best = distance;
@@ -370,67 +366,6 @@ namespace Beak.World
         internal void ShowHit(Vector2 feet, int damage, bool incoming)
         {
             if (quickSlots) quickSlots.ShowHit((Vector2)map.transform.position + feet, damage, incoming);
-        }
-
-        internal void StartSleep()
-        {
-            if (!SleepBed || Attacking) return;
-            sleeping = true;
-            sleepSaved = false;
-            elapsed = 0;
-            morning = VillageClock.NextMorning(VillageClock.Now);
-            previewSleep = false;
-#if UNITY_EDITOR
-            previewSleep = view && view.previewTime;
-#endif
-            dialogue.Clear();
-            if (inventoryWindow) inventoryWindow.ShowButtons(false);
-            if (quickSlots) quickSlots.gameObject.SetActive(false);
-            if (joystick) joystick.BlockInput(true);
-            Face(Vector2.down);
-            position = VillageMap.Center(bed.Cell);
-            shadow.enabled = false;
-            bed.Cover(true);
-            Draw(0, true);
-        }
-
-        void UpdateSleep()
-        {
-            float before = elapsed;
-            elapsed += Mathf.Min(.1f, Time.deltaTime);
-            // 이불을 덮은 모습을 먼저 보여 주고 화면이 완전히 어두워진 동안 한 번만 시간을 바꾼다.
-            Fade(Mathf.SmoothStep(0, 1, Mathf.InverseLerp(.7f, 1.5f, elapsed)) *
-                (1 - Mathf.SmoothStep(0, 1, Mathf.InverseLerp(2, 3, elapsed))));
-            if (before < 1.7f && elapsed >= 1.7f)
-            {
-#if UNITY_EDITOR
-                if (previewSleep) view.previewHour = VillageClock.WakeHour;
-                else
-#endif
-                {
-                    sleepSaved = Inventory.TrySleepUntil(morning);
-                    if (sleepSaved) VillageClock.Offset = Inventory.SleepOffset;
-                }
-            }
-            if (elapsed < 3) return;
-            LeaveBed();
-            Draw(0);
-            if (quickSlots)
-            {
-                quickSlots.gameObject.SetActive(true);
-                quickSlots.Notice(previewSleep ? "아침 6시 미리보기" :
-                    sleepSaved ? "아침이에요!   HP·MP 회복" : "저장하지 못해 잠을 취소했어요.");
-            }
-        }
-
-        void LeaveBed()
-        {
-            sleeping = false;
-            Fade(0);
-            bed.Cover(false);
-            position = VillageMap.Center(bed.Bedside());
-            shadow.enabled = true;
-            if (joystick) joystick.BlockInput(false);
         }
 
         void UpdateRevival()
