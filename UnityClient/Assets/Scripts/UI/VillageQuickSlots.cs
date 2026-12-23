@@ -25,6 +25,8 @@ namespace Beak.World
         public Button[] buttons;
         public QuickSlotPicker picker;
         public Texture2D itemSheet, skillSheet, attackSheet;
+        public Texture2D mapFrame;
+        internal VillageMiniMap MiniMap { get; private set; }
 
         const int Count = PlayerInventory.SlotCount;
         const int Basic = Count * 2;
@@ -61,6 +63,7 @@ namespace Beak.World
             player = owner;
             view = cameraView;
             bag = owner.Inventory;
+            MiniMap = VillageMiniMap.Create(controls.transform, mapFrame, hpText.font);
             var stamp = new GameObject("Time", typeof(RectTransform)).AddComponent<Image>();
             var rect = stamp.rectTransform;
             rect.SetParent(status, false);
@@ -99,6 +102,7 @@ namespace Beak.World
 
         void OnDisable()
         {
+            if (MiniMap) MiniMap.Hide();
             CancelInput();
             incomingHit?.Hide();
             outgoingHit?.Hide();

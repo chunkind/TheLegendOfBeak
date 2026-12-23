@@ -7649,6 +7649,7 @@ MonoBehaviour:
   picker: {fileID: 7099680294370206261}
   itemSheet: {fileID: 2800000, guid: f655a45de3329da45a628decf7bf271f, type: 3}
   skillSheet: {fileID: 2800000, guid: 75052a7b2a7a98a438e0cf9c02351361, type: 3}
+  mapFrame: {fileID: 2800000, guid: 91a889d53b3bcf94eba27ce58d0ed024, type: 3}
   attackSheet: {fileID: 2800000, guid: ccdcda264db17e04fa9632f68ebcfaf1, type: 3}
 --- !u!1 &7198852506951437469
 GameObject:

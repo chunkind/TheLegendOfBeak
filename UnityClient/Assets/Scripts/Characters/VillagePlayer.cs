@@ -190,7 +190,19 @@ namespace Beak.World
             bool editing = quickSlots && quickSlots.Editing;
             // 소지품과 대화 중 한 창만 입력을 받는다. 닫는 프레임도 해당 창에서 끝낸다.
             bool interacting = false;
-            if (!crossing && !editing && dialogue)
+            var mini = quickSlots ? quickSlots.MiniMap : null;
+            bool alreadyReading = mini && mini.Expanded;
+            bool reading = mini && !crossing && !editing && dialogue && mini.Poll();
+            if (reading)
+            {
+                if (!alreadyReading)
+                {
+                    dialogue.Clear();
+                    quickSlots.CancelInput();
+                }
+                interacting = true;
+            }
+            else if (!crossing && !editing && dialogue)
             {
                 bool usingInventory = !dialogue.Busy && inventoryWindow && inventoryWindow.Poll();
                 interacting = usingInventory || dialogue.Interact(this, residents, quickSlots);
@@ -273,6 +285,11 @@ namespace Beak.World
                 nearbyBuilding = nearby ? nearby.destinationMap : 0;
             }
             if (inventoryWindow) inventoryWindow.ShowButtons(!crossing && !interacting);
+            if (mini)
+            {
+                if (!crossing && (!interacting || mini.Expanded)) mini.Show(this, residents, forest, dialogue.Content);
+                else mini.Hide();
+            }
             // 수첩과 슬롯 편집 중에는 화면 뒤에서 닭이 공격하지 않게 한다.
             if (forest && !crossing && !interacting)
                 forest.Tick(this, position, Mathf.Min(Time.deltaTime, .1f));
