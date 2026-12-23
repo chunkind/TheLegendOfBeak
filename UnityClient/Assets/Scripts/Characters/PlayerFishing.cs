@@ -4,6 +4,7 @@ namespace Beak.World
 {
     internal static class Fishing
     {
+        internal static readonly Vector2Int Counter = new(38, 61);
         public const int RodPrice = 300, Bundle = 5;
         public const int StormEel = 5, StormEelPercent = 3;
         public const float BiteSeconds = 2;

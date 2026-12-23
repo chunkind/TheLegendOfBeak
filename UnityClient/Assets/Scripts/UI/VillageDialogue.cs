@@ -267,7 +267,7 @@ namespace Beak.World
             var nearest = FindTarget(player, residents);
             if (nearest && !view.Viewport.Contains(ToScreen(nearest.transform.position))) nearest = null;
             var cell = player.CurrentCell;
-            bool tackle = player.map.mapId == VillageMap.NeutiVillage && cell.y == 62 && Mathf.Abs(cell.x - 38) <= 2;
+            bool tackle = player.map.mapId == VillageMap.NeutiVillage && cell.y == Fishing.Counter.y + 1 && Mathf.Abs(cell.x - Fishing.Counter.x) <= 2;
             Vector2Int spot = cell;
             if (tackle || (!nearest && player.map.FishingSpot(cell, player.LookCell, player.Frozen, out spot)))
             {

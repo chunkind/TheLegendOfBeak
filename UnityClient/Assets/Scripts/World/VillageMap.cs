@@ -64,10 +64,12 @@ namespace Beak.World
             return true;
         }
 
+        internal bool IsWater(Vector2Int cell) =>
+            (uint)cell.x < size.x && (uint)cell.y < size.y && LoadWater() && water[cell.y * size.x + cell.x];
+
         // 주민 경로와 원본 충돌 타일은 유지하고 플레이어의 발 판정에만 얼음을 허용한다.
         internal bool BlocksFoot(Vector2Int cell, bool winter) =>
-            IsBlocked(cell) && !(winter && (uint)cell.x < size.x && (uint)cell.y < size.y &&
-                LoadWater() && water[cell.y * size.x + cell.x]);
+            IsBlocked(cell) && !(winter && IsWater(cell));
 
         // 돌과 둑이 섞인 가장자리까지 수면 효과를 그리되 물색은 셰이더에서 판별한다. 보행 허용 범위는 확장하지 않는다.
         internal Texture2D CreateWaterMask()

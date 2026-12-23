@@ -15,6 +15,7 @@ namespace Beak.World
         public const float RespawnSeconds = 10f;
         ForestPaths paths;
         ForestChicken[] flock;
+        internal System.ReadOnlySpan<ForestChicken> Chickens => flock;
         SpriteRenderer playerHit;
         float hitTime;
         internal bool Safe(Vector2 position) => paths.Safe(VillageMap.Cell(position));
