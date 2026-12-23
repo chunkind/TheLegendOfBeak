@@ -25,6 +25,11 @@ struct UnityBridge
 	uint64 resultUntil = 0;
 	uint8 phase = 0, species = 0, cm = 0;
 	uint32 xp = 0, lastAttack = 0;
+	// 표시용 체력은 Unity 개인 저장본에서 받는다. 서버 전투 판정에는 사용하지 않는다.
+	bool playerEffects = false, healing = false;
+	uint32 displayHp = 0, displayMaxHp = 0;
+	uint8 effect = 0;
+	uint64 effectUntil = 0;
 	uint64 nextStrike = 0, punch = 0, shot = 0, lastSeen = 0;
 
 	void Enter(GameSessionRef session, BYTE* packet, int32 len);

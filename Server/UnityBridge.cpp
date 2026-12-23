@@ -47,13 +47,14 @@ void UnityBridge::Enter(GameSessionRef session, BYTE* packet, int32 len)
 	memcpy(&version, packet + 4, 4);
 	memcpy(&pose, packet + 8, 15);
 	memcpy(&xp, packet + 23, 4);
-	if ((version < 1 || version > 3) || !Valid(pose) || xp > 10000000)
+	if ((version < 1 || version > 4) || !Valid(pose) || xp > 10000000)
 	{
 		session->Disconnect(L"Invalid Unity character");
 		return;
 	}
 	angling = version >= 2;
 	sharedWorld = version >= 3;
+	playerEffects = version >= 4;
 	active = true;
 	lastSeen = GetTickCount64();
 	Protocol::C_EnterGame request;
@@ -80,7 +81,7 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 	if (!player || !room || !session->IsConnected()) return;
 	const auto now = GetTickCount64();
 	const auto id = reinterpret_cast<PacketHeader*>(packet)->id;
-	if (id == Move && len == 20)
+	if (id == Move && len == (playerEffects ? 28 : 20))
 	{
 		UnityPose next;
 		memcpy(&next, packet + 4, sizeof(next));
@@ -100,6 +101,7 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 					abs(cell.x - portal.destX) <= 2 && abs(cell.y - portal.destY) <= 2)
 					{ linked = true; break; }
 			if (!linked && !(next.map == VillageMap::HeroHomeId && !fighting)) return;
+			effectUntil = 0;
 			room->LeaveRoom(session);
 			destination->AttachPlayer(session, player, cell);
 		}
@@ -116,6 +118,18 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 		for (const auto& zone : destination->_map.safeZones)
 			if (zone.Contains(cell.x, cell.y)) fighting = false;
 		dodging = (packet[19] & 2) != 0;
+		if (playerEffects)
+		{
+			uint32 hp, maxHp;
+			memcpy(&hp, packet + 20, 4);
+			memcpy(&maxHp, packet + 24, 4);
+			if (hp <= maxHp && maxHp > 0 && maxHp <= 1000050)
+			{
+				displayHp = hp;
+				displayMaxHp = maxHp;
+			}
+			healing = (packet[19] & 4) != 0;
+		}
 		return;
 	}
 	const auto playerId = player->info.objectid();
@@ -167,6 +181,10 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 	if (skill == Skills::Shot) shot = now + 2900;
 	player->SetDir(Dir(packet[10]));
 	const int range = skill == Skills::Basic ? (player->info.weapon() == Protocol::GEAR_BOW ? 5 : 1) : Skills::Range(skill);
+	// 공격 번호는 승인 후 한 번만 바뀐다. 방향은 다음 이동 패킷에 덮이지 않게 발사 시점에 고정한다.
+	const bool bow = player->info.weapon() == Protocol::GEAR_BOW;
+	effect = uint8((packet[10] << 2) | (skill == Skills::Shot ? 2 : skill == Skills::Punch ? 3 : bow ? 1 : 0));
+	effectUntil = now + 320;
 	room->AttackInFront(*player, range, Skills::Power(skill, rank));
 }
 
@@ -267,6 +285,15 @@ void UnityBridge::Publish(GameWorld& world, PlayerRef owner)
 			out.Put(left);
 			out.Put(uint8(status == Protocol::FISH_CAUGHT ? sender.species : 0));
 			out.Put(uint8(status == Protocol::FISH_CAUGHT ? sender.cm : 0));
+			if (session->unity.playerEffects)
+			{
+				out.Put(uint64(member->info.objectid()));
+				out.Put(sender.displayHp);
+				out.Put(sender.displayMaxHp);
+				out.Put(uint8((sender.dodging ? 2 : 0) | (sender.healing ? 4 : 0)));
+				out.Put(sender.lastAttack);
+				out.Put(uint8(now < sender.effectUntil ? sender.effect : 0));
+			}
 		}
 		out.Put(uint8(room->_monsters.size()));
 		for (const auto& item : room->_monsters)
