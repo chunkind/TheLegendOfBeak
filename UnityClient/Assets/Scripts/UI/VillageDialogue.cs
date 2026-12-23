@@ -432,11 +432,20 @@ namespace Beak.World
         readonly Text[] catches = new Text[FriendSession.Capacity];
         readonly int[] displayedCatch = new int[FriendSession.Capacity];
 
-        void ShowAnglers(VillagePlayer owner)
+        readonly FriendBadge[] friendBadges = new FriendBadge[FriendSession.Capacity];
+
+        void ShowFriends(VillagePlayer owner)
         {
             var session = owner ? owner.Friends : null;
             for (int i = 0; i < guestLines.Length; ++i)
             {
+                var guest = owner ? owner.Guest(i) : null;
+                if (guest != null && guest.Visible)
+                {
+                    friendBadges[i] ??= new FriendBadge(safeArea, line.font);
+                    friendBadges[i].Draw(ToScreen(guest.Feet), guest, session.Poses[i]);
+                }
+                else friendBadges[i]?.Hide();
                 var state = session?.Lines[i] ?? default;
                 bool sameMap = session != null && session.Online && i != session.Slot &&
                     session.Poses[i].map == owner.map.mapId;
@@ -486,13 +495,13 @@ namespace Beak.World
                     displayedCatch[i] = key;
                 }
                 result.gameObject.SetActive(true);
-                result.rectTransform.position = feet + Vector2.up * (62 * scale);
+                result.rectTransform.position = feet + Vector2.up * (86 * scale);
             }
         }
 
         void LateUpdate()
         {
-            ShowAnglers(view && view.map ? view.map.LocalPlayer : null);
+            ShowFriends(view && view.map ? view.map.LocalPlayer : null);
             if (FishingNow && view && view.map.LocalPlayer)
                 fishing.DrawLine(ToScreen(view.map.LocalPlayer.transform.position));
             if (!target || !view || !view.map.LocalPlayer) return;
