@@ -159,7 +159,7 @@ namespace Beak.World
 
         void Play(Cue cue)
         {
-            if (sounds != null && (int)cue < sounds.Length && sounds[(int)cue])
+            if (VillageInventory.EffectsEnabled && sounds != null && (int)cue < sounds.Length && sounds[(int)cue])
                 audio.PlayOneShot(sounds[(int)cue]);
         }
 

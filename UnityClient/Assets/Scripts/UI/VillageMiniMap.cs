@@ -25,6 +25,7 @@ namespace Beak.World
         double nextRefresh;
         Vector2Int lastCell;
         public bool Expanded { get; private set; }
+        internal bool Visible { get; set; } = true;
 
         internal static VillageMiniMap Create(Transform parent, Texture2D border, Font font)
         {
@@ -95,6 +96,7 @@ namespace Beak.World
 
         internal void Show(VillagePlayer player, VillageResident[] residents, ForestCombat combat, Rect content)
         {
+            if (!Visible) { Hide(); return; }
             hero = player;
             people = residents;
             forest = combat;

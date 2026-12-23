@@ -4,7 +4,7 @@ using UnityEngine.UI;
 
 namespace Beak.World
 {
-    public sealed class VillageInventory : MonoBehaviour
+    public sealed partial class VillageInventory : MonoBehaviour
     {
         [System.Serializable]
         public class Cell
@@ -79,6 +79,7 @@ namespace Beak.World
                 buttons[i].anchoredPosition = new Vector2((i - 2) * 66, 0);
             OnRectTransformDimensionsChange();
             modal.SetActive(false);
+            BuildMenu();
             skillBook.Initialize(bag, slots);
             shadow.sprite = owner.shadow.sprite;
             for (int i = 0; i < catalogue.Length; i++)
@@ -89,6 +90,7 @@ namespace Beak.World
 
         public void ShowButtons(bool visible)
         {
+            if (menuButton && menuButton.gameObject.activeSelf != visible) menuButton.gameObject.SetActive(visible);
             if (shortcuts.activeSelf != visible) shortcuts.SetActive(visible);
         }
 
@@ -130,6 +132,7 @@ namespace Beak.World
 
         public void Close()
         {
+            if (menuPanel && menuPanel.gameObject.activeSelf) CloseMenu();
             if (!modal.activeSelf) return;
             modal.SetActive(false);
             slots.status.gameObject.SetActive(true);
@@ -172,6 +175,7 @@ namespace Beak.World
                 KeyDown(Key.E) ? Page.Equipment : null;
             if (!modal.activeSelf)
             {
+                if (PollMenu(KeyDown(Key.Escape), pressed, point)) return true;
                 if (KeyDown(Key.B) || Hit(journalButton))
                 {
                     dialogue.OpenJournal(player, slots);
