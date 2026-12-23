@@ -193,6 +193,9 @@ namespace Beak.World.Editor
                     EditorGUILayout.LabelField("날씨", EditorStyles.miniBoldLabel);
                     camera.previewWeather = (Weather)GUILayout.Toolbar((int)camera.previewWeather, Weathers, GUILayout.Height(22));
                 }
+                if (player.DebugOnline && GUILayout.Button("로컬 서버에 시각 · 날씨 적용"))
+                    result = player.DebugServer(Mathf.Clamp(camera.previewTime ? Mathf.RoundToInt(camera.previewHour*60) : minute, 0, 1439),
+                        camera.previewWeather, false) ? "월드에 변경을 요청했어요." : "로컬 서버 방장만 변경할 수 있어요.";
                 if (GUILayout.Button("디버그 설정 초기화", GUILayout.Height(27)))
                 {
                     player.DebugCollision(false);
@@ -200,6 +203,7 @@ namespace Beak.World.Editor
                     player.Inventory.DebugInvincible = false;
                     camera.previewSeason = camera.previewTime = false;
                     camera.previewWeather = Weather.Auto;
+                    if (player.DebugOnline) player.DebugServer(0, Weather.Auto, true);
                     result = null;
                     UseCurrent();
                 }

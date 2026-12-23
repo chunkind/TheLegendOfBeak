@@ -63,7 +63,7 @@ void GameSession::OnRecvPacket(BYTE* buffer, int32 len)
 		unity.Enter(GetSessionRef(), buffer, len);
 		return;
 	}
-	if (unity.active && header->id != C_World)
+	if (unity.active && header->id != C_World && header->id != C_DebugWorld)
 	{
 		unity.Receive(GetSessionRef(), buffer, len);
 		return;
