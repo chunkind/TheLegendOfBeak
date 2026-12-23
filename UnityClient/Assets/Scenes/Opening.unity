@@ -242,6 +242,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Beak.World.OpeningMenu
   town: {fileID: 2800000, guid: b895a6e15b21bb8459b8eea478379acf, type: 3}
   intro: {fileID: 32900000, guid: 56a924d3476c77f44938000127bcc02f, type: 3}
+  album: {fileID: 2800000, guid: 8a4a251f38f172e4fb5c92806d2bf7ec, type: 3}
+  hariIdle: {fileID: 2800000, guid: 4471f143784f3734394815f2b6b08c97, type: 3}
+  hariGear: {fileID: 2800000, guid: 7e91fecb0d761394dba3a7eefd8e66c8, type: 3}
+  hariClothes: {fileID: 2800000, guid: bfc4f33c7ec0d1e408b062601df5f5f2, type: 3}
+  woodi:
+    idle: {fileID: 2800000, guid: 1f11d9271be8fb44d9d310ff87cc832f, type: 3}
+    walk: {fileID: 2800000, guid: 0d8c9a48f40f91041af7af7307d85d72, type: 3}
+    punch: {fileID: 2800000, guid: 1ee0f0f189a02b14bb2a6138545e0bcd, type: 3}
+    bow: {fileID: 2800000, guid: e15b798dd3e80f146be7d7a7af3873aa, type: 3}
+    gear: {fileID: 2800000, guid: 9390bb55782c16840b730ec0d73c88f5, type: 3}
+    clothes: {fileID: 2800000, guid: 859a50bc497f2554fad1ee3f1966c6b6, type: 3}
+    icons: {fileID: 2800000, guid: 1994c4faf710a7c40b95be135de39025, type: 3}
   font: {fileID: 12800000, guid: a41d596f67a74340972214a4e9858cc7, type: 3}
 --- !u!4 &1570222972
 Transform:

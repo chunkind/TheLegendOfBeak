@@ -9,6 +9,7 @@ namespace Beak.World
     public sealed class PlayerOutfit
     {
         public Texture2D gearSheet, clothesSheet;
+        [System.NonSerialized] internal Texture2D woodiIcons;
         public const int Walk = 5, Punch = 13, Bow = 20;
         const int Columns = 27, Size = 64;
         readonly Dictionary<int, Sprite> cache = new();
@@ -49,7 +50,7 @@ namespace Beak.World
             int id = ((int)item * 4 + facing) * Columns + column;
             if (cache.TryGetValue(id, out var frame)) return frame;
 
-            int block = GearInfo.IndexOf(item);
+            int block = GearInfo.IndexOf(item, woodiIcons);
             if (block < 0) return null;
             bool clothes = block >= GearInfo.ClothesStart;
             var sheet = clothes ? clothesSheet : gearSheet;

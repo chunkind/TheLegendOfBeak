@@ -23,6 +23,7 @@ namespace Beak.World
         readonly RawImage[] stars = new RawImage[6];
         readonly RectTransform[] choices = new RectTransform[3];
         readonly Text status, left, right, balance, advance;
+        readonly string hero;
         PlayerInventory bag;
         Phase phase;
         int mine, cpu, wins, losses;
@@ -38,8 +39,9 @@ namespace Beak.World
                 cell.y == 10 && cell.x is 3 or 5 or 13 or 15);
         }
 
-        public ArcadeRps(RectTransform parent, Font type, Texture2D atlas, AudioClip[] clips)
+        public ArcadeRps(RectTransform parent, Font type, Texture2D atlas, AudioClip[] clips, string hero)
         {
+            this.hero = hero;
             font = type;
             sheet = atlas;
             sounds = clips;
@@ -50,7 +52,7 @@ namespace Beak.World
             audio = root.gameObject.AddComponent<AudioSource>();
             audio.playOnAwake = false;
             Pic("Cabinet", 0, 0, 0, 0, 448, 448);
-            Label("하리", 67, 114, 66, 18, Cream);
+            Label(hero, 67, 114, 66, 18, Cream);
             Label("3선승제", 224, 114, 106, 16, Gold);
             Label("오락기", 378, 114, 70, 18, Cream);
             for (int i = 0; i < 3; i++)
@@ -237,7 +239,7 @@ namespace Beak.World
                 return;
             }
             phase = Phase.Result;
-            status.text = $"하리 승리!  +{PlayerInventory.ArcadePrize}원";
+            status.text = $"{hero} 승리!  +{PlayerInventory.ArcadePrize}원";
             advance.text = "다시 도전";
             Score();
         }

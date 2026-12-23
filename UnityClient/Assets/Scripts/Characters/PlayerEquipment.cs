@@ -29,6 +29,21 @@ namespace Beak.World
             new(Gear.QuiltedPants, GearSlot.Bottom, "누빔 바지", 3)
         };
 
+        // PC판 우디의 착용 시트와 아이콘은 하리와 열 순서가 다르다. 저장 번호와 방어력은 공유한다.
+        static readonly GearInfo[] Woodi =
+        {
+            Catalogue[0], Catalogue[1], Catalogue[2], Catalogue[3],
+            Rename(Gear.Parka, "청춘 야구점퍼"), Rename(Gear.Windbreaker, "빨간 체크 셔츠"),
+            Rename(Gear.Sweatshirt, "초록 체육복"), Rename(Gear.Jeans, "롤업 청바지"),
+            Rename(Gear.QuiltedPants, "카고 바지"), Rename(Gear.TrackPants, "줄무늬 운동바지")
+        };
+
+        static GearInfo Rename(Gear item, string name)
+        {
+            var info = For(item);
+            return new GearInfo(item, info.Slot, name, info.Bonus);
+        }
+
         public readonly Gear Item;
         public readonly GearSlot Slot;
         public readonly string Name;
@@ -43,19 +58,19 @@ namespace Beak.World
         }
 
         public static int Count => Catalogue.Length;
-        public static GearInfo At(int index) => Catalogue[index];
+        public static GearInfo At(int index, bool woodi = false) => (woodi ? Woodi : Catalogue)[index];
 
-        public static int IndexOf(Gear item)
+        public static int IndexOf(Gear item, bool woodi = false)
         {
             for (int i = 0; i < Catalogue.Length; i++)
-                if (Catalogue[i].Item == item) return i;
+                if (At(i, woodi).Item == item) return i;
             return -1;
         }
 
-        public static GearInfo For(Gear item)
+        public static GearInfo For(Gear item, bool woodi = false)
         {
-            int index = IndexOf(item);
-            return index >= 0 ? Catalogue[index] : default;
+            int index = IndexOf(item, woodi);
+            return index >= 0 ? At(index, woodi) : default;
         }
     }
 

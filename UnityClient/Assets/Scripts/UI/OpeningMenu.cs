@@ -84,7 +84,7 @@ namespace Beak.World
             movie.enabled = false;
             skip = Box(canvas.transform, "안내");
             Label(skip, "화면을 누르면 건너뜁니다", 14, Paper);
-
+            BuildAlbum();
             Layout();
             PlayIntro();
         }
@@ -102,7 +102,7 @@ namespace Beak.World
             // 원본 가운데 432픽셀에 제목이 모두 들어온다. 긴 화면에서는 하단 여백을 메뉴에 배분한다.
             float art = Mathf.Min(600, h - 160);
             float bottom = safe.yMin / scale;
-
+            Place(selection, center.x, center.y, safe.width / scale, h);
             Place(menu, center.x, center.y, safe.width / scale, h);
             Place(picture, 0, (h - art) / 2, art * town.width / town.height, art);
             Place(dock, 0, -(art + bottom) / 2, w + 2 * Mathf.Abs(center.x), h - art + bottom);
@@ -190,11 +190,15 @@ namespace Beak.World
                 }
                 return;
             }
+            if (selection.gameObject.activeSelf)
+            {
+                Choose(tap, point, confirm, cancel);
+                return;
+            }
             if (confirm || tap && RectTransformUtility.RectangleContainsScreenPoint(start, point))
             {
-                loading = true;
-                start.GetComponentInChildren<Text>().text = "불러오는 중…";
-                UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("CliffVillage");
+                selection.gameObject.SetActive(true);
+                RefreshChoice();
             }
             else if (tap && RectTransformUtility.RectangleContainsScreenPoint(replay, point)) PlayIntro();
         }

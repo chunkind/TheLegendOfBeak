@@ -62,6 +62,12 @@ namespace Beak.World
         void Awake()
         {
             if (!map) { enabled = false; return; }
+            if (WoodiAppearance.Pending != null)
+            {
+                WoodiAppearance.Pending.Apply(this);
+                WoodiAppearance.Pending = null;
+                inventoryId = "Woodi";
+            }
             Inventory = new PlayerInventory(inventoryId, startingWeapon);
             VillageClock.Offset = Inventory.SleepOffset;
             bed = map.GetComponentInChildren<VillageBed>(true);
@@ -113,6 +119,7 @@ namespace Beak.World
 
         void OnDestroy()
         {
+            if (outfit.woodiIcons) WoodiAppearance.Release(this);
             attack.Dispose();
             outfit.Dispose();
             if (dialogue) Destroy(dialogue.gameObject);

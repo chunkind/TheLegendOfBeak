@@ -100,7 +100,7 @@ namespace Beak.World
         internal long SleepOffset => record.sleepOffsetMs;
         internal long SummerStart => record.summerStart;
 
-        public PlayerInventory(string characterId, PlayerWeapon startingWeapon = PlayerWeapon.Unarmed)
+        public PlayerInventory(string characterId, PlayerWeapon startingWeapon = PlayerWeapon.Unarmed, bool preview = false)
         {
             key = "Beak.Inventory." + characterId;
             try
@@ -212,7 +212,7 @@ namespace Beak.World
                 {
                     record.summerStart = (DateTimeOffset.UtcNow.ToUnixTimeMilliseconds() + record.sleepOffsetMs)
                         / (VillageClock.DaySeconds * 1000);
-                    Save(record);
+                    if (!preview) Save(record);
                 }
             }
             catch (ArgumentException)

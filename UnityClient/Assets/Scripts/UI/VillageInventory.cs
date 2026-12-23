@@ -55,9 +55,12 @@ namespace Beak.World
         bool waiting;
         RectTransform journalButton;
 
+        bool Woodi => player.outfit.woodiIcons;
+
         public void Initialize(VillagePlayer owner, VillageDialogue talk, VillageQuickSlots quickSlots)
         {
             player = owner;
+            if (Woodi) clothingIcons = player.outfit.woodiIcons;
             dialogue = talk;
             slots = quickSlots;
             bag = owner.Inventory;
@@ -79,7 +82,7 @@ namespace Beak.World
             skillBook.Initialize(bag, slots);
             shadow.sprite = owner.shadow.sprite;
             for (int i = 0; i < catalogue.Length; i++)
-                ShowGear(catalogue[i].icon, GearInfo.At(i).Item);
+                ShowGear(catalogue[i].icon, GearInfo.At(i, Woodi).Item);
             for (int i = 0; i < potions.Length; i++)
                 slots.ShowIcon(potions[i].icon, (Potion)(i + 1));
         }
@@ -264,10 +267,10 @@ namespace Beak.World
 
         void SelectSlot(GearSlot slot)
         {
-            selected = GearInfo.IndexOf(bag.Equipment.Worn(slot));
+            selected = GearInfo.IndexOf(bag.Equipment.Worn(slot), Woodi);
             if (selected < 0)
                 for (int i = 0; i < catalogue.Length; i++)
-                    if (GearInfo.At(i).Slot == slot) { selected = i; break; }
+                    if (GearInfo.At(i, Woodi).Slot == slot) { selected = i; break; }
             Switch(Page.Equipment);
         }
 
@@ -291,7 +294,7 @@ namespace Beak.World
                 return;
             }
             if (selected < 0) return;
-            var choice = GearInfo.At(selected);
+            var choice = GearInfo.At(selected, Woodi);
             bool remove = bag.Equipment.Worn(choice.Slot) == choice.Item;
             bool ok = bag.TryToggleGear(choice.Item);
             if (ok && remove) selected = -1;
@@ -317,7 +320,7 @@ namespace Beak.World
 
         void ShowGear(RawImage icon, Gear item)
         {
-            int i = GearInfo.IndexOf(item);
+            int i = GearInfo.IndexOf(item, Woodi);
             icon.enabled = i >= 0;
             if (i < 0) return;
             bool clothes = i >= GearInfo.ClothesStart;
@@ -348,7 +351,7 @@ namespace Beak.World
             bool gearPage = page == Page.Equipment;
             for (int i = 0; i < catalogue.Length; i++)
             {
-                var card = GearInfo.At(i);
+                var card = GearInfo.At(i, Woodi);
                 var slot = catalogue[i];
                 bool equipped = bag.Equipment.Worn(card.Slot) == card.Item;
                 Paint(slot.frame, gearPage && i == selected, equipped);
@@ -428,7 +431,7 @@ namespace Beak.World
                 if (item != Gear.None) count++;
                 var row = rows[i];
                 ShowGear(row.icon, item);
-                row.label.text = !bag.Available ? "—" : item != Gear.None ? GearInfo.For(item).Name : i == 0 ? "맨손" : "기본";
+                row.label.text = !bag.Available ? "—" : item != Gear.None ? GearInfo.For(item, Woodi).Name : i == 0 ? "맨손" : "기본";
                 row.label.color = item == Gear.None ? Umber : Ink;
                 row.mark.SetActive(item == Gear.None);
             }
@@ -441,7 +444,7 @@ namespace Beak.World
             int count = RefreshWorn(worn);
             equippedCount.text = $"착용   {count} / {worn.Length}";
             bool chosen = selected >= 0;
-            var card = chosen ? GearInfo.At(selected) : default;
+            var card = chosen ? GearInfo.At(selected, Woodi) : default;
             var old = current.Worn(card.Slot);
             bool remove = chosen && old == card.Item;
             var after = chosen ? current.Toggle(card) : current;
@@ -456,13 +459,13 @@ namespace Beak.World
             detail.text = chosen ? $"{part}   ·   {(card.Slot == GearSlot.Weapon ? "공격력" : "방어력")} +{card.Bonus}" : "장비를 골라 보세요.";
             string verb = remove ? "해제" : old != Gear.None ? "교체" : "장착";
             Button(chosen && bag.Available, verb, chosen ? part : "—");
-            if (!chosen) note.text = "사진 양옆을 누르면 하리가 돌아봐요.";
+            if (!chosen) note.text = "사진 양옆을 누르면 돌아봐요.";
             else if (remove) note.text = card.Slot == GearSlot.Weapon
                 ? $"착용 중   ·   해제 시 공격력 {bag.Attack} → {bag.AttackWith(after)}"
                 : $"착용 중   ·   해제 시 방어력 {current.Defence} → {after.Defence}";
             else if (card.Item == Gear.Bow) note.text = "활을 들면 기본 공격이 바뀌고 집중 사격을 써요.";
             else if (card.Item == Gear.Gloves) note.text = "주먹으로 공격하고 강펀치를 쓸 수 있어요.";
-            else note.text = old == Gear.None ? "상의와 하의는 따로 입을 수 있어요." : $"현재 착용 중   ·   {GearInfo.For(old).Name}";
+            else note.text = old == Gear.None ? "상의와 하의는 따로 입을 수 있어요." : $"현재 착용 중   ·   {GearInfo.For(old, Woodi).Name}";
         }
 
         void Button(bool enabled, string label, string hint)

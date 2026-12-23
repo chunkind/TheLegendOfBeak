@@ -255,7 +255,7 @@ namespace Beak.World
                 if (joystick) joystick.BlockInput(true);
                 if (slots) slots.CancelInput();
                 prompt.gameObject.SetActive(false);
-                arcade ??= new ArcadeRps(safeArea, line.font, arcadeSheet, arcadeSounds);
+                arcade ??= new ArcadeRps(safeArea, line.font, arcadeSheet, arcadeSounds, player.characterName);
                 arcade.Open(player.Inventory, content);
                 return true;
             }
