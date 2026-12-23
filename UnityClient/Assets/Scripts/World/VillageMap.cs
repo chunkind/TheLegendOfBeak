@@ -25,7 +25,7 @@ namespace Beak.World
         ResidentRoutes routes;
         internal ResidentRoutes Routes => routes ??= new ResidentRoutes(this);
         VillageCamera clock;
-        VillageCamera Clock
+        internal VillageCamera Clock
         {
             get
             {

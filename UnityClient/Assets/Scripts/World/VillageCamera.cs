@@ -27,6 +27,9 @@ namespace Beak.World
 
         internal Texture2D RainUmbrellas => Climate.weather is Weather.Rain or Weather.Storm ? lighting.Umbrellas : null;
 
+        internal Sprite ResidentOutfit(Sprite original, int column, int pose) =>
+            lighting.Outfit(original, column, pose, Climate.season);
+
         internal void SetCalendar(long day, string character)
         {
             summerStart = day;

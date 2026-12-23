@@ -28,11 +28,22 @@ namespace Beak.World
             changed = true;
         }
 
+        static int SeasonBank(Season season) =>
+            season switch { Season.Spring => 0, Season.Autumn => 1, Season.Winter => 2, _ => -1 };
+
+        // 여름은 원본을 쓰며, 나머지 계절은 한 주민당 네 방향과 세 걸음으로 구성된다.
+        internal Sprite Outfit(Sprite original, int column, int pose, Season season)
+        {
+            int bank = SeasonBank(season);
+            return bank < 0 ? original : SliceVariant(original, "town_outfits", season,
+                column * 32, (bank * 12 + pose) * 64);
+        }
+
         void ChangeSeason(Season season)
         {
             lastSeason = season;
             changed = false;
-            int bank = season switch { Season.Spring => 0, Season.Autumn => 1, Season.Winter => 2, _ => -1 };
+            int bank = SeasonBank(season);
             ground.SetFloat("_Bank", bank);
             windows["hill_rooftop_base_a"].SetFloat("_Bank", bank);
             foreach (var (renderer, original, kind, seed, town) in scenery)
@@ -78,8 +89,14 @@ namespace Beak.World
             }
             else if (!winter) return src;
 
+            return SliceVariant(src, kind, season, x, y);
+        }
+
+        Sprite SliceVariant(Sprite src, string kind, Season season, int x, int y)
+        {
             var key = (src, season, y * 2048 + x);
             if (variants.TryGetValue(key, out var cached)) return cached;
+            var rect = src.rect;
             var sheet = sheets[kind];
             var region = new Rect(x, sheet.height - y - rect.height, rect.width, rect.height);
             if (region.y < 0 || region.xMax > sheet.width) return src;
