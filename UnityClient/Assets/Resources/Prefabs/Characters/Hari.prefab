@@ -178,6 +178,14 @@ MonoBehaviour:
     - {fileID: -4346244404228752641, guid: 7ee664f6a704a734cbd7a29c900498e0, type: 3}
     - {fileID: -6662812116773042688, guid: 7ee664f6a704a734cbd7a29c900498e0, type: 3}
     - {fileID: -2292719611878453243, guid: 7ee664f6a704a734cbd7a29c900498e0, type: 3}
+  friendWoodi:
+    idle: {fileID: 2800000, guid: 1f11d9271be8fb44d9d310ff87cc832f, type: 3}
+    walk: {fileID: 2800000, guid: 0d8c9a48f40f91041af7af7307d85d72, type: 3}
+    punch: {fileID: 2800000, guid: 1ee0f0f189a02b14bb2a6138545e0bcd, type: 3}
+    bow: {fileID: 2800000, guid: e15b798dd3e80f146be7d7a7af3873aa, type: 3}
+    gear: {fileID: 2800000, guid: 9390bb55782c16840b730ec0d73c88f5, type: 3}
+    clothes: {fileID: 2800000, guid: 859a50bc497f2554fad1ee3f1966c6b6, type: 3}
+    icons: {fileID: 2800000, guid: 1994c4faf710a7c40b95be135de39025, type: 3}
   inventoryId: Hari
   shadow: {fileID: 7241251387769923359}
   idle:

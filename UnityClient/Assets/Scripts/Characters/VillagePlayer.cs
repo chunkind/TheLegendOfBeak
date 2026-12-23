@@ -17,6 +17,7 @@ namespace Beak.World
         [SerializeField] PlayerWeapon startingWeapon;
         public PlayerAttack attack = new();
         public bool Attacking => attack.Playing;
+        [HideInInspector] public WoodiAppearance friendWoodi;
         public string characterName = "하리";
         [SerializeField] string inventoryId = "Hari";
         public PlayerInventory Inventory { get; private set; }
