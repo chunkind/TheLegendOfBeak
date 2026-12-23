@@ -63,6 +63,17 @@ namespace Beak.World
             return rect;
         }
 
+        static bool returning;
+
+        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+        static void ResetReturn() => returning = false;
+
+        internal static void ReturnToTitle()
+        {
+            returning = true;
+            UnityEngine.SceneManagement.SceneManager.LoadSceneAsync("Opening");
+        }
+
         void Awake()
         {
             canvas = Box(transform, "시작 화면").gameObject.AddComponent<Canvas>();
@@ -86,7 +97,13 @@ namespace Beak.World
             Label(skip, "화면을 누르면 건너뜁니다", 14, Paper);
             BuildAlbum();
             Layout();
-            PlayIntro();
+            // 마을에서 돌아오는 경우에도 앨범은 최신 저장 기록으로 다시 구성한다.
+            if (returning)
+            {
+                returning = false;
+                ShowMenu();
+            }
+            else PlayIntro();
         }
 
         void Layout()

@@ -68,9 +68,9 @@ namespace Beak.World
         void OnApplicationFocus(bool focused) { if (!focused) SavePosition(true); }
         void OnApplicationQuit() => SavePosition(true);
 
-        void SavePosition(bool flush)
+        internal bool SavePosition(bool flush)
         {
-            if (!positionReady || !map || !Inventory.Available || Inventory.HP == 0 || reviving) return;
+            if (!positionReady || !map || !Inventory.Available || Inventory.HP == 0 || reviving) return false;
             // 문으로 걸어가는 연출 좌표와 이불 안쪽은 재접속 위치로 쓰지 않는다.
             var point = sleeping && bed ? VillageMap.Center(bed.Bedside()) :
                 crossing && crossing.area == map ? approach : position;
@@ -83,19 +83,20 @@ namespace Beak.World
             var saved = Inventory.LastLocation;
             if (saved.mapId == map.mapId)
             {
-                if (saved.position == point && saved.facing == (int)facing) return;
+                if (saved.position == point && saved.facing == (int)facing) return true;
                 // 이동 중에는 5초마다, 멈추면 0.5초 뒤 저장한다. 맵 변경과 앱 중단은 즉시 기록한다.
-                if (!flush && now - movedAt < .5 && now - savedAt < 5) return;
+                if (!flush && now - movedAt < .5 && now - savedAt < 5) return false;
             }
-            if (!flush && now < retryAfter) return;
+            if (!flush && now < retryAfter) return false;
             if (Inventory.SaveLocation(new PlayerInventory.Location {
                 mapId = map.mapId, position = point, facing = (int)facing }))
-                savedAt = now;
-            else
             {
-                retryAfter = now + 5;
-                Debug.LogWarning("마지막 위치를 저장하지 못했습니다.", this);
+                savedAt = now;
+                return true;
             }
+            retryAfter = now + 5;
+            Debug.LogWarning("마지막 위치를 저장하지 못했습니다.", this);
+            return false;
         }
     }
 }
