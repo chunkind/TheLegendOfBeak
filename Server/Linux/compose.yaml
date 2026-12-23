@@ -1,0 +1,21 @@
+name: beak
+services:
+  server:
+    build:
+      context: ../..
+      dockerfile: Server/Linux/Dockerfile
+    ports:
+      - "${BEAK_BIND:-127.0.0.1}:8989:8989/tcp"
+    volumes:
+      - saves:/saves
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "3"
+volumes:
+  saves:

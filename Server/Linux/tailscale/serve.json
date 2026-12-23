@@ -1,0 +1,5 @@
+{
+  "TCP": {
+    "8989": { "TCPForward": "server:8989" }
+  }
+}
