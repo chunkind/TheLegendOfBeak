@@ -435,9 +435,18 @@ namespace Beak.World
             if (DebugInvincible) return false;
 #endif
             if (!Available || Dodging || amount <= 0 || HP == 0) return false;
+            return ApplyServerDamage(Math.Max(1, amount - Equipment.Defence));
+        }
+
+        internal bool ApplyServerDamage(int amount)
+        {
+#if UNITY_EDITOR
+            if (DebugInvincible) return false;
+#endif
+            if (!Available || amount <= 0 || HP == 0) return false;
             var next = record;
-            // PC판처럼 방어력을 빼고도 유효한 공격은 최소 1의 피해를 준다.
-            next.hp = Math.Max(0, HP - Math.Max(1, amount - Equipment.Defence));
+            // 서버가 방어력과 회피를 판정한 피해량은 두 번 차감하지 않는다.
+            next.hp = Math.Max(0, HP - amount);
             return Save(next);
         }
 

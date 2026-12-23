@@ -8,22 +8,55 @@ namespace Beak.World
         readonly FriendAvatar[] guests = new FriendAvatar[FriendSession.Capacity];
         bool visitingWorld;
         int syncedWorld;
+        bool serverCalendar;
+
+        internal FriendPose CurrentPose() => new()
+        {
+            woodi = outfit.woodiIcons, map = map.mapId, point = position,
+            column = friendPose, facing = (int)facing, gear = Inventory.Equipment
+        };
+
+        void OnServerCombat(int kind, int amount, Vector2 point)
+        {
+            if (kind == 2) RewardKill();
+            if (kind == 1 && forest) ShowHit(point, amount, false);
+            if (kind == 3 && Inventory.ApplyServerDamage(amount) && forest)
+            {
+                forest.FlashDamage();
+                ShowHit(position, amount, true);
+            }
+        }
 
         void TickFriends()
         {
             var session = Friends;
+            if (!session.Online && serverCalendar)
+            {
+                serverCalendar = false;
+                VillageClock.Offset = Inventory.SleepOffset;
+                view.SetCalendar(Inventory.SummerStart, inventoryId);
+                view.RefreshClock();
+            }
             if (!session.Hosting && !session.Searching && !session.Visiting && !visitingWorld)
             {
                 ClearGuests();
                 return;
             }
-            var local = new FriendPose
-            {
-                woodi = outfit.woodiIcons, map = map.mapId, point = position,
-                column = friendPose, facing = (int)facing, gear = friendGear
-            };
+            var local = CurrentPose();
+            if (!session.UseServer) local.gear = friendGear;
+            session.Experience = (Inventory.Level - 1) * PlayerInventory.ExperiencePerLevel + Inventory.LevelExperience;
+            session.Dodging = Inventory.Dodging;
+            if (InTransit || Inventory.HP <= 0) session.Fighting = false;
             int count = session.Count;
             session.Tick(Time.realtimeSinceStartupAsDouble, local, VillageClock.Now, Inventory.SummerStart);
+            if (session.Online && session.Hosting && !serverCalendar && session.WorldSequence > 0)
+            {
+                serverCalendar = true;
+                VillageClock.Offset = session.WorldTime - System.DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
+                view.SetCalendar(session.Summer, inventoryId);
+                view.RefreshClock();
+                Frozen = view.Climate.season == Season.Winter;
+            }
             if (session.Hosting && count != session.Count && quickSlots)
                 quickSlots.Notice(session.Count > count ? "친구가 방문했어요." : "친구가 돌아갔어요.");
             if (session.Visiting && !visitingWorld)
@@ -87,6 +120,15 @@ namespace Beak.World
             view.RefreshClock();
             Frozen = view.Climate.season == Season.Winter;
             var center = VillageMap.Cell(host.point);
+            if (Friends.Online && Friends.Poses[Friends.Slot].map == host.map)
+            {
+                var landing = Friends.Poses[Friends.Slot].point;
+                Enter(area, VillageMap.Cell(landing), Vector2.down);
+                if (forest) forest.Sync(Friends, 0);
+                if (!CanStand(position)) FindLanding(CurrentCell);
+                Draw(0);
+                return true;
+            }
             Enter(area, center, Vector2.down);
             // 먼저 도착한 방문객과 출입구를 피하고 방장과 나란히 설 수 있는 칸을 우선한다.
             int best = int.MaxValue;
@@ -137,7 +179,7 @@ namespace Beak.World
         {
             ClearGuests();
             Friends.Dispose();
-            if (visitingWorld) VillageClock.Offset = Inventory.SleepOffset;
+            if (visitingWorld || serverCalendar) VillageClock.Offset = Inventory.SleepOffset;
         }
     }
 }

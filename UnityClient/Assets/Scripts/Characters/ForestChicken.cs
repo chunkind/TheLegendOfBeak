@@ -12,6 +12,9 @@ namespace Beak.World
         static readonly int[] HurtEnds = { 50, 120, 210, 300 };
         static readonly int[] DeathEnds = { 110, 250, 340, 410, 510, 620, 760, 1000 };
 
+        internal ulong NetworkId;
+        int netState = -1;
+        float phase;
         readonly ForestCombat forest;
         readonly SpriteRenderer body, shadow, track, fill, effect;
         int hp, facing;
@@ -85,15 +88,54 @@ namespace Beak.World
             return false;
         }
 
-        public void Tick(ForestPaths paths, VillagePlayer player, Vector2 feet, float dt)
+        // 서버 개체는 수신한 칸 사이만 보간한다. 추적과 피해, 재등장은 서버가 결정한다.
+        internal void Display(FriendSession.Monster bird, float dt)
         {
-            if (!body.gameObject.activeSelf) return;
+            bool spawn = NetworkId != bird.id;
+            if (spawn)
+            {
+                Spawn(bird.cell);
+                NetworkId = bird.id;
+                netState = -1;
+            }
+            if (hp > bird.hp) Hit(hp - bird.hp);
+            if (netState != bird.state) { netState = bird.state; phase = 0; }
+            phase += dt;
+            facing = bird.facing;
+            Target = bird.cell;
+            Position = Vector2.MoveTowards(Position, VillageMap.Center(Target), dt * 1.6f);
+            Cell = VillageMap.Cell(Position);
+            UpdateHit(dt);
+            if (hit > .12f) Draw(forest.hurt, Frame(HurtEnds, .42f - hit));
+            else if (netState == 2) Draw(forest.peck, Frame(PeckEnds, phase));
+            else if (Position != VillageMap.Center(Target)) Draw(forest.move, (int)(phase * 8) % 4);
+            else Draw(forest.idle, Frame(IdleEnds, phase % 2));
+        }
+
+        internal void Disappear(float dt)
+        {
+            if (NetworkId == 0) return;
+            if (Alive) Hit(hp);
+            UpdateHit(dt);
+            float elapsed = (float)(Time.timeAsDouble - ReturnAt + ForestCombat.RespawnSeconds);
+            if (elapsed < 1) Draw(forest.death, Frame(DeathEnds, elapsed));
+            else { NetworkId = 0; body.gameObject.SetActive(false); }
+        }
+
+        void UpdateHit(float dt)
+        {
             if (hit > 0)
             {
                 hit = Mathf.Max(0, hit - dt);
                 effect.enabled = hit > 0;
                 effect.sprite = forest.hit[Mathf.Min(5, (int)((.42f - hit) / .07f))];
             }
+        }
+
+        public void Tick(ForestPaths paths, VillagePlayer player, Vector2 feet, float dt)
+        {
+            if (!body.gameObject.activeSelf) return;
+            UpdateHit(dt);
             if (!Alive)
             {
                 float elapsed = (float)(Time.timeAsDouble - ReturnAt + ForestCombat.RespawnSeconds);

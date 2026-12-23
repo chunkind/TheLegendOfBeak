@@ -72,6 +72,8 @@ namespace Beak.World
                 inventoryId = "Woodi";
             }
             Inventory = new PlayerInventory(inventoryId, startingWeapon);
+            Friends.LoadSettings();
+            Friends.CombatEvent = OnServerCombat;
             VillageClock.Offset = Inventory.SleepOffset;
             bed = map.GetComponentInChildren<VillageBed>(true);
             forest = map.GetComponent<ForestCombat>();
@@ -172,6 +174,7 @@ namespace Beak.World
             // 카메라가 오늘의 계절을 계산한 뒤 복원해야 겨울 호수를 통행 가능한 땅으로 판정한다.
             if (!positionReady) RestorePosition();
             TickFriends();
+            if (forest) forest.Sync(Friends, Mathf.Min(.1f, Time.deltaTime));
             if (wasFrozen && !Frozen && !InTransit && !ClearFootprint(position))
             {
                 if (dialogue) dialogue.Clear();
@@ -295,6 +298,7 @@ namespace Beak.World
                 if (!crossing && (!interacting || mini.Expanded)) mini.Show(this, residents, forest, dialogue.Content);
                 else mini.Hide();
             }
+            Friends.Fighting = forest && !crossing && !interacting && Inventory.HP > 0;
             // 수첩과 슬롯 편집 중에는 화면 뒤에서 닭이 공격하지 않게 한다.
             if (forest && !crossing && !interacting)
                 forest.Tick(this, position, Mathf.Min(Time.deltaTime, .1f));

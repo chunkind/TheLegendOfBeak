@@ -13,7 +13,9 @@ namespace Beak.World
         // 일곱 장 중 네 번째 동작에서 시위가 풀린다.
         const float ReleaseTime = .18f;
         Sprite[] frames;
-        int facing;
+        int facing, rank;
+        Skill move;
+        bool sent, online;
         float duration, distance, traveled;
         double started;
         Vector2 start;
@@ -27,6 +29,10 @@ namespace Beak.World
         {
             Stop();
             Power = owner.Inventory.SkillAttack(skill);
+            move = skill;
+            rank = owner.Inventory.SkillRank(skill);
+            sent = false;
+            online = owner.Friends.Online;
             facing = direction;
             started = Time.timeAsDouble;
             duration = SkillInfo.For(Skill.Basic).Cooldown;
@@ -70,7 +76,12 @@ namespace Beak.World
             if (elapsed < ReleaseTime) return;
             // 주먹은 뻗는 프레임에 한 번, 화살은 직전 위치부터 이번 위치까지 한 번씩만 검사한다.
             float to = frames == bow ? Mathf.Min(distance, (elapsed - ReleaseTime) * 24f) : distance;
-            bool hit = forest && forest.Strike(player, start, Directions[facing], traveled, to, Power);
+            if (online && !sent && forest)
+            {
+                sent = true;
+                player.Friends.Strike(player.CurrentPose(), move, rank, facing);
+            }
+            bool hit = !online && forest && forest.Strike(player, start, Directions[facing], traveled, to, Power);
             if (hit || to >= distance)
             {
                 if (projectile) projectile.enabled = false;

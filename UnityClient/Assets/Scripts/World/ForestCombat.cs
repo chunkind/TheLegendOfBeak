@@ -14,7 +14,9 @@ namespace Beak.World
 
         public const float RespawnSeconds = 10f;
         ForestPaths paths;
-        ForestChicken[] flock;
+        ForestChicken[] flock, solo, shared;
+        GameObject localGroup, sharedGroup;
+        bool[] visible;
         internal System.ReadOnlySpan<ForestChicken> Chickens => flock;
         SpriteRenderer playerHit;
         float hitTime;
@@ -27,7 +29,8 @@ namespace Beak.World
             paths = new ForestPaths(map, safe, noSpawn, entrance);
             var group = new GameObject("Chickens").transform;
             group.SetParent(transform, false);
-            flock = new ForestChicken[count];
+            localGroup = group.gameObject;
+            flock = solo = new ForestChicken[count];
             // 첫 전투는 동쪽 표지판 아래에서 한 마리만 상대할 수 있게 주변을 비운다.
             var trail = new Vector2Int(90, 89);
             if (!paths.Spawns.Contains(trail)) trail = entrance;
@@ -94,7 +97,58 @@ namespace Beak.World
             if (fallback.HasValue) bird.Spawn(fallback.Value);
         }
 
+        internal void Sync(FriendSession session, float dt)
+        {
+            if (!session.Online)
+            {
+                if (flock != solo)
+                {
+                    sharedGroup.SetActive(false);
+                    localGroup.SetActive(true);
+                    flock = solo;
+                }
+                return;
+            }
+            if (!sharedGroup)
+            {
+                sharedGroup = new GameObject("Server Chickens");
+                sharedGroup.transform.SetParent(transform, false);
+                shared = new ForestChicken[count];
+                visible = new bool[count];
+                for (int i = 0; i < count; i++)
+                    shared[i] = new ForestChicken(this, sharedGroup.transform, i);
+            }
+            if (flock != shared)
+            {
+                localGroup.SetActive(false);
+                sharedGroup.SetActive(true);
+                flock = shared;
+            }
+            System.Array.Clear(visible, 0, count);
+            if (session.MonsterMap == VillageMap.Forest)
+                for (int i = 0; i < session.MonsterCount; i++)
+                {
+                    var state = session.Monsters[i];
+                    int slot = -1;
+                    for (int j = 0; j < count; j++)
+                    {
+                        if (shared[j].NetworkId == state.id) { slot = j; break; }
+                        if (shared[j].NetworkId == 0) slot = j;
+                    }
+                    if (slot < 0) continue;
+                    visible[slot] = true;
+                    shared[slot].Display(state, dt);
+                }
+            for (int i = 0; i < count; i++) if (!visible[i]) shared[i].Disappear(dt);
+        }
+
         internal void Tick(VillagePlayer player, Vector2 feet, float dt)
+        {
+            if (flock == solo) Simulate(player, feet, dt);
+            UpdateDamage(feet, dt);
+        }
+
+        void Simulate(VillagePlayer player, Vector2 feet, float dt)
         {
             var cell = VillageMap.Cell(feet);
             paths.Follow(cell);
@@ -104,6 +158,10 @@ namespace Beak.World
                 bird.Tick(paths, player, feet, dt);
                 if (player.Inventory.HP == 0) break;
             }
+        }
+
+        void UpdateDamage(Vector2 feet, float dt)
+        {
             if (hitTime > 0)
             {
                 hitTime = Mathf.Max(0, hitTime - dt);
@@ -117,6 +175,8 @@ namespace Beak.World
             }
         }
 
+        internal void FlashDamage() => hitTime = .42f;
+
         internal void Peck(VillagePlayer player, Vector2 feet)
         {
             int before = player.Inventory.HP;
@@ -129,7 +189,7 @@ namespace Beak.World
         internal bool Strike(VillagePlayer player, Vector2 origin, Vector2 direction,
             float from, float to, int power)
         {
-            if (Safe(origin)) return false;
+            if (flock != solo || player.Friends.Online || Safe(origin)) return false;
             ForestChicken target = null;
             float closest = float.PositiveInfinity;
             foreach (var bird in flock)

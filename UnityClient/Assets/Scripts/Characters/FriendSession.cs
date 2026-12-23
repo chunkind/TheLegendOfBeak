@@ -9,7 +9,7 @@ using UnityEngine;
 namespace Beak.World
 {
     // 방장이 직접 월드를 연다. 검색 패킷에는 초대 코드나 캐릭터 정보를 넣지 않는다.
-    internal sealed class FriendSession : IDisposable
+    internal sealed partial class FriendSession : IDisposable
     {
         const int Port = 39748, Magic = 0x314B424E;
         const int HeaderBytes = 13, PoseBytes = 15;
@@ -39,8 +39,8 @@ namespace Beak.World
         string secret;
 
         internal bool Hosting { get; private set; }
-        internal bool Searching => socket != null && !Hosting && server == null;
-        internal bool Visiting => server != null;
+        internal bool Searching => (socket != null || tcp != null) && !Hosting && !Visiting;
+        internal bool Visiting => server != null || remoteGuest;
         internal string Code => Hosting ? secret : null;
         internal int SecondsLeft => Math.Max(0, (int)Math.Ceiling(expiry - Time.realtimeSinceStartupAsDouble));
         internal string Status { get; private set; }
@@ -75,6 +75,8 @@ namespace Beak.World
         internal bool Host(double now)
         {
             if (Visiting || Searching) return false;
+            if (tcp != null) { SendWorld(1); return tcp != null; }
+            if (UseServer) return Connect(null, now);
             if (!Hosting && !Open(true)) return false;
             Hosting = true;
             challenge = RandomId();
@@ -86,6 +88,7 @@ namespace Beak.World
 
         internal void Lock()
         {
+            if (tcp != null) { SendWorld(2); return; }
             secret = null;
             Status = "새 방문을 닫았어요.";
             if (Count == 1) Stop(Status);
@@ -93,9 +96,10 @@ namespace Beak.World
 
         internal void Join(string code, double now)
         {
-            if (socket != null || code == null || code.Length != 8) return;
+            if (socket != null || tcp != null || code == null || code.Length != 8) return;
             foreach (var digit in code) if (digit < '0' || digit > '9') return;
             if (now < retryAfter) { Status = "잠시 뒤 다시 시도해 주세요."; return; }
+            if (UseServer) { Connect(code, now); return; }
             if (!Open(false)) return;
             secret = code;
             searchId = RandomId();
@@ -161,6 +165,7 @@ namespace Beak.World
 
         internal void Tick(double now, FriendPose local, long clock, long summer)
         {
+            if (tcp != null) { TickServer(now, local); return; }
             if (socket == null) return;
             if (Searching) Poses[0] = local;
             if (Hosting)
@@ -316,7 +321,8 @@ namespace Beak.World
 
         internal void Stop(string message)
         {
-            if (Visiting) { Begin(Kind.Leave, nonce); Send(server); }
+            DisconnectServer();
+            if (server != null) { Begin(Kind.Leave, nonce); Send(server); }
             for (int i = 1; i < Capacity; i++)
             {
                 if (peers[i] != null) { Begin(Kind.End, peers[i].token); Send(peers[i].address); }
