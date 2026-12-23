@@ -77,12 +77,26 @@ namespace Beak.World
 
         internal const string AddressKey = "Beak.Friend.Server";
         internal const string ModeKey = "Beak.Friend.UseServer";
-        internal string Address = "127.0.0.1:8989";
+        const string DefaultAddress = "ddubu.ddns.net:8989";
+        const string MigrationKey = "Beak.Friend.HomeServerV1";
+        internal string Address = DefaultAddress;
         internal bool UseServer = true;
         internal void LoadSettings()
         {
-            Address = PlayerPrefs.GetString(AddressKey, Address);
+            Address = PlayerPrefs.GetString(AddressKey, DefaultAddress);
             UseServer = PlayerPrefs.GetInt(ModeKey, 1) != 0;
+
+            // 업데이트 후 직접 선택한 로컬 테스트 주소와 Wi-Fi 방식은 다음 실행에도 유지한다.
+            if (PlayerPrefs.HasKey(MigrationKey)) return;
+            if (Address == "127.0.0.1:8989" || Address == "192.168.45.42:8989" || Address == DefaultAddress)
+            {
+                Address = DefaultAddress;
+                UseServer = true;
+                PlayerPrefs.SetString(AddressKey, Address);
+                PlayerPrefs.SetInt(ModeKey, 1);
+            }
+            PlayerPrefs.SetInt(MigrationKey, 1);
+            PlayerPrefs.Save();
         }
         internal bool Online => tcp != null && (Hosting || remoteGuest);
         internal readonly Monster[] Monsters = new Monster[100];
