@@ -5,7 +5,7 @@ namespace Beak.World
 {
     // 플레이어는 칸 사이를 부드럽게 이동하고, 발이 닿는 타일을 기준으로 통행 여부를 판단한다.
     [RequireComponent(typeof(SpriteRenderer))]
-    public sealed class VillagePlayer : MonoBehaviour
+    public sealed partial class VillagePlayer : MonoBehaviour
     {
         public VillageMap map;
         public VirtualJoystick joystick;
@@ -104,6 +104,7 @@ namespace Beak.World
 
         void OnDisable()
         {
+            SavePosition(true);
             if (sleeping && bed && map) LeaveBed();
             if (map && map.LocalPlayer == this) map.LocalPlayer = null;
             attack.Stop();
@@ -143,7 +144,7 @@ namespace Beak.World
         internal bool Frozen { get; private set; }
 
         // 해빙과 디버그 이동 모두 주민과 몬스터가 없는 가까운 땅을 찾는다.
-        void FindLanding(Vector2Int requested)
+        bool FindLanding(Vector2Int requested)
         {
             int best = int.MaxValue;
             for (int y = 0; y < map.size.y; y++)
@@ -157,12 +158,15 @@ namespace Beak.World
                     best = distance;
                 }
             }
+            return best != int.MaxValue;
         }
 
         void Update()
         {
             bool wasFrozen = Frozen;
             Frozen = view && view.Climate.season == Season.Winter;
+            // 카메라가 오늘의 계절을 계산한 뒤 복원해야 겨울 호수를 통행 가능한 땅으로 판정한다.
+            if (!positionReady) RestorePosition();
             if (wasFrozen && !Frozen && !InTransit && !ClearFootprint(position))
             {
                 if (dialogue) dialogue.Clear();
@@ -631,33 +635,9 @@ namespace Beak.World
         {
             if (!DebugReady || !destination || (uint)requested.x >= destination.size.x ||
                 (uint)requested.y >= destination.size.y) return false;
-            // 느티나무 마을 프리팹은 숲을 활성화할 때 생성된다. 프리팹 원본에는 손대지 않는다.
-            if (!destination.gameObject.scene.IsValid())
-            {
-                var woods = FindFirstObjectByType<ForestCombat>(FindObjectsInactive.Include);
-                if (!woods) return false;
-                if (!woods.gameObject.activeSelf)
-                {
-                    woods.gameObject.SetActive(true);
-                    woods.gameObject.SetActive(false);
-                }
-                int id = destination.mapId;
-                destination = System.Array.Find(FindObjectsByType<VillageMap>(FindObjectsInactive.Include,
-                    FindObjectsSortMode.None), area => area.mapId == id);
-                if (!destination) return false;
-            }
-            // 거리에서 한 프레임도 보내지 않고 집으로 직행해도 귀가 주민을 구성한다.
-            if (VillageMap.IsNeutiInterior(destination.mapId))
-            {
-                var town = System.Array.Find(FindObjectsByType<VillageMap>(FindObjectsInactive.Include,
-                    FindObjectsSortMode.None), area => area.mapId == VillageMap.NeutiVillage);
-                if (town && !town.gameObject.activeSelf)
-                {
-                    town.SetCurrent(true);
-                    foreach (var npc in town.GetComponentsInChildren<VillageResident>()) npc.InitializeSchedule();
-                    town.SetCurrent(false);
-                }
-            }
+            if (!destination.gameObject.scene.IsValid()) destination = ResolveMap(destination.mapId);
+            if (!destination) return false;
+            PrepareResidents(destination);
             attack.Stop();
             if (inventoryWindow) inventoryWindow.Close();
             if (dialogue) dialogue.Clear();

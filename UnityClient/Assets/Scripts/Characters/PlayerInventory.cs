@@ -18,6 +18,7 @@ namespace Beak.World
         struct Record
         {
             public int version;
+            public Location location;
             public int money;
             public bool rod;
             public int[] bait, fish, longest;
@@ -62,6 +63,25 @@ namespace Beak.World
         readonly double[] potionReady = new double[(int)Potion.MP + 1];
         readonly double[] skillReady = new double[SkillInfo.Count];
         double dodgeUntil;
+
+        // 이전 저장본에는 위치가 없으므로 맵 번호 0을 옥탑방에서 시작하는 값으로 사용한다.
+        [Serializable]
+        internal struct Location
+        {
+            public int mapId, facing;
+            public Vector2 position;
+        }
+
+        internal Location LastLocation => record.location;
+
+        internal bool SaveLocation(Location location)
+        {
+            if (!Available || HP == 0) return false;
+            var next = record;
+            next.location = location;
+            // 위치만 바뀌었을 때는 장비창을 갱신하거나 퀵슬롯 알림을 닫지 않는다.
+            return Save(next, false);
+        }
 
         public int Money => record.money;
         public const int ArcadeCost = 100, ArcadePrize = 200;
@@ -265,6 +285,7 @@ namespace Beak.World
             var next = record;
             int penalty = LevelExperience / 10;
             next.experience -= penalty;
+            next.location = default;
             next.hp = next.MaxHP;
             if (!Save(next)) return false;
             dodgeUntil = 0;
@@ -421,7 +442,7 @@ namespace Beak.World
         }
 
         // 포션 수량과 회복량, 마나와 스킬 효과를 각각 같은 저장 단위로 처리한다.
-        bool Save(Record next)
+        bool Save(Record next, bool notify = true)
         {
             try
             {
@@ -433,7 +454,7 @@ namespace Beak.World
                 return false;
             }
             record = next;
-            Revision++;
+            if (notify) Revision++;
             return true;
         }
     }
