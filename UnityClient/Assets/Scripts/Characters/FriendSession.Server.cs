@@ -9,6 +9,65 @@ namespace Beak.World
 {
     internal sealed partial class FriendSession
     {
+        internal enum FishPhase : byte { Idle, Wait, Bite, Caught, Missed, Early, NoRod, NoWater, Full, Stopped }
+        internal enum FishAction : byte { Cast = 1, Reel, Cancel, Early }
+        internal struct FishLine
+        {
+            internal uint number;
+            internal FishPhase phase;
+            internal Vector2Int cell;
+            internal bool ice, together;
+            internal int cm, species;
+            internal float wait, rise, start;
+            internal bool Active => phase == FishPhase.Wait || phase == FishPhase.Bite;
+            // 서버가 입질을 알리기 전에는 네트워크 지연 중에도 느낌표를 먼저 띄우지 않는다.
+            internal float Age => phase == FishPhase.Wait ? Mathf.Min(wait + rise - .001f, Time.unscaledTime - start)
+                : Time.unscaledTime - start;
+        }
+        internal readonly FishLine[] Lines = new FishLine[Capacity];
+        uint castNumber;
+
+        FishLine ReadLine()
+        {
+            var line = new FishLine { number = reader.ReadUInt32(), phase = (FishPhase)reader.ReadByte(),
+                cell = new Vector2Int(reader.ReadByte(), reader.ReadByte()) };
+            int flags = reader.ReadByte(), shadow = reader.ReadByte();
+            line.ice = (flags & 1) != 0;
+            line.together = (flags & 2) != 0;
+            line.wait = reader.ReadUInt16() * .001f;
+            line.rise = reader.ReadUInt16() * .001f;
+            float left = reader.ReadUInt16() * .001f;
+            line.start = Time.unscaledTime - line.wait - line.rise + left -
+                (line.phase == FishPhase.Bite ? Fishing.BiteSeconds : 0);
+            // PC판 도감에서는 빙어가 쏘가리보다 앞선다. 입질 중에는 크기 구간만 받는다.
+            line.species = reader.ReadByte() switch { 4 => 0, 5 => 1, 6 => 2, 7 => 4, 8 => 3, 9 => 5, _ => -1 };
+            line.cm = reader.ReadByte();
+            if (line.Active) line.cm = shadow switch { 1 => 16, 2 => 27, 3 => 41, 4 => 60, _ => 61 };
+            if (line.phase == FishPhase.Caught && line.species < 0 || line.cell.x >= 100 || line.cell.y >= 100 ||
+                line.wait > 5 || line.rise > 1 || shadow > 5) throw new InvalidDataException();
+            return line;
+        }
+
+        internal uint Fish(FishAction action, FriendPose pose, int bait)
+        {
+            if (!Online) return 0;
+            try
+            {
+                if (action == FishAction.Cast)
+                {
+                    SendPosition(pose);
+                    ++castNumber;
+                }
+                Packet(66);
+                writer.Write(castNumber);
+                writer.Write((byte)action);
+                writer.Write((byte)bait);
+                FlushPacket();
+                return castNumber;
+            }
+            catch (Exception e) when (NetworkError(e)) { Stop("서버 연결이 끊겼어요."); return 0; }
+        }
+
         internal struct Monster
         {
             internal ulong id;
@@ -69,6 +128,10 @@ namespace Beak.World
 
         void DisconnectServer()
         {
+            residents.Clear();
+            HasEnvironment = false;
+            TalkStatus = talkMap = talkId = 0;
+            Array.Clear(Lines, 0, Lines.Length);
             tcp?.Close();
             tcp = null;
             wire = null;
@@ -150,7 +213,7 @@ namespace Beak.World
                     connecting = null;
                     wire = tcp.GetStream();
                     Packet(60);
-                    writer.Write(1);
+                    writer.Write(3);
                     WritePose(pose);
                     writer.Write(Experience);
                     FlushPacket();
@@ -172,7 +235,7 @@ namespace Beak.World
                     int id = input[offset + 2] | input[offset + 3] << 8;
                     if (size < 4) throw new InvalidDataException();
                     if (buffered - offset < size) break;
-                    if (id >= 63 && id <= 65)
+                    if (id is 63 or 64 or 65 or 67 or 68)
                     {
                         if (size - 4 > buffer.Length) throw new InvalidDataException();
                         Buffer.BlockCopy(input, offset + 4, buffer, 0, size - 4);
@@ -198,6 +261,17 @@ namespace Beak.World
 
         void ReadServer(int id, int size, double now)
         {
+            if (id == 67)
+            {
+                if (Online) ReadEnvironment(size);
+                return;
+            }
+            if (id == 68)
+            {
+                if (size != 3) throw new InvalidDataException();
+                if (reader.ReadByte() == talkMap && reader.ReadByte() == talkId) TalkStatus = reader.ReadByte();
+                return;
+            }
             if (id == 65)
             {
                 if (size != 3 && size != 11) throw new InvalidDataException();
@@ -240,16 +314,17 @@ namespace Beak.World
             WorldTime = reader.ReadInt64();
             Summer = reader.ReadInt64();
             int slot = reader.ReadByte(), countPlayers = reader.ReadByte();
-            if (countPlayers > Capacity || slot >= countPlayers || size < 19 + countPlayers * PoseBytes ||
+            if (countPlayers > Capacity || slot >= countPlayers || size < 19 + countPlayers * (PoseBytes + 17) ||
                 WorldTime <= 0 || WorldTime > 10000000000000L || Summer <= 0 || Summer > 4000000) throw new InvalidDataException();
             Array.Clear(incoming, 0, incoming.Length);
             for (int i = 0; i < countPlayers; i++)
             {
                 incoming[i] = ReadPose();
+                Lines[i] = ReadLine();
                 if (!incoming[i].Valid) throw new InvalidDataException();
             }
             int countBirds = reader.ReadByte();
-            if (countBirds > Monsters.Length || size != 19 + countPlayers * PoseBytes + countBirds * 13)
+            if (countBirds > Monsters.Length || size != 19 + countPlayers * (PoseBytes + 17) + countBirds * 13)
                 throw new InvalidDataException();
             for (int i = 0; i < countBirds; i++)
             {
