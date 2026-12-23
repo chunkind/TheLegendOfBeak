@@ -3,8 +3,8 @@
 #include "GameWorld.h"
 #include "GameSession.h"
 #include "Player.h"
-#include "../Common/ResidentHomes.h"
-#include "../Common/DayClock.h"
+#include "../../Common/ResidentHomes.h"
+#include "../../Common/DayClock.h"
 #include <algorithm>
 #include <fstream>
 
@@ -169,7 +169,7 @@ void GameRoom::InitResidents()
 		return;
 	}
 
-	std::ifstream file(_map.PlacementFile(L"neuti95_people").c_str());
+	std::ifstream file(VillageMap::NativePath(_map.PlacementFile(L"neuti95_people")));
 	int x, y, u, v, w, h, px, py;
 	vector<Vec2Int> homes;
 	while (file >> x >> y >> u >> v >> w >> h >> px >> py)
@@ -855,14 +855,14 @@ void GameRoom::UpdateResidents(uint64 now, double hour)
 					continue;
 				}
 				while (_residents.at(Kickers[r.index]).talker)
-					r.index = (r.index + 1) % _countof(Kickers);
+					r.index = (r.index + 1) % std::size(Kickers);
 
 				// Aim at the receiver's inside foot. Hold that player until the next kick.
 				auto& receiver = _residents.at(Kickers[r.index]);
 				Vec2Int foot{ receiver.step.to_x(), receiver.step.to_y() };
 				const Vec2Int offset[] = { {-1,0}, {0,1}, {1,0} };
 				target = foot + offset[r.index];
-				r.index = (r.index + 1) % _countof(Kickers);
+				r.index = (r.index + 1) % std::size(Kickers);
 				const int distance = abs(target.x - pos.x) + abs(target.y - pos.y);
 				s.set_duration_ms(250 + distance * 75);
 				r.ready = now + s.duration_ms() + 410;

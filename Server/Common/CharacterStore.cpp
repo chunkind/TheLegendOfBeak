@@ -1,12 +1,12 @@
 #include "pch.h"
 #include "CharacterStore.h"
-#include "../Common/CharacterSave.h"
-#include "../Common/Equipment.h"
-#include "../Common/Fishing.h"
-#include "../Common/Aquarium.h"
-#include "../Common/DayClock.h"
-#include "../Common/PlayerStats.h"
-#include "../Common/Skills.h"
+#include "../../Common/CharacterSave.h"
+#include "../../Common/Equipment.h"
+#include "../../Common/Fishing.h"
+#include "../../Common/Aquarium.h"
+#include "../../Common/DayClock.h"
+#include "../../Common/PlayerStats.h"
+#include "../../Common/Skills.h"
 
 namespace
 {

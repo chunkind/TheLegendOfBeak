@@ -5,7 +5,7 @@
 #include "GameRoom.h"
 #include "GameWorld.h"
 #include "CharacterStore.h"
-#include "../Common/PlayerStats.h"
+#include "../../Common/PlayerStats.h"
 
 void GameSession::OnConnected()
 {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <array>
+#include <filesystem>
 #include <bitset>
 #include <map>
 #include <set>
@@ -249,6 +250,7 @@ namespace VillageMap
 	};
 
 	std::wstring ResourceRoot();
+	std::filesystem::path NativePath(std::wstring path);
 	const Catalog& Data();
 	bool HasMap(Id id);
 	const MapInfo& Map(Id id);

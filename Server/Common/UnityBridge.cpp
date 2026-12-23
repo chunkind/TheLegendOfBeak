@@ -4,8 +4,8 @@
 #include "GameWorld.h"
 #include "Player.h"
 #include "Monster.h"
-#include "../Common/Equipment.h"
-#include "../Common/Fishing.h"
+#include "../../Common/Equipment.h"
+#include "../../Common/Fishing.h"
 #include <cmath>
 #include <random>
 

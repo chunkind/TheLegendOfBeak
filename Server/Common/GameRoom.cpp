@@ -5,8 +5,8 @@
 #include "GameSession.h"
 #include "CoreUtil.h"
 #include "EventTrigger.h"
-#include "../Common/PlayerStats.h"
-#include "../Common/Fishing.h"
+#include "../../Common/PlayerStats.h"
+#include "../../Common/Fishing.h"
 #include "GameWorld.h"
 
 #include <algorithm>

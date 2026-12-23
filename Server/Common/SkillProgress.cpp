@@ -1,7 +1,7 @@
 #include "pch.h"
 #include "Player.h"
-#include "../Common/DayClock.h"
-#include "../Common/Fishing.h"
+#include "../../Common/DayClock.h"
+#include "../../Common/Fishing.h"
 
 bool Player::LoadProgress(const std::string& profileId)
 {

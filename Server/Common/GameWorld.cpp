@@ -3,10 +3,14 @@
 #include "GameRoom.h"
 #include "GameSession.h"
 #include "Player.h"
-#include "../Common/CharacterSave.h"
+#include "../../Common/CharacterSave.h"
+#ifdef __linux__
+#include <sys/random.h>
+#else
 #include <bcrypt.h>
 
 #pragma comment(lib, "bcrypt.lib")
+#endif
 
 namespace
 {
@@ -66,8 +70,12 @@ bool GameWorld::OpenInvitation()
 {
 	for (int attempt = 0; attempt < 10; ++attempt)
 	{
-		ULONG value;
+		uint32 value;
+#ifdef __linux__
+		if (::getrandom(&value, sizeof(value), 0) != sizeof(value))
+#else
 		if (BCryptGenRandom(nullptr, reinterpret_cast<PUCHAR>(&value), sizeof(value), BCRYPT_USE_SYSTEM_PREFERRED_RNG) < 0)
+#endif
 			return false;
 		if (value >= 4'200'000'000u) continue;
 		auto code = std::to_string(100'000'000u + value % 100'000'000u).substr(1);

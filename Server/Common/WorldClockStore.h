@@ -1,6 +1,6 @@
 #pragma once
-#include "../Common/DayClock.h"
-#include "../Common/SaveFile.h"
+#include "../../Common/DayClock.h"
+#include "../../Common/SaveFile.h"
 
 namespace WorldClockStore
 {

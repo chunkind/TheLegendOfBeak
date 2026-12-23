@@ -10,12 +10,28 @@
 #include <stdexcept>
 #include <tuple>
 #include <cstring>
+#ifdef _WIN32
 #include <windows.h>
+#else
+#include <codecvt>
+#include <locale>
+#endif
 
 namespace VillageMap
 {
+	std::filesystem::path NativePath(std::wstring path)
+	{
+#ifdef _WIN32
+		return path;
+#else
+		std::replace(path.begin(), path.end(), L'\\', L'/');
+		return std::wstring_convert<std::codecvt_utf8<wchar_t>>{}.to_bytes(path);
+#endif
+	}
+
 	namespace
 	{
+#ifdef _WIN32
 		std::wstring LocateResources()
 		{
 			wchar_t module[32768];
@@ -46,6 +62,30 @@ namespace VillageMap
 			return value;
 		}
 
+#else
+		std::wstring Wide(const std::string& utf8)
+		{
+			if (utf8.empty() || utf8.find('\0') != std::string::npos)
+				throw std::runtime_error("Expected a nonempty UTF-8 value");
+			return std::wstring_convert<std::codecvt_utf8<wchar_t>>{}.from_bytes(utf8);
+		}
+
+		std::wstring LocateResources()
+		{
+			namespace fs = std::filesystem;
+			if (const auto root = std::getenv("BEAK_RESOURCES"))
+				return Wide(root) + L"/";
+			auto dir = fs::canonical("/proc/self/exe").parent_path();
+			while (dir != dir.root_path())
+			{
+				if (fs::is_regular_file(dir / "Resources/Data/Maps.txt"))
+					return Wide(dir.string()) + L"/Resources/";
+				dir = dir.parent_path();
+			}
+			throw std::runtime_error("Cannot locate Resources/Data/Maps.txt");
+		}
+#endif
+
 		std::wstring FileName(const std::string& field, const char* suffix)
 		{
 			if (field.empty() || field.find_first_of("\\/:*?\"<>|") != std::string::npos || field[0] == '.' ||
@@ -72,13 +112,9 @@ namespace VillageMap
 		std::string ReadText(const std::string& file, bool optional = false)
 		{
 			const auto path = ResourceRoot() + L"Data\\" + Wide(file);
-			if (optional && ::GetFileAttributesW(path.c_str()) == INVALID_FILE_ATTRIBUTES)
-			{
-				const auto error = ::GetLastError();
-				if (error == ERROR_FILE_NOT_FOUND || error == ERROR_PATH_NOT_FOUND)
-					return {};
-			}
-			std::ifstream input(path.c_str(), std::ios::binary);
+			const auto native = NativePath(path);
+			if (optional && !std::filesystem::exists(native)) return {};
+			std::ifstream input(native, std::ios::binary);
 			if (!input)
 				throw std::runtime_error("Cannot open Resources/Data/" + file);
 			std::ostringstream contents;
@@ -145,7 +181,7 @@ namespace VillageMap
 
 		Grid ReadGrid(const MapInfo& map)
 		{
-			std::ifstream input((ResourceRoot() + map.CollisionPath()).c_str());
+			std::ifstream input(NativePath(ResourceRoot() + map.CollisionPath()));
 			int width, height;
 			if (!(input >> width >> height) || width != Columns(map.id) || height != Rows(map.id))
 				throw std::runtime_error("Unexpected collision dimensions for map " + std::to_string(map.id));
@@ -215,7 +251,12 @@ namespace VillageMap
 					{
 						if (map.id == previous.id)
 							throw std::runtime_error("Duplicate map ID " + std::to_string(id));
+
+#ifdef _WIN32
 						if (::_wcsicmp(map.CollisionPath().c_str(), previous.CollisionPath().c_str()) == 0)
+#else
+						if (::wcscasecmp(map.CollisionPath().c_str(), previous.CollisionPath().c_str()) == 0)
+#endif
 							throw std::runtime_error("Each map must have its own collision file");
 					}
 					map.grid = ReadGrid(map);
@@ -394,6 +435,7 @@ namespace VillageMap
 			}
 		}
 
+#ifdef _WIN32
 		std::string EncodeName(const std::wstring& name)
 		{
 			bool visible = false;
@@ -489,6 +531,7 @@ namespace VillageMap
 			return result;
 		}
 
+#endif
 		void CheckSpawnCapacity(const Catalog& data, const MapInfo& map)
 		{
 			int remaining = map.monsters;
@@ -533,7 +576,7 @@ namespace VillageMap
 			for (auto& m : data.maps)
 			{
 				auto path = ResourceRoot() + L"Data\\UnityMaps\\" + std::to_wstring(m.id) + L".txt";
-				std::ifstream in(path.c_str());
+				std::ifstream in(NativePath(path));
 				if (!in) continue;
 				std::string tag;
 				int id, w, h;
@@ -594,6 +637,7 @@ namespace VillageMap
 			return data;
 		}
 
+#ifdef _WIN32
 		// A failed write must leave the last playable file intact.
 		void ReplaceFileContents(const std::wstring& path, const std::string& text, bool binary = false)
 		{
@@ -616,6 +660,7 @@ namespace VillageMap
 			}
 		}
 
+#endif
 		DrawOrderKey ReadPlacementKey(std::istringstream& row)
 		{
 			std::string sheet;
@@ -626,6 +671,7 @@ namespace VillageMap
 			return { FileName(sheet, ""), index };
 		}
 
+#ifdef _WIN32
 		void WritePlacementKey(std::ostream& file, const DrawOrderKey& key)
 		{
 			const auto sheet = EncodeName(key.first);
@@ -643,6 +689,7 @@ namespace VillageMap
 			ReplaceFileContents(folder + L"\\" + std::to_wstring(id) + L".txt", text);
 		}
 
+#endif
 		void CheckPlacementOffset(Id id, const DrawOrderKey& key, PlacementOffset offset)
 		{
 			if (id == HeroHomeId && key.first == L"hero_home_bed" && key.second == 0 && !ValidBedOffset(offset))
@@ -697,7 +744,7 @@ namespace VillageMap
 					return item.name == table.first && item.kind != "foreground";
 				});
 				if (layer == map.layers.end()) throw std::runtime_error("Unknown placement sheet");
-				std::ifstream input(map.PlacementFile(table.first).c_str());
+				std::ifstream input(NativePath(map.PlacementFile(table.first)));
 				std::string line;
 				for (unsigned i = 0; i < table.second; ++i)
 					if (!std::getline(input >> std::ws, line))
@@ -729,6 +776,7 @@ namespace VillageMap
 
 	const MapInfo& Map(Id id) { return Lookup(Storage(), id); }
 
+#ifdef _WIN32
 	void ValidateClientAssets()
 	{
 		const auto root = ResourceRoot();
@@ -788,6 +836,7 @@ namespace VillageMap
 			}
 		}
 	}
+#endif
 
 	const Portal* FindPortal(Id id, int x, int y, int toX, int toY)
 	{
@@ -822,6 +871,7 @@ namespace VillageMap
 		return false;
 	}
 
+#ifdef _WIN32
 	void SaveSettings(Id id, const std::wstring& name, int monsters, int merchantX, int merchantY,
 		bool setStart, int spawnX, int spawnY)
 	{
@@ -855,6 +905,7 @@ namespace VillageMap
 		data.spawnY = pending.spawnY;
 	}
 
+#endif
 	FloorTiles ReadFloorTiles(Id id)
 	{
 		const auto file = "FloorTiles\\" + std::to_string(id) + ".txt";
@@ -878,6 +929,7 @@ namespace VillageMap
 		return tiles;
 	}
 
+#ifdef _WIN32
 	void SaveFloorTiles(Id id, const FloorTiles& tiles)
 	{
 		const int width = Columns(id), count = width * Rows(id);
@@ -894,6 +946,7 @@ namespace VillageMap
 		SaveMapOverrides(id, "FloorTiles", file.str());
 	}
 
+#endif
 	DrawOrders ReadDrawOrders(Id id)
 	{
 		const auto file = "DrawOrder\\" + std::to_string(id) + ".txt";
@@ -914,6 +967,7 @@ namespace VillageMap
 		return orders;
 	}
 
+#ifdef _WIN32
 	void SaveDrawOrders(Id id, const DrawOrders& orders)
 	{
 		std::ostringstream file;
@@ -931,6 +985,7 @@ namespace VillageMap
 		SaveMapOverrides(id, "DrawOrder", file.str());
 	}
 
+#endif
 	PlacementLayout ReadPlacementLayout(Id id)
 	{
 		const auto file = "PlacementOffsets\\" + std::to_string(id) + ".txt";
@@ -997,6 +1052,7 @@ namespace VillageMap
 		return layout;
 	}
 
+#ifdef _WIN32
 	void SavePlacementLayout(Id id, const PlacementLayout& layout)
 	{
 		CheckPlacementLayout(id, layout);
@@ -1027,13 +1083,21 @@ namespace VillageMap
 		SaveMapOverrides(id, "PlacementOffsets", file.str());
 	}
 
+#endif
 	PlacementOffset HomeFixtureOffset(const wchar_t* sheet)
 	{
 		// The client and server pin interactive furniture to the same saved cells.
 		static const auto layout = []() -> PlacementLayout
 		{
 			try { return ReadPlacementLayout(HeroHomeId); }
-			catch (const std::exception& error) { ::OutputDebugStringA(error.what()); }
+			catch (const std::exception& error)
+			{
+#ifdef _WIN32
+				::OutputDebugStringA(error.what());
+#else
+				fprintf(stderr, "%s\n", error.what());
+#endif
+			}
 			return {};
 		}();
 		const auto it = layout.offsets.find({ sheet, 0 });
@@ -1049,6 +1113,7 @@ namespace VillageMap
 		return Data().portals;
 	}
 
+#ifdef _WIN32
 	void SavePortals(const std::vector<Portal>& portals)
 	{
 		auto pending = Data();
@@ -1095,4 +1160,5 @@ namespace VillageMap
 		ReplaceFileContents(ResourceRoot() + map.CollisionPath(), file.str());
 		Lookup(Storage(), id).grid = rows;
 	}
+#endif
 }

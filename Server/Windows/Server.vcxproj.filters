@@ -37,158 +37,167 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Struct.pb.cc">
+    <ClCompile Include="..\Common\UnityBridge.cpp">
+      <Filter>소스 파일\03. Network</Filter>
+    </ClCompile>
+    <ClCompile Include="..\Common\Struct.pb.cc">
       <Filter>소스 파일\Protocol</Filter>
     </ClCompile>
     <ClCompile Include="Server.cpp">
       <Filter>소스 파일\00. Main</Filter>
     </ClCompile>
-    <ClCompile Include="Protocol.pb.cc">
+    <ClCompile Include="..\Common\Protocol.pb.cc">
       <Filter>소스 파일\Protocol</Filter>
     </ClCompile>
-    <ClCompile Include="Enum.pb.cc">
+    <ClCompile Include="..\Common\Enum.pb.cc">
       <Filter>소스 파일\Protocol</Filter>
     </ClCompile>
-    <ClCompile Include="GameRoom.cpp">
+    <ClCompile Include="..\Common\GameRoom.cpp">
       <Filter>소스 파일\03. Network\Room</Filter>
     </ClCompile>
-    <ClCompile Include="Residents.cpp">
+    <ClCompile Include="..\Common\Residents.cpp">
       <Filter>소스 파일\03. Network\Room</Filter>
     </ClCompile>
-    <ClCompile Include="Fishing.cpp">
+    <ClCompile Include="..\Common\Fishing.cpp">
       <Filter>소스 파일\03. Network\Room</Filter>
     </ClCompile>
-    <ClCompile Include="Aquarium.cpp">
+    <ClCompile Include="..\Common\Aquarium.cpp">
       <Filter>소스 파일\03. Network\Room</Filter>
     </ClCompile>
-    <ClCompile Include="Tilemap.cpp">
+    <ClCompile Include="..\Common\Tilemap.cpp">
       <Filter>소스 파일\03. Network\Room</Filter>
     </ClCompile>
-    <ClCompile Include="..\Common\VillageMap.cpp">
+    <ClCompile Include="..\..\Common\VillageMap.cpp">
       <Filter>소스 파일\99. Header</Filter>
     </ClCompile>
     <ClCompile Include="pch.cpp">
       <Filter>소스 파일\99. Header</Filter>
     </ClCompile>
-    <ClCompile Include="GameObject.cpp">
+    <ClCompile Include="..\Common\GameObject.cpp">
       <Filter>소스 파일\02. Objects</Filter>
     </ClCompile>
-    <ClCompile Include="Monster.cpp">
+    <ClCompile Include="..\Common\Monster.cpp">
       <Filter>소스 파일\02. Objects\Creature</Filter>
     </ClCompile>
-    <ClCompile Include="Player.cpp">
+    <ClCompile Include="..\Common\Player.cpp">
       <Filter>소스 파일\02. Objects\Creature</Filter>
     </ClCompile>
-    <ClCompile Include="CharacterStore.cpp">
+    <ClCompile Include="..\Common\CharacterStore.cpp">
       <Filter>소스 파일\01. Manager</Filter>
     </ClCompile>
-    <ClCompile Include="GameWorld.cpp">
+    <ClCompile Include="..\Common\GameWorld.cpp">
       <Filter>소스 파일\01. Manager</Filter>
     </ClCompile>
-    <ClCompile Include="WorldWeather.cpp">
+    <ClCompile Include="..\Common\WorldWeather.cpp">
       <Filter>소스 파일\01. Manager</Filter>
     </ClCompile>
-    <ClCompile Include="SkillProgress.cpp">
+    <ClCompile Include="..\Common\SkillProgress.cpp">
       <Filter>소스 파일\02. Objects\Creature</Filter>
     </ClCompile>
-    <ClCompile Include="ServerPacketHandler.cpp">
+    <ClCompile Include="..\Common\ServerPacketHandler.cpp">
       <Filter>소스 파일\03. Network</Filter>
     </ClCompile>
-    <ClCompile Include="GameSessionManager.cpp">
+    <ClCompile Include="..\Common\GameSessionManager.cpp">
       <Filter>소스 파일\03. Network</Filter>
     </ClCompile>
-    <ClCompile Include="GameSession.cpp">
+    <ClCompile Include="..\Common\GameSession.cpp">
       <Filter>소스 파일\03. Network</Filter>
     </ClCompile>
-    <ClCompile Include="EventTrigger.cpp">
+    <ClCompile Include="..\Common\EventTrigger.cpp">
       <Filter>소스 파일\02. Objects\Event</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Struct.pb.h">
+    <ClInclude Include="..\Common\UnityBridge.h">
+      <Filter>소스 파일\03. Network</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Common\Struct.pb.h">
       <Filter>소스 파일\Protocol</Filter>
     </ClInclude>
-    <ClInclude Include="Protocol.pb.h">
+    <ClInclude Include="..\Common\Protocol.pb.h">
       <Filter>소스 파일\Protocol</Filter>
     </ClInclude>
-    <ClInclude Include="Enum.pb.h">
+    <ClInclude Include="..\Common\Enum.pb.h">
       <Filter>소스 파일\Protocol</Filter>
     </ClInclude>
-    <ClInclude Include="GameRoom.h">
+    <ClInclude Include="..\Common\GameRoom.h">
       <Filter>소스 파일\03. Network\Room</Filter>
     </ClInclude>
-    <ClInclude Include="Tilemap.h">
+    <ClInclude Include="..\Common\Tilemap.h">
       <Filter>소스 파일\03. Network\Room</Filter>
     </ClInclude>
-    <ClInclude Include="..\Common\VillageMap.h">
+    <ClInclude Include="..\..\Common\VillageMap.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
-    <ClInclude Include="..\Common\DayClock.h">
+    <ClInclude Include="..\..\Common\DayClock.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
-    <ClInclude Include="..\Common\Seasons.h">
+    <ClInclude Include="..\..\Common\Seasons.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
-    <ClInclude Include="WorldClock.h">
+    <ClInclude Include="..\Common\WorldClock.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
-    <ClInclude Include="..\Common\ResidentHomes.h">
+    <ClInclude Include="..\..\Common\ResidentHomes.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
-    <ClInclude Include="..\Common\Fishing.h">
+    <ClInclude Include="..\..\Common\Fishing.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
-    <ClInclude Include="..\Common\Aquarium.h">
+    <ClInclude Include="..\..\Common\Aquarium.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
-    <ClInclude Include="pch.h">
+    <ClInclude Include="..\Common\pch.h">
       <Filter>소스 파일\99. Header</Filter>
     </ClInclude>
-    <ClInclude Include="GameObject.h">
+    <ClInclude Include="..\Common\GameObject.h">
       <Filter>소스 파일\02. Objects</Filter>
     </ClInclude>
-    <ClInclude Include="Player.h">
+    <ClInclude Include="..\Common\Player.h">
       <Filter>소스 파일\02. Objects\Creature</Filter>
     </ClInclude>
-    <ClInclude Include="CharacterStore.h">
+    <ClInclude Include="..\Common\CharacterStore.h">
       <Filter>소스 파일\01. Manager</Filter>
     </ClInclude>
-    <ClInclude Include="GameWorld.h">
+    <ClInclude Include="..\Common\GameWorld.h">
       <Filter>소스 파일\01. Manager</Filter>
     </ClInclude>
-    <ClInclude Include="WorldWeather.h">
+    <ClInclude Include="..\Common\WorldWeather.h">
       <Filter>소스 파일\01. Manager</Filter>
     </ClInclude>
-    <ClInclude Include="WorldClockStore.h">
+    <ClInclude Include="..\Common\WorldClockStore.h">
       <Filter>소스 파일\01. Manager</Filter>
     </ClInclude>
-    <ClInclude Include="Monster.h">
+    <ClInclude Include="..\Common\Monster.h">
       <Filter>소스 파일\02. Objects\Creature</Filter>
     </ClInclude>
-    <ClInclude Include="ServerPacketHandler.h">
+    <ClInclude Include="..\Common\ServerPacketHandler.h">
       <Filter>소스 파일\03. Network</Filter>
     </ClInclude>
-    <ClInclude Include="GameSessionManager.h">
+    <ClInclude Include="..\Common\GameSessionManager.h">
       <Filter>소스 파일\03. Network</Filter>
     </ClInclude>
-    <ClInclude Include="GameSession.h">
+    <ClInclude Include="..\Common\GameSession.h">
       <Filter>소스 파일\03. Network</Filter>
     </ClInclude>
-    <ClInclude Include="EventTrigger.h">
+    <ClInclude Include="..\Common\EventTrigger.h">
       <Filter>소스 파일\02. Objects\Event</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\Common\protoc\bin\GenPackets.bat">
+    <None Include="..\Common\UnityProgress.inl">
+      <Filter>소스 파일\03. Network</Filter>
+    </None>
+    <None Include="..\..\Common\protoc\bin\GenPackets.bat">
       <Filter>소스 파일\Protocol</Filter>
     </None>
-    <None Include="..\Common\protoc\bin\Protocol.proto">
+    <None Include="..\..\Common\protoc\bin\Protocol.proto">
       <Filter>소스 파일\Protocol\Proto</Filter>
     </None>
-    <None Include="..\Common\protoc\bin\Struct.proto">
+    <None Include="..\..\Common\protoc\bin\Struct.proto">
       <Filter>소스 파일\Protocol\Proto</Filter>
     </None>
-    <None Include="..\Common\protoc\bin\Enum.proto">
+    <None Include="..\..\Common\protoc\bin\Enum.proto">
       <Filter>소스 파일\Protocol\Proto</Filter>
     </None>
   </ItemGroup>

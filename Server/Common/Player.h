@@ -1,7 +1,7 @@
 #pragma once
 #include "GameObject.h"
-#include "../Common/PlayerStats.h"
-#include "../Common/Skills.h"
+#include "../../Common/PlayerStats.h"
+#include "../../Common/Skills.h"
 #include "CharacterStore.h"
 
 class Player : public GameObject

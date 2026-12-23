@@ -83,4 +83,4 @@ UI 작업(MenuScene, Utils::DrawText, 초기화 위치 이동) 코드 리뷰 결
 ## 참고
 
 - `Utils::DrawText` 시그니처: `(HDC hdc, Pos pos, const wstring& str, bool bold = false, int32 fontSize = 20, COLORREF color = RGB(255, 255, 255))`
-- `Server/GameRoom.cpp` 변경은 UI 작업이 아니라서 리뷰 대상에서 제외했다.
+- `Server/Common/GameRoom.cpp` 변경은 UI 작업이 아니라서 리뷰 대상에서 제외했다.

@@ -1,4 +1,5 @@
-﻿#pragma once
+﻿#ifndef BEAK_SERVER_PCH_H
+#define BEAK_SERVER_PCH_H
 
 #include "CorePch.h"
 
@@ -44,7 +45,9 @@ struct VectorInt
 {
 	VectorInt() {}
 	VectorInt(int32 x, int32 y) : x(x), y(y) {}
+#ifdef _WIN32
 	VectorInt(POINT pt) : x(pt.x), y(pt.y) {}
+#endif
 
 	VectorInt operator+(const VectorInt& other)
 	{
@@ -86,7 +89,7 @@ struct VectorInt
 		return y > other.y;
 	}
 
-	bool operator==(const VectorInt& other)
+	bool operator==(const VectorInt& other) const
 	{
 		return x == other.x && y == other.y;
 	}
@@ -128,3 +131,4 @@ struct VectorInt
 };
 
 using Vec2Int = VectorInt;
+#endif

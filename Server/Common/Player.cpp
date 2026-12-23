@@ -1,9 +1,9 @@
 #include "pch.h"
 #include "Player.h"
 #include "GameSession.h"
-#include "../Common/VillageMap.h"
-#include "../Common/Equipment.h"
-#include "../Common/Fishing.h"
+#include "../../Common/VillageMap.h"
+#include "../../Common/Equipment.h"
+#include "../../Common/Fishing.h"
 #include <algorithm>
 
 Player::Player()

@@ -3,8 +3,8 @@
 #include "GameSession.h"
 #include "GameWorld.h"
 #include "Player.h"
-#include "../Common/Aquarium.h"
-#include "../Common/Fishing.h"
+#include "../../Common/Aquarium.h"
+#include "../../Common/Fishing.h"
 
 Protocol::AquariumResult Player::TryAquarium(const Protocol::C_Aquarium& request, uint64 day)
 {

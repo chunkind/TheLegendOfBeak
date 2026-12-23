@@ -114,8 +114,8 @@
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Include\;$(SolutionDir)ServerCore\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <LanguageStandard>stdcpp14</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\Common\;$(SolutionDir)Libraries\Include\;$(SolutionDir)ServerCore\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -123,7 +123,7 @@
       <AdditionalLibraryDirectories>$(SolutionDir)Libraries\Libs\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <PreBuildEvent>
-      <Command>call "$(ProjectDir)..\Common\protoc\bin\GenPackets.bat"</Command>
+      <Command>call "$(ProjectDir)..\..\Common\protoc\bin\GenPackets.bat"</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
@@ -136,8 +136,8 @@
       <ConformanceMode>true</ConformanceMode>
       <PrecompiledHeader>Use</PrecompiledHeader>
       <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
-      <AdditionalIncludeDirectories>$(SolutionDir)Libraries\Include\;$(SolutionDir)ServerCore\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
-      <LanguageStandard>stdcpp14</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\Common\;$(SolutionDir)Libraries\Include\;$(SolutionDir)ServerCore\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <LanguageStandard>stdcpp20</LanguageStandard>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
@@ -147,24 +147,24 @@
       <AdditionalLibraryDirectories>$(SolutionDir)Libraries\Libs\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
     </Link>
     <PreBuildEvent>
-      <Command>call "$(ProjectDir)..\Common\protoc\bin\GenPackets.bat"</Command>
+      <Command>call "$(ProjectDir)..\..\Common\protoc\bin\GenPackets.bat"</Command>
     </PreBuildEvent>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Enum.pb.cc">
+    <ClCompile Include="..\Common\Enum.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="EventTrigger.cpp" />
-    <ClCompile Include="GameObject.cpp" />
-    <ClCompile Include="GameRoom.cpp" />
-    <ClCompile Include="Residents.cpp" />
-    <ClCompile Include="Fishing.cpp" />
-    <ClCompile Include="Aquarium.cpp" />
-    <ClCompile Include="GameSession.cpp" />
-    <ClCompile Include="GameSessionManager.cpp" />
-    <ClCompile Include="Monster.cpp" />
-    <ClCompile Include="..\Common\VillageMap.cpp">
+    <ClCompile Include="..\Common\EventTrigger.cpp" />
+    <ClCompile Include="..\Common\GameObject.cpp" />
+    <ClCompile Include="..\Common\GameRoom.cpp" />
+    <ClCompile Include="..\Common\Residents.cpp" />
+    <ClCompile Include="..\Common\Fishing.cpp" />
+    <ClCompile Include="..\Common\Aquarium.cpp" />
+    <ClCompile Include="..\Common\GameSession.cpp" />
+    <ClCompile Include="..\Common\GameSessionManager.cpp" />
+    <ClCompile Include="..\Common\Monster.cpp" />
+    <ClCompile Include="..\..\Common\VillageMap.cpp">
       <PreprocessorDefinitions>BEAK_SERVER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
@@ -172,57 +172,57 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Player.cpp" />
-    <ClCompile Include="CharacterStore.cpp" />
-    <ClCompile Include="GameWorld.cpp" />
-    <ClCompile Include="UnityBridge.cpp" />
-    <None Include="UnityProgress.inl" />
-    <ClCompile Include="WorldWeather.cpp" />
-    <ClCompile Include="SkillProgress.cpp" />
-    <ClCompile Include="Protocol.pb.cc">
+    <ClCompile Include="..\Common\Player.cpp" />
+    <ClCompile Include="..\Common\CharacterStore.cpp" />
+    <ClCompile Include="..\Common\GameWorld.cpp" />
+    <ClCompile Include="..\Common\UnityBridge.cpp" />
+    <None Include="..\Common\UnityProgress.inl" />
+    <ClCompile Include="..\Common\WorldWeather.cpp" />
+    <ClCompile Include="..\Common\SkillProgress.cpp" />
+    <ClCompile Include="..\Common\Protocol.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="Server.cpp" />
-    <ClCompile Include="ServerPacketHandler.cpp" />
-    <ClCompile Include="Struct.pb.cc">
+    <ClCompile Include="..\Common\ServerPacketHandler.cpp" />
+    <ClCompile Include="..\Common\Struct.pb.cc">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">NotUsing</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">NotUsing</PrecompiledHeader>
     </ClCompile>
-    <ClCompile Include="Tilemap.cpp" />
+    <ClCompile Include="..\Common\Tilemap.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Enum.pb.h" />
-    <ClInclude Include="EventTrigger.h" />
-    <ClInclude Include="GameObject.h" />
-    <ClInclude Include="GameRoom.h" />
-    <ClInclude Include="GameSession.h" />
-    <ClInclude Include="GameSessionManager.h" />
-    <ClInclude Include="Monster.h" />
-    <ClInclude Include="..\Common\VillageMap.h" />
-    <ClInclude Include="..\Common\DayClock.h" />
-    <ClInclude Include="..\Common\Seasons.h" />
-    <ClInclude Include="WorldClock.h" />
-    <ClInclude Include="..\Common\ResidentHomes.h" />
-    <ClInclude Include="..\Common\Fishing.h" />
-    <ClInclude Include="..\Common\Aquarium.h" />
-    <ClInclude Include="pch.h" />
-    <ClInclude Include="Player.h" />
-    <ClInclude Include="CharacterStore.h" />
-    <ClInclude Include="GameWorld.h" />
-    <ClInclude Include="UnityBridge.h" />
-    <ClInclude Include="WorldWeather.h" />
-    <ClInclude Include="WorldClockStore.h" />
-    <ClInclude Include="Protocol.pb.h" />
-    <ClInclude Include="ServerPacketHandler.h" />
-    <ClInclude Include="Struct.pb.h" />
-    <ClInclude Include="Tilemap.h" />
+    <ClInclude Include="..\Common\Enum.pb.h" />
+    <ClInclude Include="..\Common\EventTrigger.h" />
+    <ClInclude Include="..\Common\GameObject.h" />
+    <ClInclude Include="..\Common\GameRoom.h" />
+    <ClInclude Include="..\Common\GameSession.h" />
+    <ClInclude Include="..\Common\GameSessionManager.h" />
+    <ClInclude Include="..\Common\Monster.h" />
+    <ClInclude Include="..\..\Common\VillageMap.h" />
+    <ClInclude Include="..\..\Common\DayClock.h" />
+    <ClInclude Include="..\..\Common\Seasons.h" />
+    <ClInclude Include="..\Common\WorldClock.h" />
+    <ClInclude Include="..\..\Common\ResidentHomes.h" />
+    <ClInclude Include="..\..\Common\Fishing.h" />
+    <ClInclude Include="..\..\Common\Aquarium.h" />
+    <ClInclude Include="..\Common\pch.h" />
+    <ClInclude Include="..\Common\Player.h" />
+    <ClInclude Include="..\Common\CharacterStore.h" />
+    <ClInclude Include="..\Common\GameWorld.h" />
+    <ClInclude Include="..\Common\UnityBridge.h" />
+    <ClInclude Include="..\Common\WorldWeather.h" />
+    <ClInclude Include="..\Common\WorldClockStore.h" />
+    <ClInclude Include="..\Common\Protocol.pb.h" />
+    <ClInclude Include="..\Common\ServerPacketHandler.h" />
+    <ClInclude Include="..\Common\Struct.pb.h" />
+    <ClInclude Include="..\Common\Tilemap.h" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="..\Common\protoc\bin\Enum.proto" />
-    <None Include="..\Common\protoc\bin\GenPackets.bat" />
-    <None Include="..\Common\protoc\bin\Protocol.proto" />
-    <None Include="..\Common\protoc\bin\Struct.proto" />
+    <None Include="..\..\Common\protoc\bin\Enum.proto" />
+    <None Include="..\..\Common\protoc\bin\GenPackets.bat" />
+    <None Include="..\..\Common\protoc\bin\Protocol.proto" />
+    <None Include="..\..\Common\protoc\bin\Struct.proto" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

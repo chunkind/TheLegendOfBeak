@@ -1,13 +1,17 @@
 #pragma once
 #include <string>
+#include <cstdint>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 // Shared by the Windows client and server. Neither the working directory nor the
 // location of a Debug/Release binary should determine which profile is loaded.
 namespace SaveFile
 {
 	enum class Result { Ok, Missing, Error };
-	constexpr DWORD MaxBytes = 4096;
+	constexpr std::uint32_t MaxBytes = 4096;
+#ifdef _WIN32
 
 	inline bool EnsureDirectory(const std::wstring& path)
 	{
@@ -29,6 +33,10 @@ namespace SaveFile
 		return dir + L"\\";
 	}
 
+	#else
+	std::wstring Directory(const wchar_t* role);
+#endif
+
 	// Never interpret bytes from a packet as a pathname.
 	inline std::wstring ProfileName(const std::string& id)
 	{
@@ -43,6 +51,7 @@ namespace SaveFile
 		return name;
 	}
 
+	#ifdef _WIN32
 	// The open handle owns the lock, so even an abnormal exit releases it.
 	class Lease
 	{
@@ -102,4 +111,21 @@ namespace SaveFile
 		::DeleteFileW(temp.c_str());
 		return false;
 	}
+#else
+	class Lease
+	{
+	public:
+		Lease() = default;
+		Lease(const Lease&) = delete;
+		Lease& operator=(const Lease&) = delete;
+		~Lease() { Release(); }
+		bool Acquire(const std::wstring& path);
+		void Release();
+	private:
+		int fd = -1;
+	};
+
+	Result Read(const std::wstring& path, std::string& data);
+	bool Write(const std::wstring& path, const std::string& data);
+#endif
 }

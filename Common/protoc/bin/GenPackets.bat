@@ -22,7 +22,7 @@ rem Keep checked-in files and their timestamps when only line endings or trailin
     "foreach ($file in 'Enum.pb.h','Enum.pb.cc','Struct.pb.h','Struct.pb.cc','Protocol.pb.h','Protocol.pb.cc') {" ^
     "    $source = Join-Path $env:packetDir $file;" ^
     "    $generated = Read-GeneratedSource $source;" ^
-    "    foreach ($project in 'Server','Client','DummyClient') {" ^
+    "    foreach ($project in 'Server\Common','Client','DummyClient') {" ^
     "        $target = Join-Path ('..\..\..\' + $project) $file;" ^
     "        if (![IO.File]::Exists($target) -or (Read-GeneratedSource $target) -cne $generated) {" ^
     "            [IO.File]::Copy($source, $target, $true);" ^
