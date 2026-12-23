@@ -38,6 +38,8 @@ namespace Beak.World
         const float Stride = 3f;
         enum Facing { Up, Down, Left, Right }
         Facing facing = Facing.Down;
+        int friendPose;
+        PlayerEquipment friendGear;
         SpriteRenderer body;
         VillageResident[] residents;
         Vector2 position;
@@ -53,7 +55,7 @@ namespace Beak.World
         VillageBed bed;
         bool sleeping, sleepSaved, previewSleep;
         long morning;
-        internal VillageBed SleepBed => map.mapId == VillageMap.RoofRoom && bed && !InTransit &&
+        internal VillageBed SleepBed => !Friends.Visiting && Friends.Count == 1 && !Friends.Searching && map.mapId == VillageMap.RoofRoom && bed && !InTransit &&
             VillageClock.IsNight(map.Hour) && bed.Near(CurrentCell) && Inventory.Available ? bed : null;
         bool reviving, nearExit;
         int lostExperience;
@@ -121,6 +123,7 @@ namespace Beak.World
 
         void OnDestroy()
         {
+            DisposeFriends();
             if (outfit.woodiIcons) WoodiAppearance.Release(this);
             attack.Dispose();
             outfit.Dispose();
@@ -168,6 +171,7 @@ namespace Beak.World
             Frozen = view && view.Climate.season == Season.Winter;
             // 카메라가 오늘의 계절을 계산한 뒤 복원해야 겨울 호수를 통행 가능한 땅으로 판정한다.
             if (!positionReady) RestorePosition();
+            TickFriends();
             if (wasFrozen && !Frozen && !InTransit && !ClearFootprint(position))
             {
                 if (dialogue) dialogue.Clear();
@@ -334,6 +338,8 @@ namespace Beak.World
             body.color = Inventory.Dodging ? new Color(.72f, 1, 1, .65f) : Color.white;
             var gear = Inventory.Equipment;
             if (resting || (dialogue && dialogue.FishingNow)) gear.weapon = Gear.None;
+            friendPose = column;
+            friendGear = gear;
             outfit.Draw(gear, (int)facing, column, order, body.color);
         }
 
@@ -445,7 +451,7 @@ namespace Beak.World
             elapsed += Mathf.Min(.05f, Time.deltaTime);
             if (Inventory.HP == 0 && elapsed >= .35f)
             {
-                if (!Inventory.TryRevive(out lostExperience))
+                if (!Inventory.TryRevive(out lostExperience, visitingWorld))
                 {
                     Debug.LogError("부활 기록을 저장할 수 없습니다.", this);
                     enabled = false;

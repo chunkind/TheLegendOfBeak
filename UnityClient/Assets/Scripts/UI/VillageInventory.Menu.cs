@@ -10,8 +10,8 @@ namespace Beak.World
         const string SoundSetting = "Beak.Settings.Effects";
         internal static bool EffectsEnabled => PlayerPrefs.GetInt(SoundSetting, 1) != 0;
 
-        enum MenuPage { Main, Settings, Leave, Quit }
-        enum Command { Resume, Info, Bag, Gear, Skills, Journal, Settings, Leave, Quit, Map, Sound, Back, Confirm }
+        enum MenuPage { Main, Settings, Leave, Quit, Friends }
+        enum Command { Friends, Resume, Info, Bag, Gear, Skills, Journal, Settings, Leave, Quit, Map, Sound, Back, Confirm }
         readonly Dictionary<Command, Text> menuItems = new();
         RectTransform menuButton, menuPanel;
         Text menuTitle, menuHint;
@@ -61,7 +61,9 @@ namespace Beak.World
             paperFrame.face = Paper;
             menuTitle = MenuLabel(MenuBox(menuPanel, "Title", 0, 155, 316, 36), "", 23, Jade);
             menuHint = MenuLabel(MenuBox(menuPanel, "Hint", 0, -160, 322, 32), "", 14, Ink);
-            Add(Command.Resume, "계속하기", 0, 105, true);
+            Add(Command.Resume, "계속하기", -78, 105, true);
+            Add(Command.Friends, "친구 초대 · 방문", 78, 105, true);
+            BuildFriendMenu();
             Add(Command.Info, "캐릭터 정보", -78, 50);
             Add(Command.Bag, "가방", 78, 50);
             Add(Command.Gear, "장비", -78, -5);
@@ -86,7 +88,21 @@ namespace Beak.World
 
         void ShowMenu(MenuPage next)
         {
+            if (menuPage == MenuPage.Friends && player.Friends.Searching) player.Friends.Stop("검색을 취소했어요.");
+            friendPanel.gameObject.SetActive(next == MenuPage.Friends);
             menuPage = next;
+            if (next == MenuPage.Friends)
+            {
+                foreach (var item in menuItems.Values) item.transform.parent.gameObject.SetActive(false);
+                menuPanel.sizeDelta = new Vector2(344, 408);
+                menuTitle.rectTransform.anchoredPosition = new Vector2(0, 170);
+                menuHint.rectTransform.anchoredPosition = new Vector2(0, -178);
+                typingCode = false;
+                entered = "";
+                RefreshFriends();
+                FitMenu();
+                return;
+            }
             bool main = next == MenuPage.Main, settings = next == MenuPage.Settings;
             int height = main ? 378 : settings ? 290 : 242;
             menuPanel.sizeDelta = new Vector2(344, height);
@@ -131,6 +147,7 @@ namespace Beak.World
 
         void CloseMenu()
         {
+            if (player.Friends.Searching) player.Friends.Stop("검색을 취소했어요.");
             menuPanel.gameObject.SetActive(false);
             if (player.joystick) player.joystick.BlockInput(false);
         }
@@ -150,6 +167,11 @@ namespace Beak.World
                 return true;
             }
             FitMenu();
+            if (menuPage == MenuPage.Friends)
+            {
+                PollFriends(escape || pressed && !Hit(menuPanel), pressed, point);
+                return true;
+            }
             if (escape || pressed && !Hit(menuPanel))
             {
                 if (menuPage == MenuPage.Main) CloseMenu();
@@ -170,6 +192,7 @@ namespace Beak.World
         {
             switch (command)
             {
+                case Command.Friends: ShowMenu(MenuPage.Friends); return;
                 case Command.Settings: ShowMenu(MenuPage.Settings); return;
                 case Command.Back: ShowMenu(MenuPage.Main); return;
                 case Command.Leave: ShowMenu(MenuPage.Leave); return;

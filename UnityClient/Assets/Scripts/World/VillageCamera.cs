@@ -56,7 +56,9 @@ namespace Beak.World
             if (Application.isMobilePlatform) Application.targetFrameRate = 60;
         }
 
-        void Update()
+        void Update() => RefreshClock();
+
+        internal void RefreshClock()
         {
             // 주민과 조명이 같은 프레임의 시각을 읽도록 주민 이동보다 먼저 갱신한다.
             Hour = VillageClock.Hour;

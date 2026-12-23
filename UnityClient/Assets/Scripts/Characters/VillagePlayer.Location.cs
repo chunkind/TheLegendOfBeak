@@ -72,6 +72,7 @@ namespace Beak.World
         {
             if (!positionReady || !map || !Inventory.Available || Inventory.HP == 0 || reviving) return false;
             // 문으로 걸어가는 연출 좌표와 이불 안쪽은 재접속 위치로 쓰지 않는다.
+            if (visitingWorld) return true;
             var point = sleeping && bed ? VillageMap.Center(bed.Bedside()) :
                 crossing && crossing.area == map ? approach : position;
             double now = Time.unscaledTimeAsDouble;

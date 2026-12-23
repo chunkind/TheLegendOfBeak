@@ -277,7 +277,7 @@ namespace Beak.World
             return Save(next);
         }
 
-        public bool TryRevive(out int lost)
+        public bool TryRevive(out int lost, bool visiting = false)
         {
             lost = 0;
             if (!Available || HP != 0) return false;
@@ -285,7 +285,7 @@ namespace Beak.World
             var next = record;
             int penalty = LevelExperience / 10;
             next.experience -= penalty;
-            next.location = default;
+            if (!visiting) next.location = default;
             next.hp = next.MaxHP;
             if (!Save(next)) return false;
             dodgeUntil = 0;

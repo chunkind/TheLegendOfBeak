@@ -202,7 +202,8 @@ namespace Beak.World
                 atBed = false;
                 prompt.gameObject.SetActive(false);
             }
-            var cabinet = player.map.aquarium;
+            // 친구의 시각으로 내 어항의 먹이 기록이 바뀌지 않게 한다.
+            var cabinet = player.Friends.Visiting ? null : player.map.aquarium;
             if (cabinet && cabinet.Near(player.CurrentCell, out var towardTank))
             {
                 if (!atTank)

@@ -267,7 +267,7 @@ namespace Beak.World
             picker.Open(index, bag, bag.Equipment.Weapon);
         }
 
-        void ClosePicker()
+        internal void ClosePicker()
         {
             picker.gameObject.SetActive(false);
             controls.SetActive(true);

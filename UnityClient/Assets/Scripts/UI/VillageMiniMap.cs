@@ -192,6 +192,10 @@ namespace Beak.World
                 Quad(pin, dot * 1.5f, dot * 2, Red);
                 Quad(pin, dot * 1.5f, dot * .6f, Color.white);
             }
+            var friends = hero.Friends;
+            for (int i = 0; i < FriendSession.Capacity; i++)
+                if (i != friends.Slot && friends.Poses[i].map == area.mapId)
+                    Mark(friends.Poses[i].point, new Color32(255, 145, 213, 255), dot + 1);
             Mark(hero.transform.position - area.transform.position, Gold, dot + 1.5f);
 
             void Mark(Vector2 position, Color32 color, float radius)
