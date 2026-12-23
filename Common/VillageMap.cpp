@@ -526,6 +526,48 @@ namespace VillageMap
 			throw std::runtime_error("Not enough monster spawn cells on map " + std::to_string(map.id));
 		}
 
+#ifdef BEAK_SERVER
+		// 원본에만 있는 통로는 유지한다. 상대 맵과 방향이 같은 출입구는 파일 순서대로 대응시킨다.
+		void ApplyUnityMaps(Catalog& data)
+		{
+			for (auto& m : data.maps)
+			{
+				auto path = ResourceRoot() + L"Data\\UnityMaps\\" + std::to_wstring(m.id) + L".txt";
+				std::ifstream in(path.c_str());
+				if (!in) continue;
+				std::string tag;
+				int id, w, h;
+				if (!(in >> tag >> id >> w >> h) || tag != "BEAK1" || id != m.id || w != Columns(id) || h != Rows(id))
+					throw std::runtime_error("Invalid Unity map header");
+				for (int y = 0; y < h; ++y)
+				{
+					if (!(in >> m.grid[y]) || int(m.grid[y].size()) != w) throw std::runtime_error("Invalid Unity map row");
+					m.grid[y].resize(Width, '1');
+				}
+				CheckGrid(m.grid, id);
+				std::set<size_t> changed;
+				while (in >> std::ws && !in.eof())
+				{
+					Portal p{};
+					p.from = id;
+					if (!(in >> p.x >> p.y >> p.direction >> p.to >> p.destX >> p.destY) ||
+						!strchr("UDLR", p.direction) || p.x < 0 || p.x >= w || p.y < 0 || p.y >= h ||
+						!Inside(p.destX, p.destY) || changed.size() >= 256)
+						throw std::runtime_error("Invalid Unity portal");
+					size_t i = 0;
+					for (; i < data.portals.size(); ++i)
+					{
+						auto& old = data.portals[i];
+						if (!changed.count(i) && old.from == id && old.to == p.to && old.direction == p.direction) break;
+					}
+					if (i == data.portals.size()) data.portals.push_back(p);
+					else data.portals[i] = p;
+					changed.insert(i);
+				}
+			}
+		}
+#endif
+
 		Catalog& Storage()
 		{
 			static Catalog data = []
@@ -534,6 +576,19 @@ namespace VillageMap
 				ReadMaps(result, MapsText());
 				result.portals = ParsePortals();
 				Validate(result);
+#ifdef BEAK_SERVER
+				try
+				{
+					auto edited = result;
+					ApplyUnityMaps(edited);
+					Validate(edited);
+					result = std::move(edited);
+				}
+				catch (const std::exception& e)
+				{
+					fprintf(stderr, "UnityMaps ignored: %s\n", e.what());
+				}
+#endif
 				return result;
 			}();
 			return data;

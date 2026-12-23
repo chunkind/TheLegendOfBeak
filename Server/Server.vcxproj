@@ -165,6 +165,7 @@
     <ClCompile Include="GameSessionManager.cpp" />
     <ClCompile Include="Monster.cpp" />
     <ClCompile Include="..\Common\VillageMap.cpp">
+      <PreprocessorDefinitions>BEAK_SERVER;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>
     <ClCompile Include="pch.cpp">
@@ -175,6 +176,7 @@
     <ClCompile Include="CharacterStore.cpp" />
     <ClCompile Include="GameWorld.cpp" />
     <ClCompile Include="UnityBridge.cpp" />
+    <None Include="UnityProgress.inl" />
     <ClCompile Include="WorldWeather.cpp" />
     <ClCompile Include="SkillProgress.cpp" />
     <ClCompile Include="Protocol.pb.cc">
