@@ -147,6 +147,7 @@ namespace Beak.World
 
         void CloseMenu()
         {
+            if (editingAddress) EndAddress();
             if (player.Friends.Searching) player.Friends.Stop("검색을 취소했어요.");
             menuPanel.gameObject.SetActive(false);
             if (player.joystick) player.joystick.BlockInput(false);

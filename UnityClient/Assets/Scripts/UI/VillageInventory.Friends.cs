@@ -9,7 +9,11 @@ namespace Beak.World
         RectTransform friendPanel, pad;
         readonly RectTransform[] digits = new RectTransform[12];
         Text friendCode, primary, secondary, third, returnKey;
-        bool typingCode;
+        bool typingCode, editingAddress;
+        string draft;
+        TouchScreenKeyboard mobile;
+        Keyboard desktop;
+        bool serverMode;
         string entered;
         int lastSeconds, lastCount;
         string lastStatus;
@@ -29,6 +33,9 @@ namespace Beak.World
                 digits[i] = MenuBox(pad, key, (i % 3 - 1) * 102, 78 - i / 3 * 49, 96, 45);
                 MenuKey(digits[i], key, false);
             }
+            friendCode.resizeTextForBestFit = true;
+            friendCode.resizeTextMinSize = 10;
+            friendCode.resizeTextMaxSize = 24;
             friendPanel.gameObject.SetActive(false);
         }
 
@@ -44,15 +51,16 @@ namespace Beak.World
                 keypad ? "초대 코드 입력" : "친구 초대 · 방문";
             friendCode.text = keypad ? entered.PadRight(8, '_') :
                 session.Searching ? "친구 찾는 중…" : session.Code ??
-                (room ? $"함께하는 인원  {session.Count} / {FriendSession.Capacity}" : "같은 Wi-Fi에서 만나기");
+                (room ? $"함께하는 인원  {session.Count} / {FriendSession.Capacity}" :
+                    session.UseServer ? session.Address : "같은 Wi-Fi에서 만나기");
             pad.gameObject.SetActive(keypad);
             primary.transform.parent.gameObject.SetActive(!session.Searching);
             secondary.transform.parent.gameObject.SetActive(!typingCode && !session.Visiting && (!room || session.Code != null));
-            third.transform.parent.gameObject.SetActive(session.Code != null);
+            third.transform.parent.gameObject.SetActive(session.Code != null || !room && !typingCode && !session.Searching);
             primary.text = session.Visiting ? "내 월드로 돌아가기" : session.Hosting ? "새 코드 받기" :
                 keypad ? "방문하기" : "초대 코드 받기";
             secondary.text = session.Hosting ? "코드 복사" : "친구 월드 방문";
-            third.text = "새 초대 닫기";
+            third.text = room ? "새 초대 닫기" : "서버 주소 · 연결 설정";
             returnKey.text = session.Searching ? "검색 취소" : "돌아가기";
             Place(primary, keypad ? 78 : 0, keypad ? -127 : 63);
             Place(returnKey, keypad ? -78 : 0, keypad ? -127 : -123);
@@ -67,6 +75,24 @@ namespace Beak.World
             }
         }
 
+        void TypeAddress(char ch)
+        {
+            if (ch == '\b' && draft.Length > 0) draft = draft.Substring(0, draft.Length - 1);
+            else if (draft.Length < 259 && (char.IsLetterOrDigit(ch) || ch == '.' || ch == '-' || ch == ':'))
+                draft += ch;
+        }
+
+        void EndAddress()
+        {
+            if (desktop != null) desktop.onTextInput -= TypeAddress;
+            if (mobile != null) mobile.active = false;
+            desktop = null;
+            mobile = null;
+            editingAddress = false;
+        }
+
+        void OnDestroy() => EndAddress();
+
         internal void FinishVisit()
         {
             Close();
@@ -79,6 +105,45 @@ namespace Beak.World
             var session = player.Friends;
             bool Hit(Transform key) => tap && key.gameObject.activeInHierarchy &&
                 RectTransformUtility.RectangleContainsScreenPoint((RectTransform)key, point);
+            if (editingAddress)
+            {
+                if (mobile != null) draft = mobile.text;
+                if (cancel || Hit(returnKey.transform.parent) || mobile?.status == TouchScreenKeyboard.Status.Canceled)
+                {
+                    EndAddress();
+                    RefreshFriends();
+                    return;
+                }
+                if (Hit(secondary.transform.parent))
+                {
+                    serverMode = !serverMode;
+                    secondary.text = serverMode ? "연결 방식    게임 서버" : "연결 방식    같은 Wi-Fi";
+                }
+                if (Hit(third.transform.parent)) draft = (GUIUtility.systemCopyBuffer ?? "").Trim();
+                if (Hit(primary.transform.parent) || Keyboard.current?.enterKey.wasPressedThisFrame == true ||
+                    mobile?.status == TouchScreenKeyboard.Status.Done)
+                {
+                    if (serverMode && !FriendSession.ParseAddress(draft, out _, out _))
+                    {
+                        menuHint.text = "주소 예시    192.168.0.10:8989";
+                        if (mobile != null && !mobile.active) mobile = null;
+                        return;
+                    }
+                    if (serverMode) session.Address = draft.Trim();
+                    session.UseServer = serverMode;
+                    PlayerPrefs.SetString(FriendSession.AddressKey, session.Address);
+                    PlayerPrefs.SetInt(FriendSession.ModeKey, serverMode ? 1 : 0);
+                    PlayerPrefs.Save();
+                    EndAddress();
+                    RefreshFriends();
+                    menuHint.text = "연결 설정을 저장했어요.";
+                    return;
+                }
+                if (Hit(friendCode.transform) && TouchScreenKeyboard.isSupported)
+                    mobile = TouchScreenKeyboard.Open(draft, TouchScreenKeyboardType.URL, false);
+                friendCode.text = draft.Length == 0 ? "주소를 입력하세요" : draft;
+                return;
+            }
             var keyboard = Keyboard.current;
             if (!cancel && !tap && !(typingCode && keyboard != null && keyboard.anyKey.wasPressedThisFrame))
             {
@@ -132,7 +197,29 @@ namespace Beak.World
                 entered = "";
                 typingCode = true;
             }
-            else if (Hit(third.transform.parent)) session.Lock();
+            else if (Hit(third.transform.parent))
+            {
+                if (session.Hosting) session.Lock();
+                else
+                {
+                    editingAddress = true;
+                    serverMode = session.UseServer;
+                    draft = session.Address;
+                    menuTitle.text = "서버 연결 설정";
+                    friendCode.text = draft;
+                    primary.text = "저장";
+                    secondary.text = serverMode ? "연결 방식    게임 서버" : "연결 방식    같은 Wi-Fi";
+                    third.text = "주소 붙여넣기";
+                    returnKey.text = "취소";
+                    menuHint.text = "주소를 눌러 입력  ·  기본 포트 8989";
+                    if (!TouchScreenKeyboard.isSupported)
+                    {
+                        desktop = Keyboard.current;
+                        if (desktop != null) desktop.onTextInput += TypeAddress;
+                    }
+                    return;
+                }
+            }
             RefreshFriends();
         }
     }
