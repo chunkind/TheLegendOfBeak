@@ -127,6 +127,8 @@ namespace Beak.World
 
         public void Follow(VillageMap next) => map = next;
 
+        readonly VillageAmbience ambience = new();
+
         void LateUpdate()
         {
             lighting.Apply(map, Hour, Climate);
@@ -134,10 +136,12 @@ namespace Beak.World
             var player = map.LocalPlayer;
             Focus(player ? (Vector2)(player.transform.position - map.transform.position) + Vector2.up * .5f : home);
             particles.Draw(this, Climate);
+            ambience.Draw(this, Climate);
         }
 
         void OnDestroy()
         {
+            ambience.Dispose();
             particles?.Dispose();
             lighting?.Dispose();
         }
