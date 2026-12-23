@@ -1,4 +1,6 @@
 ﻿using UnityEngine;
+using FishAction = Beak.World.FriendSession.FishAction;
+using FishPhase = Beak.World.FriendSession.FishPhase;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
@@ -31,6 +33,8 @@ namespace Beak.World
         int species, length, baitIndex;
         const int CardHeight = 414;
         float start, wait, rise;
+        uint pending;
+        bool spent, pulled;
         public bool Active => root.gameObject.activeSelf;
         public bool Casting => Active && page == Page.Cast;
 
@@ -138,7 +142,12 @@ namespace Beak.World
             Home();
         }
 
-        public void Close() => root.gameObject.SetActive(false);
+        public void Close()
+        {
+            if (pending != 0) player.Friends.Fish(FishAction.Cancel, default, baitIndex);
+            pending = 0;
+            root.gameObject.SetActive(false);
+        }
 
         void Home()
         {
@@ -246,6 +255,20 @@ namespace Beak.World
                 message.text = "느티나무 마을 (38, 62)에서 구입하세요.";
                 return;
             }
+            if (player.Friends.Online)
+            {
+                player.Face(delta);
+                baitIndex = used;
+                pending = player.Friends.Fish(FishAction.Cast, player.CurrentPose(), used);
+                if (pending == 0) { message.text = "서버 연결이 끊겼어요."; return; }
+                spent = pulled = false;
+                start = Time.unscaledTime;
+                page = Page.Cast;
+                card.gameObject.SetActive(false);
+                live.gameObject.SetActive(true);
+                Tick(false);
+                return;
+            }
             if (!bag.ChangeBait(used, false)) { message.text = "미끼 사용을 저장하지 못했어요."; return; }
             player.Face(delta);
             baitIndex = used;
@@ -264,6 +287,11 @@ namespace Beak.World
 
         void Tick(bool pull)
         {
+            if (pending != 0)
+            {
+                TickServer(pull);
+                return;
+            }
             float age = Time.time - start;
             float bite = age - wait - rise;
             float left = Fishing.BiteSeconds - bite;
@@ -285,6 +313,11 @@ namespace Beak.World
                 species = baitIndex == 1 ? 2 : 1;
                 length = Mathf.Min(length, Fishing.Species[species].max);
             }
+            SaveCatch();
+        }
+
+        void SaveCatch()
+        {
             bool record = length > bag.Longest(species);
             if (!bag.LandFish(species, length))
             {
@@ -297,8 +330,86 @@ namespace Beak.World
                 record ? "최고 기록! 물고기를 누르면 도감이 열려요." : "잡았다! 물고기를 누르면 도감이 열려요.");
         }
 
-        public void DrawLine(Vector2 feet) =>
-            line.Draw(feet, delta, Time.time - start, wait, rise, length, ice);
+        void EndCast(string note)
+        {
+            pending = 0;
+            page = Page.Result;
+            length = 0;
+            Refresh(note);
+        }
+
+        void TickServer(bool pull)
+        {
+            var session = player.Friends;
+            if (!session.Online) { EndCast("서버 연결이 끊겨 낚시를 마쳤어요."); return; }
+            var state = session.Lines[session.Slot];
+            if (state.number != pending || state.phase == FishPhase.Idle)
+            {
+                signal.text = "낚시 자리를 확인하고 있어요.";
+                reelText.text = "준비 중";
+                timeBar.gameObject.SetActive(false);
+                if (Time.unscaledTime - start > 5)
+                {
+                    session.Fish(FishAction.Cancel, default, baitIndex);
+                    EndCast("서버 응답이 늦어요. 다시 시도해 주세요.");
+                }
+                return;
+            }
+            // 서버가 수면을 확인한 뒤 한 번만 차감한다. 반복 수신한 결과도 한 번만 저장한다.
+            if (!spent && (state.Active || state.phase == FishPhase.Missed))
+            {
+                if (!bag.ChangeBait(baitIndex, false))
+                {
+                    session.Fish(FishAction.Cancel, default, baitIndex);
+                    EndCast("미끼 사용을 저장하지 못했어요.");
+                    return;
+                }
+                spent = true;
+                line.Show(true);
+            }
+            if (!state.Active)
+            {
+                if (state.phase == FishPhase.Caught && spent && pulled)
+                {
+                    pending = 0;
+                    page = Page.Result;
+                    species = state.species;
+                    length = state.cm;
+                    SaveCatch();
+                }
+                else EndCast(state.phase switch
+                {
+                    FishPhase.Early => "너무 빨리 당겼어요. 찌가 다 올라와야 해요.",
+                    FishPhase.Missed => "물고기가 달아났어요.",
+                    FishPhase.NoWater => "이 자리에서는 낚시할 수 없어요.",
+                    _ => "낚시를 마쳤어요."
+                });
+                return;
+            }
+            bool bite = state.phase == FishPhase.Bite;
+            timeBar.gameObject.SetActive(bite);
+            float elapsed = state.Age - state.wait - state.rise;
+            timeBar.sizeDelta = new Vector2(364 * Mathf.Clamp01(1 - elapsed / Fishing.BiteSeconds), 4);
+            signal.text = pulled ? "결과 확인 중…" : bite ? "입질! 지금 당기세요!" :
+                state.Age >= state.wait ? "찌가 올라와요… 조금만 더!" :
+                state.together ? "함께 낚시 중 · 쏘가리 확률 3배" : "찌가 끝까지 올라오면 당기세요";
+            reelText.text = pulled ? "당기는 중" : "당기기";
+            if (!pull || pulled) return;
+            pulled = true;
+            session.Fish(bite ? FishAction.Reel : FishAction.Early, default, baitIndex);
+        }
+
+        public void DrawLine(Vector2 feet)
+        {
+            if (pending == 0) line.Draw(feet, delta, Time.time - start, wait, rise, length, ice);
+            else
+            {
+                var state = player.Friends.Lines[player.Friends.Slot];
+                if (state.number == pending && state.Active)
+                    line.Draw(feet, (VillageMap.Center(state.cell) - player.CurrentPose().point) * VillageMap.PixelsPerCell,
+                        state.Age, state.wait, state.rise, state.cm, state.ice);
+            }
+        }
 
         public bool Poll(out int entry)
         {

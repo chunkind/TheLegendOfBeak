@@ -12,9 +12,14 @@ namespace Beak.World
         static readonly Color Cream = new Color32(255, 245, 192, 255);
         static readonly Color Red = new Color32(224, 54, 36, 255);
 
-        public FishingLine(RectTransform parent, Texture2D fish)
+        public FishingLine(RectTransform parent, Texture2D fish, bool guest = false)
         {
             origin = Part(parent, "Fishing line", 0, 0);
+            if (guest)
+            {
+                origin.SetAsFirstSibling();
+                origin.gameObject.AddComponent<CanvasGroup>().blocksRaycasts = false;
+            }
             hole = Part(origin, "Ice hole", 0, 0);
             // 계단식 타원 가장자리에 눈과 잘린 얼음의 단면을 한 픽셀씩 남긴다.
             void Oval(int w, int h, int y, Color32 color)

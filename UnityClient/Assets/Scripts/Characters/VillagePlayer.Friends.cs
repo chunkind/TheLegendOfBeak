@@ -105,6 +105,7 @@ namespace Beak.World
                 }
                 if (!active) continue;
                 guests[i] ??= new FriendAvatar(pose.woodi);
+                if (session.Online && session.Lines[i].Active) pose.gear.weapon = Gear.None;
                 guests[i].Draw(map, pose);
             }
         }
