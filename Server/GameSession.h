@@ -1,5 +1,6 @@
 #pragma once
 #include "Session.h"
+#include "UnityBridge.h"
 
 class GameSession : public PacketSession
 {
@@ -19,6 +20,7 @@ public:
 	GameSessionRef GetSessionRef() { return static_pointer_cast<GameSession>(shared_from_this()); }
 
 public:
+	UnityBridge unity;
 	weak_ptr<GameRoom> gameRoom;
 	weak_ptr<Player> player;
 

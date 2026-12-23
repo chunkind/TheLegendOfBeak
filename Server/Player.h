@@ -30,7 +30,7 @@ public:
 	bool LoadProgress(const std::string& profileId);
 	bool IsVisiting() const { return _visiting; }
 	void SetVisiting(bool visiting) { _visiting = visiting; }
-	bool SaveUnavailable() const { return !_writer || _saveFailed; }
+	bool SaveUnavailable() const { return !_temporary && (!_writer || _saveFailed); }
 	void SendSkillState() const;
 	void TryUpgradeSkill(Skills::Id id);
 	bool TryCastSkill(Skills::Id id);
@@ -55,6 +55,8 @@ public:
 	GameSessionRef session;
 
 private:
+	friend struct UnityBridge;
+	bool _temporary = false;
 	void SaveProgress();
 	using Inventory = google::protobuf::RepeatedPtrField<Protocol::InventoryItem>;
 	int BagSlot(Protocol::ITEM_TYPE type) const;

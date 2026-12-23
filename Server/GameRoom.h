@@ -61,6 +61,8 @@ public:
 
 private:
 	friend class GameWorld;
+	friend struct UnityBridge;
+	map<uint64, map<uint64, bool>> _contributors;
 	GameWorld& _world;
 	void SpawnPlayer(GameSessionRef session, PlayerRef player);
 	bool FindOpenCell(Vec2Int origin, Vec2Int& result, bool winter = false);

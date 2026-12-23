@@ -34,6 +34,7 @@ private:
 
 	weak_ptr<Player> _host;
 	std::string _code;
+	uint64 _nextUnity = 0;
 	uint32 _lastCount = 1;
 	uint32 _failedJoins = 0;
 	uint64 _retryAfter = 0;

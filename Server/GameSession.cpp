@@ -57,7 +57,18 @@ void GameSession::OnDisconnected()
 void GameSession::OnRecvPacket(BYTE* buffer, int32 len)
 {
 	PacketHeader* header = (PacketHeader*)buffer;
-	cout << "Recv Packet - ID: " << header->id << ", Size: " << header->size << endl;
+	if (header->id == UnityBridge::Hello && !_entered)
+	{
+		_entered = true;
+		unity.Enter(GetSessionRef(), buffer, len);
+		return;
+	}
+	if (unity.active && header->id != C_World)
+	{
+		unity.Receive(GetSessionRef(), buffer, len);
+		return;
+	}
+	if (header->id >= UnityBridge::Hello) return;
 
 	ServerPacketHandler::HandlePacket(static_pointer_cast<GameSession>(shared_from_this()), buffer, len);
 }

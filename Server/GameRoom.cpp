@@ -767,6 +767,29 @@ void GameRoom::Handle_C_Attack(GameSessionRef session, const Protocol::C_Attack&
 
 bool GameRoom::ResolvePlayerAttack(Player& attacker, const GameObjectRef& target, int32 bonusAttack)
 {
+	if (attacker.session->unity.active && target && target->info.objecttype() == Protocol::OBJECT_TYPE_MONSTER)
+	{
+		// 사망 처리에서 개체가 즉시 제거되므로 처치 직전 참여자와 피해량을 확정한다.
+		const auto id = target->info.objectid();
+		const int before = target->info.hp();
+		const bool killed = ResolveAttack(attacker, target, bonusAttack);
+		const int damage = before - target->info.hp();
+		if (damage <= 0) return false;
+		auto& hits = _contributors[id];
+		hits[attacker.info.objectid()] = true;
+		UnityBridge::Event(attacker, 1, damage, target->GetCellPos());
+		if (!killed) return false;
+		vector<PlayerRef> earned;
+		for (const auto& entry : _players)
+			if (hits.count(entry.first)) earned.push_back(entry.second);
+		_contributors.erase(id);
+		for (const auto& member : earned)
+		{
+			member->GrantMonsterReward();
+			UnityBridge::Event(*member, 2, 1, target->GetCellPos());
+		}
+		return true;
+	}
 	if (!ResolveAttack(attacker, target, bonusAttack) || target->info.objecttype() != Protocol::OBJECT_TYPE_MONSTER)
 		return false;
 
@@ -805,6 +828,13 @@ bool GameRoom::ResolveAttack(GameObject& attacker, const GameObjectRef& target, 
 	const bool wasUnavailable = victim && victim->SaveUnavailable();
 	if (victim)
 	{
+		if (victim->session->unity.active)
+		{
+			// 방어력은 서버에서 적용하고 캐릭터 저장 및 부활은 Unity의 기존 경로로 처리한다.
+			if (monsterHit && victim->session->unity.fighting && !victim->session->unity.dodging)
+				UnityBridge::Event(*victim, 3, damage, victim->GetCellPos());
+			return false;
+		}
 		victim->TakeDamage(damage);
 		FinishFishing(victim->info.objectid());
 	}
@@ -1051,6 +1081,7 @@ void GameRoom::RemoveObject(uint64 id)
 		_crossings.erase(id);
 		_lines.erase(id); // S_RemoveObject clears the line for observers too.
 		EndResidentTalk(id, false);
+		for (auto& entry : _contributors) entry.second.erase(id);
 		_players.erase(id);
 		break;
 	case Protocol::OBJECT_TYPE_MONSTER:
@@ -1100,7 +1131,7 @@ PlayerRef GameRoom::FindClosestPlayer(Vec2Int pos)
 	for (auto& item : _players)
 	{
 		PlayerRef player = item.second;
-		if (player)
+		if (player && (!player->session->unity.active || player->session->unity.fighting))
 		{
 			Vec2Int dir = pos - player->GetCellPos();
 			const int32 dist = dir.LengthSquared();

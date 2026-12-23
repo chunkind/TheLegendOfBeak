@@ -31,10 +31,11 @@ void GameWorld::Enter(const GameSessionRef& session, const Protocol::C_EnterGame
 {
 	auto player = GameObject::CreatePlayer();
 	player->info.set_character(request.character());
-	const bool existing = player->LoadProgress(request.profile_id());
+	const bool existing = !session->unity.active && player->LoadProgress(request.profile_id());
+	if (session->unity.active) session->unity.Prepare(*player);
 	// An unavailable character lease must never open or overwrite the owner's
 	// calendar. Keep the existing unsaved solo fallback for such connections.
-	const auto key = player->SaveUnavailable() ? std::wstring{} :
+	const auto key = session->unity.active || player->SaveUnavailable() ? std::wstring{} :
 		CharacterSave::Key(request.profile_id(), request.character());
 	try
 	{
@@ -99,7 +100,8 @@ void GameWorld::SendState(const PlayerRef& player, Protocol::WorldResult result,
 	state.set_host(host->info.character());
 	state.set_result(result);
 	state.set_response(response);
-	player->session->Send(ServerPacketHandler::MakeSendBuffer(state, S_World));
+	if (player->session->unity.active) player->session->unity.State(*player->session, state);
+	else player->session->Send(ServerPacketHandler::MakeSendBuffer(state, S_World));
 }
 
 Protocol::WorldResult GameWorld::Join(const PlayerRef& player, const std::string& code)
@@ -110,6 +112,7 @@ Protocol::WorldResult GameWorld::Join(const PlayerRef& player, const std::string
 	auto* target = ByCode(code);
 	const auto host = target ? target->_host.lock() : nullptr;
 	const auto room = host ? host->room.lock() : nullptr;
+	if (host && host->session && host->session->unity.active != player->session->unity.active) return Protocol::WORLD_INVALID;
 	if (!room || target == this || &room->World() != target || !host->session->IsConnected())
 	{
 		if (++_failedJoins >= 5)
@@ -206,6 +209,14 @@ void GameWorld::Update()
 		for (const auto& entry : rooms) entry.second->Broadcast(packet);
 	}
 	for (const auto& entry : rooms) entry.second->Update();
+	const auto tick = ::GetTickCount64();
+	if (tick >= _nextUnity)
+	{
+		_nextUnity = tick + 80;
+		auto owner = Host();
+		if (owner && owner->session && owner->session->unity.active && !owner->IsVisiting())
+			UnityBridge::Publish(*this, owner);
+	}
 
 	// Map changes keep the same head count. Notify only for joins and exits,
 	// after the complete transfer, including a guest's abrupt disconnect.
