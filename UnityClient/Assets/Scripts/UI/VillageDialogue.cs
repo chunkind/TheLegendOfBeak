@@ -232,15 +232,15 @@ namespace Beak.World
                 prompt.gameObject.SetActive(false);
             }
             // 친구의 시각으로 내 어항의 먹이 기록이 바뀌지 않게 한다.
-            var cabinet = player.Friends.Visiting ? null : player.map.aquarium;
+            var cabinet = player.Friends.Visiting && !player.Friends.Online && !player.Friends.SharedHome ? null : player.map.aquarium;
             if (cabinet && cabinet.Near(player.CurrentCell, out var towardTank))
             {
                 if (!atTank)
                 {
                     atTank = true;
                     prompt.gameObject.SetActive(true);
-                    nearbyName.text = "우리 집 어항";
-                    action.text = Application.isMobilePlatform ? "돌보기" : "Space  돌보기";
+                    nearbyName.text = cabinet.Visitor ? "친구 집 어항" : "우리 집 어항";
+                    action.text = (Application.isMobilePlatform ? "" : "Space  ") + (cabinet.Visitor ? "구경하기" : "돌보기");
                 }
                 bool open = Keyboard.current?.spaceKey.wasPressedThisFrame == true;
                 if (!open && Pressed(out var touch) && (!slots || !slots.Contains(touch)))

@@ -8,6 +8,9 @@ namespace Beak.World
     {
         public Texture2D sheet;
         VillageMap room;
+        internal bool Visitor => room.LocalPlayer.Friends.Visiting;
+        internal PlayerInventory.TankFish InTank(int i) => Visitor
+            ? room.LocalPlayer.Friends.HostTank[i] : room.LocalPlayer.Inventory.InTank(i);
         readonly SpriteRenderer[] swimmers = new SpriteRenderer[PlayerInventory.TankSize];
         readonly Dictionary<RectInt, Sprite> frames = new();
         float fedAt = -10;
@@ -43,7 +46,7 @@ namespace Beak.World
             if (!room.LocalPlayer) return;
             for (int i = 0; i < swimmers.Length; i++)
             {
-                var fish = room.LocalPlayer.Inventory.InTank(i);
+                var fish = InTank(i);
                 var body = swimmers[i];
                 body.enabled = !fish.Empty;
                 if (fish.Empty) continue;

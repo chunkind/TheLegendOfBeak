@@ -14,12 +14,14 @@ namespace Beak.World
         readonly Text[] labels = new Text[PlayerInventory.TankSize], counts = new Text[Fishing.Species.Length];
         readonly Image[] bodies = new Image[PlayerInventory.TankSize];
         readonly RectTransform[] flakes = new RectTransform[9], bubbles = new RectTransform[8];
-        readonly Text title, food, message, timer;
+        readonly Text creel, title, food, message, timer;
         readonly RawImage water;
         readonly Font font;
         VillageAquarium cabinet;
         PlayerInventory bag;
         long lastSeconds;
+        bool visitor;
+        int lastTank;
         public bool Active => root.gameObject.activeSelf;
 
         public AquariumWindow(RectTransform parent, Font type, Texture2D fishSheet)
@@ -53,7 +55,8 @@ namespace Beak.World
                 flakes[i] = Box("Food", 0, 0, 4, 4);
                 flakes[i].gameObject.AddComponent<Image>().color = Gold;
             }
-            Label(17, 243, 414, 32, 16, Jade, TextAnchor.MiddleLeft).text = "살림망    ·    눌러서 어항에 넣기";
+            creel = Label(17, 243, 414, 32, 16, Jade, TextAnchor.MiddleLeft);
+            creel.text = "살림망    ·    눌러서 어항에 넣기";
             for (int i = 0; i < choices.Length; i++)
             {
                 int x = 16 + i * 70;
@@ -114,6 +117,13 @@ namespace Beak.World
         public void Open(VillageAquarium tank, PlayerInventory inventory, Rect area)
         {
             cabinet = tank;
+            visitor = tank.Visitor;
+            root.sizeDelta = new Vector2(448, visitor ? 252 : 486);
+            foreach (var row in choices) row.gameObject.SetActive(!visitor);
+            foreach (var icon in icons) icon.enabled = !visitor;
+            foreach (var count in counts) count.enabled = !visitor;
+            feed.gameObject.SetActive(!visitor);
+            food.enabled = timer.enabled = message.enabled = creel.enabled = !visitor;
             bag = inventory;
             root.SetAsLastSibling();
             root.gameObject.SetActive(true);
@@ -128,15 +138,16 @@ namespace Beak.World
 
         void Refresh(string text)
         {
+            lastTank = TankCode();
             int occupied = 0;
             for (int i = 0; i < slots.Length; i++)
             {
-                var fish = bag.InTank(i);
+                var fish = cabinet.InTank(i);
                 if (!fish.Empty) occupied++;
                 string stage = fish.growth == PlayerInventory.FullGrowth ? "다 자람" : $"성장 {fish.growth}/3";
-                labels[i].text = fish.Empty ? "빈자리" : $"{Fishing.Species[fish.Species].name}  {stage}\n꺼내기";
+                labels[i].text = fish.Empty ? "빈자리" : $"{Fishing.Species[fish.Species].name}  {stage}{(visitor ? "" : "\n꺼내기")}";
             }
-            title.text = $"우리 집 어항    {occupied} / {slots.Length}";
+            title.text = $"{(visitor ? "친구 집" : "우리 집")} 어항    {occupied} / {slots.Length}";
             for (int i = 0; i < choices.Length; i++)
             {
                 icons[i].uvRect = FishJournal.Region(i, bag.Catches(i) > 0);
@@ -166,7 +177,7 @@ namespace Beak.World
             }
             for (int i = 0; i < slots.Length; i++)
             {
-                var fish = bag.InTank(i);
+                var fish = cabinet.InTank(i);
                 bodies[i].enabled = !fish.Empty;
                 if (!fish.Empty)
                 {
@@ -188,7 +199,7 @@ namespace Beak.World
             if (bag.Fish(species) == 0) { message.text = "살림망에 이 물고기가 없어요."; return; }
             for (int i = 0; i < slots.Length; i++)
             {
-                if (!bag.InTank(i).Empty) continue;
+                if (!cabinet.InTank(i).Empty) continue;
                 Refresh(bag.MoveToTank(i, species) ? "어항에 넣었어요. 위쪽 이름을 누르면 꺼낼 수 있어요." :
                     "어항에 저장하지 못했어요.");
                 return;
@@ -201,7 +212,7 @@ namespace Beak.World
             bool any = false, hungry = false;
             for (int i = 0; i < slots.Length; i++)
             {
-                var fish = bag.InTank(i);
+                var fish = cabinet.InTank(i);
                 if (fish.Empty) continue;
                 any = true;
                 hungry |= fish.growth < PlayerInventory.FullGrowth;
@@ -218,21 +229,35 @@ namespace Beak.World
             else message.text = "저장하지 못했어요. 다시 시도해 주세요.";
         }
 
+        int TankCode()
+        {
+            int code = 0;
+            for (int i = 0; i < slots.Length; i++)
+            {
+                var fish = cabinet.InTank(i);
+                code = code*32 + fish.id*4 + fish.growth;
+            }
+            return code;
+        }
+
         public bool Poll()
         {
+            if (visitor != cabinet.Visitor) return true;
+            if (lastTank != TankCode()) Refresh("");
             Animate();
             var keys = Keyboard.current;
             bool Down(Key key) => keys != null && keys[key].wasPressedThisFrame;
             bool tap = VillageDialogue.Pressed(out var point);
             bool Hit(RectTransform area) => tap && RectTransformUtility.RectangleContainsScreenPoint(area, point);
             if (Down(Key.Escape) || Hit(close) || tap && !Hit(root)) return true;
+            if (visitor) return false;
             if (Down(Key.Space) || Hit(feed)) Feed();
             else
             {
                 for (int i = 0; i < choices.Length; i++)
                     if (Hit(choices[i]) || Down((Key)((int)Key.Digit1 + i))) { Add(i); return false; }
                 for (int i = 0; i < slots.Length; i++)
-                    if (Hit(slots[i]) && !bag.InTank(i).Empty)
+                    if (Hit(slots[i]) && !cabinet.InTank(i).Empty)
                     {
                         Refresh(bag.TakeFromTank(i) ? "성장한 상태로 살림망에 옮겼어요." : "꺼내지 못했어요.");
                         break;
