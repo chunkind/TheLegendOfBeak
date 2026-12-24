@@ -96,6 +96,7 @@ namespace Beak.World
             skip = Box(canvas.transform, "안내");
             Label(skip, "화면을 누르면 건너뜁니다", 14, Paper);
             BuildAlbum();
+            BuildAccount();
             Layout();
             // 마을에서 돌아오는 경우에도 앨범은 최신 저장 기록으로 다시 구성한다.
             if (returning)
@@ -119,6 +120,7 @@ namespace Beak.World
             // 원본 가운데 432픽셀에 제목이 모두 들어온다. 긴 화면에서는 하단 여백을 메뉴에 배분한다.
             float art = Mathf.Min(600, h - 160);
             float bottom = safe.yMin / scale;
+            Place(account, center.x, center.y, safe.width / scale, h);
             Place(selection, center.x, center.y, safe.width / scale, h);
             Place(menu, center.x, center.y, safe.width / scale, h);
             Place(picture, 0, (h - art) / 2, art * town.width / town.height, art);
@@ -207,6 +209,11 @@ namespace Beak.World
                 }
                 return;
             }
+            if (account.gameObject.activeSelf)
+            {
+                AccountInput(tap, point, cancel);
+                return;
+            }
             if (selection.gameObject.activeSelf)
             {
                 Choose(tap, point, confirm, cancel);
@@ -214,8 +221,7 @@ namespace Beak.World
             }
             if (confirm || tap && RectTransformUtility.RectangleContainsScreenPoint(start, point))
             {
-                selection.gameObject.SetActive(true);
-                RefreshChoice();
+                ShowAccount();
             }
             else if (tap && RectTransformUtility.RectangleContainsScreenPoint(replay, point)) PlayIntro();
         }

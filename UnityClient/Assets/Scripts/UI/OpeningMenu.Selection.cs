@@ -100,6 +100,12 @@ namespace Beak.World
             else if (Hit(cards[1]) || keys != null && keys.rightArrowKey.wasPressedThisFrame) choice = 1;
             else if ((confirm || Hit(enter)) && available[choice])
             {
+                if (!SignedIn)
+                {
+                    selection.gameObject.SetActive(false);
+                    ShowAccount();
+                    return;
+                }
                 loading = true;
                 enterLabel.text = "불러오는 중…";
                 WoodiAppearance.Pending = choice == 1 ? woodi : null;
@@ -112,6 +118,7 @@ namespace Beak.World
 
         void OnDestroy()
         {
+            EndTyping();
             foreach (var outfit in previews) outfit?.Dispose();
         }
     }
