@@ -8,10 +8,12 @@ namespace Beak.World
     {
         const string MapSetting = "Beak.Settings.MiniMap";
         const string SoundSetting = "Beak.Settings.Effects";
+        const string MusicSetting = "Beak.Settings.Music";
+        internal static bool MusicEnabled => PlayerPrefs.GetInt(MusicSetting, 1) != 0;
         internal static bool EffectsEnabled => PlayerPrefs.GetInt(SoundSetting, 1) != 0;
 
         enum MenuPage { Main, Settings, Leave, Quit, Friends }
-        enum Command { Friends, Resume, Info, Bag, Gear, Skills, Journal, Settings, Leave, Quit, Map, Sound, Back, Confirm }
+        enum Command { Friends, Resume, Info, Bag, Gear, Skills, Journal, Settings, Leave, Quit, Map, Sound, Music, Back, Confirm }
         readonly Dictionary<Command, Text> menuItems = new();
         RectTransform menuButton, menuPanel;
         Text menuTitle, menuHint;
@@ -73,8 +75,9 @@ namespace Beak.World
             bool canQuit = Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.WebGLPlayer;
             Add(Command.Leave, "메인 화면", canQuit ? -78 : 0, -115);
             if (canQuit) Add(Command.Quit, "게임 종료", 78, -115);
-            Add(Command.Map, "", 0, 65);
-            Add(Command.Sound, "", 0, 5);
+            Add(Command.Map, "", 0, 90);
+            Add(Command.Music, "", 0, 30);
+            Add(Command.Sound, "", 0, -30);
             Add(Command.Back, "돌아가기", 0, -65, true);
             Add(Command.Confirm, "", 0, 12);
             menuPanel.gameObject.SetActive(false);
@@ -104,11 +107,11 @@ namespace Beak.World
                 return;
             }
             bool main = next == MenuPage.Main, settings = next == MenuPage.Settings;
-            int height = main ? 378 : settings ? 290 : 242;
+            int height = main ? 378 : settings ? 348 : 242;
             menuPanel.sizeDelta = new Vector2(344, height);
             menuTitle.rectTransform.anchoredPosition = new Vector2(0, height / 2 - 34);
             menuHint.rectTransform.anchoredPosition = new Vector2(0, 25 - height / 2);
-            menuItems[Command.Back].transform.parent.localPosition = new Vector3(0, main || settings ? -65 : -49, 0);
+            menuItems[Command.Back].transform.parent.localPosition = new Vector3(0, settings ? -90 : -49, 0);
             menuTitle.text = next switch
             {
                 MenuPage.Main => "게임 메뉴",
@@ -119,6 +122,7 @@ namespace Beak.World
             menuHint.text = main ? $"{player.characterName}   Lv. {bag.Level}     ·     {bag.Money:N0}원" :
                 settings ? "두 캐릭터에 공통으로 적용돼요." : "현재 위치와 진행 상황을 저장해요.";
             menuItems[Command.Map].text = "미니맵     " + (slots.MiniMap.Visible ? "켜짐" : "꺼짐");
+            menuItems[Command.Music].text = "배경음악     " + (MusicEnabled ? "켜짐" : "꺼짐");
             menuItems[Command.Sound].text = "효과음     " + (EffectsEnabled ? "켜짐" : "꺼짐");
             menuItems[Command.Back].text = settings ? "돌아가기" : "취소";
             menuItems[Command.Confirm].text = next == MenuPage.Leave ? "저장하고 돌아가기" : "저장하고 종료";
@@ -126,7 +130,7 @@ namespace Beak.World
             {
                 bool visible = pair.Key switch
                 {
-                    Command.Map or Command.Sound => settings,
+                    Command.Map or Command.Sound or Command.Music => settings,
                     Command.Back => !main,
                     Command.Confirm => !main && !settings,
                     _ => main
@@ -199,10 +203,12 @@ namespace Beak.World
                 case Command.Leave: ShowMenu(MenuPage.Leave); return;
                 case Command.Quit: ShowMenu(MenuPage.Quit); return;
                 case Command.Map:
+                case Command.Music:
                 case Command.Sound:
                     bool map = command == Command.Map;
-                    bool enabledNow = map ? slots.MiniMap.Visible : EffectsEnabled;
-                    PlayerPrefs.SetInt(map ? MapSetting : SoundSetting, enabledNow ? 0 : 1);
+                    string key = map ? MapSetting : command == Command.Music ? MusicSetting : SoundSetting;
+                    bool enabledNow = map ? slots.MiniMap.Visible : PlayerPrefs.GetInt(key, 1) != 0;
+                    PlayerPrefs.SetInt(key, enabledNow ? 0 : 1);
                     PlayerPrefs.Save();
                     if (map) slots.MiniMap.Visible = !enabledNow;
                     ShowMenu(MenuPage.Settings);

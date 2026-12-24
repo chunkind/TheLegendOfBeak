@@ -6,6 +6,7 @@ namespace Beak.World
 {
     internal sealed class VillageAmbience
     {
+        readonly VillageSoundscape soundscape = new();
         AudioSource rain, thunder;
         long played;
         VillageMap area;
@@ -45,7 +46,10 @@ namespace Beak.World
             var map = camera.map;
             bool outside = map.mapId is 1 or 2 or 3 or 37;
             bool wet = sky.weather is Weather.Rain or Weather.Storm;
-            float gain = VillageInventory.EffectsEnabled ? outside ? 1 : .32f : 0;
+            bool effects = VillageInventory.EffectsEnabled;
+            soundscape.Update(camera.gameObject, sky, camera.Hour, outside, VillageInventory.MusicEnabled,
+                effects, Mathf.Min(.1f, Time.unscaledDeltaTime));
+            float gain = effects ? outside ? 1 : .32f : 0;
             if (wet && !rain)
             {
                 rain = Create(camera.gameObject, true);
@@ -119,6 +123,7 @@ namespace Beak.World
         internal void Dispose()
         {
             foreach (var fish in schools) if (fish.body) Destroy(fish.body.gameObject);
+            soundscape.Dispose();
             if (silhouette) Destroy(silhouette);
             if (rain) { Destroy(rain.clip); Destroy(rain); }
             if (thunder) { Destroy(thunder.clip); Destroy(thunder); }
