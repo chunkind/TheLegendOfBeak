@@ -109,9 +109,10 @@ void UnityBridge::Enter(GameSessionRef session, BYTE* packet, int32 len)
 	memcpy(&version, packet + 4, 4);
 	memcpy(&pose, packet + 8, 15);
 	memcpy(&xp, packet + 23, 4);
-	authority = version == 6;
+	triplePunch = version == 7;
+	authority = version == 6 || triplePunch;
 	if (authority && len == 27 + sizeof(UnityBag)) memcpy(&bag, packet + 27, sizeof(bag));
-	if (xp > 10000000 || authority != (len != 27) || (authority && !ValidBag()) || (version < 1 || version > 6) || !Valid(pose))
+	if (xp > 10000000 || authority != (len != 27) || (authority && !ValidBag()) || (version < 1 || version > 7) || !Valid(pose))
 	{
 		session->Disconnect(L"Invalid Unity character");
 		return;
@@ -242,6 +243,8 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 			opening = packet[29];
 			if (next.map != pose.map) paid = false;
 		}
+		if (next.map != pose.map || next.weapon != pose.weapon) jabTarget = 0;
+		if (next.map != pose.map || next.weapon != pose.weapon || !(cell == Cell(pose))) combo = {};
 		pose = next;
 		player->SetCellPos(cell);
 		player->SetDir(Dir(next.facing));
@@ -252,6 +255,7 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 		fighting = (authority ? bag.hp > 0 : (packet[19] & 1)) && destination->_map.monsters && destination->IsWalkable(cell, destination->World().clock.IsWinter());
 		for (const auto& zone : destination->_map.safeZones)
 			if (zone.Contains(cell.x, cell.y)) fighting = false;
+		if (!fighting) { jabTarget = 0; combo = {}; }
 		if (authority) return;
 		dodging = (packet[19] & 2) != 0;
 		if (playerEffects)
@@ -328,7 +332,52 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 	const bool bow = player->info.weapon() == Protocol::GEAR_BOW;
 	effect = uint8((packet[10] << 2) | (skill == Skills::Shot ? 2 : skill == Skills::Punch ? 3 : bow ? 1 : 0));
 	effectUntil = now + 320;
-	room->AttackInFront(*player, range, Skills::Power(skill, rank));
+	if (triplePunch && skill == Skills::Punch)
+	{
+		// 한 번 승인된 시전에서만 세 타격을 만들어 마나와 재사용 시간을 한 번만 적용한다.
+		nextStrike = now + 680;
+		combo = { now, 0, player->info.attack() + Skills::Power(skill, rank), packet[10], pose.weapon, 0 };
+		TickCombo(*player, *room, now);
+		return;
+	}
+	auto hit = room->AttackInFront(*player, range, Skills::Power(skill, rank), skill == Skills::Punch);
+	// 빌드 7은 잽과 어퍼컷을 모두 기본 공격으로 보낸다. 직전 명중 뒤 800ms 입력과
+	// 다음 타격까지의 준비 동작 180ms를 포함해 같은 개체에 대한 연속 타격만 인정한다.
+	if (triplePunch) return;
+	const auto previous = jabTarget;
+	jabTarget = 0;
+	if (!hit || bow || skill != Skills::Basic) return;
+	if (previous == hit->info.objectid() && now <= jabUntil)
+		hit->Stagger(550);
+	else
+	{
+		jabTarget = hit->info.objectid();
+		jabUntil = now + 980;
+	}
+}
+
+void UnityBridge::TickCombo(Player& player, GameRoom& room, uint64 now)
+{
+	if (!combo.due || now < combo.due) return;
+	auto strike = combo;
+	combo = {};
+	if (!fighting || !bag.hp || player.info.resting() || player.room.lock().get() != &room ||
+		!player.session->IsConnected() || player.info.weapon() != strike.weapon ||
+		player.info.dir() != Dir(strike.facing) || room._lines.count(player.info.objectid())) return;
+
+	// 같은 적이 여전히 정면에 있을 때만 후속타를 허용한다. 처치 후 다른 적에게 옮겨가지 않는다.
+	auto target = room.GetGameObjectAt(player.GetFrontCellPos());
+	if (!target || (strike.stage && strike.target != target->info.objectid())) return;
+	const int light = strike.damage * 3 / 10;
+	const bool last = strike.stage == 2;
+	const int damage = last ? strike.damage - light * 2 : light;
+	auto hit = room.AttackInFront(player, 1, damage - player.info.attack(), last);
+	if (!hit || last) return;
+	hit->Stagger(300);
+	strike.target = hit->info.objectid();
+	strike.due = now + (strike.stage == 0 ? 180 : 240);
+	++strike.stage;
+	combo = strike;
 }
 
 void UnityBridge::State(GameSession& session, const Protocol::S_World& state)
@@ -351,6 +400,8 @@ void UnityBridge::Event(Player& player, uint8 kind, int amount, Vec2Int cell)
 		if (!u.bag.hp)
 		{
 			u.fighting = false;
+			u.jabTarget = 0;
+			u.combo = {};
 			u.armed = 0;
 			if (auto room = player.room.lock()) room->FinishFishing(player.info.objectid());
 		}

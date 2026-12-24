@@ -86,7 +86,7 @@ private:
 	bool CanSkipNight() const;
 
 	void BroadcastHeal(const Player& player, int32 amount, GameSessionRef except = nullptr);
-	void AttackInFront(Player& player, int32 range, int32 bonusAttack);
+	MonsterRef AttackInFront(Player& player, int32 range, int32 bonusAttack, bool push);
 	// Send a private update when a kill changes the level or save status.
 	bool ResolvePlayerAttack(Player& attacker, const GameObjectRef& target, int32 bonusAttack = 0);
 

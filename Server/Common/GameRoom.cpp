@@ -176,13 +176,18 @@ void GameRoom::Update()
 	if (_bedHealLeft > 0 || _morningMs)
 		UpdateBed(now);
 
-	vector<PlayerRef> saveNotifications;
+	vector<PlayerRef> saveNotifications, combos;
 	for (auto& item : _players)
 	{
 		item.second->Update();
+		const auto due = item.second->session->unity.combo.due;
+		if (due && now >= due) combos.push_back(item.second);
 		if (item.second->FlushPosition(false))
 			saveNotifications.push_back(item.second);
 	}
+	// 피해 전송 시 연결이 해제될 수 있으므로 플레이어 순회가 끝난 뒤 처리한다.
+	for (const auto& player : combos)
+		if (auto session = player->session) session->unity.TickCombo(*player, *this, now);
 	// Sending can disconnect a player and invalidate the room iterator.
 	for (const auto& player : saveNotifications)
 		player->SendSkillState();
@@ -891,7 +896,7 @@ void GameRoom::Handle_C_Attack_Arrow(GameSessionRef session, const Protocol::C_A
 	Broadcast(release, session);
 }
 
-void GameRoom::AttackInFront(Player& player, int32 range, int32 bonusAttack)
+MonsterRef GameRoom::AttackInFront(Player& player, int32 range, int32 bonusAttack, bool push)
 {
 	auto cell = player.GetCellPos();
 	const auto step = player.GetFrontCellPos() - cell;
@@ -899,16 +904,34 @@ void GameRoom::AttackInFront(Player& player, int32 range, int32 bonusAttack)
 	for (int32 i = 0; i < range; ++i)
 	{
 		cell += step;
-		if (!IsWalkable(cell, winter))
-			return;
-
+		if (!IsWalkable(cell, winter)) break;
 		auto target = GetGameObjectAt(cell);
-		if (!target)
-			continue;
-		if (target->info.objecttype() == Protocol::OBJECT_TYPE_MONSTER)
-			ResolvePlayerAttack(player, target, bonusAttack);
-		return;
+		if (!target) continue;
+		if (target->info.objecttype() != Protocol::OBJECT_TYPE_MONSTER) break;
+
+		const int before = target->info.hp();
+		ResolvePlayerAttack(player, target, bonusAttack);
+		if (target->info.hp() <= 0 || target->info.hp() >= before) break;
+		auto monster = static_pointer_cast<Monster>(target);
+		if (!push) return monster;
+
+		// 몬스터 이동 규칙에 더해 칸 경계에 서 있는 Unity 플레이어의 실제 폭도 확인한다.
+		const auto dest = cell + step;
+		const auto blocker = GetGameObjectAt(dest);
+		if (blocker && blocker->info.objecttype() == Protocol::OBJECT_TYPE_MONSTER)
+		{
+			static_pointer_cast<Monster>(blocker)->Stagger(500);
+			monster->Stagger(500);
+		}
+		else if (CanGo(dest) && !UnityBridge::OverlapsPlayer(*this, dest.x + .5f, -dest.y - .5f))
+		{
+			monster->SetCellPos(dest);
+			monster->Stagger(320);
+		}
+		else monster->Stagger(650);
+		return monster;
 	}
+	return nullptr;
 }
 
 void GameRoom::Handle_C_Skill(GameSessionRef session, const Protocol::C_Skill& pkt)
@@ -942,7 +965,7 @@ void GameRoom::Handle_C_Skill(GameSessionRef session, const Protocol::C_Skill& p
 			if (id == Skills::Heal)
 				BroadcastHeal(*player, power);
 			else if (Skills::Range(id) > 0)
-				AttackInFront(*player, Skills::Range(id), power);
+				AttackInFront(*player, Skills::Range(id), power, id == Skills::Punch);
 		}
 	}
 

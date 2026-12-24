@@ -17,9 +17,18 @@ Monster::~Monster()
 
 }
 
+void Monster::Stagger(uint64 durationMs)
+{
+	// 경직 도중 이전 쪼기의 피해가 뒤늦게 들어오지 않도록 타격 예약까지 취소한다.
+	_impactAt = 0;
+	_staggerUntil = (std::max)(_staggerUntil, GetTickCount64() + durationMs);
+	SetState(IDLE);
+	BroadcastMove();
+}
+
 void Monster::Update()
 {
-	//Super::Update();
+	if (_staggerUntil > GetTickCount64()) return;
 
 	switch (info.state())
 	{

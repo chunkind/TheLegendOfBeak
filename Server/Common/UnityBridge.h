@@ -31,6 +31,14 @@ struct UnityBridge
 {
 	enum : uint16 { Hello = 60, Move = 61, Strike = 62, Snapshot = 63, Combat = 64, WorldState = 65, Fish = 66, Environment = 67, Talk = 68, Bed = 69, Progress = 70, PositionCorrection = 71 };
 	bool authority = false;
+	bool triplePunch = false;
+	struct Combo
+	{
+		uint64 due = 0, target = 0;
+		int damage = 0;
+		uint8 facing = 0, weapon = 0, stage = 0;
+	} combo;
+	void TickCombo(Player& player, GameRoom& room, uint64 now);
 	UnityBag bag{};
 	uint64 ready[8]{}, evade = 0, heal = 0, launch = 0;
 	int armed = 0, wins = 0, losses = 0;
@@ -54,6 +62,7 @@ struct UnityBridge
 	uint32 displayHp = 0, displayMaxHp = 0;
 	uint8 effect = 0;
 	uint64 effectUntil = 0;
+	uint64 jabTarget = 0, jabUntil = 0;
 	uint64 nextStrike = 0, punch = 0, shot = 0, lastSeen = 0;
 
 	void Enter(GameSessionRef session, BYTE* packet, int32 len);
