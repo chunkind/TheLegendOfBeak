@@ -26,7 +26,7 @@ namespace Beak.World
 
         static readonly string[] Shortcuts = { "J", "K", "L", ";" };
         readonly Skill[] visible = new Skill[SkillInfo.Count - 1];
-        SkillGroup group;
+        int group;
         int count, cursor;
         Skill Selected => visible[cursor];
         PlayerInventory bag;
@@ -43,29 +43,39 @@ namespace Beak.World
         {
             bag = inventory;
             slots = quickSlots;
-            Filter(SkillGroup.All, 1);
+            filters[0].text = "장착";
+            filters[1].text = "맨손";
+            filters[2].text = "장갑";
+            filters[3].text = "활";
+            Filter(0);
         }
 
-        void Filter(SkillGroup category, int index = 0)
+        PlayerWeapon hand;
+        void Filter(int category)
         {
             group = category;
+            hand = category == 0 ? bag.Equipment.Weapon : (PlayerWeapon)(category - 1);
             count = 0;
-            for (var skill = Skill.Basic; skill <= Skill.Dodge; skill++)
-                if (group == SkillGroup.All || group == SkillInfo.For(skill).Group)
-                    visible[count++] = skill;
-            cursor = index;
+            visible[count++] = Skill.Basic;
+            visible[count++] = hand == PlayerWeapon.Bow ? Skill.Shot : Skill.Punch;
+            visible[count++] = Skill.Heal;
+            visible[count++] = Skill.Dodge;
+            cursor = 0;
         }
+
+        string Label(Skill skill) => skill == Skill.Basic ?
+            (hand == PlayerWeapon.Bow ? "일반 사격" : "잽") : SkillInfo.For(skill).Name;
 
         internal void Refresh()
         {
+            if (group == 0 && hand != bag.Equipment.Weapon) Filter(0);
             for (int i = 0; i < filters.Length; i++)
-                filters[i].color = i == (int)group ? Jade : Umber;
+                filters[i].color = i == group ? Jade : Umber;
             var mark = filterMark.anchoredPosition;
-            mark.x = filters[(int)group].rectTransform.anchoredPosition.x;
+            mark.x = filters[group].rectTransform.anchoredPosition.x;
             filterMark.anchoredPosition = mark;
             points.text = bag.Available ? $"스킬 포인트  {bag.SkillPoints}점" : "스킬 포인트  —";
 
-            var hand = bag.Equipment.Weapon;
             for (int i = 0; i < rows.Length; i++)
             {
                 var row = rows[i];
@@ -75,7 +85,7 @@ namespace Beak.World
                 bool active = i == cursor;
                 Paint(row.frame, active);
                 slots.ShowIcon(row.icon, skill, hand);
-                row.title.text = SkillInfo.For(skill).Name;
+                row.title.text = Label(skill);
                 row.title.color = active ? Paper : Ink;
                 row.rank.text = !bag.Available ? "—" : skill == Skill.Basic ? "고정" : $"Lv.{bag.SkillRank(skill)}";
                 row.rank.color = active ? Gold : Umber;
@@ -84,7 +94,7 @@ namespace Beak.World
             for (int i = 0; i < bindings.Length; i++)
             {
                 var cell = bindings[i];
-                var bound = bag.SkillAt(i);
+                var bound = bag.SkillAt(i, hand);
                 bool active = Selected == bound;
                 Paint(cell.frame, active);
                 cell.label.text = Shortcuts[i];
@@ -112,8 +122,8 @@ namespace Beak.World
             bool basic = skill == Skill.Basic;
             bool maxed = rank >= SkillInfo.MaxRank;
             slots.ShowIcon(icon, skill, hand);
-            title.text = info.Name;
-            subtitle.text = filters[(int)info.Group].text + (!bag.Available ? "" : basic ? "   ·   기본" : $"   ·   Lv.{rank}");
+            title.text = Label(skill);
+            subtitle.text = (info.Group == SkillGroup.Common && !basic ? "공통" : filters[1 + (int)hand].text) + (!bag.Available ? "" : basic ? "   ·   기본" : $"   ·   Lv.{rank}");
             cost.text = $"MP {info.Mana}";
             cooldown.text = $"대기 {info.Cooldown:0.##}초";
             description.text = skill switch
@@ -122,17 +132,17 @@ namespace Beak.World
                 Skill.Punch => "맨손·권투 장갑 전용",
                 Skill.Shot => $"활 전용  ·  사거리 {SkillInfo.ShotRange}칸",
                 Skill.Dodge => "재빨리 몸을 피해요.",
-                _ => "장착 무기로 공격해요."
+                _ => hand == PlayerWeapon.Bow ? "일반 사격 → 집중 사격" : "잽으로 한 번 공격해요."
             };
-            effect.text = !bag.Available ? "—" : basic ? $"공격력 {bag.Attack}" :
-                (skill == Skill.Punch || skill == Skill.Shot) && SkillInfo.Compatible(skill, hand)
+            effect.text = !bag.Available ? "—" : hand != bag.Equipment.Weapon && basic ? "장착 시 공격력 적용" : basic ? $"공격력 {bag.Attack}" :
+                (skill == Skill.Punch || skill == Skill.Shot) && hand == bag.Equipment.Weapon
                     ? $"공격력 {bag.SkillAttack(skill)}  (+{info.Power(rank)})" :
                 Effect(skill, info.Power(rank));
             next.text = !bag.Available ? "—" : basic ? hand switch
             {
-                PlayerWeapon.Bow => "현재 무기   활",
-                PlayerWeapon.Gloves => "현재 무기   권투 장갑",
-                _ => "현재 무기   맨손"
+                PlayerWeapon.Bow => "무기   활",
+                PlayerWeapon.Gloves => "무기   권투 장갑",
+                _ => "무기   맨손"
             } : maxed ? "최고 단계에 도달했어요." : "다음   " + Effect(skill, info.Power(rank + 1));
 
             upgrade.uvRect = new Rect(bag.CanUpgrade(skill) ? 0 : 2f / 3, 28f / 144, 1f / 3, 44f / 144);
@@ -145,6 +155,7 @@ namespace Beak.World
         {
             lastSeconds = Mathf.CeilToInt(bag.Remaining(Selected));
             string reason = !bag.Available ? "저장 기록을 확인해 주세요." :
+                hand != bag.Equipment.Weapon ? "다른 무기의 배치 편집 중" :
                 !SkillInfo.Compatible(Selected, bag.Equipment.Weapon) ?
                     (Selected == Skill.Shot ? "활을 장착해야 해요." : "활을 해제해야 해요.") :
                 lastSeconds > 0 ? $"{lastSeconds}초 후 사용 가능" :
@@ -195,9 +206,9 @@ namespace Beak.World
         void Assign(int slot, bool clear = false)
         {
             if (!clear && Selected == Skill.Basic) { Notice("기본 공격은 전용 버튼에 고정돼 있어요.", false); return; }
-            bool remove = clear || bag.SkillAt(slot) == Selected;
-            if (clear && bag.SkillAt(slot) == Skill.None) return;
-            bool ok = bag.BindSkill(slot, remove ? Skill.None : Selected);
+            bool remove = clear || bag.SkillAt(slot, hand) == Selected;
+            if (clear && bag.SkillAt(slot, hand) == Skill.None) return;
+            bool ok = bag.BindSkill(slot, remove ? Skill.None : Selected, hand);
             Notice(!ok ? "퀵슬롯을 저장하지 못했어요." : remove ? $"{Shortcuts[slot]} 칸을 비웠어요." :
                 $"{Shortcuts[slot]} 칸에 {title.text} 등록 완료", ok);
         }
@@ -217,7 +228,7 @@ namespace Beak.World
                 for (int i = 0; i < filters.Length; i++)
                 {
                     if (!Hit(filters[i].rectTransform)) continue;
-                    Filter((SkillGroup)i);
+                    Filter(i);
                     SelectRow(0);
                     return;
                 }
@@ -243,7 +254,7 @@ namespace Beak.World
             int dy = Down(Key.UpArrow) || Down(Key.W) ? -1 : Down(Key.DownArrow) || Down(Key.S) ? 1 : 0;
             if (dx != 0)
             {
-                Filter((SkillGroup)(((int)group + dx + filters.Length) % filters.Length));
+                Filter((group + dx + filters.Length) % filters.Length);
                 SelectRow(0);
             }
             else if (dy != 0) SelectRow((cursor + dy + count) % count);
@@ -300,7 +311,7 @@ namespace Beak.World
 
             if (!ghost.enabled && (point - origin).magnitude > 10 * transform.lossyScale.x)
             {
-                slots.ShowIcon(ghost, Selected, bag.Equipment.Weapon);
+                slots.ShowIcon(ghost, Selected, hand);
                 ghost.enabled = true;
                 Notice("등록할 칸에 놓아 주세요.", true);
             }
@@ -313,12 +324,12 @@ namespace Beak.World
 
             int target = ghost.enabled ? SlotAt(point) : -1;
             CancelDrag();
-            if (target >= 0 && bag.SkillAt(target) != Selected) Assign(target);
+            if (target >= 0 && bag.SkillAt(target, hand) != Selected) Assign(target);
         }
 
         void HighlightTarget(int target)
         {
-            if (target >= 0 && bag.SkillAt(target) == Selected) target = -1;
+            if (target >= 0 && bag.SkillAt(target, hand) == Selected) target = -1;
             if (target == hoverSlot) return;
             if (hoverSlot >= 0) Paint(bindings[hoverSlot].frame, false);
             hoverSlot = target;
@@ -340,6 +351,7 @@ namespace Beak.World
 
         void OnDisable()
         {
+            if (bag != null) Filter(0);
             CancelDrag();
             noticeUntil = 0;
         }

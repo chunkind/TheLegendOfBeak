@@ -21,6 +21,7 @@ namespace Beak.World
 
         int slot, cursor, count;
         bool items;
+        readonly Skill[] options = new Skill[4];
         PlayerInventory bag;
         static readonly Color Selected = new Color32(255, 213, 123, 235);
         static readonly Color Normal = new Color32(228, 191, 146, 110);
@@ -31,7 +32,10 @@ namespace Beak.World
             var slots = GetComponentInParent<VillageQuickSlots>(true);
             slot = index % PlayerInventory.SlotCount;
             items = index < PlayerInventory.SlotCount;
-            count = items ? 2 : 4;
+            count = items ? 2 : 0;
+            if (!items)
+                for (Skill skill = Skill.Heal; skill <= Skill.Dodge; skill++)
+                    if (SkillInfo.Compatible(skill, weapon)) options[count++] = skill;
             sheet.sizeDelta = new Vector2(sheet.sizeDelta.x, 144 + count * 52);
             var bounds = ((RectTransform)transform.parent).rect.size - Vector2.one * 12;
             sheet.localScale = Vector3.one * Mathf.Min(1, Mathf.Min(bounds.x / sheet.sizeDelta.x, bounds.y / sheet.sizeDelta.y));
@@ -55,7 +59,7 @@ namespace Beak.World
                 }
                 else
                 {
-                    var skill = Skill.Heal + i;
+                    var skill = options[i];
                     var info = SkillInfo.For(skill);
                     slots.ShowIcon(row.icon, skill, weapon);
                     row.title.text = info.Name;
@@ -110,7 +114,7 @@ namespace Beak.World
 
             bool saved = items
                 ? bag.BindItem(slot, selected == count ? Potion.None : (Potion)(selected + 1))
-                : bag.BindSkill(slot, selected == count ? Skill.None : Skill.Heal + selected);
+                : bag.BindSkill(slot, selected == count ? Skill.None : options[selected]);
             if (!saved) hint.text = "저장하지 못했어요. 다시 시도해 주세요.";
             return saved;
         }

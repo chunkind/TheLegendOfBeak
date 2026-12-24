@@ -37,6 +37,7 @@ namespace Beak.World
             public int hp, mp;
             public Potion[] items;
             public Skill[] skills;
+            public Skill[] unarmedSlots, gloveSlots, bowSlots;
             public PlayerEquipment equipment;
             public int experience;
             public int[] skillRanks;
@@ -229,6 +230,10 @@ namespace Beak.World
                     if (skill != Skill.None && (skill == Skill.Basic || SkillInfo.For(skill).Name == null ||
                         Array.IndexOf(saved.skills, skill) != i)) return;
                 }
+                // 예전 공용 배치에서 해당 무기에 맞지 않는 칸만 교체한다.
+                saved.unarmedSlots = Layout(saved.unarmedSlots, saved.skills, PlayerWeapon.Unarmed);
+                saved.gloveSlots = Layout(saved.gloveSlots, saved.skills, PlayerWeapon.Gloves);
+                saved.bowSlots = Layout(saved.bowSlots, saved.skills, PlayerWeapon.Bow);
                 record = saved;
                 // 기존 캐릭터도 처음 계절을 적용한 날짜를 보관한다. 수면으로 넘긴 시간도 포함한다.
                 if (record.summerStart <= 0)
@@ -346,7 +351,35 @@ namespace Beak.World
         };
 
         public Potion ItemAt(int slot) => Available && (uint)slot < SlotCount ? record.items[slot] : Potion.None;
-        public Skill SkillAt(int slot) => Available && (uint)slot < SlotCount ? record.skills[slot] : Skill.None;
+        static Skill[] Layout(Skill[] stored, Skill[] legacy, PlayerWeapon weapon)
+        {
+            var result = new Skill[SlotCount];
+            bool migrate = stored?.Length != SlotCount;
+            if (migrate && legacy[0] == Skill.Heal && legacy[1] == Skill.Punch &&
+                legacy[2] == Skill.Shot && legacy[3] == Skill.Dodge)
+                return weapon == PlayerWeapon.Bow
+                    ? new[] { Skill.Shot, Skill.None, Skill.Dodge, Skill.Heal }
+                    : new[] { Skill.None, Skill.Punch, Skill.Dodge, Skill.Heal };
+            for (int i = 0; i < SlotCount; i++)
+            {
+                Skill skill = migrate ? legacy[i] : stored[i];
+                // 빌드 7의 독립 어퍼컷(6)은 빈칸으로 두고 원투어퍼(3)의 위치와 강화 단계를 유지한다.
+                if (skill >= Skill.Heal && skill <= Skill.Dodge && SkillInfo.Compatible(skill, weapon)
+                    && Array.IndexOf(result, skill) < 0) result[i] = skill;
+            }
+            return result;
+        }
+
+        Skill[] Slots(PlayerWeapon weapon) => weapon switch
+        {
+            PlayerWeapon.Bow => record.bowSlots,
+            PlayerWeapon.Gloves => record.gloveSlots,
+            _ => record.unarmedSlots
+        };
+
+        public Skill SkillAt(int slot) => SkillAt(slot, Equipment.Weapon);
+        internal Skill SkillAt(int slot, PlayerWeapon weapon) =>
+            Available && (uint)slot < SlotCount ? Slots(weapon)[slot] : Skill.None;
 
         // 이미 등록된 항목을 고르면 두 칸을 맞바꾼다. 저장이 실패해도 기존 배열은 바뀌지 않는다.
         static T[] Assign<T>(T[] tray, int slot, T value) where T : struct, Enum
@@ -366,12 +399,17 @@ namespace Beak.World
             return Save(next);
         }
 
-        public bool BindSkill(int slot, Skill skill)
+        public bool BindSkill(int slot, Skill skill) => BindSkill(slot, skill, Equipment.Weapon);
+
+        internal bool BindSkill(int slot, Skill skill, PlayerWeapon weapon)
         {
             if (!Available || (uint)slot >= SlotCount || skill == Skill.Basic ||
-                (uint)skill > (uint)Skill.Dodge) return false;
+                (uint)skill > (uint)Skill.Dodge || !SkillInfo.Compatible(skill, weapon)) return false;
             var next = record;
-            next.skills = Assign(record.skills, slot, skill);
+            var layout = Assign(Slots(weapon), slot, skill);
+            if (weapon == PlayerWeapon.Bow) next.bowSlots = layout;
+            else if (weapon == PlayerWeapon.Gloves) next.gloveSlots = layout;
+            else next.unarmedSlots = layout;
             return Save(next);
         }
 
