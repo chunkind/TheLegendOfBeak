@@ -147,6 +147,8 @@ namespace Beak.World
             return index >= Count && index < Basic ? index - Count : -1;
         }
 
+        internal bool HitAttack(Vector2 point) => isActiveAndEnabled && Hit(point) == Basic;
+
         public bool Contains(Vector2 point) => isActiveAndEnabled && Hit(point) >= 0;
 
         bool Begin(Vector2 point)

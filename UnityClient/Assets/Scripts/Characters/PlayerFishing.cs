@@ -43,6 +43,25 @@ namespace Beak.World
     public sealed partial class PlayerInventory
     {
         internal bool HasRod => Available && record.rod;
+        internal bool RodEquipped => HasRod && record.rodEquipped;
+        internal int SelectedBait => Available && record.selectedBait > 0 && record.selectedBait <= Fishing.Baits.Length
+            ? record.selectedBait - 1 : -1;
+
+        internal string TackleHint => !HasRod ? "낚시용품점 (38, 62)에서 낚싯대를 구입하세요." :
+            !RodEquipped ? "장비 → 낚시에서 낚싯대를 장착하세요." :
+            SelectedBait < 0 ? "장비 → 낚시에서 미끼를 선택하세요." :
+            Bait(SelectedBait) == 0 ? "미끼가 없어요. 장비 → 낚시에서 바꿔 주세요." : null;
+
+        internal bool SetTackle(bool equipped, int bait)
+        {
+            if (!HasRod || bait < -1 || bait >= Fishing.Baits.Length ||
+                (bait >= 0 && bait != SelectedBait && Bait(bait) == 0)) return false;
+            var next = record;
+            next.rodEquipped = equipped;
+            next.selectedBait = bait + 1;
+            return Save(next);
+        }
+
         internal int Bait(int i) => Available ? record.bait[i] : 0;
         internal int Fish(int i) => Available ? record.fish[i] : 0;
         internal int Longest(int i) => Available ? record.longest[i] : 0;

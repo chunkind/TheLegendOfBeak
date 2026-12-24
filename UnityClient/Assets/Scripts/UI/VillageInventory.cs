@@ -80,6 +80,7 @@ namespace Beak.World
             OnRectTransformDimensionsChange();
             modal.SetActive(false);
             BuildMenu();
+            BuildTackle();
             skillBook.Initialize(bag, slots);
             shadow.sprite = owner.shadow.sprite;
             for (int i = 0; i < catalogue.Length; i++)
@@ -142,6 +143,8 @@ namespace Beak.World
         void Switch(Page target)
         {
             page = target;
+            tacklePanel.gameObject.SetActive(false);
+            tackleButton.gameObject.SetActive(page == Page.Equipment);
             title.text = page switch
             {
                 Page.Character => "캐릭터 정보",
@@ -191,6 +194,23 @@ namespace Beak.World
             }
 
             if (lastBounds != dialogue.Content) Fit();
+            if (page == Page.Equipment)
+            {
+                if (tacklePanel.gameObject.activeSelf)
+                {
+                    if (KeyDown(Key.Escape) || Hit(tackleDone) || (pressed && !Hit(tacklePanel)))
+                        tacklePanel.gameObject.SetActive(false);
+                    else for (int i = 0; i < tackleRows.Length; i++)
+                        if (Hit(tackleRows[i]) || KeyDown(Numbers[i])) { SelectTackle(i); break; }
+                    return true;
+                }
+                if (Hit(tackleButton) || KeyDown(Key.F))
+                {
+                    tacklePanel.gameObject.SetActive(true);
+                    ShowTackle();
+                    return true;
+                }
+            }
             // 스킬 탭에서는 수첩 아래의 실제 퀵슬롯도 등록 대상으로만 쓴다.
             bool outside = pressed && !Hit(paper) && (page != Page.Skills || slots.HitSkillSlot(point) < 0);
             if (KeyDown(Key.Escape) || Hit(close) || outside || target == page)
@@ -463,7 +483,8 @@ namespace Beak.World
             detail.text = chosen ? $"{part}   ·   {(card.Slot == GearSlot.Weapon ? "공격력" : "방어력")} +{card.Bonus}" : "장비를 골라 보세요.";
             string verb = remove ? "해제" : old != Gear.None ? "교체" : "장착";
             Button(chosen && bag.Available, verb, chosen ? part : "—");
-            if (!chosen) note.text = "사진 양옆을 누르면 돌아봐요.";
+            if (!chosen) note.text = bag.RodEquipped ? bag.SelectedBait < 0 ? "낚싯대 장착 · 미끼를 선택하세요." :
+                $"낚싯대 · {Fishing.Baits[bag.SelectedBait].name} {bag.Bait(bag.SelectedBait)}개" : "낚시 버튼에서 낚싯대와 미끼를 설정해요.";
             else if (remove) note.text = card.Slot == GearSlot.Weapon
                 ? $"착용 중   ·   해제 시 공격력 {bag.Attack} → {bag.AttackWith(after)}"
                 : $"착용 중   ·   해제 시 방어력 {current.Defence} → {after.Defence}";

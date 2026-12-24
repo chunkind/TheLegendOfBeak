@@ -7,7 +7,9 @@ namespace Beak.World
     internal sealed class FishingLine
     {
         readonly RectTransform origin, hole, rod, thread, bobber, shadow, ring, alert;
-        readonly RawImage silhouette;
+        readonly RawImage silhouette, landed;
+        readonly RectTransform grip;
+        readonly RectTransform[] drops = new RectTransform[6];
         static readonly Color Ink = new Color32(58, 41, 40, 255);
         static readonly Color Cream = new Color32(255, 245, 192, 255);
         static readonly Color Red = new Color32(224, 54, 36, 255);
@@ -50,6 +52,14 @@ namespace Beak.World
             rod = Part(origin, "Bamboo", 42, 4, Ink);
             Part(rod, "Wood", 40, 2, new Color32(227, 166, 74, 255));
             for (int i = -12; i <= 12; i += 12) Part(rod, "Joint", 2, 4, Ink, i, 0);
+            grip = Part(origin, "Grip", 6, 6, Ink);
+            Part(grip, "Hand", 4, 4, new Color32(252, 189, 134, 255));
+            Part(grip, "Fingers", 3, 2, VillageInventory.Paper, 0, 1);
+            landed = Part(origin, "Catch", 0, 0).gameObject.AddComponent<RawImage>();
+            landed.texture = fish;
+            landed.rectTransform.pivot = new Vector2(.08f, .46f);
+            for (int i = 0; i < drops.Length; i++)
+                drops[i] = Part(origin, "Spray", 2, 3, i % 2 == 0 ? Cream : new Color32(134, 196, 198, 255));
             bobber = Part(origin, "Float", 42, 46);
             Part(bobber, "Stem", 4, 16, Ink);
             Part(bobber, "Stripe", 2, 14, Cream);
@@ -85,19 +95,71 @@ namespace Beak.World
             part.sizeDelta = new Vector2(d.magnitude, part.sizeDelta.y);
         }
 
+        Vector2 Swing(Vector2 target, float swing, out Vector2 hand)
+        {
+            // 캐릭터의 기준점은 시트 아래에서 16px 위다. 옆모습에서는 몸 중앙에 가까운 손을 쓴다.
+            bool profile = Mathf.Abs(target.x) > Mathf.Abs(target.y);
+            int side = target.x < -16 ? -1 : 1;
+            hand = new Vector2(profile ? -2 * side : 11 * side, 4);
+            grip.anchoredPosition = hand;
+            float angle = Mathf.Lerp(target.y > 16 ? 53 : profile ? 28 : 15, profile ? 55 : 68, swing);
+            float radians = angle * Mathf.Deg2Rad;
+            var axis = new Vector2(side * Mathf.Cos(radians), Mathf.Sin(radians));
+            var tip = hand + axis * 36;
+            Segment(rod, hand - axis * 6, tip);
+            return tip;
+        }
+
+        public void Land(Vector2 feet, Vector2 target, float progress, int species, int cm, bool ice)
+        {
+            origin.position = feet;
+            float t = Mathf.Clamp01(progress);
+            float pull = Mathf.SmoothStep(0, 1, t / .45f);
+            var tip = Swing(target, pull, out var hand);
+            int side = tip.x < hand.x ? -1 : 1;
+            hole.gameObject.SetActive(ice);
+            hole.anchoredPosition = target;
+            shadow.gameObject.SetActive(false);
+            bobber.gameObject.SetActive(false);
+            ring.gameObject.SetActive(t < .4f);
+            ring.anchoredPosition = target;
+            ring.localScale = Vector3.one * ((ice ? .6f : 1) + t * 2);
+            for (int i = 0; i < drops.Length; i++)
+            {
+                var drop = drops[i];
+                float wave = t * 3;
+                drop.gameObject.SetActive(wave < 1);
+                drop.anchoredPosition = target + new Vector2((i - 2.5f) * 10 * wave,
+                    (18 + i % 3 * 7) * 4 * wave * (1 - wave));
+            }
+
+            // 수면에서 튀어 오른 뒤 줄 끝에서 진자처럼 흔들리며 멈춘다.
+            float flight = Mathf.Clamp01(t / .64f);
+            float sway = Mathf.Sin((t - .64f) * 14) * 12 * (1 - t);
+            var hook = Vector2.Lerp(target, tip + new Vector2(side * (12 + sway), -13), flight)
+                + Vector2.up * (4 * flight * (1 - flight) * 48);
+            Segment(thread, tip, hook);
+            landed.gameObject.SetActive(true);
+            landed.uvRect = FishJournal.Region(species, true);
+            float width = Mathf.Clamp(cm * .65f, 26, 54);
+            var fish = landed.rectTransform;
+            fish.sizeDelta = new Vector2(width, width * .58f);
+            fish.anchoredPosition = hook;
+            fish.localScale = new Vector3(side, 1, 1);
+            fish.localRotation = Quaternion.Euler(0, 0, side * (-52 + 22 * Mathf.Sin(t * 28) * (1 - t)));
+        }
+
         public void Draw(Vector2 feet, Vector2 target, float age, float wait, float rise, int cm, bool ice)
         {
             origin.position = feet;
+            landed.gameObject.SetActive(false);
+            foreach (var drop in drops) drop.gameObject.SetActive(false);
+            bobber.gameObject.SetActive(true);
             hole.gameObject.SetActive(ice);
             hole.anchoredPosition = target;
-            int side = target.x < (ice ? -12 : -16) ? -1 : 1;
-            var hand = new Vector2(10 * side, 18);
-            // 앞을 볼 때 낚싯대가 얼굴을 가리지 않게 바깥쪽으로 기울인다.
-            var tip = hand + new Vector2(side * 32, target.y > 16 ? 34 : 23);
-            if (ice) tip = new Vector2(side * Mathf.Max(22, Mathf.Abs(target.x)), Mathf.Max(25, target.y + 24));
-            Segment(rod, hand, tip);
             float t = Mathf.Clamp01(age / .32f);
-            var surface = Vector2.Lerp(hand, target, t) + Vector2.up * (156 * t * (1 - t));
+            var tip = Swing(target, 1 - Mathf.SmoothStep(0, 1, t), out var hand);
+            var surface = Vector2.Lerp(tip, target, t) + Vector2.up * (156 * t * (1 - t));
             if (ice) surface = target + Vector2.up * (4 + 16 * (1 - t));
             bool bite = age >= wait + rise;
             float bob = Mathf.Sin(age * 3.49f);

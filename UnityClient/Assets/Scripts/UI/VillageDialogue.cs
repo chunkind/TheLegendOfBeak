@@ -184,7 +184,7 @@ namespace Beak.World
             }
             if (fishing?.Active == true)
             {
-                if (fishing.Poll(out int entry)) Clear();
+                if (fishing.Poll(slots, out int entry)) Clear();
                 else if (entry >= 0) OpenJournal(player, slots, entry);
                 return true;
             }
@@ -306,15 +306,22 @@ namespace Beak.World
                 prompt.gameObject.SetActive(true);
                 bubble.gameObject.SetActive(false);
                 nearbyName.text = tackle ? "낚시용품" : player.Frozen ? "얼음낚시" : "낚시하기";
-                // 숲의 전투 지역에서는 기본 공격 키를 그대로 둔다.
+                var bag = player.Inventory;
                 bool combat = player.map.mapId == VillageMap.Forest && !player.InSafeZone;
-                action.text = Application.isMobilePlatform ? (tackle ? "상점 열기" : "미끼 고르기") :
-                    combat ? "F  낚시" : tackle ? "Space  상점" : "Space  낚시";
+                bool castWithAttack = !tackle && (!combat || bag.RodEquipped);
+                action.text = tackle ? (Application.isMobilePlatform ? "상점 열기" : "Space  상점") :
+                    bag.TackleHint != null ? "낚시 장비 확인" : Application.isMobilePlatform ? "공격 · 낚시" : "Space  낚시";
                 var keys = Keyboard.current;
-                bool open = keys?.fKey.wasPressedThisFrame == true || (!combat && keys?.spaceKey.wasPressedThisFrame == true);
-                if (!open && Pressed(out var tap) && (!slots || !slots.Contains(tap)))
-                    open = Hit(prompt, tap);
+                bool open = keys?.fKey.wasPressedThisFrame == true ||
+                    ((castWithAttack || tackle) && keys?.spaceKey.wasPressedThisFrame == true);
+                if (!open && Pressed(out var tap))
+                    open = slots && slots.Contains(tap) ? castWithAttack && slots.HitAttack(tap) : Hit(prompt, tap);
                 if (!open || player.Attacking) return false;
+                if (!tackle && bag.TackleHint != null)
+                {
+                    if (slots) slots.Notice(bag.TackleHint);
+                    return true;
+                }
                 if (joystick) joystick.BlockInput(true);
                 if (slots) slots.CancelInput();
                 prompt.gameObject.SetActive(false);

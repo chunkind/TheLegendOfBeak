@@ -20,7 +20,9 @@ namespace Beak.World
             public int version;
             public Location location;
             public int money;
-            public bool rod;
+            public bool rod, rodEquipped;
+            // 이전 저장의 기본값 0은 미선택이고 실제 미끼 번호는 1부터 시작한다.
+            public int selectedBait;
             public int[] bait, fish, longest;
             public long[] catches;
             public bool[] imported;
