@@ -25,6 +25,12 @@ namespace Beak.World
         readonly Material outdoor, indoor;
         readonly MaterialPropertyBlock props = new();
         VillageMap current;
+        readonly VillageMap street;
+        SpriteRenderer sky;
+        Texture2D house, stairs;
+        float houseDelay;
+        readonly List<(SpriteRenderer part, Sprite sprite)> facade = new();
+        internal bool HasSky => sky;
         SpriteRenderer shade;
         readonly List<(SpriteRenderer light, float delay, float strength)> halos = new();
         readonly Dictionary<string, List<Vector3Int>> bulbs = new();
@@ -32,8 +38,10 @@ namespace Beak.World
         float previousLamps = -1;
         int tick = -1;
 
-        public VillageLighting()
+        public VillageLighting(VillageMap initialMap)
         {
+            // 저장 위치 복원으로 첫 프레임부터 옥상이나 옥탑방을 따라가도 배경 지도를 기억한다.
+            if (initialMap && initialMap.mapId == VillageMap.Street) street = initialMap;
             outdoor = new Material(assets.shader);
             indoor = new Material(assets.shader);
             ground = new Material(assets.shader);
@@ -73,6 +81,7 @@ namespace Beak.World
                 foreach (var part in map.LocalPlayer.GetComponentsInChildren<SpriteRenderer>(true))
                     part.sharedMaterial = surface;
             if (!bound.Add(map)) return;
+            if (map.mapId == VillageMap.Rooftop) ExtendFacade(map);
             // 창밖 거리는 실내와 겹쳐 보이므로 각 지도의 직속 사물에만 같은 조명을 적용한다.
             foreach (var r in map.GetComponentsInChildren<Renderer>(true))
             {
@@ -97,7 +106,12 @@ namespace Beak.World
                 if (!outside) continue;
                 var sprite = (r as SpriteRenderer)?.sprite;
                 string key = sprite ? sprite.texture.name : "";
-                if (key == "old_house") key = "main01_oldhouse";
+                if (key == "old_house")
+                {
+                    house = sprite.texture;
+                    key = "main01_oldhouse";
+                }
+                if (key == "old_stairs") stairs = sprite.texture;
                 if (sprite && r is SpriteRenderer item) Track(item, sprite, key, map.mapId);
                 if (map.mapId == VillageMap.Rooftop && r.gameObject == map.ground.gameObject)
                     key = "hill_rooftop_base_a";
@@ -110,11 +124,18 @@ namespace Beak.World
                 var anchor = building ? building.transform : r.transform;
                 var cell = VillageMap.Cell(map.transform.InverseTransformPoint(anchor.position));
                 float delay = (Mathf.Abs(cell.x) * 37 + Mathf.Abs(cell.y) * 71) % 155 / 255f;
+                // 거리에서 본 창문과 옥상 아래 같은 창문은 동시에 켜져야 한다.
+                if (key == "main01_oldhouse")
+                {
+                    if (map.mapId == VillageMap.Street) houseDelay = delay;
+                    else if (map.mapId == VillageMap.Rooftop) delay = houseDelay;
+                }
                 r.GetPropertyBlock(props);
                 props.SetFloat("_Seed", delay);
                 r.SetPropertyBlock(props);
                 AddLights(r, sprite, key, delay);
             }
+            if (map.mapId == VillageMap.Street) ExtendSky(map);
             if (map.mapId == VillageMap.RoofRoom)
             {
                 shade = new GameObject("Window shade").AddComponent<SpriteRenderer>();
@@ -126,6 +147,43 @@ namespace Beak.World
             }
             tick = -1;
             previousLamps = -1;
+        }
+
+        void ExtendFacade(VillageMap map)
+        {
+            // 옥상 전용 바닥은 창문 중간에서 끝난다. 거리의 라디오집에서 같은 층을 잘라 난간 아래에 맞춘다.
+            if (!house || !stairs) return;
+            var floor = map.ground.GetComponent<TilemapRenderer>();
+            void Strip(Texture2D source, Rect rect, int x, int y, int scale)
+            {
+                var part = new GameObject("Roof facade").AddComponent<SpriteRenderer>();
+                part.transform.SetParent(map.transform, false);
+                part.transform.localPosition = new Vector3(x, -y, 0) / VillageMap.PixelsPerCell;
+                part.transform.localScale = new Vector3(scale, scale, 1);
+                part.sortingLayerID = floor.sortingLayerID;
+                part.sortingOrder = floor.sortingOrder + 1;
+                part.sprite = Sprite.Create(source, rect, Vector2.up, VillageMap.PixelsPerCell, 0, SpriteMeshType.FullRect);
+                facade.Add((part, part.sprite));
+            }
+            Strip(house, new Rect(12, 88, 202, 81), 100, 544, 3);
+            Strip(stairs, new Rect(0, 4, 64, 176), 698, 608, 1);
+        }
+
+        void ExtendSky(VillageMap map)
+        {
+            // 지평선 그림을 늘리지 않고 맨 위 하늘색만 연장한다. 타일과 충돌 범위는 유지한다.
+            var tile = map.ground.GetSprite(VillageMap.TileCell(new Vector2Int(51, 0)));
+            if (!tile) return;
+            var rect = tile.textureRect;
+            sky = new GameObject("Lookout sky").AddComponent<SpriteRenderer>();
+            sky.transform.SetParent(map.transform, false);
+            sky.transform.localScale = new Vector3(map.size.x, VillageCamera.LookoutLift, 1);
+            sky.sprite = Sprite.Create(tile.texture, new Rect(rect.xMin, rect.yMax - 1, 1, 1),
+                Vector2.zero, 1, 0, SpriteMeshType.FullRect);
+            sky.sharedMaterial = outdoor;
+            var floor = map.ground.GetComponent<TilemapRenderer>();
+            sky.sortingLayerID = floor.sortingLayerID;
+            sky.sortingOrder = floor.sortingOrder - 1;
         }
 
         void AddLights(Renderer r, Sprite sprite, string key, float delay)
@@ -182,7 +240,13 @@ namespace Beak.World
 
         public void Apply(VillageMap map, float hour, VillageClimate climate)
         {
-            if (map != current) Bind(map);
+            if (map != current)
+            {
+                // 먼저 배경을 등록한 뒤 현재 층의 인물과 조명을 연결한다.
+                if (map.mapId is VillageMap.Rooftop or VillageMap.RoofRoom && street && !bound.Contains(street))
+                    Bind(street);
+                Bind(map);
+            }
             if (lastSeason != climate.season || changed) ChangeSeason(climate.season);
             long age = climate.time - climate.strike;
             float flash = climate.strike > 0 && age >= 0 && age < 580 ?
@@ -230,6 +294,16 @@ namespace Beak.World
 
         public void Dispose()
         {
+            if (sky)
+            {
+                Object.Destroy(sky.sprite);
+                Object.Destroy(sky.gameObject);
+            }
+            foreach (var (part, sprite) in facade)
+            {
+                Object.Destroy(sprite);
+                if (part) Object.Destroy(part.gameObject);
+            }
             Object.Destroy(outdoor);
             Object.Destroy(ground);
             foreach (var mask in waterMasks) Object.Destroy(mask);

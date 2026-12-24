@@ -27,6 +27,7 @@ namespace Beak.World
         [Min(0)] public float speed = 200f;
         public bool InTransit => crossing != null || reviving || sleeping;
         internal bool InSafeZone => forest && forest.Safe(position);
+        internal Vector2 Feet => position;
         public Vector2Int CurrentCell => VillageMap.Cell(position);
         internal Vector2Int LookCell => facing switch
         {

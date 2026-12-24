@@ -59,7 +59,7 @@ namespace Beak.World
         {
             pixels = GetComponent<PixelPerfectCamera>();
             home = transform.position;
-            lighting = new VillageLighting();
+            lighting = new VillageLighting(map);
             particles = new VillagePrecipitation(transform);
             UpdateViewport();
             if (Application.isMobilePlatform) Application.targetFrameRate = 60;
@@ -134,7 +134,7 @@ namespace Beak.World
             lighting.Apply(map, Hour, Climate);
             // 이동과 맵 전환이 끝난 뒤 하리의 발에서 반 칸 위를 바라본다. 터치는 조작 UI에서만 처리한다.
             var player = map.LocalPlayer;
-            Focus(player ? (Vector2)(player.transform.position - map.transform.position) + Vector2.up * .5f : home);
+            Focus(player ? player.Feet + Vector2.up * .5f : home);
             particles.Draw(this, Climate);
             ambience.Draw(this, Climate);
         }
@@ -146,11 +146,23 @@ namespace Beak.World
             lighting?.Dispose();
         }
 
+        // PC판의 600px 화면에서 전망대 13행 중앙까지 올리는 거리다.
+        internal const float LookoutLift = 13.5f - 300f / VillageMap.PixelsPerCell;
+
+        internal static float LookoutOffset(Vector2 point)
+        {
+            // 추적점은 발보다 반 칸 위다. 셀로 반올림하지 않아 방향을 바꿔도 화면이 튀지 않는다.
+            float dx = Mathf.Abs(point.x - 51.5f);
+            float across = Mathf.SmoothStep(0, 1, (14f - dx) / 6f);
+            float approach = Mathf.SmoothStep(0, 1, (19f + point.y) / 6f);
+            return LookoutLift * across * approach;
+        }
+
         public void Focus(Vector2 point)
         {
             const float ppu = VillageMap.PixelsPerCell;
             var half = ViewSize / (2 * ppu);
-            // 화면이 옥상보다 길면 아래쪽을 맞춰 난간 너머의 실제 언덕을 보여 준다.
+            // 옥상 아래 실제 거리와 건물 외벽을 더 보여 줘 조작부와 캐릭터를 분리한다.
             // 조이스틱을 잡은 엄지가 장독을 가리지 않도록 왼쪽으로 한 칸 더 보여 준다.
             bool roof = map.mapId == VillageMap.Rooftop;
             float left = roof ? -1 : 0;
@@ -160,6 +172,11 @@ namespace Beak.World
             center.y = 2 * half.y >= map.size.y ?
                 (roof ? half.y - map.size.y : -map.size.y * .5f) :
                 Mathf.Clamp(point.y, half.y - map.size.y, -half.y);
+            if (roof && half.y * 2 >= map.size.y)
+                center.y -= Mathf.Min(half.y * .36f, 176f / ppu);
+            // 세로 화면은 전망대에 닿기 전에 상단 제한에 걸리므로 제한 후에 하늘을 더 보여 준다.
+            if (map.mapId == VillageMap.Street && lighting.HasSky)
+                center.y += LookoutOffset(point);
             var world = (Vector2)map.transform.position + center;
             // 맵의 위치까지 더한 뒤 픽셀 경계에 맞춰 카메라 이동 중 픽셀 아트가 흔들리지 않게 한다.
             transform.position = new Vector3(Mathf.Round(world.x * ppu) / ppu,
