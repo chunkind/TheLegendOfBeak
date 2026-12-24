@@ -69,9 +69,12 @@ int UnityBridge::Execute(Player& player, GameRoom& room, int op, int a, int b)
 	if (room._lines.count(player.info.objectid())) return 0;
 	if (op == Upgrade || op == Cast)
 	{
-		if (a < 2 || a > 5) return 0;
-		auto skill = Skills::Id(a);
-		auto& rank = bag.ranks[a];
+		const bool gloveAttack = a == Hook || a == Uppercut;
+		const bool gloveSkill = gloveAttack || a == Sway;
+		if (gloveSkill ? !boxing : (a < Skills::Heal || a > Skills::Dodge)) return 0;
+		// 강화 포인트와 가방 패킷의 단계 배열은 기존 여섯 칸을 유지한다.
+		const auto skill = gloveAttack ? Skills::Punch : a == Sway ? Skills::Dodge : Skills::Id(a);
+		auto& rank = bag.ranks[skill];
 		if (op == Upgrade)
 		{
 			int points = int(player.GetLevel()) - 1;
@@ -80,10 +83,31 @@ int UnityBridge::Execute(Player& player, GameRoom& room, int op, int a, int b)
 			++rank;
 			return 1;
 		}
-		if (now < ready[a] || bag.mp < Skills::Mana(skill) || !Skills::Compatible(skill, player.info.weapon()) ||
+		const bool gloves = boxing && player.info.weapon() == Protocol::GEAR_GLOVES;
+		if (gloveSkill != gloves && (skill == Skills::Punch || skill == Skills::Dodge)) return 0;
+		if (now + (gloveSkill ? StrikeSlackMs : 0) < ready[a] ||
+			bag.mp < Skills::Mana(skill) || !Skills::Compatible(skill, player.info.weapon()) ||
 			(skill == Skills::Heal && bag.hp == maxHp)) return 0;
-		ready[a] = now + Skills::CooldownMs(skill);
 		bag.mp -= Skills::Mana(skill);
+		if (gloveSkill)
+		{
+			CancelBoxing();
+			const uint64 start = (std::max<uint64>)(ready[a], now);
+			if (a == Sway)
+			{
+				ready[a] = start + 500;
+				evade = now + Skills::Power(skill, rank) / 10;
+			}
+			else
+			{
+				// 시전 시 한 번만 비용을 내고, 오른손까지 나가면 마지막 타격에서 대기 시간을 연장한다.
+				ready[a] = start + GloveMotionMs + GloveSkillCooldownMs;
+				armed = a;
+				launch = start + GloveImpactMs;
+			}
+			return 1;
+		}
+		ready[a] = now + Skills::CooldownMs(skill);
 		if (skill == Skills::Heal) { bag.hp = (std::min)(maxHp, bag.hp + Skills::Power(skill, rank)); heal = now + 750; }
 		else if (skill == Skills::Dodge) evade = now + Skills::Power(skill, rank);
 		else { armed = a; launch = now + 1200; }
@@ -104,9 +128,9 @@ int UnityBridge::Execute(Player& player, GameRoom& room, int op, int a, int b)
 		}
 		int cap = maxHp + (a == 2 ? 50 : 0);
 		auto& stat = a == 1 ? bag.hp : bag.mp;
-		if (!n || now < ready[a+5] || stat >= cap) return 0;
+		if (!n || now < potionReady[a-1] || stat >= cap) return 0;
 		stat = (std::min)(cap, stat+30);
-		ready[a+5] = now + 1000;
+		potionReady[a-1] = now + 1000;
 		--n;
 		return 1;
 	}

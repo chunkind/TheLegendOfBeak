@@ -104,6 +104,7 @@ namespace Beak.World
         internal int Experience;
         internal bool Fighting;
         internal Action<int, int, Vector2> CombatEvent;
+        internal Action<ulong, byte> BoxingHit;
         TcpClient tcp;
         Task connecting;
         NetworkStream wire;
@@ -234,7 +235,7 @@ namespace Beak.World
             FlushPacket();
         }
 
-        internal void Strike(FriendPose pose, Skill skill, int rank, int direction)
+        internal void Strike(FriendPose pose, Skill skill, int rank, int direction, bool rightHand = false)
         {
             if (!Online) return;
             try
@@ -242,7 +243,8 @@ namespace Beak.World
                 SendPosition(pose);
                 Packet(WireId.Strike);
                 writer.Write(++strikeNumber);
-                writer.Write((byte)skill);
+                // 8판에서는 별도 시전 없이 이어지는 오른손만 스킬 번호의 최상위 비트로 구분한다.
+                writer.Write((byte)((int)skill | (rightHand ? 0x80 : 0)));
                 writer.Write((byte)rank);
                 writer.Write((byte)direction);
                 FlushPacket();
@@ -263,7 +265,7 @@ namespace Beak.World
                     connecting = null;
                     wire = tcp.GetStream();
                     Packet(WireId.Hello);
-                    writer.Write(Bag == null ? 5 : 7);
+                    writer.Write(Bag == null ? 5 : 8);
                     WritePose(pose);
                     writer.Write(Experience);
                     Bag?.WriteBag(writer);
@@ -393,7 +395,16 @@ namespace Beak.World
             }
             if (id == WireId.Combat)
             {
-                if (size != 7 || !Online) return;
+                if (!Online) return;
+                // 7바이트 피해 알림은 공격자에게만 오고, 9바이트 권투 이펙트는 같은 방에도 전달된다.
+                if (size == 9)
+                {
+                    ulong targetId = reader.ReadUInt64();
+                    byte code = reader.ReadByte();
+                    if (targetId != 0 && code < 6 * 4) BoxingHit?.Invoke(targetId, code);
+                    return;
+                }
+                if (size != 7) return;
                 int kind = reader.ReadByte(), value = reader.ReadInt32();
                 var cell = new Vector2Int(reader.ReadByte(), reader.ReadByte());
                 if (value > 0) CombatEvent?.Invoke(kind, value, VillageMap.Center(cell));

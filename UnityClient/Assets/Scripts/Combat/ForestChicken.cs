@@ -13,11 +13,14 @@ namespace Beak.World
         static readonly int[] DeathEnds = { 110, 250, 340, 410, 510, 620, 760, 1000 };
 
         internal ulong NetworkId;
+        internal int PendingBoxingHit = -1;
+        int boxingRow = -1;
+        Vector2 contact;
         int netState = -1;
         float phase;
         readonly ForestCombat forest;
         readonly SpriteRenderer body, shadow, track, fill, effect;
-        int hp, facing;
+        int hp, facing, fullHp;
         float idle, cooldown, peck, hit, stagger;
         bool pushed;
         internal void Stagger(float seconds)
@@ -34,7 +37,8 @@ namespace Beak.World
         }
         public bool Alive => hp > 0;
         public int HP => hp;
-        public double ReturnAt { get; private set; }
+        internal double DefeatedAt { get; private set; }
+        public double ReturnAt => DefeatedAt + ForestCombat.RespawnSeconds;
         public Vector2 Position { get; private set; }
         public Vector2Int Cell { get; private set; }
         public Vector2Int Target { get; private set; }
@@ -60,15 +64,16 @@ namespace Beak.World
             return part;
         }
 
-        public void Spawn(Vector2Int cell)
+        public void Spawn(Vector2Int cell, int health = MaxHP)
         {
             Cell = Target = cell;
             Position = VillageMap.Center(cell);
-            hp = MaxHP;
+            hp = fullHp = health;
             facing = Random.Range(0, 4);
             idle = Random.value * 2;
             pushed = false;
             stagger = hit = cooldown = peck = 0;
+            PendingBoxingHit = boxingRow = -1;
             effect.enabled = track.enabled = fill.enabled = false;
             shadow.enabled = true;
             body.gameObject.SetActive(true);
@@ -79,24 +84,27 @@ namespace Beak.World
         {
             // 10초 안에 왕복해도 죽은 닭은 되살리지 않는다. 떠나기 직전의 쪼기는 취소한다.
             peck = hit = 0;
+            PendingBoxingHit = boxingRow = -1;
             effect.enabled = false;
             if (!Alive) body.gameObject.SetActive(false);
         }
 
-        public bool Hit(int power)
+        public bool Hit(int power, int boxingHit = -1)
         {
             if (!Alive || power <= 0) return false;
+            PendingBoxingHit = -1;
+            BeginEffect(boxingHit);
             hp = Mathf.Max(0, hp - power);
             hit = .42f;
             track.enabled = fill.enabled = Alive;
             if (!Alive)
             {
-                ReturnAt = Time.timeAsDouble + ForestCombat.RespawnSeconds;
+                DefeatedAt = Time.timeAsDouble;
                 peck = 0;
                 return true;
             }
             // 원본 38픽셀 막대의 왼쪽 끝을 고정하고 정수 픽셀만큼 채운다.
-            int width = Mathf.Max(1, Mathf.RoundToInt(hp * 38f / MaxHP));
+            int width = Mathf.Max(1, Mathf.RoundToInt(hp * 38f / fullHp));
             fill.transform.localScale = new Vector3(width / 38f, 1, 1);
             fill.transform.localPosition = new Vector2((width - 38) * .5f, 52.5f) / Ppu;
             return false;
@@ -112,7 +120,7 @@ namespace Beak.World
                 NetworkId = bird.id;
                 netState = -1;
             }
-            if (hp > bird.hp) Hit(hp - bird.hp);
+            if (hp > bird.hp) Hit(hp - bird.hp, PendingBoxingHit);
             if (netState != bird.state) { netState = bird.state; phase = 0; }
             phase += dt;
             facing = bird.facing;
@@ -129,18 +137,44 @@ namespace Beak.World
         internal void Disappear(float dt)
         {
             if (NetworkId == 0) return;
-            if (Alive) Hit(hp);
+            if (Alive) Hit(hp, PendingBoxingHit);
             UpdateHit(dt);
-            float elapsed = (float)(Time.timeAsDouble - ReturnAt + ForestCombat.RespawnSeconds);
+            float elapsed = (float)(Time.timeAsDouble - DefeatedAt);
             if (elapsed < 1) Draw(forest.death, Frame(DeathEnds, elapsed));
             else { NetworkId = 0; body.gameObject.SetActive(false); }
+        }
+
+        void BeginEffect(int code)
+        {
+            if (code < 0 || forest.boxingHit == null || forest.boxingHit.Length != 36)
+            {
+                boxingRow = -1;
+                effect.transform.localRotation = Quaternion.identity;
+                effect.transform.localPosition = Vector2.up * (16.5f / Ppu);
+                return;
+            }
+            boxingRow = code / 4;
+            int direction = code % 4;
+            // 위를 보는 자세 기준으로 잽은 위로, 왼훅은 오른쪽으로 그렸다. 어퍼컷은 항상 화면 위로 솟는다.
+            float angle = boxingRow >= 4 ? 0 : direction switch { 1 => 180, 2 => 90, 3 => -90, _ => 0 };
+            effect.transform.localRotation = Quaternion.Euler(0, 0, angle);
+            contact = (Vector2)Vector2Int.RoundToInt(Position * Ppu) / Ppu + Vector2.up * (16 / Ppu);
         }
 
         void UpdateHit(float dt)
         {
             if (hit > 0)
             {
+                float elapsed = .42f - hit;
                 hit = Mathf.Max(0, hit - dt);
+                if (boxingRow >= 0)
+                {
+                    // 2타가 바로 이어져도 앞 타격의 불꽃이 남지 않도록 6장을 0.18초 안에 표시한다.
+                    int frame = (int)(elapsed / .03f);
+                    effect.enabled = frame < 6;
+                    if (effect.enabled) effect.sprite = forest.boxingHit[boxingRow * 6 + frame];
+                    return;
+                }
                 effect.enabled = hit > 0;
                 effect.sprite = forest.hit[Mathf.Min(5, (int)((.42f - hit) / .07f))];
             }
@@ -152,7 +186,7 @@ namespace Beak.World
             UpdateHit(dt);
             if (!Alive)
             {
-                float elapsed = (float)(Time.timeAsDouble - ReturnAt + ForestCombat.RespawnSeconds);
+                float elapsed = (float)(Time.timeAsDouble - DefeatedAt);
                 if (elapsed >= 1) body.gameObject.SetActive(false);
                 else Draw(forest.death, Frame(DeathEnds, elapsed));
                 return;
@@ -251,6 +285,8 @@ namespace Beak.World
             body.sprite = frames[facing * (frames.Length / 4) + column];
             Vector2 pixel = (Vector2)Vector2Int.RoundToInt(Position * Ppu) / Ppu;
             body.transform.localPosition = pixel;
+            // 어퍼컷으로 대상이 밀려도 불꽃은 처음 맞은 곳에서 터진다.
+            if (boxingRow >= 0 && effect.enabled) effect.transform.localPosition = contact - pixel;
             int order = VillageMap.ActorOrder(pixel.y);
             shadow.sortingOrder = order;
             body.sortingOrder = order + 1;

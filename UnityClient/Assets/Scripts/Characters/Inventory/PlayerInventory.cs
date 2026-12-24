@@ -11,7 +11,7 @@ namespace Beak.World
         public const int ExperiencePerLevel = 100, PotionAmount = 30, SlotCount = 4;
         public const int KillExperience = 10, KillMoney = 50;
         public const float PotionCooldown = 1f;
-        const int CurrentVersion = 10;
+        const int CurrentVersion = 11;
         const int OriginalFishCount = 4;
 
         [Serializable]
@@ -64,7 +64,7 @@ namespace Beak.World
         Record record;
         // 대기 시간은 슬롯이 아니라 종류에 귀속시켜 재배치로 우회할 수 없게 한다.
         readonly double[] potionReady = new double[(int)Potion.MP + 1];
-        readonly double[] skillReady = new double[SkillInfo.Count];
+        readonly double[] skillReady = new double[SkillInfo.CooldownCount];
         double dodgeUntil, healUntil;
 
         // 이전 저장본에는 위치가 없으므로 맵 번호 0을 옥탑방에서 시작하는 값으로 사용한다.
@@ -124,12 +124,14 @@ namespace Beak.World
         internal long SleepOffset => record.sleepOffsetMs;
         internal long SummerStart => record.summerStart;
 
-        public PlayerInventory(string characterId, PlayerWeapon startingWeapon = PlayerWeapon.Unarmed, bool preview = false)
+        public PlayerInventory(string characterId, PlayerWeapon startingWeapon = PlayerWeapon.Unarmed,
+            bool preview = false, bool temporary = false)
         {
-            key = "Beak.Inventory." + characterId;
+            // 연습 기록은 진행 중의 장비와 보상만 보관하고 기기의 캐릭터 저장소와 분리한다.
+            key = temporary ? null : "Beak.Inventory." + characterId;
             try
             {
-                Record saved = PlayerPrefs.HasKey(key)
+                Record saved = key != null && PlayerPrefs.HasKey(key)
                     ? JsonUtility.FromJson<Record>(PlayerPrefs.GetString(key))
                     : new Record { version = 1, money = 500 };
 
@@ -209,8 +211,10 @@ namespace Beak.World
                     Array.Resize(ref saved.catches, count);
                     Array.Resize(ref saved.imported, count);
                     Array.Resize(ref saved.raised, count * FullGrowth);
-                    saved.version = CurrentVersion;
+                    saved.version = 10;
                 }
+                bool migrateBoxing = saved.version == 10;
+                if (migrateBoxing) saved.version = CurrentVersion;
                 if (saved.version != CurrentVersion || !ValidFishing(saved) || !ValidTank(saved) ||
                     !saved.equipment.Valid || saved.experience < 0 ||
                     (uint)saved.hp > saved.MaxHP || (uint)saved.mp > saved.MaxMP ||
@@ -227,6 +231,11 @@ namespace Beak.World
                     Skill skill = saved.skills[i];
                     if (item != Potion.None && (item != Potion.HP && item != Potion.MP ||
                         Array.IndexOf(saved.items, item) != i)) return;
+                    if (migrateBoxing && (int)skill == 6)
+                    {
+                        saved.skills[i] = Skill.None;
+                        continue;
+                    }
                     if (skill != Skill.None && (skill == Skill.Basic || SkillInfo.For(skill).Name == null ||
                         Array.IndexOf(saved.skills, skill) != i)) return;
                 }
@@ -234,6 +243,12 @@ namespace Beak.World
                 saved.unarmedSlots = Layout(saved.unarmedSlots, saved.skills, PlayerWeapon.Unarmed);
                 saved.gloveSlots = Layout(saved.gloveSlots, saved.skills, PlayerWeapon.Gloves);
                 saved.bowSlots = Layout(saved.bowSlots, saved.skills, PlayerWeapon.Bow);
+                // 사용자가 직접 비운 칸은 유지하고, 이전 저장을 처음 옮길 때만 어퍼컷을 배치한다.
+                if (migrateBoxing && Array.IndexOf(saved.gloveSlots, Skill.Uppercut) < 0)
+                {
+                    int empty = Array.IndexOf(saved.gloveSlots, Skill.None);
+                    if (empty >= 0) saved.gloveSlots[empty] = Skill.Uppercut;
+                }
                 record = saved;
                 // 기존 캐릭터도 처음 계절을 적용한 날짜를 보관한다. 수면으로 넘긴 시간도 포함한다.
                 if (record.summerStart <= 0)
@@ -316,23 +331,34 @@ namespace Beak.World
             return true;
         }
 
-        public int SkillRank(Skill skill) => Available && (uint)skill < SkillInfo.Count
-            ? record.skillRanks[(int)skill] : 0;
+        public int SkillRank(Skill skill)
+        {
+            int source = (int)SkillInfo.RankSource(skill);
+            return Available && (uint)source < SkillInfo.Count ? record.skillRanks[source] : 0;
+        }
 
-        public bool CanUpgrade(Skill skill) => skill >= Skill.Heal && skill <= Skill.Dodge &&
-            SkillPoints > 0 && SkillRank(skill) < SkillInfo.MaxRank;
+        public bool CanUpgrade(Skill skill)
+        {
+            Skill source = SkillInfo.RankSource(skill);
+            return source >= Skill.Heal && source <= Skill.Dodge &&
+                SkillPoints > 0 && SkillRank(source) < SkillInfo.MaxRank;
+        }
 
         public bool TryUpgradeSkill(Skill skill)
         {
             if (!CanUpgrade(skill)) return false;
+            skill = SkillInfo.RankSource(skill);
             var next = record;
             next.skillRanks = (int[])record.skillRanks.Clone();
             next.skillRanks[(int)skill]++;
             return Commit(next, BagAction.Upgrade, (int)skill);
         }
 
-        public int SkillAttack(Skill skill) => skill == Skill.Punch || skill == Skill.Shot
-            ? Attack + SkillInfo.For(skill).Power(SkillRank(skill)) : Attack;
+        public int SkillAttack(Skill skill)
+        {
+            var info = SkillInfo.For(skill, Equipment.Weapon);
+            return info.Directional ? Attack + info.Power(SkillRank(skill)) : Attack;
+        }
 
         public bool TryToggleGear(Gear item)
         {
@@ -342,6 +368,12 @@ namespace Beak.World
             next.equipment = Equipment.Toggle(choice);
             return Save(next);
         }
+
+        // 연습용 무한 포션은 실제 보유 수량과 분리해 거래나 저장에 반영되지 않게 한다.
+        internal bool UnlimitedPotions { get; private set; }
+        internal bool HasPotion(Potion item) => UnlimitedPotions
+            ? item is Potion.HP or Potion.MP
+            : Count(item) > 0;
 
         public int Count(Potion item) => item switch
         {
@@ -357,14 +389,21 @@ namespace Beak.World
             bool migrate = stored?.Length != SlotCount;
             if (migrate && legacy[0] == Skill.Heal && legacy[1] == Skill.Punch &&
                 legacy[2] == Skill.Shot && legacy[3] == Skill.Dodge)
-                return weapon == PlayerWeapon.Bow
-                    ? new[] { Skill.Shot, Skill.None, Skill.Dodge, Skill.Heal }
-                    : new[] { Skill.None, Skill.Punch, Skill.Dodge, Skill.Heal };
+                return weapon switch
+                {
+                    PlayerWeapon.Bow => new[] { Skill.Shot, Skill.None, Skill.Dodge, Skill.Heal },
+                    PlayerWeapon.Gloves => new[] { Skill.Uppercut, Skill.Hook, Skill.Sway, Skill.Heal },
+                    _ => new[] { Skill.None, Skill.Punch, Skill.Dodge, Skill.Heal }
+                };
             for (int i = 0; i < SlotCount; i++)
             {
                 Skill skill = migrate ? legacy[i] : stored[i];
-                // 빌드 7의 독립 어퍼컷(6)은 빈칸으로 두고 원투어퍼(3)의 위치와 강화 단계를 유지한다.
-                if (skill >= Skill.Heal && skill <= Skill.Dodge && SkillInfo.Compatible(skill, weapon)
+                if (weapon == PlayerWeapon.Gloves)
+                {
+                    if (skill == Skill.Punch) skill = Skill.Hook;
+                    if (skill == Skill.Dodge) skill = Skill.Sway;
+                }
+                if (skill >= Skill.Heal && SkillInfo.Compatible(skill, weapon)
                     && Array.IndexOf(result, skill) < 0) result[i] = skill;
             }
             return result;
@@ -404,7 +443,7 @@ namespace Beak.World
         internal bool BindSkill(int slot, Skill skill, PlayerWeapon weapon)
         {
             if (!Available || (uint)slot >= SlotCount || skill == Skill.Basic ||
-                (uint)skill > (uint)Skill.Dodge || !SkillInfo.Compatible(skill, weapon)) return false;
+                !SkillInfo.Compatible(skill, weapon)) return false;
             var next = record;
             var layout = Assign(Slots(weapon), slot, skill);
             if (weapon == PlayerWeapon.Bow) next.bowSlots = layout;
@@ -444,15 +483,20 @@ namespace Beak.World
         {
             if (!Available) { message = "소지품 기록을 확인해 주세요."; return false; }
             if (HP == 0) { message = "부활 중이에요."; return false; }
-            if (Count(item) <= 0) { message = "포션이 없어요."; return false; }
+            if (!HasPotion(item)) { message = "포션이 없어요."; return false; }
             if (Remaining(item) > 0) { message = "포션이 아직 준비 중이에요."; return false; }
             bool hp = item == Potion.HP;
             int gain = Math.Min(PotionAmount, hp ? MaxHP - HP : MaxMP - MP);
             if (gain <= 0) { message = hp ? "체력이 가득 찼어요." : "마나가 가득 찼어요."; return false; }
 
             var next = record;
-            if (hp) { next.hpPotions--; next.hp += gain; }
-            else { next.mpPotions--; next.mp += gain; }
+            if (hp) next.hp += gain;
+            else next.mp += gain;
+            if (!UnlimitedPotions)
+            {
+                if (hp) next.hpPotions--;
+                else next.mpPotions--;
+            }
             if (!Commit(next, BagAction.Drink, (int)item)) { message = "저장하지 못해 사용을 취소했어요."; return false; }
             potionReady[(int)item] = Time.timeAsDouble + PotionCooldown;
             message = hp ? $"체력 +{gain}" : $"마나 +{gain}";
@@ -461,11 +505,18 @@ namespace Beak.World
 
         public bool TryCast(Skill skill, out string message)
         {
-            var info = SkillInfo.For(skill);
+            var weapon = Equipment.Weapon;
+            var info = SkillInfo.For(skill, weapon);
             if (!Available || HP == 0 || info.Name == null) { message = "스킬을 사용할 수 없어요."; return false; }
-            if (!SkillInfo.Compatible(skill, Equipment.Weapon))
+            if (!SkillInfo.Compatible(skill, weapon))
             {
-                message = skill == Skill.Shot ? "활을 장착해야 해요." : "활을 들고는 원투어퍼를 쓸 수 없어요.";
+                message = skill switch
+                {
+                    Skill.Shot => "활을 장착해야 해요.",
+                    Skill.Punch => "맨손으로만 원투어퍼를 쓸 수 있어요.",
+                    Skill.Dodge => "권투 장갑을 끼면 스웨이를 사용해요.",
+                    _ => "권투 장갑을 장착해야 해요."
+                };
                 return false;
             }
             if (Remaining(skill) > 0) { message = "아직 준비 중이에요."; return false; }
@@ -477,14 +528,35 @@ namespace Beak.World
             if (skill == Skill.Heal) next.hp = Math.Min(MaxHP, HP + info.Power(SkillRank(skill)));
             message = skill == Skill.Heal ? $"응급처치   체력 +{next.hp - HP}" : info.Name;
             if (info.Mana > 0 && !Commit(next, BagAction.Cast, (int)skill)) { message = "저장하지 못해 사용을 취소했어요."; return false; }
-            skillReady[(int)skill] = Time.timeAsDouble + info.Cooldown;
+            if (SkillInfo.IsBoxingAttack(skill, weapon)) ExtendBoxingCooldown(skill, Time.timeAsDouble);
+            else skillReady[(int)skill] = Time.timeAsDouble + info.Cooldown;
             if (skill == Skill.Heal) healUntil = Time.timeAsDouble + .75;
-            if (skill == Skill.Dodge) dodgeUntil = Time.timeAsDouble + info.Power(SkillRank(skill)) / 1000.0;
+            if (skill == Skill.Dodge || skill == Skill.Sway)
+                dodgeUntil = Time.timeAsDouble + info.Power(SkillRank(skill)) / 1000.0;
             return true;
+        }
+
+        // 오른손은 별도 시전이 아니므로 마나를 다시 차감하지 않고 마지막 동작 종료에 맞춰 대기만 연장한다.
+        internal void ExtendBoxingCooldown(Skill skill, double handStartedAt)
+        {
+            var info = SkillInfo.For(skill, PlayerWeapon.Gloves);
+            skillReady[(int)skill] = handStartedAt + SkillInfo.BoxingDuration + info.Cooldown;
         }
 
 #if UNITY_EDITOR
         public bool DebugInvincible { get; set; }
+
+        internal void ResetPracticeVitals()
+        {
+            if (key != null || !Available) return;
+            UnlimitedPotions = true;
+            record.hp = MaxHP;
+            record.mp = MaxMP;
+            dodgeUntil = healUntil = 0;
+            Array.Clear(skillReady, 0, skillReady.Length);
+            Array.Clear(potionReady, 0, potionReady.Length);
+            Revision++;
+        }
 #endif
         public bool TryTakeDamage(int amount)
         {
@@ -510,6 +582,7 @@ namespace Beak.World
         // 포션 수량과 회복량, 마나와 스킬 효과를 각각 같은 저장 단위로 처리한다.
         bool Persist(Record next)
         {
+            if (key == null) return true;
             try
             {
                 PlayerPrefs.SetString(key, JsonUtility.ToJson(next));

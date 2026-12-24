@@ -32,6 +32,16 @@ struct UnityBridge
 	enum : uint16 { Hello = 60, Move = 61, Strike = 62, Snapshot = 63, Combat = 64, WorldState = 65, Fish = 66, Environment = 67, Talk = 68, Bed = 69, Progress = 70, PositionCorrection = 71 };
 	bool authority = false;
 	bool triplePunch = false;
+	bool boxing = false;
+	// Unity 전용 동작 번호. 저장과 강화는 기존 주먹·회피 단계를 공유한다.
+	enum : int { Hook = 7, Uppercut = 8, Sway = 9 };
+	struct FollowUp
+	{
+		uint64 until = 0;
+		uint8 skill = 0, rank = 0, facing = 0;
+	} followUp;
+	void CancelBoxing();
+	void StrikeGlove(Player& player, GameRoom& room, const BYTE* packet, uint32 number, uint64 now);
 	struct Combo
 	{
 		uint64 due = 0, target = 0;
@@ -40,7 +50,8 @@ struct UnityBridge
 	} combo;
 	void TickCombo(Player& player, GameRoom& room, uint64 now);
 	UnityBag bag{};
-	uint64 ready[8]{}, evade = 0, heal = 0, launch = 0;
+	// 기존 포션 타이머의 7번 칸과 훅의 번호가 겹치므로 별도로 관리한다.
+	uint64 ready[Sway + 1]{}, potionReady[2]{}, evade = 0, heal = 0, launch = 0;
 	int armed = 0, wins = 0, losses = 0;
 	bool paid = false, returningHome = false;
 	uint8 door = 0, opening = 0;
@@ -60,7 +71,7 @@ struct UnityBridge
 	bool bedSupport = false;
 	bool playerEffects = false, healing = false;
 	uint32 displayHp = 0, displayMaxHp = 0;
-	uint8 effect = 0;
+	uint8 effect = 0, swayMotion = 0;
 	uint64 effectUntil = 0;
 	uint64 jabTarget = 0, jabUntil = 0;
 	uint64 nextStrike = 0, punch = 0, shot = 0, lastSeen = 0;

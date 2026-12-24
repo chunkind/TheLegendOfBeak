@@ -18,7 +18,8 @@ namespace Beak.World
             point = sleeping && serverBed ? beforeBed : position,
             column = friendPose, facing = (int)facing, gear = Inventory.Equipment,
             hp = Inventory.HP, maxHp = Inventory.MaxHP,
-            effects = (byte)((Inventory.Dodging ? 2 : 0) | (Inventory.Healing ? 4 : 0) | (inBed ? 8 : 0))
+            effects = (byte)((Inventory.Dodging ? 2 | ((int)friendSway << 4) : 0) |
+                             (Inventory.Healing ? 4 : 0) | (inBed ? 8 : 0))
         };
 
         void OnServerCombat(int kind, int amount, Vector2 point)
@@ -61,6 +62,7 @@ namespace Beak.World
                 session.Correction = null;
                 if (session.Online && corrected.map == map.mapId && !sleeping && !reviving)
                 {
+                    outfit.ClearSwayTrail();
                     position = corrected.point;
                     Draw(0);
                 }
@@ -91,7 +93,7 @@ namespace Beak.World
                 // 이동 연출이나 부활을 마친 뒤 본래 월드의 시간과 위치를 함께 복구한다.
                 visitingWorld = false;
                 syncedWorld = 0;
-                attack.Stop();
+                StopActions();
                 inventoryWindow.FinishVisit();
                 dialogue.Clear();
                 quickSlots.CancelInput();
@@ -129,7 +131,10 @@ namespace Beak.World
                 guests[i] ??= new FriendAvatar(pose.woodi, pose.actor);
                 if (session.Online && session.Lines[i].Active) pose.gear.weapon = Gear.None;
                 if (pose.map == VillageMap.RoofRoom && (pose.effects & 8) != 0) occupied = true;
-                guests[i].Draw(map, pose);
+                // 안전 지대 경계에서는 친구가 마지막으로 보낸 발 위치를 기준으로 한다.
+                bool inCombat = pose.map == map.mapId && pose.door == 0 && (pose.maxHp == 0 || pose.hp > 0)
+                    && InCombatArea(pose.point);
+                guests[i].Draw(map, pose, inCombat);
             }
             SetFriendBed(occupied);
         }

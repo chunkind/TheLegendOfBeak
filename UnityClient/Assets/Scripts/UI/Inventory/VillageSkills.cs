@@ -25,7 +25,7 @@ namespace Beak.World
         public Cell[] bindings;
 
         static readonly string[] Shortcuts = { "J", "K", "L", ";" };
-        readonly Skill[] visible = new Skill[SkillInfo.Count - 1];
+        readonly Skill[] visible = new Skill[1 + PlayerInventory.SlotCount];
         int group;
         int count, cursor;
         Skill Selected => visible[cursor];
@@ -57,14 +57,19 @@ namespace Beak.World
             hand = category == 0 ? bag.Equipment.Weapon : (PlayerWeapon)(category - 1);
             count = 0;
             visible[count++] = Skill.Basic;
-            visible[count++] = hand == PlayerWeapon.Bow ? Skill.Shot : Skill.Punch;
+            if (hand == PlayerWeapon.Gloves)
+            {
+                visible[count++] = Skill.Hook;
+                visible[count++] = Skill.Uppercut;
+            }
+            else visible[count++] = hand == PlayerWeapon.Bow ? Skill.Shot : Skill.Punch;
             visible[count++] = Skill.Heal;
-            visible[count++] = Skill.Dodge;
+            visible[count++] = hand == PlayerWeapon.Gloves ? Skill.Sway : Skill.Dodge;
             cursor = 0;
         }
 
         string Label(Skill skill) => skill == Skill.Basic ?
-            (hand == PlayerWeapon.Bow ? "일반 사격" : "잽") : SkillInfo.For(skill).Name;
+            (hand == PlayerWeapon.Bow ? "일반 사격" : "잽") : SkillInfo.For(skill, hand).Name;
 
         internal void Refresh()
         {
@@ -111,13 +116,15 @@ namespace Beak.World
         {
             Skill.Heal => $"체력 {power} 회복",
             Skill.Dodge => $"{power / 1000f:F1}초간 피해 회피",
+            Skill.Sway => $"{power / 1000f:0.##}초간 피해 회피",
+            Skill.Hook or Skill.Uppercut => $"한 타당 공격력 +{power}",
             _ => $"추가 공격력 +{power}"
         };
 
         void RefreshDetail(PlayerWeapon hand)
         {
             var skill = Selected;
-            var info = SkillInfo.For(skill);
+            var info = SkillInfo.For(skill, hand);
             int rank = bag.SkillRank(skill);
             bool basic = skill == Skill.Basic;
             bool maxed = rank >= SkillInfo.MaxRank;
@@ -128,13 +135,19 @@ namespace Beak.World
             cooldown.text = $"대기 {info.Cooldown:0.##}초";
             description.text = skill switch
             {
+                Skill.Basic when hand == PlayerWeapon.Gloves => "왼손 잽 → 오른손 스트레이트",
+                Skill.Hook => "왼손 훅 → 오른손 훅",
+                Skill.Uppercut => "왼손 어퍼컷 → 오른손 어퍼컷",
+                Skill.Sway => "방향키 쪽으로 이동 · 없으면 후퇴",
                 Skill.Heal => "붕대로 상처를 치료해요.",
                 Skill.Punch => "3연타 · 마지막 어퍼컷으로 밀치기",
                 Skill.Shot => $"활 전용  ·  사거리 {SkillInfo.ShotRange}칸",
                 Skill.Dodge => "재빨리 몸을 피해요.",
                 _ => hand == PlayerWeapon.Bow ? "일반 사격 → 집중 사격" : "잽으로 한 번 공격해요."
             };
-            effect.text = !bag.Available ? "—" : hand != bag.Equipment.Weapon && basic ? "장착 시 공격력 적용" : basic ? $"공격력 {bag.Attack}" :
+            effect.text = !bag.Available ? "—" : hand != bag.Equipment.Weapon && basic ? "장착 시 공격력 적용" :
+                SkillInfo.IsBoxingAttack(skill, hand) && hand == bag.Equipment.Weapon ? $"한 타당 공격력 {bag.SkillAttack(skill)}" :
+                basic ? $"공격력 {bag.Attack}" :
                 (skill == Skill.Punch || skill == Skill.Shot) && hand == bag.Equipment.Weapon
                     ? $"공격력 {bag.SkillAttack(skill)}  (+{info.Power(rank)})" :
                 Effect(skill, info.Power(rank));
@@ -159,7 +172,7 @@ namespace Beak.World
                 !SkillInfo.Compatible(Selected, bag.Equipment.Weapon) ?
                     (Selected == Skill.Shot ? "활을 장착해야 해요." : "활을 해제해야 해요.") :
                 lastSeconds > 0 ? $"{lastSeconds}초 후 사용 가능" :
-                bag.MP < SkillInfo.For(Selected).Mana ? "마나가 부족해요." :
+                bag.MP < SkillInfo.For(Selected, hand).Mana ? "마나가 부족해요." :
                 Selected == Skill.Heal && bag.HP == bag.MaxHP ? "체력이 가득 찼어요." : null;
             status.color = reason == null ? Green : Red;
             status.text = reason ?? "사용 가능";
@@ -176,8 +189,14 @@ namespace Beak.World
         {
             noticeUntil = 0;
             hint.color = Umber;
-            hint.text = Selected == Skill.Basic ? "기본 공격은 전용 공격 버튼을 사용해요." :
-                "칸을 눌러 등록하고 같은 칸을 눌러 해제하세요.";
+            hint.text = Selected switch
+            {
+                Skill.Basic when hand == PlayerWeapon.Gloves => $"잽 타격 후 {SkillInfo.FollowupWindow:0.##}초 안에 공격을 다시 누르세요.",
+                Skill.Hook or Skill.Uppercut => $"첫 타격 후 {SkillInfo.FollowupWindow:0.##}초 내 재입력 · 원투어퍼와 강화 공유",
+                Skill.Sway => "공격 중에도 즉시 회피 · 회피와 강화 단계 공유",
+                Skill.Basic => "기본 공격은 전용 공격 버튼을 사용해요.",
+                _ => "칸을 눌러 등록하고 같은 칸을 눌러 해제하세요."
+            };
         }
 
         void Notice(string message, bool success)

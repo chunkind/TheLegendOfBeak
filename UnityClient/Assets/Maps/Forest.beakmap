@@ -14,4 +14,5 @@ death Characters/Monsters/Chicken/chicken_death.png
 shadow Characters/NPCs/NeutiVillage/neuti95_shadows.png
 hp UI/HUD/ui_monster.png
 hit Effects/Hit/PunchHit.png
+boxing_hit Effects/Hit/BoxingImpact.png
 damage Effects/Hit/MonsterHit.png

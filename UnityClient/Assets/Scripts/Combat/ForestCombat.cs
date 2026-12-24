@@ -12,10 +12,11 @@ namespace Beak.World
         public RectInt[] safe, noSpawn;
         public Sprite[] idle, move, peck, hurt, death;
         public Sprite shadow, track, fill;
-        public Sprite[] hit, damage;
+        public Sprite[] hit, damage, boxingHit;
 
         public const float RespawnSeconds = 10f;
         ForestPaths paths;
+        internal ForestPaths Paths => paths;
         ForestChicken[] flock, solo, shared;
         GameObject localGroup, sharedGroup;
         bool[] visible;
@@ -144,6 +145,18 @@ namespace Beak.World
             for (int i = 0; i < count; i++) if (!visible[i]) shared[i].Disappear(dt);
         }
 
+        // 타격 통지 이후의 체력 감소 또는 처치에만 적용한다. 밀려난 칸에는 다른 개체가 있을 수 있다.
+        internal void QueueBoxingHit(ulong targetId, byte code)
+        {
+            if (shared == null || targetId == 0 || code >= 24) return;
+            foreach (var bird in shared)
+            {
+                if (bird.NetworkId != targetId || !bird.Alive) continue;
+                bird.PendingBoxingHit = code;
+                return;
+            }
+        }
+
         internal void Tick(VillagePlayer player, Vector2 feet, float dt)
         {
             if (flock == solo) Simulate(player, feet, dt);
@@ -189,7 +202,8 @@ namespace Beak.World
 
         // 발사 후 한 프레임에 지나간 구간을 통째로 검사한다. 관통하지 않고 가장 가까운 한 마리만 맞는다.
         internal ForestChicken Strike(VillagePlayer player, Vector2 origin, Vector2 direction,
-            float from, float to, int power, ForestChicken required = null, Impact impact = Impact.Normal)
+            float from, float to, int power, ForestChicken required = null, Impact impact = Impact.Normal,
+            int boxingHit = -1)
         {
             if (flock != solo || player.Friends.Online || Safe(origin)) return null;
             ForestChicken target = null;
@@ -207,7 +221,7 @@ namespace Beak.World
             }
             if (target == null || (required != null && target != required)) return null;
             player.ShowHit(target.Position, Mathf.Min(power, target.HP), false);
-            if (target.Hit(power)) player.RewardKill();
+            if (target.Hit(power, boxingHit)) player.RewardKill();
             else if (impact == Impact.Light) target.Stagger(.30f);
             else if (impact == Impact.Uppercut)
             {

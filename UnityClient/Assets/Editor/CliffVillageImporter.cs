@@ -271,6 +271,9 @@ namespace Beak.World.Editor
             combat.track = Slice("hp", 4, 2, 40, 5);
             combat.fill = Slice("hp", 5, 10, 38, 3);
             combat.hit = Effects("hit");
+            // 위를 향해 공격할 때의 여섯 동작을 한 줄에 여섯 장씩 저장한다.
+            combat.boxingHit = Enumerable.Range(0, 36)
+                .Select(i => Slice("boxing_hit", i % 6 * 64, i / 6 * 64, 64, 64)).ToArray();
             combat.damage = Effects("damage");
 
             // 원본의 마지막 칸은 구역 안에 포함되지만 RectInt의 끝은 포함되지 않는다.

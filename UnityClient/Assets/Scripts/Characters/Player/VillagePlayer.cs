@@ -1,5 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 
 namespace Beak.World
 {
@@ -17,6 +18,8 @@ namespace Beak.World
         [SerializeField] PlayerWeapon startingWeapon;
         public PlayerAttack attack = new();
         public bool Attacking => attack.Playing;
+        internal bool Swaying => swayElapsed < PlayerOutfit.SwayDuration;
+        internal bool HasSwayDirection => InputDirection(true) != Vector2.zero;
         [HideInInspector] public WoodiAppearance friendWoodi;
         public string characterName = "하리";
         [SerializeField] string inventoryId = "Hari";
@@ -27,6 +30,7 @@ namespace Beak.World
         [Min(0)] public float speed = 200f;
         public bool InTransit => crossing != null || reviving || sleeping;
         internal bool InSafeZone => forest && forest.Safe(position);
+        bool InCombatArea(Vector2 feet) => forest && !forest.Safe(feet);
         internal Vector2 Feet => position;
         public Vector2Int CurrentCell => VillageMap.Cell(position);
         internal Vector2Int LookCell => facing switch
@@ -37,9 +41,15 @@ namespace Beak.World
 
         const float Ppu = VillageMap.PixelsPerCell;
         const float Stride = 3f;
+        const float SwayDistance = 1.5f, SwayInputWindow = .04f;
+        Vector2 swayDirection;
+        float swayElapsed = PlayerOutfit.SwayDuration, swayLaunch;
+        int swayFrame = -1;
+        bool swayBlocked;
         enum Facing { Up, Down, Left, Right }
         Facing facing = Facing.Down;
         int friendPose;
+        SwayMotion friendSway;
         PlayerEquipment friendGear;
         SpriteRenderer body;
         VillageResident[] residents;
@@ -62,18 +72,25 @@ namespace Beak.World
         void Awake()
         {
             if (!map) { enabled = false; return; }
-            if (WoodiAppearance.Pending != null)
+            if (Inventory == null && WoodiAppearance.Pending != null)
             {
                 WoodiAppearance.Pending.Apply(this);
                 WoodiAppearance.Pending = null;
                 inventoryId = "Woodi";
             }
-            Inventory = new PlayerInventory(inventoryId, startingWeapon);
+            if (Inventory == null)
+            {
+                Inventory = new PlayerInventory(inventoryId, startingWeapon);
+                Friends.LoadSettings();
+            }
             Friends.Bag = Inventory;
             Inventory.Session = Friends;
             Friends.GetPose = CurrentPose;
-            Friends.LoadSettings();
             Friends.CombatEvent = OnServerCombat;
+            Friends.BoxingHit = (targetId, code) =>
+            {
+                if (forest) forest.QueueBoxingHit(targetId, code);
+            };
             VillageClock.Offset = Inventory.SleepOffset;
             bed = map.GetComponentInChildren<VillageBed>(true);
             forest = map.GetComponent<ForestCombat>();
@@ -113,7 +130,7 @@ namespace Beak.World
             SavePosition(true);
             if (sleeping && bed && map) LeaveBed();
             if (map && map.LocalPlayer == this) map.LocalPlayer = null;
-            attack.Stop();
+            StopActions();
             if (body) body.color = Color.white;
             if (inventoryWindow)
             {
@@ -133,18 +150,21 @@ namespace Beak.World
             if (dialogue) Destroy(dialogue.gameObject);
         }
 
-        Vector2 InputDirection()
+        Vector2 InputDirection(bool sway = false)
         {
-            // 조이스틱은 기울인 만큼 속도를 조절한다. 키보드는 대각선 이동이 더 빨라지지 않도록 방향을 정규화한다.
-            if (joystick && joystick.Held) return joystick.Value;
+            // 스웨이 때는 조이스틱 중앙을 누르고 있어도 방향키를 읽고, 한 프레임 안에 뗀 짧은 입력도 받는다.
+            bool held = joystick && joystick.Held;
+            var stick = held ? joystick.Value : Vector2.zero;
+            if (!sway && held) return stick;
             var keys = Keyboard.current;
-            if (keys == null) return Vector2.zero;
+            if (keys == null) return stick;
+            bool Pressed(KeyControl key) => key.isPressed || (sway && key.wasPressedThisFrame);
             Vector2 direction = Vector2.zero;
-            if (keys.wKey.isPressed || keys.upArrowKey.isPressed) direction.y++;
-            if (keys.sKey.isPressed || keys.downArrowKey.isPressed) direction.y--;
-            if (keys.aKey.isPressed || keys.leftArrowKey.isPressed) direction.x--;
-            if (keys.dKey.isPressed || keys.rightArrowKey.isPressed) direction.x++;
-            return direction.normalized;
+            if (Pressed(keys.wKey) || Pressed(keys.upArrowKey)) direction.y++;
+            if (Pressed(keys.sKey) || Pressed(keys.downArrowKey)) direction.y--;
+            if (Pressed(keys.aKey) || Pressed(keys.leftArrowKey)) direction.x--;
+            if (Pressed(keys.dKey) || Pressed(keys.rightArrowKey)) direction.x++;
+            return direction == Vector2.zero ? stick : direction.normalized;
         }
 
         internal bool Storming => view && view.Climate.weather == Weather.Storm;
@@ -170,6 +190,7 @@ namespace Beak.World
 
         void Update()
         {
+            if (!Swaying) swayFrame = -1;
             bool wasFrozen = Frozen;
             Frozen = view && view.Climate.season == Season.Winter;
             // 카메라가 오늘의 계절을 계산한 뒤 복원해야 겨울 호수를 통행 가능한 땅으로 판정한다.
@@ -185,6 +206,7 @@ namespace Beak.World
 
             if (sleeping)
             {
+                StopActions();
                 UpdateSleep();
                 return;
             }
@@ -193,7 +215,6 @@ namespace Beak.World
                 UpdateRevival();
                 return;
             }
-            attack.Tick(this, forest);
             // 대화를 끝낸 입력이 같은 프레임에 이동이나 출입까지 일으키지 않게 한다.
             if (dialogue) dialogue.Layout(quickSlots);
             bool editing = quickSlots && quickSlots.Editing;
@@ -217,6 +238,9 @@ namespace Beak.World
                 interacting = usingInventory || dialogue.Interact(this, residents, quickSlots);
                 if (sleeping) return;
             }
+            // 같은 프레임에 명중 시점과 스웨이가 겹치면 성공한 스웨이가 먼저 공격 예약을 지운다.
+            bool swayPressed = quickSlots && !crossing && !interacting && !editing && quickSlots.PollSway();
+            attack.Tick(this, forest);
             if (quickSlots)
             {
                 // 대화·거래 중에는 표시와 입력을 분리한다. 대화를 닫은 입력도 슬롯에 전달하지 않는다.
@@ -224,17 +248,18 @@ namespace Beak.World
                 if (quickSlots.gameObject.activeSelf != show) quickSlots.gameObject.SetActive(show);
                 if (show && !interacting)
                 {
-                    quickSlots.Poll();
+                    if (!swayPressed) quickSlots.Poll();
                     if (!editing && quickSlots.Editing) dialogue.Clear();
                     interacting = editing || quickSlots.Editing;
                 }
             }
             // 포션은 이동 중에도 쓸 수 있다. 공격은 마지막 프레임까지 선택한 방향을 유지한다.
-            if (interacting) attack.Stop();
-            Vector2 input = interacting || Attacking ? Vector2.zero : InputDirection();
+            if (interacting) StopActions();
+            Vector2 input = interacting || Attacking || Swaying ? Vector2.zero : InputDirection();
             if (!crossing && input.y <= 0) holdingStairs = false;
             Vector2 start = position;
             if (crossing) UpdateCrossing();
+            else if (Swaying) TickSway();
             else if (input.sqrMagnitude > 0)
             {
                 Face(input);
@@ -256,7 +281,7 @@ namespace Beak.World
                     if (!portal.Accepts(position, input) || OccupiedByFriend(portal.transform.localPosition)) continue;
                     if (dialogue) dialogue.Clear();
                     if (quickSlots) quickSlots.gameObject.SetActive(false);
-                    attack.Stop();
+                    StopActions();
                     crossing = portal;
                     approach = position;
                     elapsed = 0;
@@ -307,8 +332,23 @@ namespace Beak.World
             Draw(distance);
         }
 
+        SwayMotion SwayPose()
+        {
+            // 대각선은 이동 벡터를 그대로 두고 그림만 시선에 대한 좌우 피하기로 고른다.
+            Vector2 look = PlayerAttack.Direction((int)facing);
+            float forward = Vector2.Dot(look, swayDirection);
+            float left = look.x * swayDirection.y - look.y * swayDirection.x;
+            if (Mathf.Abs(left) > 0 && Mathf.Abs(left) >= Mathf.Abs(forward))
+                return left > 0 ? SwayMotion.Left : SwayMotion.Right;
+            return forward > 0 ? SwayMotion.Forward : SwayMotion.Back;
+        }
+
         void Draw(float distance, bool resting = false)
         {
+            var gear = Inventory.Equipment;
+            if (resting || (dialogue && dialogue.FishingNow)) gear.weapon = Gear.None;
+            Sprite guard = null;
+            friendSway = SwayMotion.None;
             int column;
             if (resting)
             {
@@ -318,23 +358,35 @@ namespace Beak.World
             else if (Attacking)
             {
                 walked = idleTime = 0;
-                body.sprite = attack.Pose(out column);
-            }
-            else if (distance > 0)
-            {
-                // 세 칸을 걸을 때마다 8프레임을 한 번 재생해 이동 속도가 달라져도 보폭을 일정하게 유지한다.
-                walked = (walked + distance) % Stride;
-                idleTime = 0;
-                int step = Mathf.Min(7, (int)(walked * 8 / Stride));
-                body.sprite = walk[(int)facing * 8 + step];
-                column = PlayerOutfit.Walk + step;
+                body.sprite = attack.Pose(outfit, out column);
             }
             else
             {
-                walked = 0;
-                idleTime = (idleTime + Time.deltaTime) % .8f;
-                column = Mathf.Min(4, (int)(idleTime / .16f));
-                body.sprite = idle[(int)facing * 5 + column];
+                bool walking = distance > 0;
+                if (swayFrame >= 0 && !InTransit && gear.weapon == Gear.Gloves)
+                {
+                    walked = idleTime = 0;
+                    walking = false;
+                    friendSway = SwayPose();
+                    column = swayFrame;
+                }
+                else if (walking)
+                {
+                    // 세 칸을 걸을 때마다 8프레임을 한 번 재생해 이동 속도가 달라져도 보폭을 일정하게 유지한다.
+                    walked = (walked + distance) % Stride;
+                    idleTime = 0;
+                    column = PlayerOutfit.Walk + Mathf.Min(7, (int)(walked * 8 / Stride));
+                }
+                else
+                {
+                    walked = 0;
+                    idleTime = (idleTime + Time.deltaTime) % .8f;
+                    column = Mathf.Min(4, (int)(idleTime / .16f));
+                }
+                bool inCombat = !InTransit && Inventory.HP > 0 && InCombatArea(position);
+                guard = outfit.GuardBody(inCombat, gear.weapon, (int)facing, ref column, friendSway);
+                body.sprite = guard ?? (walking ? walk[(int)facing * 8 + column - PlayerOutfit.Walk]
+                                                : idle[(int)facing * 5 + column]);
             }
             // 화면에 그릴 위치만 픽셀 단위로 반올림해 한 픽셀보다 작은 이동량도 누적한다.
             Vector2 visual = Attacking && !resting ? position + attack.Offset : position;
@@ -342,11 +394,9 @@ namespace Beak.World
             transform.position = map.transform.position + (Vector3)pixel + (resting ? Vector3.up * (2 / Ppu) : Vector3.zero);
             int order = VillageMap.ActorOrder(pixel.y);
             body.color = Inventory.Dodging ? new Color(.72f, 1, 1, .65f) : Color.white;
-            var gear = Inventory.Equipment;
-            if (resting || (dialogue && dialogue.FishingNow)) gear.weapon = Gear.None;
-            friendPose = column;
+            friendPose = friendSway == SwayMotion.None ? column : swayFrame;
             friendGear = gear;
-            outfit.Draw(gear, (int)facing, column, order, body.color);
+            outfit.Draw(gear, (int)facing, column, order, body.color, guard);
         }
 
         internal void StartAttack(Skill skill, Vector2 direction)
@@ -354,6 +404,66 @@ namespace Beak.World
             if (direction == Vector2.zero) direction = InputDirection();
             if (direction != Vector2.zero) Face(direction);
             attack.Start(this, skill, (int)facing);
+        }
+
+        void StopActions()
+        {
+            attack.Stop();
+            outfit.ClearSwayTrail();
+            swayElapsed = PlayerOutfit.SwayDuration;
+            swayFrame = -1;
+        }
+
+        internal void StartSway()
+        {
+            // MP와 재사용 시간을 확인한 뒤에만 현재 공격과 예약한 오른손을 함께 끊는다.
+            attack.Stop();
+            Vector2 input = InputDirection(true);
+            swayDirection = input == Vector2.zero ? -PlayerAttack.Direction((int)facing) : input.normalized;
+            swayLaunch = input == Vector2.zero ? SwayInputWindow : 0;
+            swayElapsed = 0;
+            swayFrame = 0;
+            swayBlocked = false;
+            outfit.BeginSwayTrail();
+        }
+
+        void TickSway()
+        {
+            const float duration = PlayerOutfit.SwayDuration;
+            const int frames = PlayerOutfit.SwayFrames;
+            float before = swayElapsed;
+            swayElapsed = Mathf.Min(duration, before + Time.deltaTime);
+            swayFrame = before == 0 ? 0 : swayElapsed >= duration ? frames - 1 : (int)(before * frames / duration);
+            if (swayBlocked) return;
+
+            // 무입력 시작일 때만 준비 동작 중에 살짝 늦게 들어온 방향을 받는다. 움직인 뒤에는 반전하지 않는다.
+            if (before < swayLaunch)
+            {
+                Vector2 input = InputDirection(true);
+                if (input != Vector2.zero)
+                {
+                    swayDirection = input.normalized;
+                    swayLaunch = before;
+                }
+                else if (swayElapsed <= swayLaunch) return;
+            }
+
+            // 처음에 빠르게 빠지고 끝에서 감속한다. 누적 거리 차를 써서 프레임 간격과 무관하게 이동 거리를 유지한다.
+            float from = Mathf.Min(1, (duration - before) / (duration - swayLaunch));
+            float to = (duration - swayElapsed) / (duration - swayLaunch);
+            float travel = SwayDistance * (from * from - to * to);
+            int steps = Mathf.CeilToInt(travel * Ppu);
+            for (int i = 0; i < steps; i++)
+            {
+                Vector2 next = position + swayDirection * (travel / steps);
+                if (!CanStand(next, moving: true))
+                {
+                    // 벽을 따라 미끄러지지 않고 그 자리에서 회피 자세만 마무리한다.
+                    swayBlocked = true;
+                    return;
+                }
+                position = next;
+            }
         }
 
         internal void RewardKill()
@@ -388,7 +498,7 @@ namespace Beak.World
                 reviving = true;
                 elapsed = 0;
                 crossing = null;
-                attack.Stop();
+                StopActions();
                 if (inventoryWindow) { inventoryWindow.Close(); inventoryWindow.ShowButtons(false); }
                 if (dialogue) dialogue.Clear();
                 if (quickSlots) quickSlots.gameObject.SetActive(false);
@@ -426,6 +536,19 @@ namespace Beak.World
         }
 
 #if UNITY_EDITOR
+        // 전투 연습장에서는 본편 저장을 읽기 전에 별도 가방을 준비하고 온라인 메뉴를 열지 않는다.
+        internal void PreparePractice()
+        {
+            inventoryId = "CombatTest";
+            Inventory = new PlayerInventory(inventoryId, PlayerWeapon.Gloves, temporary: true);
+            inventoryPrefab = null;
+        }
+
+        internal void PracticeNotice(string text)
+        {
+            if (quickSlots) quickSlots.Notice(text);
+        }
+
         // 마을에서도 재생 모드로 전투 후 수치 변화를 시험할 수 있다.
         [ContextMenu("플레이 중 테스트/경험치 10 획득")]
         void TestExperience()
@@ -487,6 +610,7 @@ namespace Beak.World
 
         void Enter(VillageMap next, Vector2Int cell, Vector2 direction)
         {
+            StopActions();
             var previous = map;
             previous.LocalPlayer = null;
             nearbyBuilding = previous.mapId;
@@ -611,7 +735,7 @@ namespace Beak.World
             if (!destination.gameObject.scene.IsValid()) destination = ResolveMap(destination.mapId);
             if (!destination) return false;
             PrepareResidents(destination);
-            attack.Stop();
+            StopActions();
             if (inventoryWindow) inventoryWindow.Close();
             if (dialogue) dialogue.Clear();
             if (quickSlots) quickSlots.gameObject.SetActive(false);

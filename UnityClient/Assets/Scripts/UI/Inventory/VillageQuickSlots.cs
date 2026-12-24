@@ -48,7 +48,7 @@ namespace Beak.World
         Mouse mouse;
         Vector2 origin, aim;
         int finger, held = -1, revision = -1, noticeRevision;
-        bool dragged, restoreStick;
+        bool dragged, restoreStick, chainedPress;
         double downAt, hideAt;
         HitLabel incomingHit;
         readonly HitLabel[] outgoingHits = new HitLabel[3];
@@ -130,6 +130,7 @@ namespace Beak.World
             touch = null;
             mouse = null;
             aim = Vector2.zero;
+            chainedPress = false;
             dragged = false;
             if (direction) direction.enabled = false;
         }
@@ -160,6 +161,8 @@ namespace Beak.World
             held = index;
             origin = point;
             downAt = Time.unscaledTimeAsDouble;
+            // 첫 입력은 조준을 마치고 손을 뗄 때, 후속타는 짧은 입력 시간을 위해 누른 순간에 받는다.
+            chainedPress = index >= Count && player.attack.TryFollowUp(player, SkillAt(index));
             // 눌림 효과가 터치 판정 범위까지 줄이지 않도록 아이콘만 움직인다.
             buttons[index].icon.rectTransform.localScale = Vector3.one * .94f;
             return true;
@@ -182,6 +185,40 @@ namespace Beak.World
             if (cursor == null || !cursor.leftButton.wasPressedThisFrame || !Begin(cursor.position.ReadValue()))
                 return false;
             mouse = cursor;
+            return true;
+        }
+
+        // 장갑의 스웨이만 타격 판정보다 먼저 읽는다. 재배치한 슬롯과 다른 손가락이 누른 공격 버튼도 고려한다.
+        internal bool PollSway()
+        {
+            if (bag.Equipment.Weapon != PlayerWeapon.Gloves) return false;
+            var keyboard = Keyboard.current;
+            if (keyboard != null && !keyboard.shiftKey.isPressed)
+            {
+                for (int i = Count; i < Basic; i++)
+                {
+                    if (!keyboard[Keys[i]].wasPressedThisFrame || SkillAt(i) != Skill.Sway) continue;
+                    Activate(i, Vector2.zero);
+                    return true;
+                }
+            }
+            if (Touchscreen.current != null)
+            {
+                foreach (var slot in Touchscreen.current.touches)
+                    if (slot.press.wasPressedThisFrame && PressSway(slot.position.ReadValue())) return true;
+            }
+            var cursor = Mouse.current;
+            return cursor != null && cursor.leftButton.wasPressedThisFrame && PressSway(cursor.position.ReadValue());
+        }
+
+        bool PressSway(Vector2 point)
+        {
+            int index = Hit(point);
+            if (index < Count || index >= Basic || SkillAt(index) != Skill.Sway) return false;
+            // 전투 동작이나 이동 중에는 누른 순간 시전하고, 가만히 있을 때는 길게 눌러 편집할 수 있다.
+            if (held < 0 && !player.Attacking && !player.attack.WaitingForFollowUp && !player.HasSwayDirection)
+                return false;
+            Activate(index, Vector2.zero);
             return true;
         }
 
@@ -230,8 +267,13 @@ namespace Beak.World
                 down = mouse.leftButton.isPressed;
             }
 
+            if (chainedPress)
+            {
+                if (!down) Cancel();
+                return;
+            }
             Vector2 delta = (point - origin) / view.DisplayScale;
-            bool directional = held >= Count && SkillInfo.For(SkillAt(held)).Directional;
+            bool directional = held >= Count && SkillInfo.For(SkillAt(held), bag.Equipment.Weapon).Directional;
             if (delta.sqrMagnitude >= AimDistance * AimDistance)
             {
                 dragged = true;
@@ -292,16 +334,26 @@ namespace Beak.World
 
             Skill skill = SkillAt(index);
             if (skill == Skill.None) { OpenPicker(index); return; }
-            if (player.Attacking) return;
+            if (player.Swaying) return;
+            // 왼손 동작이 끝난 다음에도 같은 버튼은 새 시전이나 마나 검사보다 연계를 먼저 처리한다.
+            if (skill != Skill.Sway && (player.attack.TryFollowUp(player, skill) || player.Attacking)) return;
+            var info = SkillInfo.For(skill, bag.Equipment.Weapon);
             // 안전 지대에서는 피해를 줄 수 없으므로 공격 스킬의 마나와 재사용 시간도 소모하지 않는다.
-            if (player.InSafeZone && SkillInfo.For(skill).Directional)
+            if (player.InSafeZone && info.Directional)
             {
                 Notice("안전 지대예요. 숲 안쪽에서 공격하세요.");
                 return;
             }
             bool cast = bag.TryCast(skill, out string note);
-            if (cast && SkillInfo.For(skill).Directional) player.StartAttack(skill, facing);
-            if (cast && (skill == Skill.Punch || skill == Skill.Shot))
+            if (cast && skill == Skill.Sway)
+            {
+                // 이미 누르고 있던 공격을 나중에 떼도 다시 시전되지 않게 한다.
+                Cancel();
+                player.StartSway();
+            }
+            else if (cast && info.Directional) player.StartAttack(skill, facing);
+            else if (cast && player.attack.WaitingForFollowUp) player.attack.Stop();
+            if (cast && (skill == Skill.Punch || skill == Skill.Shot || skill == Skill.Hook || skill == Skill.Uppercut))
                 note = skill == Skill.Punch ? $"원투어퍼   3연타 · 총 {player.attack.Power}" : $"{note}   공격력 {player.attack.Power}";
             if (!cast || skill != Skill.Basic) Feedback(note, cast ? Cream : Gold);
         }
@@ -386,7 +438,8 @@ namespace Beak.World
         public void ShowIcon(RawImage icon, Skill skill, PlayerWeapon hand)
         {
             if (skill == Skill.Basic) Icon(icon, attackSheet, (int)hand, 0);
-            else Icon(icon, skillSheet, (int)skill - (int)Skill.Heal, 0);
+            else if (skill == Skill.Uppercut) Icon(icon, attackSheet, (int)PlayerWeapon.Unarmed, 0);
+            else Icon(icon, skillSheet, (int)SkillInfo.RankSource(skill) - (int)Skill.Heal, 0);
         }
 
         void Refresh()
@@ -411,12 +464,12 @@ namespace Beak.World
                     {
                         int count = bag.Count(item);
                         ShowIcon(button.icon, item);
-                        button.quantity.text = count > 999 ? "999+" : count.ToString();
+                        button.quantity.text = bag.UnlimitedPotions ? "무한" : count > 999 ? "999+" : count.ToString();
                         var tag = (RectTransform)button.quantity.transform.parent;
-                        float width = count >= 1000 ? 34 : count >= 100 ? 26 : 18;
+                        float width = bag.UnlimitedPotions ? 26 : count >= 1000 ? 34 : count >= 100 ? 26 : 18;
                         tag.sizeDelta = new Vector2(width, 14);
                         tag.anchoredPosition = new Vector2(22 - width * .5f, -14);
-                        button.icon.color = count > 0 ? Color.white : Dim;
+                        button.icon.color = bag.HasPotion(item) ? Color.white : Dim;
                     }
                 }
                 else
@@ -426,7 +479,7 @@ namespace Beak.World
                     if (active)
                     {
                         ShowIcon(button.icon, skill, weapon);
-                        bool enabled = bag.Available && bag.MP >= SkillInfo.For(skill).Mana &&
+                        bool enabled = bag.Available && bag.MP >= SkillInfo.For(skill, weapon).Mana &&
                             SkillInfo.Compatible(skill, weapon) && (skill != Skill.Heal || bag.HP < bag.MaxHP);
                         button.icon.color = enabled ? Color.white : Dim;
                     }
@@ -466,12 +519,15 @@ namespace Beak.World
             for (int i = 0; i < buttons.Length; i++)
             {
                 var button = buttons[i];
-                float remaining = i < Count ? bag.Remaining(bag.ItemAt(i)) : bag.Remaining(SkillAt(i));
+                Skill skill = i < Count ? Skill.None : SkillAt(i);
+                // 2타 입력은 마나와 재사용 시간을 다시 검사하지 않는다. 마지막 동작이 끝나면 대기를 표시한다.
+                float remaining = i < Count ? bag.Remaining(bag.ItemAt(i)) :
+                    player.attack.IsBoxing(skill) ? 0 : bag.Remaining(skill);
                 if (remaining <= 0 && !button.shade.enabled) continue;
                 button.shade.enabled = remaining > 0;
                 if (remaining > 0)
                 {
-                    float duration = i < Count ? PlayerInventory.PotionCooldown : SkillInfo.For(SkillAt(i)).Cooldown;
+                    float duration = i < Count ? PlayerInventory.PotionCooldown : SkillInfo.For(skill, bag.Equipment.Weapon).Cooldown;
                     button.shade.fillAmount = remaining / duration;
                 }
                 // 1초 이내의 물약과 기본 공격은 숫자로 아이콘을 가리지 않는다.

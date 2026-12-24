@@ -11,6 +11,13 @@
 
 namespace
 {
+	// 서버는 입력 시점이 아닌 타격 시점에 Strike를 받는다. 전송 간격의 흔들림은 기존 기본 공격과 같은 60ms까지 허용한다.
+	constexpr uint64 GloveMotionMs = 180, GloveImpactMs = 100, StrikeSlackMs = 60;
+	constexpr uint64 GloveFollowupMs = 200;
+	constexpr uint64 GloveRecoveryMs = GloveMotionMs - GloveImpactMs;
+	constexpr uint64 JabCooldownMs = 210, GloveSkillCooldownMs = 1000;
+	constexpr uint8 PunchColumn = 13, BoxingColumn = 27, PunchFrames = 7;
+
 	struct Packet
 	{
 		vector<BYTE> bytes = vector<BYTE>(sizeof(PacketHeader));
@@ -31,10 +38,12 @@ namespace
 		}
 	};
 
-	bool Valid(const UnityPose& p)
+	bool Valid(const UnityPose& p, bool boxing)
 	{
+		// 8판부터 장갑을 착용한 경우에만 좌우 기본 공격·훅·어퍼컷의 여섯 동작을 추가로 받는다.
+		const bool glovePose = boxing && p.weapon == Protocol::GEAR_GLOVES && p.column < BoxingColumn + 6 * PunchFrames;
 		return p.map && p.woodi <= 1 && p.x >= 0 && p.x < 100 && p.y <= 0 && p.y > -100 &&
-			p.facing < 4 && p.column < 27 && (!p.weapon || Equipment::IsWeapon(Protocol::GearItem(p.weapon))) &&
+			p.facing < 4 && (p.column < BoxingColumn || glovePose) && (!p.weapon || Equipment::IsWeapon(Protocol::GearItem(p.weapon))) &&
 			(!p.top || Equipment::IsTop(Protocol::GearItem(p.top))) &&
 			(!p.bottom || Equipment::IsBottom(Protocol::GearItem(p.bottom)));
 	}
@@ -109,10 +118,11 @@ void UnityBridge::Enter(GameSessionRef session, BYTE* packet, int32 len)
 	memcpy(&version, packet + 4, 4);
 	memcpy(&pose, packet + 8, 15);
 	memcpy(&xp, packet + 23, 4);
-	triplePunch = version == 7;
-	authority = version == 6 || triplePunch;
+	boxing = version >= 8;
+	triplePunch = version >= 7;
+	authority = version >= 6;
 	if (authority && len == 27 + sizeof(UnityBag)) memcpy(&bag, packet + 27, sizeof(bag));
-	if (xp > 10000000 || authority != (len != 27) || (authority && !ValidBag()) || (version < 1 || version > 7) || !Valid(pose))
+	if (xp > 10000000 || authority != (len != 27) || (authority && !ValidBag()) || (version < 1 || version > 8) || !Valid(pose, boxing))
 	{
 		session->Disconnect(L"Invalid Unity character");
 		return;
@@ -148,6 +158,8 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 	if (!player || !room || !session->IsConnected()) return;
 	const auto now = GetTickCount64();
 	const auto id = reinterpret_cast<PacketHeader*>(packet)->id;
+	// 스웨이 방향은 마지막 위치 한 건에만 속한다. 다음 회피나 침대 전환으로 넘기지 않는다.
+	if (id == Move || id == Bed || now >= evade) swayMotion = 0;
 	if (authority && id == Progress && len == 13)
 	{
 		int a, b;
@@ -192,7 +204,7 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 	{
 		UnityPose next;
 		memcpy(&next, packet + 4, sizeof(next));
-		if (!Valid(next) || next.woodi != pose.woodi) return;
+		if (!Valid(next, boxing) || next.woodi != pose.woodi) return;
 		lastSeen = now;
 		if (authority && (!bag.hp || (returningHome && next.map != VillageMap::HeroHomeId))) return;
 		auto cell = Cell(next);
@@ -242,9 +254,19 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 			door = packet[28];
 			opening = packet[29];
 			if (next.map != pose.map) paid = false;
+			// 상태 상위 4비트는 뒤·앞·왼쪽·오른쪽 표시 전용이며 회피 판정은 서버 시각만 따른다.
+			const uint8 motion = packet[19] >> 4;
+			if (boxing && now < evade && !door && motion >= 7 && motion <= 10 &&
+				next.weapon == Protocol::GEAR_GLOVES && next.column < 5 && next.map == pose.map &&
+				next.weapon == pose.weapon && next.top == pose.top && next.bottom == pose.bottom)
+				swayMotion = motion;
 		}
 		if (next.map != pose.map || next.weapon != pose.weapon) jabTarget = 0;
-		if (next.map != pose.map || next.weapon != pose.weapon || !(cell == Cell(pose))) combo = {};
+		if (next.map != pose.map || next.weapon != pose.weapon || !(cell == Cell(pose)))
+		{
+			combo = {};
+			CancelBoxing();
+		}
 		pose = next;
 		player->SetCellPos(cell);
 		player->SetDir(Dir(next.facing));
@@ -255,7 +277,7 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 		fighting = (authority ? bag.hp > 0 : (packet[19] & 1)) && destination->_map.monsters && destination->IsWalkable(cell, destination->World().clock.IsWinter());
 		for (const auto& zone : destination->_map.safeZones)
 			if (zone.Contains(cell.x, cell.y)) fighting = false;
-		if (!fighting) { jabTarget = 0; combo = {}; }
+		if (!fighting) { jabTarget = 0; combo = {}; CancelBoxing(); }
 		if (authority) return;
 		dodging = (packet[19] & 2) != 0;
 		if (playerEffects)
@@ -291,6 +313,7 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 		if (action == Protocol::FISH_CAST)
 		{
 			if (it != room->_lines.end() || number <= cast || packet[9] >= 3) return;
+			CancelBoxing();
 			cast = number;
 			phase = Protocol::FISH_NO_WATER;
 			species = cm = 0;
@@ -307,12 +330,19 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 		return;
 	}
 	if (room->_lines.count(playerId)) return;
-	if (id != Strike || len != 11 || !fighting || now < nextStrike) return;
+	if (id != Strike || len != 11 || !fighting) return;
 	uint32 number;
 	memcpy(&number, packet + 4, 4);
+	if (number <= lastAttack || packet[10] >= 4) return;
+	if (boxing && player->info.weapon() == Protocol::GEAR_GLOVES)
+	{
+		StrikeGlove(*player, *room, packet, number, now);
+		return;
+	}
+	if (now < nextStrike) return;
 	const auto skill = Skills::Id(packet[8]);
 	const int rank = packet[9];
-	if (number <= lastAttack || packet[10] >= 4 || rank < 1 || rank > 3 ||
+	if (rank < 1 || rank > 3 ||
 		(skill != Skills::Basic && skill != Skills::Punch && skill != Skills::Shot) ||
 		!Skills::Compatible(skill, player->info.weapon())) return;
 	if ((skill == Skills::Punch && now < punch) || (skill == Skills::Shot && now < shot)) return;
@@ -353,6 +383,73 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 	{
 		jabTarget = hit->info.objectid();
 		jabUntil = now + 980;
+	}
+}
+
+void UnityBridge::CancelBoxing()
+{
+	followUp = {};
+	if (armed == Hook || armed == Uppercut) armed = 0;
+}
+
+void UnityBridge::StrikeGlove(Player& player, GameRoom& room, const BYTE* packet, uint32 number, uint64 now)
+{
+	const bool right = (packet[8] & 0x80) != 0;
+	const uint8 skill = packet[8] & 0x7f;
+	const uint8 rank = packet[9], facing = packet[10];
+	if (skill != Skills::Basic && skill != Hook && skill != Uppercut) return;
+	// 긴 프레임이나 TCP 묶음 전송으로 양손이 함께 도착해도 올바른 후속타는 버리지 않는다.
+	if (!right && now < nextStrike) return;
+	const auto source = skill == Skills::Basic ? Skills::Basic : Skills::Punch;
+	if (rank != bag.ranks[source]) return;
+
+	// 조금 일찍 도착한 타격도 예정 시각을 기준으로 계산해 연속 공격 때마다 쿨타임이 줄어들지 않게 한다.
+	uint64 impact = (std::max)(now, nextStrike + StrikeSlackMs);
+	if (right)
+	{
+		// 재입력은 클라이언트가 판정한다. 서버는 왼손에 이어지는 같은 방향의 오른손 한 번만 받는다.
+		if (followUp.skill != skill || followUp.rank != rank || followUp.facing != facing ||
+			number != lastAttack + 1 || now > followUp.until) return;
+		followUp = {};
+	}
+	else if (skill == Skills::Basic)
+	{
+		if (now + StrikeSlackMs < ready[skill]) return;
+		impact = (std::max)(impact, ready[skill]);
+	}
+	else
+	{
+		if (armed != skill || now > launch + GloveMotionMs) return;
+		impact = (std::max)(impact, launch);
+	}
+
+	// 마지막 순간에 입력한 오른손도 준비 동작이 끝나야 타격 패킷이 도착한다.
+	if (!right) followUp = { impact + GloveFollowupMs + GloveImpactMs + StrikeSlackMs, skill, rank, facing };
+	armed = 0;
+	lastAttack = number;
+	nextStrike = impact + GloveMotionMs - StrikeSlackMs;
+	// 기본 공격은 다음 타격 시각, 훅과 어퍼컷은 다음 시전 시각을 검사한다.
+	ready[skill] = impact + GloveRecoveryMs +
+		(skill == Skills::Basic ? JabCooldownMs + GloveImpactMs : GloveSkillCooldownMs);
+	player.SetDir(Dir(facing));
+	effect = uint8((facing << 2) | (skill == Skills::Basic ? 0 : 3));
+	effectUntil = now + GloveMotionMs;
+	// 처치하면 방에서 제거되고 어퍼컷에는 칸이 바뀌므로 이번 손이 닿는 대상을 먼저 잡아 둔다.
+	const auto target = room.GetGameObjectAt(player.GetFrontCellPos());
+	const int before = target ? target->info.hp() : 0;
+	auto hit = room.AttackInFront(player, 1, Skills::Power(source, rank), right && skill == Uppercut);
+	if (hit && !right) hit->Stagger(300);
+	if (!target || target->info.hp() >= before) return;
+
+	// 피해 알림과 별개로 실제 명중한 대상과 권투 시트의 동작·방향만 같은 방에 보낸다.
+	const int motion = (skill == Hook ? 2 : skill == Uppercut ? 4 : 0) + (right ? 1 : 0);
+	Packet flash;
+	flash.Put(uint64(target->info.objectid()));
+	flash.Put(uint8(motion * 4 + facing));
+	for (const auto& [id, member] : room._players)
+	{
+		const auto& observer = member->session;
+		if (observer && observer->unity.boxing && observer->IsConnected()) flash.Send(*observer, Combat);
 	}
 }
 
@@ -402,6 +499,7 @@ void UnityBridge::Event(Player& player, uint8 kind, int amount, Vec2Int cell)
 			u.fighting = false;
 			u.jabTarget = 0;
 			u.combo = {};
+			u.CancelBoxing();
 			u.armed = 0;
 			if (auto room = player.room.lock()) room->FinishFishing(player.info.objectid());
 		}
@@ -486,6 +584,9 @@ void UnityBridge::Publish(GameWorld& world, PlayerRef owner)
 				data.column = 3;
 				data.weapon = 0;
 			}
+			// 구버전 수신자에게만 같은 진행 단계의 기존 주먹 프레임으로 바꿔 보낸다.
+			if (!session->unity.boxing && data.column >= BoxingColumn)
+				data.column = uint8(PunchColumn + (data.column - BoxingColumn) % PunchFrames);
 			out.Put(data);
 			if (!session->unity.angling) continue;
 			// 같은 스냅샷의 캐릭터와 찌를 묶어 방문자가 나가도 슬롯이 뒤섞이지 않게 한다.
@@ -526,7 +627,12 @@ void UnityBridge::Publish(GameWorld& world, PlayerRef owner)
 				if (session->unity.authority) { out.Put(sender.door); out.Put(sender.opening); }
 				out.Put(sender.displayHp);
 				out.Put(sender.displayMaxHp);
-				out.Put(uint8(((sender.authority ? now < sender.evade : sender.dodging) ? 2 : 0) | ((sender.authority ? now < sender.heal : sender.healing) ? 4 : 0) | (member->info.resting() ? 8 : 0)));
+				const bool evading = sender.authority ? now < sender.evade : sender.dodging;
+				const bool isHealing = sender.authority ? now < sender.heal : sender.healing;
+				uint8 effects = uint8((evading ? 2 : 0) | (isHealing ? 4 : 0) | (member->info.resting() ? 8 : 0));
+				if (session->unity.boxing && evading && data.map == sender.pose.map && data.weapon == Protocol::GEAR_GLOVES)
+					effects |= uint8(sender.swayMotion << 4);
+				out.Put(effects);
 				out.Put(sender.lastAttack);
 				out.Put(uint8(now < sender.effectUntil ? sender.effect : 0));
 			}

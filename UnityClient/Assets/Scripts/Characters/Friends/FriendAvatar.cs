@@ -14,10 +14,14 @@ namespace Beak.World
         public ulong actor;
         public int hp, maxHp;
         public byte effects, attack;
+        internal SwayMotion Sway => gear.weapon == Gear.Gloves && (effects & 2) != 0 &&
+            column < PlayerOutfit.SwayFrames && (effects >> 4) is >= 7 and <= 10
+            ? (SwayMotion)(effects >> 4) : SwayMotion.None;
         public uint sequence;
         public bool ValidStatus => maxHp >= 0 && maxHp <= 1000050 && (uint)hp <= maxHp && attack < 16;
 
-        public bool Valid => map > 0 && map <= 38 && (uint)facing < 4 && (uint)column < 27 &&
+        public bool Valid => map > 0 && map <= 38 && (uint)facing < 4 &&
+            (uint)column < (gear.weapon == Gear.Gloves ? PlayerOutfit.Columns : PlayerOutfit.Boxing) &&
             point.x >= 0 && point.x < 100 && point.y <= 0 && point.y > -100 && gear.Valid;
     }
 
@@ -39,6 +43,8 @@ namespace Beak.World
         readonly Sprite[] arrows;
         SpriteRenderer arrow;
         uint played;
+        bool inSway;
+        double swayStarted;
         Vector2 origin, direction;
         float range, released;
 
@@ -62,9 +68,14 @@ namespace Beak.World
             outfit.Initialize(body, shadow);
         }
 
-        Sprite Frame(int facing, int column)
+        Sprite Frame(int facing, ref int column)
         {
-            int id = facing * 27 + column;
+            if (column >= PlayerOutfit.Boxing)
+            {
+                var sprite = outfit.BoxingBody(facing, ref column);
+                if (sprite) return sprite;
+            }
+            int id = facing * PlayerOutfit.Boxing + column;
             if (frames.TryGetValue(id, out var cached)) return cached;
             int sheet = column < 5 ? 0 : column < 13 ? 1 : column < 20 ? 2 : 3;
             int first = sheet switch { 0 => 0, 1 => 5, 2 => 13, _ => 20 };
@@ -73,14 +84,16 @@ namespace Beak.World
                 VillageMap.PixelsPerCell, 0, SpriteMeshType.FullRect);
         }
 
-        public void Draw(VillageMap map, FriendPose pose)
+        public void Draw(VillageMap map, FriendPose pose, bool inCombat)
         {
             bool visible = pose.map == map.mapId && pose.point.x < map.size.x && -pose.point.y < map.size.y;
             var root = body.transform;
             if (body.gameObject.activeSelf != visible) body.gameObject.SetActive(visible);
             if (!visible)
             {
+                outfit.ClearSwayTrail();
                 current = null;
+                inSway = false;
                 played = pose.sequence;
                 PunchUntil = range = 0;
                 if (arrow) arrow.enabled = false;
@@ -96,18 +109,37 @@ namespace Beak.World
                 pose.facing = 1;
                 pose.column = 3;
             }
+            var motion = pose.Sway;
             Vector2 pos = root.localPosition;
             if (current != map || changedBed || (pos - pose.point).sqrMagnitude > 9)
             {
+                outfit.ClearSwayTrail();
+                inSway = false;
                 current = map;
                 root.SetParent(map.transform, false);
                 pos = pose.point;
             }
-            else pos = Vector2.MoveTowards(pos, pose.point, 9 * Time.unscaledDeltaTime);
+            else
+            {
+                if (!inSway && motion != SwayMotion.None) outfit.BeginSwayTrail();
+                pos = Vector2.MoveTowards(pos, pose.point, 9 * Time.unscaledDeltaTime);
+            }
             root.localPosition = (Vector2)Vector2Int.RoundToInt(pos * 32) / 32;
-            body.sprite = Frame(pose.facing, pose.column);
+            // 낚시 시작으로 장갑을 가린 직후에는 이전 권투 프레임을 쓰지 않는다.
+            if (pose.column >= PlayerOutfit.Boxing && pose.gear.weapon != Gear.Gloves) pose.column = 0;
+            // 위치를 80ms마다 받아도 사이에 있는 24ms짜리 스웨이 프레임을 재생한다.
+            if (motion != SwayMotion.None)
+            {
+                double step = (double)PlayerOutfit.SwayDuration / PlayerOutfit.SwayFrames;
+                if (!inSway) swayStarted = Time.timeAsDouble - pose.column * step;
+                int frame = (int)((Time.timeAsDouble - swayStarted) / step);
+                pose.column = Mathf.Clamp(frame, pose.column, PlayerOutfit.SwayFrames - 1);
+            }
+            inSway = motion != SwayMotion.None;
+            var guard = outfit.GuardBody(inCombat, pose.gear.weapon, pose.facing, ref pose.column, motion);
+            body.sprite = guard ?? Frame(pose.facing, ref pose.column);
             body.color = (pose.effects & 2) != 0 ? new Color(.72f, 1, 1, .65f) : Color.white;
-            outfit.Draw(pose.gear, pose.facing, pose.column, VillageMap.ActorOrder(pos.y) - 1, body.color);
+            outfit.Draw(pose.gear, pose.facing, pose.column, VillageMap.ActorOrder(pos.y) - 1, body.color, guard);
             PlayAttack(map, pose);
         }
 

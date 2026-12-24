@@ -21,7 +21,9 @@ namespace Beak.World
 
         int slot, cursor, count;
         bool items;
-        readonly Skill[] options = new Skill[4];
+        static readonly Skill[] BindableSkills =
+            { Skill.Heal, Skill.Punch, Skill.Shot, Skill.Dodge, Skill.Hook, Skill.Uppercut, Skill.Sway };
+        readonly Skill[] options = new Skill[PlayerInventory.SlotCount];
         PlayerInventory bag;
         static readonly Color Selected = new Color32(255, 213, 123, 235);
         static readonly Color Normal = new Color32(228, 191, 146, 110);
@@ -34,7 +36,7 @@ namespace Beak.World
             items = index < PlayerInventory.SlotCount;
             count = items ? 2 : 0;
             if (!items)
-                for (Skill skill = Skill.Heal; skill <= Skill.Dodge; skill++)
+                foreach (var skill in BindableSkills)
                     if (SkillInfo.Compatible(skill, weapon)) options[count++] = skill;
             sheet.sizeDelta = new Vector2(sheet.sizeDelta.x, 144 + count * 52);
             var bounds = ((RectTransform)transform.parent).rect.size - Vector2.one * 12;
@@ -53,20 +55,18 @@ namespace Beak.World
                     var item = (Potion)(i + 1);
                     slots.ShowIcon(row.icon, item);
                     row.title.text = item == Potion.HP ? "HP 포션" : "MP 포션";
-                    row.detail.text = $"{PlayerInventory.PotionAmount} 회복   ·   보유 {bag.Count(item):N0}개";
+                    string supply = bag.UnlimitedPotions ? "무한" : $"보유 {bag.Count(item):N0}개";
+                    row.detail.text = $"{PlayerInventory.PotionAmount} 회복   ·   {supply}";
                     for (int n = 0; n < PlayerInventory.SlotCount; n++)
                         if (bag.ItemAt(n) == item) assigned = n;
                 }
                 else
                 {
                     var skill = options[i];
-                    var info = SkillInfo.For(skill);
+                    var info = SkillInfo.For(skill, weapon);
                     slots.ShowIcon(row.icon, skill, weapon);
                     row.title.text = info.Name;
-                    string detail = !SkillInfo.Compatible(skill, weapon)
-                        ? (skill == Skill.Shot ? "활 장착 필요" : "활 해제 필요")
-                        : $"MP {info.Mana}   {info.Cooldown}초";
-                    row.detail.text = $"Lv.{bag.SkillRank(skill)}   {detail}";
+                    row.detail.text = $"Lv.{bag.SkillRank(skill)}   MP {info.Mana}   {info.Cooldown}초";
                     for (int n = 0; n < PlayerInventory.SlotCount; n++)
                         if (bag.SkillAt(n) == skill) assigned = n;
                 }

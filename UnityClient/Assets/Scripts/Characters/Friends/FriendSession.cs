@@ -155,7 +155,8 @@ namespace Beak.World
         {
             if (socket == null) return;
             lanSequence++;
-            lanEffect = (byte)((direction << 2) | (skill == Skill.Shot ? 2 : skill == Skill.Punch ? 3 : bow ? 1 : 0));
+            bool punch = SkillInfo.RankSource(skill) == Skill.Punch;
+            lanEffect = (byte)((direction << 2) | (skill == Skill.Shot ? 2 : punch ? 3 : bow ? 1 : 0));
             lanUntil = Time.unscaledTimeAsDouble + .32;
         }
 
@@ -164,7 +165,10 @@ namespace Beak.World
             writer.Write(pose.actor);
             writer.Write(pose.hp);
             writer.Write(pose.maxHp);
-            writer.Write(pose.effects);
+            // 근거리 연결은 버전을 교환하지 않는다. 기존 주먹 열을 유지하고 상태 바이트 상위에 동작 번호만 싣는다.
+            int motion = pose.gear.weapon == Gear.Gloves && pose.column >= PlayerOutfit.Boxing
+                ? 1 + (pose.column - PlayerOutfit.Boxing) / PlayerAttack.Frames : (int)pose.Sway;
+            writer.Write((byte)((pose.effects & 15) | (motion << 4)));
             writer.Write(pose.sequence);
             writer.Write(pose.attack);
         }
@@ -176,6 +180,14 @@ namespace Beak.World
             pose.hp = reader.ReadInt32();
             pose.maxHp = reader.ReadInt32();
             pose.effects = reader.ReadByte();
+            if (tcp == null)
+            {
+                int motion = pose.effects >> 4;
+                if (pose.Sway == SwayMotion.None) pose.effects &= 15;
+                int frame = pose.column - PlayerOutfit.Punch;
+                if (pose.gear.weapon == Gear.Gloves && motion is >= 1 and <= 6 && (uint)frame < PlayerAttack.Frames)
+                    pose.column = PlayerOutfit.Boxing + (motion - 1) * PlayerAttack.Frames + frame;
+            }
             pose.sequence = reader.ReadUInt32();
             pose.attack = reader.ReadByte();
         }
@@ -187,7 +199,15 @@ namespace Beak.World
             writer.Write(pose.point.x);
             writer.Write(pose.point.y);
             writer.Write((byte)pose.facing);
-            writer.Write((byte)pose.column);
+            int column = pose.column;
+            if (column >= PlayerOutfit.Boxing)
+            {
+                // 장비를 바꾼 직후에는 이전 프레임의 권투 동작이 한 번 남을 수 있다.
+                if (pose.gear.weapon != Gear.Gloves) column = 0;
+                else if (tcp == null || Bag == null)
+                    column = PlayerOutfit.Punch + (column - PlayerOutfit.Boxing) % PlayerAttack.Frames;
+            }
+            writer.Write((byte)column);
             writer.Write((byte)pose.gear.weapon);
             writer.Write((byte)pose.gear.top);
             writer.Write((byte)pose.gear.bottom);
