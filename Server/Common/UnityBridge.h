@@ -29,7 +29,7 @@ static_assert(sizeof(UnityPose) == 15);
 
 struct UnityBridge
 {
-	enum : uint16 { Hello = 60, Move = 61, Strike = 62, Snapshot = 63, Combat = 64, WorldState = 65, Fish = 66, Environment = 67, Talk = 68, Bed = 69, Progress = 70 };
+	enum : uint16 { Hello = 60, Move = 61, Strike = 62, Snapshot = 63, Combat = 64, WorldState = 65, Fish = 66, Environment = 67, Talk = 68, Bed = 69, Progress = 70, PositionCorrection = 71 };
 	bool authority = false;
 	UnityBag bag{};
 	uint64 ready[8]{}, evade = 0, heal = 0, launch = 0;
@@ -58,6 +58,7 @@ struct UnityBridge
 
 	void Enter(GameSessionRef session, BYTE* packet, int32 len);
 	void Prepare(Player& player);
+	static bool OverlapsPlayer(GameRoom& room, float x, float y);
 	void Receive(GameSessionRef session, BYTE* packet, int32 len);
 	void State(GameSession& session, const Protocol::S_World& state);
 	static void TalkReply(GameSession& session, uint32 id, bool active, bool busy);

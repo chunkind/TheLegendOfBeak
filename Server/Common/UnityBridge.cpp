@@ -39,6 +39,65 @@ namespace
 			(!p.bottom || Equipment::IsBottom(Protocol::GearItem(p.bottom)));
 	}
 	Vec2Int Cell(const UnityPose& p) { return { int(p.x), int(-p.y) }; }
+
+	// 입장과 기상 직후에는 마지막 수신 좌표보다 서버에서 배정한 칸이 우선한다.
+	UnityPose WorldPose(Player& member)
+	{
+		auto data = member.session->unity.pose;
+		const auto cell = member.GetCellPos();
+		if (data.map != member.info.map_id() || !(Cell(data) == cell))
+		{
+			data.map = uint8(member.info.map_id());
+			data.x = cell.x + .5f;
+			data.y = -cell.y - .5f;
+		}
+		return data;
+	}
+
+	// Unity Overlap과 같은 30×32px. 두 패킷 사이에 상대를 완전히 지나친 경우도 검사한다.
+	bool CrossesPlayer(const UnityPose& from, const UnityPose& to, const UnityPose& other)
+	{
+		constexpr float width = 30.f / 32.f;
+		const float x = from.x - other.x, y = from.y - other.y;
+		const float dx = to.x - from.x, dy = to.y - from.y;
+		if (std::abs(x) < width && std::abs(y) < 1.f)
+		{
+			// 이미 겹친 경우 상대를 가로지르지 않고 멀어지는 이동은 허용한다.
+			return x * dx < 0 || y * dy < 0;
+		}
+		float enter = 0, exit = 1;
+		auto clip = [&](float offset, float delta, float limit)
+		{
+			if (delta == 0) return std::abs(offset) < limit;
+			float a = (-limit - offset) / delta, b = (limit - offset) / delta;
+			if (a > b) std::swap(a, b);
+			enter = (std::max)(enter, a);
+			exit = (std::min)(exit, b);
+			return enter < exit;
+		};
+		return clip(x, dx, width) && clip(y, dy, 1.f);
+	}
+
+	void CorrectPosition(GameSession& session, const UnityPose& at)
+	{
+		Packet out;
+		out.Put(at.map);
+		out.Put(at.x);
+		out.Put(at.y);
+		out.Send(session, UnityBridge::PositionCorrection);
+	}
+}
+
+bool UnityBridge::OverlapsPlayer(GameRoom& room, float x, float y)
+{
+	for (const auto& [id, member] : room._players)
+	{
+		if (!member->session->unity.active) continue;
+		const auto other = WorldPose(*member);
+		if (std::abs(x - other.x) < 30.f / 32.f &&
+			std::abs(y - other.y) < 1.f) return true;
+	}
+	return false;
 }
 
 #include "UnityProgress.inl"
@@ -135,12 +194,25 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 		if (!Valid(next) || next.woodi != pose.woodi) return;
 		lastSeen = now;
 		if (authority && (!bag.hp || (returningHome && next.map != VillageMap::HeroHomeId))) return;
-		const auto cell = Cell(next);
+		auto cell = Cell(next);
 		const auto& rooms = room->World().rooms;
 		auto found = rooms.find(next.map);
 		if (found == rooms.end() || cell.x >= VillageMap::Columns(next.map) || cell.y >= VillageMap::Rows(next.map)) return;
 		auto destination = found->second;
-		if (destination != room)
+		if (destination == room)
+		{
+			const auto from = WorldPose(*player);
+			for (const auto& [otherId, other] : room->_players)
+			{
+				if (other == player || !CrossesPlayer(from, next, WorldPose(*other))) continue;
+				next.x = from.x;
+				next.y = from.y;
+				cell = Cell(next);
+				CorrectPosition(*session, next);
+				break;
+			}
+		}
+		else
 		{
 			// Unity가 문 애니메이션을 끝낸 뒤 보낸 도착 맵을 기존 포털 배치표와 대조한다.
 			bool linked = false;
@@ -149,6 +221,14 @@ void UnityBridge::Receive(GameSessionRef session, BYTE* packet, int32 len)
 					abs(cell.x - portal.destX) <= 2 && abs(cell.y - portal.destY) <= 2)
 					{ linked = true; break; }
 			if (!linked && !(next.map == VillageMap::HeroHomeId && (authority ? returningHome : !fighting))) return;
+			// 출입구가 겹치면 도착 맵에서 가까운 빈 칸을 배정한다.
+			if (OverlapsPlayer(*destination, next.x, next.y) &&
+				destination->FindOpenCell(cell, cell, destination->World().clock.IsWinter()))
+			{
+				next.x = cell.x + .5f;
+				next.y = -cell.y - .5f;
+				CorrectPosition(*session, next);
+			}
 			returningHome = false;
 			effectUntil = 0;
 			room->LeaveRoom(session);
@@ -348,14 +428,7 @@ void UnityBridge::Publish(GameWorld& world, PlayerRef owner)
 		out.Put(uint8(party.size()));
 		for (const auto& member : party)
 		{
-			auto data = member->session->unity.pose;
-			const auto cell = member->GetCellPos();
-			if (data.map != member->info.map_id() || !(Cell(data) == cell))
-			{
-				data.map = uint8(member->info.map_id());
-				data.x = cell.x + .5f;
-				data.y = -cell.y - .5f;
-			}
+			auto data = WorldPose(*member);
 			if (member->info.resting())
 			{
 				data.facing = 1;

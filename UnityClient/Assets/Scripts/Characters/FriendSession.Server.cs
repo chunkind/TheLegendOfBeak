@@ -108,6 +108,7 @@ namespace Beak.World
         Task connecting;
         NetworkStream wire;
         bool remoteGuest, admitted;
+        internal (int map, Vector2 point)? Correction;
         string joinCode;
         readonly byte[] input = new byte[65536];
         int buffered, strikeNumber;
@@ -157,6 +158,7 @@ namespace Beak.World
             connecting = null;
             buffered = MonsterMap = MonsterCount = strikeNumber = 0;
             remoteGuest = admitted = false;
+            Correction = null;
             joinCode = null;
         }
 
@@ -250,6 +252,7 @@ namespace Beak.World
 
         void TickServer(double now, FriendPose pose)
         {
+            bool wasOnline = Online;
             if (now - lastSeen > 8) { Stop("게임 서버에서 응답이 없어요."); return; }
             try
             {
@@ -283,7 +286,7 @@ namespace Beak.World
                     int id = input[offset + 2] | input[offset + 3] << 8;
                     if (size < 4) throw new InvalidDataException();
                     if (buffered - offset < size) break;
-                    if (id is 63 or 64 or 65 or 67 or 68 or 69 or 70)
+                    if (id is 63 or 64 or 65 or 67 or 68 or 69 or 70 or 71)
                     {
                         if (size - 4 > buffer.Length) throw new InvalidDataException();
                         Buffer.BlockCopy(input, offset + 4, buffer, 0, size - 4);
@@ -298,7 +301,8 @@ namespace Beak.World
                 if (offset > 0 && buffered > 0) Buffer.BlockCopy(input, offset, input, 0, buffered);
                 if (!Online) return;
                 if (Hosting && Code != null && now >= expiry) { Lock(); expiry = now + 10; }
-                if (tcp != null && now >= nextSend)
+                // 첫 입장과 충돌 보정 직전의 좌표를 다시 보내지 않는다.
+                if (tcp != null && wasOnline && Correction == null && now >= nextSend)
                 {
                     nextSend = now + .08;
                     SendPosition(pose);
@@ -309,6 +313,16 @@ namespace Beak.World
 
         void ReadServer(int id, int size, double now)
         {
+            if (id == 71)
+            {
+                if (size != 9) throw new InvalidDataException();
+                int map = reader.ReadByte();
+                var point = new Vector2(reader.ReadSingle(), reader.ReadSingle());
+                if (!(map > 0 && map <= 38 && point.x >= 0 && point.x < 100 && point.y <= 0 && point.y > -100))
+                    throw new InvalidDataException();
+                Correction = (map, point);
+                return;
+            }
             if (id == 70)
             {
                 if (size != 249 || Bag == null) throw new InvalidDataException();

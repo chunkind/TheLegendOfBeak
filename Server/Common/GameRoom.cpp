@@ -248,7 +248,7 @@ bool GameRoom::FindOpenCell(Vec2Int origin, Vec2Int& result, bool winter)
 		(!IsWalkable(origin) || GetGameObjectAt(origin)))
 	{
 		const Vec2Int other{ origin.x, origin.y == bed.y ? origin.y + 1 : origin.y - 1 };
-		if (IsWalkable(other) && !GetGameObjectAt(other))
+		if (IsWalkable(other) && !GetGameObjectAt(other) && !UnityBridge::OverlapsPlayer(*this, other.x + .5f, -other.y - .5f))
 		{
 			result = other;
 			return true;
@@ -272,7 +272,7 @@ bool GameRoom::FindOpenCell(Vec2Int origin, Vec2Int& result, bool winter)
 					continue;
 				const Vec2Int cell{ x, y };
 				if (needLand && !_permanentLand[y * VillageMap::Width + x]) continue;
-				if (IsWalkable(cell, winter) && !GetGameObjectAt(cell))
+				if (IsWalkable(cell, winter) && !GetGameObjectAt(cell) && !UnityBridge::OverlapsPlayer(*this, cell.x + .5f, -cell.y - .5f))
 				{
 					result = cell;
 					return true;

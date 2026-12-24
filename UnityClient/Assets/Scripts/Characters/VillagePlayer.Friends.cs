@@ -56,6 +56,15 @@ namespace Beak.World
             if (InTransit || Inventory.HP <= 0) session.Fighting = false;
             int count = session.Count;
             session.Tick(Time.realtimeSinceStartupAsDouble, local, VillageClock.Now, Inventory.SummerStart);
+            if (session.Correction is { } corrected)
+            {
+                session.Correction = null;
+                if (session.Online && corrected.map == map.mapId && !sleeping && !reviving)
+                {
+                    position = corrected.point;
+                    Draw(0);
+                }
+            }
             if (session.Online && session.Hosting && !serverCalendar && session.WorldSequence > 0)
             {
                 serverCalendar = true;
@@ -155,7 +164,7 @@ namespace Beak.World
                 int distance = (cell - center).sqrMagnitude * 2 + (y == center.y ? 0 : 1);
                 if (distance >= best) continue;
                 var candidate = VillageMap.Center(cell);
-                if (!CanStand(candidate) || OccupiedByFriend(candidate)) continue;
+                if (!CanStand(candidate)) continue;
                 bool doorway = false;
                 foreach (var portal in map.passages)
                     if (VillageMap.Cell(portal.transform.localPosition) == cell) { doorway = true; break; }
@@ -172,12 +181,19 @@ namespace Beak.World
             return false;
         }
 
-        bool OccupiedByFriend(Vector2 point)
+        bool OccupiedByFriend(Vector2 point, bool moving = false)
         {
             for (int i = 0; i < Friends.Poses.Length; i++)
             {
                 var pose = Friends.Poses[i];
-                if (i != Friends.Slot && pose.map == map.mapId && Overlap(point, pose.point)) return true;
+                if (i == Friends.Slot || pose.map != map.mapId || !Overlap(point, pose.point)) continue;
+                // 동시 이동으로 이미 겹쳤을 때는 각 축에서 상대와 멀어지는 한 걸음만 허용한다.
+                if (moving && Overlap(position, pose.point))
+                {
+                    Vector2 offset = position - pose.point, step = point - position;
+                    if (offset.x * step.x >= 0 && offset.y * step.y >= 0) continue;
+                }
+                return true;
             }
             return false;
         }

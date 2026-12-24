@@ -157,7 +157,7 @@ namespace Beak.World
             {
                 var cell = new Vector2Int(x, y);
                 int distance = (cell - requested).sqrMagnitude;
-                if (distance < best && CanStand(VillageMap.Center(cell)) && !OccupiedByFriend(VillageMap.Center(cell)))
+                if (distance < best && CanStand(VillageMap.Center(cell)))
                 {
                     position = VillageMap.Center(cell);
                     best = distance;
@@ -251,7 +251,7 @@ namespace Beak.World
                     if (portal.direction.y != 0 && portal.arrival && distanceSq <= 4) nearby = portal;
                     // 학교 양쪽 층의 계단은 같은 위치에서 위로 진입하므로 누른 채로 왕복하지 않게 한다.
                     if (holdingStairs && portal.direction.y > 0) continue;
-                    if (!portal.Accepts(position, input)) continue;
+                    if (!portal.Accepts(position, input) || OccupiedByFriend(portal.transform.localPosition)) continue;
                     if (dialogue) dialogue.Clear();
                     if (quickSlots) quickSlots.gameObject.SetActive(false);
                     attack.Stop();
@@ -408,6 +408,7 @@ namespace Beak.World
             {
                 bed.Cover(false);
                 position = VillageMap.Center(bed.Bedside());
+                if (OccupiedByFriend(position)) FindLanding(CurrentCell);
                 shadow.enabled = true;
                 reviving = false;
                 if (joystick) joystick.BlockInput(false);
@@ -450,6 +451,8 @@ namespace Beak.World
                 {
                     crossing.ShowDoor(0);
                     Enter(crossing.arrival.area, crossing.destinationCell, -crossing.arrival.direction);
+                    // 서버는 도착 칸을 직접 배정한다. 직접 연결은 단말에서 빈 칸을 찾는다.
+                    if (!Friends.Online && OccupiedByFriend(position)) FindLanding(CurrentCell);
                     elapsed = swap;
                 }
             }
@@ -519,10 +522,10 @@ namespace Beak.World
                 Vector2 next = position;
                 // 가로와 세로를 따로 검사해 한쪽이 막혀도 벽을 따라 움직일 수 있게 한다.
                 next.x += step.x;
-                if (step.x != 0 && CanStand(next)) position.x = next.x;
+                if (step.x != 0 && CanStand(next, moving: true)) position.x = next.x;
                 next = position;
                 next.y += step.y;
-                if (step.y != 0 && CanStand(next)) position.y = next.y;
+                if (step.y != 0 && CanStand(next, moving: true)) position.y = next.y;
                 if (position == origin && (step.x == 0 || step.y == 0)) GuideIntoGap(step);
 #if UNITY_EDITOR
                 // 고배속에서 한 프레임에 문턱을 통째로 건너뛰지 않게 진입 가능한 첫 위치에서 멈춘다.
@@ -543,7 +546,7 @@ namespace Beak.World
             Vector2 gap = VillageMap.Center(cell) - position;
             float offset = vertical ? gap.x : gap.y;
             Vector2 next = position + (Vector2)side * Mathf.Clamp(offset, -step.magnitude, step.magnitude);
-            if (CanStand(next)) position = next;
+            if (CanStand(next, moving: true)) position = next;
         }
 
         bool ClearFootprint(Vector2 point)
@@ -558,13 +561,13 @@ namespace Beak.World
             return true;
         }
 
-        bool CanStand(Vector2 point)
+        bool CanStand(Vector2 point, bool moving = false)
         {
 #if UNITY_EDITOR
             if (DebugNoClip) return point.x >= .3125f && point.x <= map.size.x - .3125f &&
                 point.y <= -.25f && point.y >= -map.size.y + .25f;
 #endif
-            if (!ClearFootprint(point)) return false;
+            if (!ClearFootprint(point) || OccupiedByFriend(point, moving)) return false;
             foreach (var npc in residents)
                 if (npc && npc.Present && (Overlap(point, npc.transform.localPosition) ||
                     npc.Sleeping && Overlap(point, (Vector2)npc.transform.localPosition + Vector2.up))) return false;

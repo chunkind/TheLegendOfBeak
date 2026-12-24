@@ -159,7 +159,7 @@ namespace Beak.World
             Fade(0);
             bed.Cover(friendInBed);
             position = beforeBed;
-            if (!CanStand(position) || OccupiedByFriend(position))
+            if (!CanStand(position))
                 FindLanding(VillageMap.Cell(position));
             shadow.enabled = true;
             if (dialogue) dialogue.Clear();
