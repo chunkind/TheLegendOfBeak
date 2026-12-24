@@ -489,7 +489,7 @@ namespace Beak.World
                 ? $"착용 중   ·   해제 시 공격력 {bag.Attack} → {bag.AttackWith(after)}"
                 : $"착용 중   ·   해제 시 방어력 {current.Defence} → {after.Defence}";
             else if (card.Item == Gear.Bow) note.text = "활을 들면 기본 공격이 바뀌고 집중 사격을 써요.";
-            else if (card.Item == Gear.Gloves) note.text = "주먹으로 공격하고 강펀치를 쓸 수 있어요.";
+            else if (card.Item == Gear.Gloves) note.text = "주먹으로 공격하고 원투어퍼를 쓸 수 있어요.";
             else note.text = old == Gear.None ? "상의와 하의는 따로 입을 수 있어요." : $"현재 착용 중   ·   {GearInfo.For(old, Woodi).Name}";
         }
 

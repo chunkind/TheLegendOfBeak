@@ -36,7 +36,7 @@
         {
             Skill.Basic => new SkillInfo("기본 공격", SkillGroup.Common, 0, .42f, 0, 0, true),
             Skill.Heal => new SkillInfo("응급처치", SkillGroup.Common, 12, 5, 20, 10),
-            Skill.Punch => new SkillInfo("강펀치", SkillGroup.Martial, 8, 2, 10, 5, true),
+            Skill.Punch => new SkillInfo("원투어퍼", SkillGroup.Martial, 8, 2, 10, 5, true),
             Skill.Shot => new SkillInfo("집중 사격", SkillGroup.Archery, 10, 3, 12, 6, true),
             Skill.Dodge => new SkillInfo("회피", SkillGroup.Common, 12, 6, 1500, 500),
             _ => default

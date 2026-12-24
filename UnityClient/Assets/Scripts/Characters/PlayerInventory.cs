@@ -465,7 +465,7 @@ namespace Beak.World
             if (!Available || HP == 0 || info.Name == null) { message = "스킬을 사용할 수 없어요."; return false; }
             if (!SkillInfo.Compatible(skill, Equipment.Weapon))
             {
-                message = skill == Skill.Shot ? "활을 장착해야 해요." : "활을 들고는 강펀치를 쓸 수 없어요.";
+                message = skill == Skill.Shot ? "활을 장착해야 해요." : "활을 들고는 원투어퍼를 쓸 수 없어요.";
                 return false;
             }
             if (Remaining(skill) > 0) { message = "아직 준비 중이에요."; return false; }

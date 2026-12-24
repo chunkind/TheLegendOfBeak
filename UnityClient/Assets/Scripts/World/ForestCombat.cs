@@ -2,6 +2,8 @@
 
 namespace Beak.World
 {
+    internal enum Impact { Normal, Light, Uppercut }
+
     // 숲을 떠나도 같은 무리를 보관한다. 다시 들어왔을 때 처치 시각에서 10초가 지난 개체만 돌아온다.
     [RequireComponent(typeof(VillageMap))]
     public sealed class ForestCombat : MonoBehaviour
@@ -186,10 +188,10 @@ namespace Beak.World
         }
 
         // 발사 후 한 프레임에 지나간 구간을 통째로 검사한다. 관통하지 않고 가장 가까운 한 마리만 맞는다.
-        internal bool Strike(VillagePlayer player, Vector2 origin, Vector2 direction,
-            float from, float to, int power)
+        internal ForestChicken Strike(VillagePlayer player, Vector2 origin, Vector2 direction,
+            float from, float to, int power, ForestChicken required = null, Impact impact = Impact.Normal)
         {
-            if (flock != solo || player.Friends.Online || Safe(origin)) return false;
+            if (flock != solo || player.Friends.Online || Safe(origin)) return null;
             ForestChicken target = null;
             float closest = float.PositiveInfinity;
             foreach (var bird in flock)
@@ -203,10 +205,26 @@ namespace Beak.World
                 target = bird;
                 closest = along;
             }
-            if (target == null) return false;
+            if (target == null || (required != null && target != required)) return null;
             player.ShowHit(target.Position, Mathf.Min(power, target.HP), false);
             if (target.Hit(power)) player.RewardKill();
-            return true;
+            else if (impact == Impact.Light) target.Stagger(.30f);
+            else if (impact == Impact.Uppercut)
+            {
+                // 이동 중인 개체는 현재 예약을 지키고, 빈칸으로 밀 수 없으면 제자리에서 경직된다.
+                var dest = target.Cell + Vector2Int.RoundToInt(new Vector2(direction.x, -direction.y));
+                if (target.Cell != target.Target || paths.Safe(dest) || paths.Cost(dest) == int.MaxValue ||
+                    dest == player.CurrentCell) target.Stagger(.65f);
+                else if (Reserved(dest, target))
+                {
+                    target.Stagger(.5f);
+                    foreach (var other in flock)
+                        if (other != target && other.Alive && (other.Cell == dest || other.Target == dest))
+                            other.Stagger(.5f);
+                }
+                else target.Push(dest);
+            }
+            return target;
         }
     }
 }

@@ -50,7 +50,9 @@ namespace Beak.World
         int finger, held = -1, revision = -1, noticeRevision;
         bool dragged, restoreStick;
         double downAt, hideAt;
-        HitLabel incomingHit, outgoingHit;
+        HitLabel incomingHit;
+        readonly HitLabel[] outgoingHits = new HitLabel[3];
+        int hitIndex;
         public bool Editing => picker && picker.gameObject.activeSelf;
 
         // 두 묶음은 안전 영역 아래쪽, 상태창은 위쪽을 기준으로 배치한다.
@@ -105,7 +107,7 @@ namespace Beak.World
             if (MiniMap) MiniMap.Hide();
             CancelInput();
             incomingHit?.Hide();
-            outgoingHit?.Hide();
+            foreach (var hit in outgoingHits) hit?.Hide();
             if (Editing) ClosePicker();
         }
 
@@ -300,17 +302,21 @@ namespace Beak.World
             bool cast = bag.TryCast(skill, out string note);
             if (cast && SkillInfo.For(skill).Directional) player.StartAttack(skill, facing);
             if (cast && (skill == Skill.Punch || skill == Skill.Shot))
-                note = $"{note}   공격력 {player.attack.Power}";
+                note = skill == Skill.Punch ? $"원투어퍼   3연타 · 총 {player.attack.Power}" : $"{note}   공격력 {player.attack.Power}";
             if (!cast || skill != Skill.Basic) Feedback(note, cast ? Cream : Gold);
         }
 
         internal void Notice(string text) => Feedback(text, Gold);
 
-        // 피격과 타격이 같은 프레임에 일어나도 서로 덮지 않도록 각 방향에 표시 하나씩만 재사용한다.
+        // 피격과 타격이 같은 프레임에 일어나도 서로 덮지 않도록 세 타격의 숫자를 순환해 사용한다.
         internal void ShowHit(Vector2 feet, int amount, bool incoming)
         {
             if (incoming) (incomingHit ??= new HitLabel(message, controls.transform)).Show(feet, amount, true);
-            else (outgoingHit ??= new HitLabel(message, controls.transform)).Show(feet, amount, false);
+            else
+            {
+                (outgoingHits[hitIndex] ??= new HitLabel(message, controls.transform)).Show(feet, amount, false);
+                hitIndex = (hitIndex + 1) % outgoingHits.Length;
+            }
         }
 
         sealed class HitLabel
@@ -394,6 +400,7 @@ namespace Beak.World
             for (int i = 0; i < buttons.Length; i++)
             {
                 var button = buttons[i];
+                button.icon.rectTransform.localScale = Vector3.one;
                 bool active;
                 if (i < Count)
                 {
@@ -444,7 +451,7 @@ namespace Beak.World
                 clock.color = hour >= 20 || hour < 5 ? new Color32(177, 217, 242, 255) : Gold;
             }
             incomingHit?.Follow(view);
-            outgoingHit?.Follow(view);
+            foreach (var hit in outgoingHits) hit?.Follow(view);
             if (revision != bag.Revision) Refresh();
             if (message.transform.parent.gameObject.activeSelf &&
                 (Time.unscaledTimeAsDouble >= hideAt || noticeRevision != bag.Revision))

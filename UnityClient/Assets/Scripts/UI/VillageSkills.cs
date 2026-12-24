@@ -129,7 +129,7 @@ namespace Beak.World
             description.text = skill switch
             {
                 Skill.Heal => "붕대로 상처를 치료해요.",
-                Skill.Punch => "맨손·권투 장갑 전용",
+                Skill.Punch => "3연타 · 마지막 어퍼컷으로 밀치기",
                 Skill.Shot => $"활 전용  ·  사거리 {SkillInfo.ShotRange}칸",
                 Skill.Dodge => "재빨리 몸을 피해요.",
                 _ => hand == PlayerWeapon.Bow ? "일반 사격 → 집중 사격" : "잽으로 한 번 공격해요."

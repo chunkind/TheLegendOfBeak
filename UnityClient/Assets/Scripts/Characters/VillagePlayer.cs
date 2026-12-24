@@ -79,6 +79,7 @@ namespace Beak.World
             forest = map.GetComponent<ForestCombat>();
             body = GetComponent<SpriteRenderer>();
             outfit.Initialize(body, shadow);
+            attack.InitializeAudio(gameObject);
             residents = map.GetComponentsInChildren<VillageResident>(true);
             // 맵마다 월드 좌표상의 위치가 달라 이동과 충돌은 현재 맵의 원점을 기준으로 계산한다.
             position = transform.position - map.transform.position;
@@ -336,7 +337,8 @@ namespace Beak.World
                 body.sprite = idle[(int)facing * 5 + column];
             }
             // 화면에 그릴 위치만 픽셀 단위로 반올림해 한 픽셀보다 작은 이동량도 누적한다.
-            Vector2 pixel = (Vector2)Vector2Int.RoundToInt(position * Ppu) / Ppu;
+            Vector2 visual = Attacking && !resting ? position + attack.Offset : position;
+            Vector2 pixel = (Vector2)Vector2Int.RoundToInt(visual * Ppu) / Ppu;
             transform.position = map.transform.position + (Vector3)pixel + (resting ? Vector3.up * (2 / Ppu) : Vector3.zero);
             int order = VillageMap.ActorOrder(pixel.y);
             body.color = Inventory.Dodging ? new Color(.72f, 1, 1, .65f) : Color.white;
@@ -369,6 +371,7 @@ namespace Beak.World
 
         internal void ShowHit(Vector2 feet, int damage, bool incoming)
         {
+            if (damage > 0) attack.PlayHit(incoming);
             if (quickSlots) quickSlots.ShowHit((Vector2)map.transform.position + feet, damage, incoming);
         }
 

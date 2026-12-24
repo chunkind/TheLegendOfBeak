@@ -263,7 +263,7 @@ namespace Beak.World
                     connecting = null;
                     wire = tcp.GetStream();
                     Packet(60);
-                    writer.Write(Bag == null ? 5 : 6);
+                    writer.Write(Bag == null ? 5 : 7);
                     WritePose(pose);
                     writer.Write(Experience);
                     Bag?.WriteBag(writer);

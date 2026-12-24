@@ -18,7 +18,20 @@ namespace Beak.World
         readonly ForestCombat forest;
         readonly SpriteRenderer body, shadow, track, fill, effect;
         int hp, facing;
-        float idle, cooldown, peck, hit;
+        float idle, cooldown, peck, hit, stagger;
+        bool pushed;
+        internal void Stagger(float seconds)
+        {
+            stagger = Mathf.Max(stagger, seconds);
+            peck = 0;
+        }
+
+        internal void Push(Vector2Int destination)
+        {
+            Target = destination;
+            pushed = true;
+            Stagger(.32f);
+        }
         public bool Alive => hp > 0;
         public int HP => hp;
         public double ReturnAt { get; private set; }
@@ -54,7 +67,8 @@ namespace Beak.World
             hp = MaxHP;
             facing = Random.Range(0, 4);
             idle = Random.value * 2;
-            hit = cooldown = peck = 0;
+            pushed = false;
+            stagger = hit = cooldown = peck = 0;
             effect.enabled = track.enabled = fill.enabled = false;
             shadow.enabled = true;
             body.gameObject.SetActive(true);
@@ -144,6 +158,18 @@ namespace Beak.World
                 return;
             }
 
+            if (stagger > 0 || pushed)
+            {
+                stagger = Mathf.Max(0, stagger - dt);
+                if (pushed)
+                {
+                    var dest = VillageMap.Center(Target);
+                    Position = Vector2.MoveTowards(Position, dest, 8 * dt);
+                    if (Position == dest) { Cell = Target; pushed = false; }
+                }
+                Draw(forest.hurt, Frame(HurtEnds, Mathf.Min(.29f, .42f - hit)));
+                return;
+            }
             idle = (idle + dt) % 2;
             cooldown = Mathf.Max(0, cooldown - dt);
             Vector2 delta = feet - Position;
