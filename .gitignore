@@ -240,3 +240,6 @@ __pycache__/
 /Output/bin_debug/study_cpp_win_game_framework.exe
 /Unity
 /client/Output/bin_debug/client.exe
+
+# 배포 자동화 소스
+!/Tools/release/

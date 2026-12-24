@@ -1,5 +1,7 @@
 # Tools
 
+[모바일 빌드와 홈서버 배포](release/README.md)에서 `/ios`, `/apk`, `/server`, `/deploy` 사용법을 확인할 수 있다.
+
 ## png2bmp32
 
 PNG를 **알파 채널이 있는 32bit BMP**로 변환한다.

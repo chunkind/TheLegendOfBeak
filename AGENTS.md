@@ -92,6 +92,7 @@ Actor → FlipbookActor → GameObject → Creature → Player → MyPlayer
 
 ## Rules
 
+- 사용자가 실행 명령으로 `/ios`, `/apk`, `/server`, `/deploy`를 보내면 각각 `$ios`, `$apk`, `$server`, `$deploy`를 사용한다. 개발 요청 끝에 붙인 명령은 변경과 관련 검증 후 실행한다. 목록에 없으면 저장소 `.agents/skills/<명령명>/SKILL.md`를 읽는다. 명령어에 관한 질문, 인용, 자동화 구현 요청 자체는 실행 지시로 해석하지 않는다. `/deploy`는 네 명령 중 전체 배포를 담당하며 다른 명령을 중복 실행하지 않는다.
 - 사용자가 `/all-test`를 실행 명령으로 보내면 `$all-test` 스킬을 호출한다. 목록에 없으면 `$CODEX_HOME/skills/all-test/SKILL.md`를 확인한다. 일반 개발이나 사용법 질문에는 전체 테스트와 APK 빌드를 자동으로 실행하지 않는다.
 - Unity 일반 개발은 원본 프로젝트에서 변경한 기능을 중심으로 테스트한다. 이 PC의 원본 경로는 `C:/git/TheLegendOfBeak/UnityClient`이다. 이미 열려 있으면 해당 에디터의 Play 모드를 사용하고, 닫혀 있으면 원본에서 배치 모드로 테스트할 수 있다. 사용자의 편집 중인 작업과 미저장 변경을 보존하고 에디터를 임의로 종료하지 않는다.
 - 플레이 테스트에서는 별도의 테스트용 저장 ID를 사용해 기존 캐릭터의 진행 상황과 소지품을 보호한다. 테스트가 끝나면 임시로 바꾼 설정과 저장 ID를 원래대로 돌린다.
