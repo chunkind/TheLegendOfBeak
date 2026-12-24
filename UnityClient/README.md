@@ -276,7 +276,7 @@ PC판처럼 장비 10종을 처음부터 보유합니다. 초록색 체크가 �
 - `Assets/Resources/Data/Dialogue/CliffVillage.json`에서 `id`는 주민의 `residentId`와 같습니다. 상점 주인은 0, 순찰 주민은 47~62번입니다. `name`은 표시 이름이고 `pages`에는 순서대로 대사를 적습니다. 한 쪽은 두 줄 안에 들어오도록 하고 `\n`으로 줄을 나눕니다.
 - 두 마을 대화 파일에서 `stormPages`는 폭우 중 집에 대피한 주민에게 말을 걸 때만 사용합니다. `{player}` 자리에 주인공 이름이 들어갑니다. 대화 도중 날씨가 바뀌어도 마지막 쪽까지 같은 이야기가 이어집니다.
 - 하리 프리팹의 `Dialogue Prefab`이 `Assets/Resources/Prefabs/UI/VillageDialogue.prefab`을 가리킵니다. 이 프리팹의 `Reach`는 칸 단위 대화 거리입니다. 대화창은 기존 `ui_massage_box.png`와 주민의 정면 스프라이트를 사용합니다.
-- 상점 주인의 대화 데이터에는 `"shop": true`가 있습니다. 상점 화면은 `Assets/Resources/Prefabs/UI/VillageShop.prefab`에서 편집하며, 거래 한도와 가격은 `Assets/Scripts/Characters/PlayerInventory.cs`에서 관리합니다.
+- 상점 주인의 대화 데이터에는 `"shop": true`가 있습니다. 상점 화면은 `Assets/Resources/Prefabs/UI/VillageShop.prefab`에서 편집하며, 거래 한도와 가격은 `Assets/Scripts/Characters/Inventory/PlayerInventory.cs`에서 관리합니다.
 - 대화용 글꼴은 [갈무리11 Bold](https://github.com/quiple/galmuri) 2.40.3입니다. [글꼴 라이선스](Assets/Resources/Licenses/Galmuri.txt)를 함께 포함합니다.
 
 ## 타일맵 편집

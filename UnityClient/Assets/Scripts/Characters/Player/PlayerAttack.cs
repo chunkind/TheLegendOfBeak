@@ -26,6 +26,10 @@ namespace Beak.World
         // 서버는 첫 명중 시점으로부터 180ms, 420ms 뒤에 후속타를 판정한다.
         // 첫 타격은 기본 공격과 같은 시점에 보내 연속 입력이 서버의 공격 간격에 걸리지 않게 한다.
         const float Windup = .08f;
+        // 원투어퍼 세 동작의 길이. 모션 단계(PunchPhase)와 전체 길이가 같은 값을 쓴다.
+        const float JabLength = .19f, CrossLength = .18f, UppercutLength = .36f;
+        const float PunchLength = Windup + JabLength + CrossLength + UppercutLength;
+        // 각 타격 시점(시작으로부터의 초). 첫 타격은 기본 공격과 같고 나머지는 각 동작의 가운데쯤이다.
         static readonly float[] PunchTimes = { ReleaseTime, .36f, .60f };
         int strikeIndex, swingIndex, confirmed;
         ForestChicken comboTarget;
@@ -36,12 +40,12 @@ namespace Beak.World
         static float PunchPhase(float time, out int phase)
         {
             time = Mathf.Max(0, time - Windup);
-            phase = time < .19f ? 0 : time < .37f ? 1 : 2;
+            phase = time < JabLength ? 0 : time < JabLength + CrossLength ? 1 : 2;
             return phase switch
             {
-                0 => time / .19f,
-                1 => (time - .19f) / .18f,
-                _ => (time - .37f) / .36f
+                0 => time / JabLength,
+                1 => (time - JabLength) / CrossLength,
+                _ => (time - JabLength - CrossLength) / UppercutLength
             };
         }
 
@@ -112,7 +116,7 @@ namespace Beak.World
             online = owner.Friends.Online;
             facing = direction;
             started = Time.timeAsDouble;
-            duration = skill == Skill.Punch ? Windup + .73f : SkillInfo.For(Skill.Basic).Cooldown;
+            duration = skill == Skill.Punch ? PunchLength : SkillInfo.For(Skill.Basic).Cooldown;
             frames = owner.Inventory.Equipment.Weapon == PlayerWeapon.Bow ? bow : punch;
             start = owner.Feet;
             int range = skill == Skill.Shot ? SkillInfo.ShotRange : 5;

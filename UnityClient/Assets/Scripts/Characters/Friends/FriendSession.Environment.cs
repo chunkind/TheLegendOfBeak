@@ -80,7 +80,7 @@ namespace Beak.World
                     talkId = resident;
                     TalkStatus = -1;
                 }
-                Packet(68);
+                Packet(WireId.Talk);
                 writer.Write((byte)talkMap);
                 writer.Write((byte)talkId);
                 writer.Write(close);

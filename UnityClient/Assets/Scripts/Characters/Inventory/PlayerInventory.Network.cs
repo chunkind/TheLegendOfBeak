@@ -20,7 +20,7 @@ namespace Beak.World
             try
             {
                 if (GetPose != null) SendPosition(GetPose());
-                Packet(70);
+                Packet(WireId.Bag);
                 writer.Write((byte)operation);
                 writer.Write(a);
                 writer.Write(b);
@@ -36,7 +36,7 @@ namespace Beak.World
             if (!Online || !Hosting || !System.Net.IPAddress.IsLoopback(((System.Net.IPEndPoint)tcp.Client.RemoteEndPoint).Address)) return false;
             try
             {
-                Packet(38);
+                Packet(WireId.DebugWorld);
                 if (reset) { writer.Write((byte)16); writer.Write(true); }
                 else
                 {
@@ -61,6 +61,15 @@ namespace Beak.World
         internal bool Online => Session?.Online == true;
         int pending;
         Record confirmed;
+
+        // 서버의 가방 응답(WireId.Bag) 크기. ReadBag이 읽는 순서와 항목 수를 그대로 더한 값이다.
+        // 어종·미끼·스킬 수가 바뀌면 이 값도 함께 바뀌므로 서버와 같은 형식인지 확인해야 한다.
+        internal static readonly int BagReplyBytes =
+            1 + 4 +                                                          // 요청 번호, 결과
+            4 * (6 + 2 +                                                     // 경험치·체력·마나·돈·포션 2종, 낚싯대·먹이
+                 Fishing.Baits.Length + Fishing.Species.Length * (3 + FullGrowth) + // 미끼, 어종별 수량·최장·잡은 수·성장 칸
+                 SkillInfo.Count) +                                          // 스킬 단계
+            8 * TankSize + 8;                                                // 어항, 먹이 준 날
 
         // 연속 입력은 화면에 즉시 표시하되 마지막 승인 전에는 저장 파일에 쓰지 않는다.
         bool Commit(Record next, BagAction op, int a = 0, int b = 0)
@@ -110,16 +119,19 @@ namespace Beak.World
                 for (int i = 0; i < length; i++) values[i] = r.ReadInt32();
                 return values;
             }
-            s.bait = Read(3); s.fish = Read(6); s.raised = Read(18); s.longest = Read(6);
-            s.catches = new long[6];
-            for (int i = 0; i < 6; i++) s.catches[i] = r.ReadUInt32();
+            int species = Fishing.Species.Length;
+            s.bait = Read(Fishing.Baits.Length); s.fish = Read(species);
+            s.raised = Read(species * FullGrowth); s.longest = Read(species);
+            s.catches = new long[species];
+            for (int i = 0; i < species; i++) s.catches[i] = r.ReadUInt32();
             s.tank = new TankFish[TankSize];
             for (int i = 0; i < TankSize; i++) s.tank[i] = new TankFish { id = r.ReadInt32(), growth = r.ReadInt32() };
-            s.skillRanks = Read(6); s.fedDay = r.ReadInt64();
+            s.skillRanks = Read(SkillInfo.Count); s.fedDay = r.ReadInt64();
             if (s.experience < 0 || s.hp < 0 || s.hp > s.MaxHP || s.mp < 0 || s.mp > s.MaxMP ||
                 s.money < 0 || s.hpPotions < 0 || s.mpPotions < 0 || !ValidFishing(s) || !ValidTank(s) ||
-                s.SkillPoints < 0 || s.skillRanks[0] != 0 || s.skillRanks[1] != 1) throw new InvalidDataException();
-            for (int i = 2; i < 6; i++) if (s.skillRanks[i] < 1 || s.skillRanks[i] > 3) throw new InvalidDataException();
+                s.SkillPoints < 0 || s.skillRanks[0] != 0 || s.skillRanks[(int)Skill.Basic] != 1) throw new InvalidDataException();
+            for (int i = (int)Skill.Heal; i < SkillInfo.Count; i++)
+                if (s.skillRanks[i] < 1 || s.skillRanks[i] > SkillInfo.MaxRank) throw new InvalidDataException();
             if (op == BagAction.Arcade)
             {
                 if ((uint)result > 3) throw new InvalidDataException();
@@ -127,7 +139,7 @@ namespace Beak.World
             }
             else if (op != BagAction.Update && pending > 0) pending--;
             if (op == BagAction.Update)
-                for (int i = 0; i < 6; i++)
+                for (int i = 0; i < species; i++)
                     if (s.fish[i] > record.fish[i]) NewLengthRecord = s.longest[i] > record.longest[i];
             if (result == 0) Session.Rejected = true;
             // 승인된 중간 결과도 즉시 보존한다. 이후 요청의 예상치는 화면에만 유지한다.

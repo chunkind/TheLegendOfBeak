@@ -58,7 +58,7 @@ namespace Beak.World
                     SendPosition(pose);
                     ++castNumber;
                 }
-                Packet(66);
+                Packet(WireId.Fish);
                 writer.Write(castNumber);
                 writer.Write((byte)action);
                 writer.Write((byte)bait);
@@ -184,7 +184,7 @@ namespace Beak.World
         {
             try
             {
-                Packet(43);
+                Packet(WireId.WorldCommand);
                 writer.Write((byte)8);
                 writer.Write(action);
                 if (action == 3)
@@ -216,7 +216,7 @@ namespace Beak.World
                     BedStatus = BedMode.Waiting;
                     SendPosition(pose);
                 }
-                Packet(69);
+                Packet(WireId.Bed);
                 writer.Write(enter);
                 FlushPacket();
             }
@@ -225,7 +225,7 @@ namespace Beak.World
 
         void SendPosition(FriendPose pose)
         {
-            Packet(61);
+            Packet(WireId.Position);
             WritePose(pose);
             writer.Write((byte)((Fighting ? 1 : 0) | pose.effects));
             writer.Write(pose.hp);
@@ -240,7 +240,7 @@ namespace Beak.World
             try
             {
                 SendPosition(pose);
-                Packet(62);
+                Packet(WireId.Strike);
                 writer.Write(++strikeNumber);
                 writer.Write((byte)skill);
                 writer.Write((byte)rank);
@@ -262,7 +262,7 @@ namespace Beak.World
                     connecting.GetAwaiter().GetResult();
                     connecting = null;
                     wire = tcp.GetStream();
-                    Packet(60);
+                    Packet(WireId.Hello);
                     writer.Write(Bag == null ? 5 : 7);
                     WritePose(pose);
                     writer.Write(Experience);
@@ -286,7 +286,8 @@ namespace Beak.World
                     int id = input[offset + 2] | input[offset + 3] << 8;
                     if (size < 4) throw new InvalidDataException();
                     if (buffered - offset < size) break;
-                    if (id is 63 or 64 or 65 or 67 or 68 or 69 or 70 or 71)
+                    if (id is WireId.World or WireId.Combat or WireId.Admission or WireId.Environment or
+                        WireId.Talk or WireId.Bed or WireId.Bag or WireId.Correction)
                     {
                         if (size - 4 > buffer.Length) throw new InvalidDataException();
                         Buffer.BlockCopy(input, offset + 4, buffer, 0, size - 4);
@@ -313,7 +314,7 @@ namespace Beak.World
 
         void ReadServer(int id, int size, double now)
         {
-            if (id == 71)
+            if (id == WireId.Correction)
             {
                 if (size != 9) throw new InvalidDataException();
                 int map = reader.ReadByte();
@@ -323,13 +324,13 @@ namespace Beak.World
                 Correction = (map, point);
                 return;
             }
-            if (id == 70)
+            if (id == WireId.Bag)
             {
-                if (size != 249 || Bag == null) throw new InvalidDataException();
+                if (size != PlayerInventory.BagReplyBytes || Bag == null) throw new InvalidDataException();
                 Bag.ReadBag(reader);
                 return;
             }
-            if (id == 69)
+            if (id == WireId.Bed)
             {
                 if (size != 15) throw new InvalidDataException();
                 var status = (BedMode)reader.ReadByte();
@@ -349,18 +350,18 @@ namespace Beak.World
                 }
                 return;
             }
-            if (id == 67)
+            if (id == WireId.Environment)
             {
                 if (Online) ReadEnvironment(size);
                 return;
             }
-            if (id == 68)
+            if (id == WireId.Talk)
             {
                 if (size != 3) throw new InvalidDataException();
                 if (reader.ReadByte() == talkMap && reader.ReadByte() == talkId) TalkStatus = reader.ReadByte();
                 return;
             }
-            if (id == 65)
+            if (id == WireId.Admission)
             {
                 if (size != 3 && size != 11) throw new InvalidDataException();
                 int result = reader.ReadByte();
@@ -390,7 +391,7 @@ namespace Beak.World
                 }
                 return;
             }
-            if (id == 64)
+            if (id == WireId.Combat)
             {
                 if (size != 7 || !Online) return;
                 int kind = reader.ReadByte(), value = reader.ReadInt32();
@@ -398,6 +399,7 @@ namespace Beak.World
                 if (value > 0) CombatEvent?.Invoke(kind, value, VillageMap.Center(cell));
                 return;
             }
+            // 나머지는 WireId.World(세계 상태)다.
             if (size < 19 || (!Hosting && !admitted)) return;
             WorldTime = reader.ReadInt64();
             Summer = reader.ReadInt64();
