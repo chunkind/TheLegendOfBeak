@@ -58,8 +58,8 @@
             Skill.Punch => new SkillInfo("원투어퍼", SkillGroup.Martial, 8, 2, 10, 5, true),
             Skill.Shot => new SkillInfo("집중 사격", SkillGroup.Archery, 10, 3, 12, 6, true),
             Skill.Dodge => new SkillInfo("회피", SkillGroup.Common, 12, 6, 1500, 500),
-            Skill.Hook => new SkillInfo("훅", SkillGroup.Martial, 8, 1, 10, 5, true),
-            Skill.Uppercut => new SkillInfo("어퍼컷", SkillGroup.Martial, 8, 1, 10, 5, true),
+            Skill.Hook => new SkillInfo("훅", SkillGroup.Martial, 4, .5f, 10, 5, true),
+            Skill.Uppercut => new SkillInfo("어퍼컷", SkillGroup.Martial, 4, .5f, 10, 5, true),
             Skill.Sway => new SkillInfo("스웨이", SkillGroup.Martial, 12, .5f, 150, 50),
             _ => default
         };

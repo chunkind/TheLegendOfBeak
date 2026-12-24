@@ -85,10 +85,11 @@ int UnityBridge::Execute(Player& player, GameRoom& room, int op, int a, int b)
 		}
 		const bool gloves = boxing && player.info.weapon() == Protocol::GEAR_GLOVES;
 		if (gloveSkill != gloves && (skill == Skills::Punch || skill == Skills::Dodge)) return 0;
+		const int mana = gloveAttack ? GloveSkillMana : Skills::Mana(skill);
 		if (now + (gloveSkill ? StrikeSlackMs : 0) < ready[a] ||
-			bag.mp < Skills::Mana(skill) || !Skills::Compatible(skill, player.info.weapon()) ||
+			bag.mp < mana || !Skills::Compatible(skill, player.info.weapon()) ||
 			(skill == Skills::Heal && bag.hp == maxHp)) return 0;
-		bag.mp -= Skills::Mana(skill);
+		bag.mp -= mana;
 		if (gloveSkill)
 		{
 			CancelBoxing();

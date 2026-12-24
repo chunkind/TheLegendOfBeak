@@ -15,7 +15,8 @@ namespace
 	constexpr uint64 GloveMotionMs = 180, GloveImpactMs = 100, StrikeSlackMs = 60;
 	constexpr uint64 GloveFollowupMs = 200;
 	constexpr uint64 GloveRecoveryMs = GloveMotionMs - GloveImpactMs;
-	constexpr uint64 JabCooldownMs = 210, GloveSkillCooldownMs = 1000;
+	constexpr uint64 JabCooldownMs = 210, GloveSkillCooldownMs = 500;
+	constexpr int GloveSkillMana = 4;
 	constexpr uint8 PunchColumn = 13, BoxingColumn = 27, PunchFrames = 7;
 
 	struct Packet
