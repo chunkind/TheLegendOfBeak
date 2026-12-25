@@ -32,10 +32,15 @@ Resources/Data/Placements/HillVillage/hill_oldhouse2f.txt,Assets/Resources/Data/
 Resources/Data/Placements/HillVillage/hill_roofroom.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/HillVillage/hill_roofroom.txt,
 Resources/Data/Placements/HillVillage/hill_rooftop.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/HillVillage/hill_rooftop.txt,
 Resources/Data/Placements/HillVillage/hill_song.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/HillVillage/hill_song.txt,
+Resources/Data/Placements/HillVillage/gym_archery.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/HillVillage/gym_archery.txt,
+Resources/Data/Placements/HillVillage/gym_boxing.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/HillVillage/gym_boxing.txt,
+Resources/Data/Placements/HillVillage/gym_kendo.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/HillVillage/gym_kendo.txt,
 Resources/Data/Placements/HillVillage/hill_sports.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/HillVillage/hill_sports.txt,
 Resources/Data/Placements/HillVillage/hill_stationery.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/HillVillage/hill_stationery.txt,
 Resources/Data/Placements/HillVillage/hill_steps.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/HillVillage/hill_steps.txt,
 Resources/Data/Placements/HillVillage/hill_view.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/HillVillage/hill_view.txt,
+Resources/Data/Placements/Main01/archery_fence.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/Main01/archery_fence.txt,
+Resources/Data/Placements/Main01/gym_street.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/Main01/gym_street.txt,
 Resources/Data/Placements/Main01/main01_garden.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/Main01/main01_garden.txt,
 Resources/Data/Placements/Main01/main01_oldhouse.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/Main01/main01_oldhouse.txt,
 Resources/Data/Placements/Main01/main01_stairs.txt,Assets/Resources/Data/Maps/CliffVillage/Placements/Main01/main01_stairs.txt,
@@ -108,6 +113,7 @@ Resources/Sprite/Map/HillVillage/Hill_Letters_base_a.bmp,Assets/Art/Maps/CliffVi
 Resources/Sprite/Map/HillVillage/hill_market.bmp,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_market.png,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_market.aseprite
 Resources/Sprite/Map/HillVillage/Hill_Market_base_a.bmp,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Market_base.png,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Market_base.aseprite
 Resources/Sprite/Map/HillVillage/hill_mill.bmp,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_mill.png,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_mill.aseprite
+Resources/Sprite/Map/HillVillage/Hill_Archery_base_a.bmp,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Archery_base.png,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Archery_base.aseprite
 Resources/Sprite/Map/HillVillage/Hill_Mill_base_a.bmp,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Mill_base.png,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Mill_base.aseprite
 Resources/Sprite/Map/HillVillage/hill_oldhouse1f.bmp,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_oldhouse1f.png,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_oldhouse1f.aseprite
 Resources/Sprite/Map/HillVillage/Hill_OldHouse1F_base_a.bmp,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_OldHouse1F_base.png,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_OldHouse1F_base.aseprite
@@ -122,6 +128,9 @@ Resources/Sprite/Map/HillVillage/Hill_Rooftop_base_a.bmp,Assets/Art/Maps/CliffVi
 Resources/Sprite/Map/HillVillage/Hill_Rooftop_depth.png,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Rooftop_depth.png,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Rooftop_depth.aseprite
 Resources/Sprite/Map/HillVillage/hill_song.bmp,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_song.png,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_song.aseprite
 Resources/Sprite/Map/HillVillage/Hill_Song_base_a.bmp,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Song_base.png,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Song_base.aseprite
+Resources/Sprite/Map/HillVillage/gym_archery.bmp,Assets/Art/Maps/CliffVillage/Props/gym_archery.png,Assets/Art/Maps/CliffVillage/Props/gym_archery.aseprite
+Resources/Sprite/Map/HillVillage/gym_boxing.bmp,Assets/Art/Maps/CliffVillage/Props/gym_boxing.png,Assets/Art/Maps/CliffVillage/Props/gym_boxing.aseprite
+Resources/Sprite/Map/HillVillage/gym_kendo.bmp,Assets/Art/Maps/CliffVillage/Props/gym_kendo.png,Assets/Art/Maps/CliffVillage/Props/gym_kendo.aseprite
 Resources/Sprite/Map/HillVillage/hill_sports.bmp,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_sports.png,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_sports.aseprite
 Resources/Sprite/Map/HillVillage/Hill_Sports_base_a.bmp,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Sports_base.png,Assets/Art/Maps/CliffVillage/Interiors/Ground/Hill_Sports_base.aseprite
 Resources/Sprite/Map/HillVillage/hill_stationery.bmp,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_stationery.png,Assets/Art/Maps/CliffVillage/Interiors/Atlas/hill_stationery.aseprite
@@ -136,6 +145,8 @@ Resources/Sprite/Map/Lighting/main01_oldhouse_lights.png,Assets/Art/Common/Light
 Resources/Sprite/Map/Lighting/neuti95_buildings_lights.png,Assets/Art/Common/Lighting/neuti95_buildings_lights.png,Assets/Art/Common/Lighting/neuti95_buildings_lights.aseprite
 Resources/Sprite/Map/Lighting/neuti95_props_lights.png,Assets/Art/Common/Lighting/neuti95_props_lights.png,Assets/Art/Common/Lighting/neuti95_props_lights.aseprite
 Resources/Sprite/Map/Lighting/roof_door_outer_lights.png,Assets/Art/Common/Lighting/roof_door_outer_lights.png,Assets/Art/Common/Lighting/roof_door_outer_lights.aseprite
+Resources/Sprite/Map/Main01/archery_fence.bmp,Assets/Art/Maps/CliffVillage/Props/archery_fence.png,Assets/Art/Maps/CliffVillage/Props/archery_fence.aseprite
+Resources/Sprite/Map/Main01/gym_street.bmp,Assets/Art/Maps/CliffVillage/Props/gym_street.png,Assets/Art/Maps/CliffVillage/Props/gym_street.aseprite
 Resources/Sprite/Map/Main01/main01.bmp,Assets/Art/Maps/CliffVillage/Ground/main01.png,Assets/Art/Maps/CliffVillage/Ground/main01.aseprite
 Resources/Sprite/Map/Main01/main01_garden.bmp,Assets/Art/Maps/CliffVillage/Props/main01_garden.png,Assets/Art/Maps/CliffVillage/Props/main01_garden.aseprite
 Resources/Sprite/Map/Main01/main01_oldhouse.bmp,Assets/Art/Maps/CliffVillage/Buildings/old_house.png,Assets/Art/Maps/CliffVillage/Buildings/old_house.aseprite
@@ -255,6 +266,7 @@ Resources/Tilemap/HillVillage/Tilemap_Hill_Flowers.txt,Assets/Resources/Data/Map
 Resources/Tilemap/HillVillage/Tilemap_Hill_Laundry.txt,Assets/Resources/Data/Maps/CliffVillage/Collision/Tilemap_Hill_Laundry.txt,
 Resources/Tilemap/HillVillage/Tilemap_Hill_Letters.txt,Assets/Resources/Data/Maps/CliffVillage/Collision/Tilemap_Hill_Letters.txt,
 Resources/Tilemap/HillVillage/Tilemap_Hill_Market.txt,Assets/Resources/Data/Maps/CliffVillage/Collision/Tilemap_Hill_Market.txt,
+Resources/Tilemap/HillVillage/Tilemap_Hill_Archery.txt,Assets/Resources/Data/Maps/CliffVillage/Collision/Tilemap_Hill_Archery.txt,
 Resources/Tilemap/HillVillage/Tilemap_Hill_Mill.txt,Assets/Resources/Data/Maps/CliffVillage/Collision/Tilemap_Hill_Mill.txt,
 Resources/Tilemap/HillVillage/Tilemap_Hill_OldHouse1F.txt,Assets/Resources/Data/Maps/CliffVillage/Collision/Tilemap_Hill_OldHouse1F.txt,
 Resources/Tilemap/HillVillage/Tilemap_Hill_OldHouse2F.txt,Assets/Resources/Data/Maps/CliffVillage/Collision/Tilemap_Hill_OldHouse2F.txt,

@@ -109,6 +109,12 @@ Actor → FlipbookActor → GameObject → Creature → Player → MyPlayer
 - 캐릭터 타입: Knight, Mage, Archer
 - 무기 타입: Sword, Staff, Bow
 
+## 스프라이트 저장 및 동기화
+
+- 스프라이트를 새로 만들거나 수정할 때마다 `ck_dot_art/rpg/`의 해당 작업 폴더에 편집 원본과 내보낸 그림을 반드시 함께 저장한다. 이 Mac의 경로는 `/Users/ck/git/ck_dot_art/rpg/`, Windows는 `C:/git/ck_dot_art/rpg/`이다. 다른 환경에서는 게임 저장소와 나란히 있는 `ck_dot_art/rpg/`를 찾는다.
+- 아트 저장소의 `AGENTS.md`와 `README.md`에 따라 원본 레이어를 보존한 `.aseprite`와 1배 `.png`를 두고, 게임에서 사용하는 `.bmp`와 변경된 배치표·충돌표도 해당 폴더에 동기화한다. 절벽마을 외부는 `map/Main01/`, 실내는 `Building/HillVillage/`, 배치와 충돌은 `Data/` 아래 같은 장소에서 관리한다.
+- 작업을 마치기 전에 아트 저장소와 게임에 반영한 파일이 일치하는지 확인한다. 아트 저장소에 저장하지 못한 경우 누락된 항목과 원인을 사용자에게 알린다.
+
 ## 느티마을 아트 지침
 
 - 느티마을(Neuti95)과 주인공 집, 하리, 주민, 같은 세계의 새 맵·스프라이트를 작업할 때는 먼저 `C:/git/ck_dot_art/rpg/ArtGuide/ART_STYLE.md`를 읽고 `Reference/01_Town.png` 및 대상과 가장 가까운 기준 이미지를 연다. 다른 환경에서는 아트 저장소의 `rpg/ArtGuide/`를 기준으로 찾는다.

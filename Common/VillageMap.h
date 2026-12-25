@@ -32,6 +32,9 @@ namespace VillageMap
 	constexpr Id HillBarberId = 31, HillMarketId = 32, HillStationeryId = 33, HillArcadeId = 34;
 	constexpr Id OldHouseFirstId = 35, OldHouseSecondId = 36, OldHouseRoofId = 37;
 	constexpr Id HeroHomeId = 38; // The player lives in the room on the radio house roof.
+	constexpr Id ArcheryGymId = 39;
+	constexpr int ArcheryOfficeWidth = 11;
+	constexpr int ArcheryOfficeHeight = 9;
 	constexpr Id StreetViewMaps[]{ OldHouseRoofId, HeroHomeId };
 	constexpr bool HasStreetView(Id id)
 	{
@@ -57,7 +60,7 @@ namespace VillageMap
 		return IsMarket(id) || IsArcade(id) || id == StationeryId || id == BarberId ||
 			id == HillStationeryId || id == HillBarberId;
 	}
-	constexpr bool IsInterior(Id id) { return id == HeroHomeId || IsSchool(id) || IsShopInterior(id) || IsNeighborHome(id); }
+	constexpr bool IsInterior(Id id) { return id == ArcheryGymId || id == HeroHomeId || IsSchool(id) || IsShopInterior(id) || IsNeighborHome(id); }
 
 	// The roof is outside, but belongs to the house for landing, minimap and floor logic.
 	constexpr bool IsBuildingMap(Id id) { return IsInterior(id) || id == OldHouseRoofId; }
@@ -76,6 +79,7 @@ namespace VillageMap
 		if (id == OldHouseRoofId) return 25;
 		if (id == NorthForestId) return NorthForestWidth;
 		if (IsShopInterior(id)) return ShopWidth;
+		if (id == ArcheryGymId) return ArcheryOfficeWidth;
 		return (id == HeroHomeId || IsNeighborHome(id)) ? HomeWidth : IsSchool(id) ? SchoolWidth : Width;
 	}
 	constexpr int Rows(Id id)
@@ -83,6 +87,7 @@ namespace VillageMap
 		if (id == OldHouseRoofId) return 19;
 		if (id == NorthForestId) return NorthForestHeight;
 		if (IsShopInterior(id)) return ShopHeight;
+		if (id == ArcheryGymId) return ArcheryOfficeHeight;
 		return (id == HeroHomeId || IsNeighborHome(id)) ? HomeHeight : IsSchool(id) ? SchoolHeight : Height;
 	}
 

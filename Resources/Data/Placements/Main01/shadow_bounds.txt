@@ -46,3 +46,12 @@ neuti95_props 0 256 6 117 34 132
 neuti95_props 32 256 6 117 34 132
 neuti95_props 128 256 9 56 94 68
 neuti95_nature 416 384 8 30 64 36
+gym_street 0 0 5 112 227 196
+gym_street 224 0 5 112 227 196
+gym_street 448 0 41 149 126 164
+gym_street 0 192 6 117 34 132
+gym_street 32 192 14 115 42 130
+gym_street 96 192 9 30 94 36
+gym_street 192 192 11 56 124 68
+gym_street 320 192 8 30 64 36
+gym_street 384 192 6 37 34 52

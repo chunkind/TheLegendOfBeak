@@ -218,7 +218,11 @@ void GameRoom::SpawnPlayer(GameSessionRef session, PlayerRef player)
 	{
 		auto& destination = *room->second;
 		const auto bed = VillageMap::BedCell();
-		const Vec2Int origin = defeated ? Vec2Int{ bed.x + 2, bed.y } : last.cell;
+		Vec2Int origin = defeated ? Vec2Int{ bed.x + 2, bed.y } : last.cell;
+		// 실내 축소 전의 저장 좌표가 사무실 밖이면 입구에서 이어간다.
+		if (!defeated && last.mapId == VillageMap::ArcheryGymId &&
+			(origin.x >= VillageMap::ArcheryOfficeWidth || origin.y >= VillageMap::ArcheryOfficeHeight))
+			origin = { VillageMap::ArcheryOfficeWidth / 2, VillageMap::ArcheryOfficeHeight - 2 };
 		if (destination.FindOpenCell(origin, spawn, _world.clock.IsWinter()))
 		{
 			player->SetDir(defeated ? DIR_LEFT : last.facing);

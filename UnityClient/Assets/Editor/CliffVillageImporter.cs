@@ -13,7 +13,7 @@ namespace Beak.World.Editor
 {
     // 에디터에서 배치표와 이미지를 읽어 두 마을과 숲의 원본 프리팹을 만든다.
     // 실행 중에 배치표를 읽거나 에디터 API를 호출하지 않아도 되고, 텍스처의 CPU 복사본도 필요 없다.
-    [ScriptedImporter(18, "beakmap", 10)]
+    [ScriptedImporter(21, "beakmap", 10)]
     public sealed class CliffVillageImporter : ScriptedImporter
     {
         const string Data = "Assets/Resources/Data/Maps/";
@@ -66,7 +66,7 @@ namespace Beak.World.Editor
                 foreach (var row in Read(Data + "Maps.txt").Where(r => r[0] == "map"))
                 {
                     int id = Number(row[1]);
-                    if (!VillageMap.IsCliffHome(id)) continue;
+                    if (!VillageMap.IsCliffHome(id) && id != VillageMap.ArcheryGym) continue;
                     var floor = Child(root, string.Join(" ", row.Skip(2).Take(row.Length - 6)).Trim('"'));
                     floor.SetActive(false);
                     var roomMap = BuildMap(floor, id, "floor" + id);
@@ -217,7 +217,7 @@ namespace Beak.World.Editor
                 street || neuti ? new[] { "Buildings", "Nature", "Walls", "Props", "Foreground" } :
                 new[] { "Props" })
                 groups.Add(name, Child(environment, name));
-            bool interior = VillageMap.IsNeutiInterior(id) || VillageMap.IsCliffHome(id);
+            bool interior = VillageMap.IsNeutiInterior(id) || VillageMap.IsCliffHome(id) || id == VillageMap.ArcheryGym;
             if (VillageMap.IsCliffHome(id) || id >= 12 && id <= 20)
             {
                 map.sleepers = textures["sleepers"];
@@ -343,10 +343,12 @@ namespace Beak.World.Editor
         {
             switch (sheet)
             {
+                case "gym_street" when y == 0:
                 case "main01_stairs":
                 case "main01_oldhouse":
                 case "neuti95_buildings": return "Buildings";
                 case "neuti95_nature": return "Nature";
+                case "archery_fence" when y != 240: return "Walls";
                 case "main01_garden":
                     if (y == 160) return "Foreground"; // 공중을 지나는 전선
                     if (y == 128 || x == 0) return "Walls";

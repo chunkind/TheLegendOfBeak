@@ -1,4 +1,4 @@
-﻿# UTF-8. Coordinates are zero-based 32px cells. Maps 1-3 are 100 x 100. North Forest (9) is 48 x 32. Radio house roof (37) is 25 x 19. Homes and shops (4, 7, 8, 10-36, 38) are 19 x 12. School floors (5, 6) are 43 x 22.
+﻿# UTF-8. Coordinates are zero-based 32px cells. Maps 1-3 are 100 x 100. North Forest (9) is 48 x 32. Radio house roof (37) is 25 x 19. Homes and shops (4, 7, 8, 10-36, 38) are 19 x 12. School floors (5, 6) are 43 x 22. Archery office (39) is 11 x 9.
 # start  mapID  x  y
 start 38 4 8
 
@@ -12,6 +12,8 @@ layer atlas neuti95_nature Neuti95
 layer atlas neuti95_props Neuti95
 layer atlas main01_garden
 layer atlas main01_stairs
+layer atlas gym_street
+layer atlas archery_fence
 # The entire village, including the river and fields, is safe.
 safe 0 0 99 99
 # Hill village patrols. Each x y pauseMs triplet is a corner, including the start.
@@ -20,7 +22,7 @@ patrol 47 30 535   8 89 960   15 89 0   15 88 1930   6 88 0   6 89 600
 patrol 48 31 568   14 67 2010   24 67 1200   26 67 0   26 66 1850   23 66 0   23 67 0
 patrol 49 32 332   34 60 630   34 51 0   37 51 1820   37 50 0   35 50 0   35 58 0   35 60 830
 patrol 50 33 410   47 67 1150   58 67 740   64 67 0   64 59 1380   63 59 0   63 68 0   60 68 0   60 67 0
-patrol 51 34 290   81 60 700   86 60 450   86 63 0   82 63 880   82 61 0   81 61 0
+patrol 51 34 290   78 60 1150   78 63 0   81 63 620   81 64 0   77 64 880   77 60 0
 patrol 52 35 682   88 49 2740   81 49 1800   77 49 0   77 50 1420   80 50 0   80 49 0
 patrol 53 36 470   69 58 1550   69 51 0   74 51 1170   74 50 0   68 50 820   68 58 0
 patrol 54 37 418   21 49 1460   11 49 0   11 48 1970   14 48 0   14 49 0   25 49 0   25 48 1050   21 48 0
@@ -202,8 +204,9 @@ layer atlas hill_letters
 resident 68 51 11 5 13 5 540 4300
 safe 0 0 18 11
 
-map 27 "방앗간 집" Hill_Mill_base_a.bmp Tilemap_Hill_Mill.txt 0 HillVillage
+map 27 "검도 체육관" Hill_Mill_base_a.bmp Tilemap_Hill_Mill.txt 0 HillVillage
 layer atlas hill_mill
+layer atlas gym_kendo
 resident 69 52 9 4 11 4 570 4650
 safe 0 0 18 11
 
@@ -212,9 +215,10 @@ layer atlas hill_books
 resident 70 53 9 4 11 4 600 5000
 safe 0 0 18 11
 
-map 29 "찬수네 집" Hill_Sports_base_a.bmp Tilemap_Hill_Sports.txt 0 HillVillage
+map 29 "복싱 체육관" Hill_Sports_base_a.bmp Tilemap_Hill_Sports.txt 0 HillVillage
 layer atlas hill_sports
-resident 71 54 7 5 9 5 630 5350
+layer atlas gym_boxing
+resident 71 54 7 5 8 5 630 5350
 safe 0 0 18 11
 
 map 30 "유경이네 집" Hill_View_base_a.bmp Tilemap_Hill_View.txt 0 HillVillage
@@ -259,3 +263,6 @@ layer atlas hill_roofroom
 layer atlas hill_aquarium
 layer atlas hero_home_bed HeroHome
 safe 0 0 18 11
+map 39 "궁술 체육관 사무실" Hill_Archery_base_a.bmp Tilemap_Hill_Archery.txt 0 HillVillage
+layer atlas gym_archery
+safe 0 0 10 8

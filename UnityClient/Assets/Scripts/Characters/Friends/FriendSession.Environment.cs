@@ -56,7 +56,7 @@ namespace Beak.World
                 int direction = reader.ReadByte(), flags = reader.ReadByte();
                 int duration = reader.ReadUInt16(), elapsed = reader.ReadUInt16();
                 if (direction > 3 || elapsed > duration || from.x >= 100 || from.y >= 100 ||
-                    to.x >= 100 || to.y >= 100 || map == 0 || map > 38) throw new InvalidDataException();
+                    to.x >= 100 || to.y >= 100 || map == 0 || map > VillageMap.ArcheryGym) throw new InvalidDataException();
                 residents[(map, id)] = new ResidentStep
                 {
                     from = from, to = to, direction = direction,

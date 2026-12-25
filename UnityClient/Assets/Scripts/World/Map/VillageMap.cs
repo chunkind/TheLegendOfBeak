@@ -8,7 +8,7 @@ namespace Beak.World
     {
         public const int PixelsPerCell = 32;
         public const int RowOrder = 256;
-        public const int Street = 1, Forest = 2, NeutiVillage = 3, Rooftop = 37, RoofRoom = 38;
+        public const int Street = 1, Forest = 2, NeutiVillage = 3, Rooftop = 37, RoofRoom = 38, ArcheryGym = 39;
         [HideInInspector] public GameObject westVillagePrefab;
         [HideInInspector] public Texture2D sleepers, hosts;
         public string displayName;

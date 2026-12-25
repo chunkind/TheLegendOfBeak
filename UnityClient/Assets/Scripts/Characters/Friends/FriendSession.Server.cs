@@ -321,7 +321,7 @@ namespace Beak.World
                 if (size != 9) throw new InvalidDataException();
                 int map = reader.ReadByte();
                 var point = new Vector2(reader.ReadSingle(), reader.ReadSingle());
-                if (!(map > 0 && map <= 38 && point.x >= 0 && point.x < 100 && point.y <= 0 && point.y > -100))
+                if (!(map > 0 && map <= VillageMap.ArcheryGym && point.x >= 0 && point.x < 100 && point.y <= 0 && point.y > -100))
                     throw new InvalidDataException();
                 Correction = (map, point);
                 return;

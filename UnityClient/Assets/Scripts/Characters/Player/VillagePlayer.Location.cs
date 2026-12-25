@@ -47,6 +47,10 @@ namespace Beak.World
             var saved = Inventory.LastLocation;
             var target = saved.mapId > 0 && Inventory.HP > 0 ? ResolveMap(saved.mapId) : null;
             var point = saved.position;
+            // 궁술장 실내를 사무실로 줄이기 전에 저장한 위치가 방 밖이면 입구에서 이어간다.
+            if (target && target.mapId == VillageMap.ArcheryGym &&
+                (point.x >= target.size.x || point.y <= -target.size.y))
+                point = VillageMap.Center(new Vector2Int(target.size.x / 2, target.size.y - 2));
             bool valid = target && point.x >= 0 && point.x < target.size.x && point.y <= 0 && point.y > -target.size.y;
             if (valid)
             {

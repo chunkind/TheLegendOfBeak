@@ -20,7 +20,7 @@ namespace Beak.World
         public uint sequence;
         public bool ValidStatus => maxHp >= 0 && maxHp <= 1000050 && (uint)hp <= maxHp && attack < 16;
 
-        public bool Valid => map > 0 && map <= 38 && (uint)facing < 4 &&
+        public bool Valid => map > 0 && map <= VillageMap.ArcheryGym && (uint)facing < 4 &&
             (uint)column < (gear.weapon == Gear.Gloves ? PlayerOutfit.Columns : PlayerOutfit.Boxing) &&
             point.x >= 0 && point.x < 100 && point.y <= 0 && point.y > -100 && gear.Valid;
     }
